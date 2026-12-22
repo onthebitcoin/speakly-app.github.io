@@ -407,9 +407,11 @@
   body.focus-active #resultsToolbar #copyAllBtnDesktop,
   body.focus-active #resultsToolbar #downloadBtnDesktop,
   body.focus-active #resultsToolbar #printBtnDesktop,
+  body.focus-active #resultsToolbar #resultsSettingsBtnDesktop,
   body.focus-active #moreActionsMenu #copyAllBtn,
   body.focus-active #moreActionsMenu #downloadBtn,
   body.focus-active #moreActionsMenu #printBtn,
+  body.focus-active #moreActionsMenu #resultsSettingsBtnMobile,
   body.focus-active #moreActionsMenu .focus-hide-divider {
     display: none !important;
   }
@@ -1178,6 +1180,13 @@
       <span class="shadowing-on-dot hidden absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[var(--accent-500)]"></span>
     </button>
 
+    <!-- CÀI ĐẶT NHANH "Tốc độ & giọng đọc" Ở CHẾ ĐỘ THƯỜNG — xem giải
+         thích chi tiết tại #resultsSettingsOverlay. Cùng icon/kiểu nút với
+         Shadowing phía trên, đặt cạnh nhau cho đồng bộ hàng icon phụ. -->
+    <button id="resultsSettingsBtnDesktop" aria-label="Tốc độ & giọng đọc" data-tip="Tốc độ & giọng đọc" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-700 dark:hover:text-slate-200 transition">
+      <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+    </button>
+
     <div class="flex-1 min-w-[8px]"></div>
 
     <!-- Toàn màn hình tập trung đọc: ẩn hết sidebar/footer, phóng to nội
@@ -1227,6 +1236,9 @@
         <button id="shadowingSettingsBtnMobile" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition relative">
           <i data-lucide="repeat-2" class="w-4 h-4"></i> Luyện Shadowing
           <span class="shadowing-on-dot hidden absolute right-3 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[var(--accent-500)]"></span>
+        </button>
+        <button id="resultsSettingsBtnMobile" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Tốc độ & giọng đọc
         </button>
       </div>
     </div>
@@ -1576,6 +1588,30 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   </div>
 </div>
 
+<!-- ================================================================
+     CÀI ĐẶT NHANH "TỐC ĐỘ ĐỌC + GIỌNG ĐỌC" Ở CHẾ ĐỘ THƯỜNG (không phải
+     Tập trung) — sau khi xử lý văn bản, khung nhập liệu (chứa 2 khối
+     này) tự THU GỌN lại (xem collapseInputCard()), nên muốn đổi tốc độ/
+     giọng phải bấm "Sửa văn bản" mở lại cả khung nhập rất cồng kềnh chỉ
+     để đổi 1 thứ nhỏ. Modal này cho đổi NGAY, không cần mở lại khung nhập
+     — 2 khối "Tốc độ đọc"/"Giọng đọc" chính là DOM GỐC (không phải bản
+     sao) được CHUYỂN VÀO ĐÂY lúc mở và CHUYỂN VỀ lúc đóng (xem
+     openResultsSettings()/closeResultsSettings()), y hệt cách đã làm cho
+     popover cài đặt trong Chế độ tập trung — không cần đồng bộ 2 nơi. -->
+<div id="resultsSettingsOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-sm">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+      <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[var(--accent-500)]"></i> Tốc độ & giọng đọc
+      </h3>
+      <button id="resultsSettingsCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="resultsSettingsPanelBody" class="px-5 py-4 space-y-4"></div>
+  </div>
+</div>
+
 <!-- Nút "Dừng" NỔI, LUÔN hiện khi đang đọc (CSS: body.is-reading) và KHÔNG
      ở chế độ Tập trung (focus mode đã có nút Dừng CỐ ĐỊNH ở đáy rồi, tránh
      2 nút dư thừa) — chỗ dừng tiện tay mọi lúc, không cần cuộn lên tìm
@@ -1655,6 +1691,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const focusBottomBar      = document.getElementById("focusBottomBar");
   const focusSettingsBtn    = document.getElementById("focusSettingsBtn");
   const focusSettingsPanel  = document.getElementById("focusSettingsPanel");
+  const resultsSettingsOverlay   = document.getElementById("resultsSettingsOverlay");
+  const resultsSettingsCloseBtn  = document.getElementById("resultsSettingsCloseBtn");
+  const resultsSettingsPanelBody = document.getElementById("resultsSettingsPanelBody");
+  const resultsSettingsBtnDesktop = document.getElementById("resultsSettingsBtnDesktop");
+  const resultsSettingsBtnMobile  = document.getElementById("resultsSettingsBtnMobile");
   const rateSettingGroup    = document.getElementById("rateSettingGroup");
   const voiceSettingGroup   = document.getElementById("voiceSettingGroup");
   const printArea           = document.getElementById("printArea");
@@ -5388,6 +5429,52 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   });
 
   // ------------------------------------------------------------------
+  // CÀI ĐẶT NHANH "TỐC ĐỘ ĐỌC + GIỌNG ĐỌC" Ở CHẾ ĐỘ THƯỜNG (không Tập
+  // trung) — xem giải thích đầy đủ tại #resultsSettingsOverlay. Cùng kỹ
+  // thuật chuyển DOM gốc (không copy) như Chế độ tập trung đã làm, chỉ
+  // khác điểm đến (modal #resultsSettingsOverlay thay vì popover
+  // #focusSettingsPanel) — giữ 2 cặp biến "original parent/next" RIÊNG,
+  // không dùng chung với focus mode để tránh đụng nhau nếu 2 nơi cùng
+  // từng giữ node (trong thực tế không xảy ra đồng thời vì bấm nút này
+  // bị ẩn hẳn lúc đang ở Focus mode, xem CSS body.focus-active).
+  // ------------------------------------------------------------------
+  let resultsSettingsRateOriginalParent = null, resultsSettingsRateOriginalNext = null;
+  let resultsSettingsVoiceOriginalParent = null, resultsSettingsVoiceOriginalNext = null;
+
+  function openResultsSettings() {
+    if (isFocusMode) return; // ở Focus mode đã có popover riêng (focusSettingsBtn), không dùng modal này
+    resultsSettingsRateOriginalParent = rateSettingGroup.parentNode;
+    resultsSettingsRateOriginalNext = rateSettingGroup.nextSibling;
+    resultsSettingsVoiceOriginalParent = voiceSettingGroup.parentNode;
+    resultsSettingsVoiceOriginalNext = voiceSettingGroup.nextSibling;
+    resultsSettingsPanelBody.appendChild(rateSettingGroup);
+    resultsSettingsPanelBody.appendChild(voiceSettingGroup);
+    resultsSettingsOverlay.classList.remove("hidden");
+  }
+
+  function closeResultsSettings() {
+    if (resultsSettingsRateOriginalParent) {
+      resultsSettingsRateOriginalParent.insertBefore(rateSettingGroup, resultsSettingsRateOriginalNext);
+      resultsSettingsVoiceOriginalParent.insertBefore(voiceSettingGroup, resultsSettingsVoiceOriginalNext);
+      resultsSettingsRateOriginalParent = null;
+      resultsSettingsVoiceOriginalParent = null;
+    }
+    resultsSettingsOverlay.classList.add("hidden");
+  }
+
+  if (resultsSettingsBtnDesktop) resultsSettingsBtnDesktop.addEventListener("click", openResultsSettings);
+  if (resultsSettingsBtnMobile) {
+    resultsSettingsBtnMobile.addEventListener("click", () => {
+      moreActionsMenu.classList.add("hidden");
+      openResultsSettings();
+    });
+  }
+  if (resultsSettingsCloseBtn) resultsSettingsCloseBtn.addEventListener("click", closeResultsSettings);
+  if (resultsSettingsOverlay) {
+    resultsSettingsOverlay.addEventListener("click", (e) => { if (e.target === resultsSettingsOverlay) closeResultsSettings(); });
+  }
+
+  // ------------------------------------------------------------------
   // CHẾ ĐỘ TOÀN MÀN HÌNH TẬP TRUNG ĐỌC: chuyển (không sao chép) #printArea
   // (văn bản) vào overlay toàn màn hình, và chuyển CẢ #resultsToolbar
   // (Đọc/Lặp/Dừng/ẩn-hiện...) xuống thanh cố định Ở ĐÁY overlay — vì đây
@@ -5425,6 +5512,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
   function enterFocusMode() {
     if (isFocusMode) return;
+    closeResultsSettings(); // đóng sẵn modal "Tốc độ & giọng đọc" chế độ thường (nếu đang mở) để trả 2 khối cài đặt về đúng vị trí gốc TRƯỚC khi Focus mode tự lấy "vị trí gốc" của chúng — tránh lưu nhầm modal làm "gốc"
     isFocusMode = true;
     printAreaOriginalParent = printArea.parentNode;
     printAreaOriginalNext = printArea.nextSibling;
