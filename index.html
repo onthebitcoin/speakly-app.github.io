@@ -814,6 +814,32 @@
   .roadmap-stage ul { margin-top: 8px; padding-left: 18px; list-style: disc; }
   .roadmap-stage li { font-size: .82rem; color: #475569; line-height: 1.6; margin-bottom: 4px; }
   .dark .roadmap-stage li { color: #cbd5e1; }
+  /* Đánh dấu giai đoạn ĐÃ HOÀN THÀNH (lưu localStorage, xem
+     toggleRoadmapStageDone()) — đổi viền sang xanh lá + mờ nhẹ nội dung để
+     phân biệt rõ với giai đoạn đang/sắp làm, không cần xoá khỏi danh sách. */
+  .roadmap-stage.roadmap-stage-done { border-left-color: #22c55e; opacity: .72; }
+  .roadmap-stage-done-row {
+    display: flex; align-items: center; gap: 7px; margin-top: 10px; padding-top: 9px;
+    border-top: 1px dashed var(--accent-500); cursor: pointer; user-select: none;
+  }
+  .roadmap-stage-done-row span { font-size: .78rem; font-weight: 700; color: #475569; }
+  .dark .roadmap-stage-done-row span { color: #cbd5e1; }
+  .roadmap-stage-done .roadmap-stage-done-row span { color: #15803d; }
+  .dark .roadmap-stage-done .roadmap-stage-done-row span { color: #86efac; }
+  .roadmap-progress-bar-track {
+    height: 8px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; flex: 1;
+  }
+  .roadmap-progress-bar-fill { height: 100%; background: #22c55e; border-radius: 999px; transition: width .25s ease; }
+  /* Nút tắt mở nhanh "Bài mẫu" đúng mức độ khó của giai đoạn đang xem —
+     để người học không phải tự nhớ mức nào hợp với giai đoạn nào. */
+  .roadmap-sample-link-btn {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+    font-size: .74rem; font-weight: 700; padding: 4px 10px; border-radius: 8px;
+    background: var(--bg-card); color: var(--accent-600); border: 1px solid var(--accent-500);
+    transition: background .12s ease;
+  }
+  .roadmap-sample-link-btn:hover { background: var(--bg-subtle); }
+  .dark .roadmap-sample-link-btn { color: var(--accent-400); }
 
   /* Ẩn hẳn dòng IPA/nghĩa trong toàn bộ văn bản khi người dùng bấm tắt —
      giúp tập trung đọc thuần tiếng Anh, bật lại bất cứ lúc nào. */
@@ -1004,12 +1030,40 @@
     transition: opacity .12s ease .15s, transform .12s ease .15s, visibility .12s ease .15s;
   }
   [data-tip]:hover::after, [data-tip]:hover::before { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  /* Bản tương đương cho CHẠM (touchstart) trên di động — xem listener
+     touchstart ở cuối file JS, không có :hover thật trên màn hình cảm ứng. */
+  [data-tip].tip-touch-active::after, [data-tip].tip-touch-active::before { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
   .dark [data-tip]::after { background: #f1f5f9; color: #0f172a; }
   .dark [data-tip]::before { border-top-color: #f1f5f9; }
   /* Icon ở gần mép dưới màn hình (vd thanh đáy chế độ toàn màn hình) cần
      tooltip bật lên PHÍA TRÊN như trên là đủ; icon ở sát mép trên (hàng
      đầu trang) thì bật tooltip XUỐNG DƯỚI để không bị cắt ngoài viewport. */
   [data-tip-below]::after { bottom: auto; top: calc(100% + 7px); transform: translateX(-50%) translateY(-3px); }
+
+  /* Chấm màu + nhãn mức độ khó cho popup "Bài mẫu" (xem SAMPLE_META) —
+     xanh = Dễ, vàng = Trung bình, đỏ = Khó. Dùng chung 1 bảng màu cho cả
+     chấm nhỏ trên tab và nhãn to trong dòng mô tả. */
+  .sample-level-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; display: inline-block; }
+  .sample-level-dot-de { background: #22c55e; }
+  .sample-level-dot-tb { background: #f59e0b; }
+  .sample-level-dot-kho { background: #ef4444; }
+  .sample-level-dot-on-accent { background: #fff; }
+  .sample-level-badge {
+    flex: none; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    line-height: 1.4;
+  }
+  .sample-level-badge-de { background: #dcfce7; color: #15803d; }
+  .sample-level-badge-tb { background: #fef3c7; color: #b45309; }
+  .sample-level-badge-kho { background: #fee2e2; color: #b91c1c; }
+  .dark .sample-level-badge-de { background: #14532d; color: #86efac; }
+  .dark .sample-level-badge-tb { background: #78350f; color: #fcd34d; }
+  .dark .sample-level-badge-kho { background: #7f1d1d; color: #fca5a5; }
+  .sample-genre-badge {
+    flex: none; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    line-height: 1.4; background: var(--bg-card); color: var(--accent-600);
+    border: 1px solid var(--accent-500);
+  }
+  .dark .sample-genre-badge { color: var(--accent-400); }
   [data-tip-below]:hover::after { transform: translateX(-50%) translateY(0); }
   [data-tip-below]::before { bottom: auto; top: calc(100% + 3px); transform: translateX(-50%) translateY(-3px); border-top-color: transparent; border-bottom-color: #1e293b; }
   [data-tip-below]:hover::before { transform: translateX(-50%) translateY(0); }
@@ -1362,6 +1416,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <span id="rateValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.0×</span>
         </div>
         <input type="range" id="rateInput" min="0.3" max="2.5" step="0.1" value="1.0" class="w-full">
+        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span>Chậm</span><span>Nhanh</span></div>
       </div>
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
@@ -1369,6 +1424,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <span id="sentencePauseValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">0.4s</span>
         </div>
         <input type="range" id="sentencePauseInput" min="0" max="5" step="0.1" value="0.4" class="w-full">
+        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span>Ngắn</span><span>Dài</span></div>
       </div>
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
@@ -1376,6 +1432,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <span id="paragraphPauseValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.2s</span>
         </div>
         <input type="range" id="paragraphPauseInput" min="0" max="8" step="0.1" value="1.2" class="w-full">
+        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span>Ngắn</span><span>Dài</span></div>
       </div>
       <div id="voiceSettingGroup">
         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
@@ -1749,7 +1806,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div id="helpGuideRoadmapPanel" class="hidden space-y-3">
         <p class="text-xs text-slate-500 dark:text-slate-400 italic">Lộ trình chỉ mang tính gợi ý, điều chỉnh theo tốc độ học của riêng bạn — quan trọng nhất là ĐỀU ĐẶN mỗi ngày, hơn là làm dồn 1 lúc rồi nghỉ dài.</p>
 
-        <div class="roadmap-stage">
+        <!-- Thanh tiến độ tổng — tick "Đã hoàn thành" ở giai đoạn nào thì
+             thanh này tự cập nhật ngay (xem renderRoadmapProgress(), lưu
+             localStorage nên mở lại app vẫn giữ nguyên tiến độ). -->
+        <div class="flex items-center gap-3 px-1">
+          <div class="roadmap-progress-bar-track"><div id="roadmapProgressFill" class="roadmap-progress-bar-fill" style="width:0%"></div></div>
+          <span id="roadmapProgressLabel" class="text-xs font-bold text-slate-600 dark:text-slate-300 flex-none">0/6 giai đoạn</span>
+        </div>
+
+        <div class="roadmap-stage" data-stage="1">
           <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 1-2</span> Làm quen</div>
           <p class="roadmap-stage-goal">Mục tiêu: quen mặt chữ – IPA – nghĩa, tập đọc đúng từng từ.</p>
           <ul>
@@ -1758,9 +1823,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
             <li>Dùng Chế độ Tập trung, đọc từng câu + bấm "Lặp lại" vài lần mỗi câu.</li>
             <li>10-15 phút/ngày là đủ, không cần vội.</li>
           </ul>
+          <button type="button" class="roadmap-sample-link-btn" data-level="de">🟢 Mở Bài mẫu mức Dễ</button>
+          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
         </div>
 
-        <div class="roadmap-stage">
+        <div class="roadmap-stage" data-stage="2">
           <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 3-4</span> Shadowing cơ bản</div>
           <p class="roadmap-stage-goal">Mục tiêu: tập phản xạ đọc đuổi theo nhịp, chưa cần quá chuẩn.</p>
           <ul>
@@ -1768,9 +1835,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
             <li>Luyện cả đoạn 1 lượt/ngày.</li>
             <li>Thấy quen rồi thì tăng dần lên tốc độ "Vừa".</li>
           </ul>
+          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
         </div>
 
-        <div class="roadmap-stage">
+        <div class="roadmap-stage" data-stage="3">
           <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 5-6</span> Shadowing có chấm điểm</div>
           <p class="roadmap-stage-goal">Mục tiêu: biết chính xác từ nào đọc sai để sửa đúng chỗ.</p>
           <ul>
@@ -1778,9 +1846,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
             <li>Sau mỗi lượt, xem từ nào bị tô đỏ/vàng — đó là từ cần sửa.</li>
             <li>Nghe lại bản ghi âm của mình, so với giọng mẫu.</li>
           </ul>
+          <button type="button" class="roadmap-sample-link-btn" data-level="tb">🟡 Mở Bài mẫu mức Trung bình</button>
+          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
         </div>
 
-        <div class="roadmap-stage">
+        <div class="roadmap-stage" data-stage="4">
           <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Song song từ tuần 5</span> Luyện âm khó riêng</div>
           <p class="roadmap-stage-goal">Mục tiêu: sửa tận gốc các âm hay sai, không chỉ sửa từng từ lẻ tẻ.</p>
           <ul>
@@ -1788,9 +1858,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
             <li>Vào "Luyện âm khó", đọc kỹ phần Hướng dẫn phát âm TRƯỚC khi luyện.</li>
             <li>5-10 phút/ngày, chỉ 1-2 cặp âm, không cần luyện hết 15 cặp cùng lúc.</li>
           </ul>
+          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
         </div>
 
-        <div class="roadmap-stage">
+        <div class="roadmap-stage" data-stage="5">
           <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 7+</span> Tăng độ khó</div>
           <p class="roadmap-stage-goal">Mục tiêu: đọc tự nhiên hơn, bớt phụ thuộc gợi ý.</p>
           <ul>
@@ -1798,17 +1869,64 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
             <li>Dùng "Nhập từ link" để đọc tin tức/bài báo thật thay vì chỉ bài mẫu.</li>
             <li>Tăng dần tốc độ đọc lên 1.0×-1.2×.</li>
           </ul>
+          <button type="button" class="roadmap-sample-link-btn" data-level="kho">🔴 Mở Bài mẫu mức Khó</button>
+          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
         </div>
 
-        <div class="roadmap-stage">
+        <div class="roadmap-stage" data-stage="6">
           <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Duy trì</span> Giữ nhịp học lâu dài</div>
           <p class="roadmap-stage-goal">Mục tiêu: không bị quên, tiến bộ đều.</p>
           <ul>
             <li>15-20 phút/ngày, luân phiên: 1 bài đọc mới + 1 lượt Shadowing + 1 chút luyện âm khó.</li>
             <li>Đổi bài đọc thường xuyên (link mới, bài mẫu khác) để không bị nhàm chán.</li>
           </ul>
+          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     CHÀO MỪNG LẦN ĐẦU MỞ APP — modal tự bật ĐÚNG 1 LẦN (lưu cờ
+     localStorage, xem ONBOARDING_SEEN_KEY) cho người CHƯA BIẾT TIẾNG ANH
+     / CHƯA RÀNH WEB: chỉ 3 bước ngắn gọn, không bắt đọc hết Hướng dẫn sử
+     dụng đầy đủ mới biết bắt đầu từ đâu. Có thể mở lại bất cứ lúc nào qua
+     nút "Hướng dẫn sử dụng" (dấu ?) ở header, không mất gì nếu bỏ qua.
+     ================================================================ -->
+<div id="onboardingOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-sm">
+    <div class="px-5 pt-5 pb-1 text-center">
+      <div class="text-3xl mb-1">🐴👋</div>
+      <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">Chào mừng bạn đến với ReadFluent!</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chưa biết tiếng Anh cũng học được — chỉ cần 3 bước đơn giản dưới đây.</p>
+    </div>
+    <div class="px-5 py-4 space-y-3">
+      <div class="flex items-start gap-3">
+        <span class="flex-none w-7 h-7 rounded-full bg-[var(--accent-600)] text-white font-bold text-sm flex items-center justify-center">1</span>
+        <div>
+          <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Bấm "Bài mẫu"</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Chọn 1 bài có chấm xanh (Dễ) rồi bấm "Chèn vào ô nhập" — không cần tự gõ tiếng Anh.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="flex-none w-7 h-7 rounded-full bg-[var(--accent-600)] text-white font-bold text-sm flex items-center justify-center">2</span>
+        <div>
+          <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Bấm "Xử lý văn bản"</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">App tự tách từng từ + hiện Anh, phiên âm IPA và nghĩa tiếng Việt.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="flex-none w-7 h-7 rounded-full bg-[var(--accent-600)] text-white font-bold text-sm flex items-center justify-center">3</span>
+        <div>
+          <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Bấm nút loa 🔊 để nghe đọc</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Nghe rồi đọc theo, bấm "Lặp" để nghe lại câu đó nhiều lần.</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-400 dark:text-slate-500 italic pt-1">Muốn xem thêm? Bấm dấu "?" ở góc trên bên phải bất cứ lúc nào để xem Hướng dẫn đầy đủ + Lộ trình học.</p>
+    </div>
+    <div class="px-5 pb-5">
+      <button id="onboardingStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm py-2.5 rounded-xl transition active:scale-95">Bắt đầu học ngay</button>
     </div>
   </div>
 </div>
@@ -1822,7 +1940,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
      bài mẫu (Set toàn cục, xem samplePickerSelections trong JS).
      ================================================================ -->
 <div id="samplePickerOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
         <i data-lucide="list-checks" class="w-4 h-4 text-[var(--accent-500)]"></i> Chọn câu từ bài mẫu
@@ -1834,21 +1952,57 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <!-- Tab chọn ĐANG XEM bài mẫu nào — lựa chọn (checkbox) của các bài
          mẫu KHÁC vẫn được giữ nguyên khi chuyển tab, cho phép trộn câu từ
          nhiều bài mẫu khác nhau vào cùng 1 lượt chèn. -->
-    <div id="samplePickerTabs" class="flex flex-wrap gap-1.5 px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex-none"></div>
+    <!-- Bộ lọc mức độ + thể loại — ĐỔI từ 2 hàng chip cuộn ngang (chiếm cả
+         chiều rộng, dễ rối mắt khi có 7+ thể loại) sang 2 nút DROPDOWN gọn
+         như nút "Giọng đọc" đã quen thuộc (xem #voiceSelectBtn) — chỉ
+         chiếm đúng phần rộng bằng giá trị đang chọn, bấm ra mới xổ xuống
+         danh sách đầy đủ. Nhẹ mắt hơn + tốn ít chỗ ngang hơn hẳn, còn chừa
+         nhiều khoảng trống hơn cho phần chọn bài/chọn câu bên dưới. -->
+    <div class="flex items-center gap-2 px-5 pt-3 pb-2 flex-none flex-wrap">
+      <div class="relative">
+        <button id="samplePickerLevelBtn" type="button" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg pl-3 pr-2 py-2 transition">
+          <span id="samplePickerLevelBtnLabel">Mức độ: Tất cả</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
+        </button>
+        <div id="samplePickerLevelMenu" class="hidden absolute left-0 top-full mt-1.5 w-[min(15rem,calc(100vw-2.5rem))] bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30"></div>
+      </div>
+      <div class="relative">
+        <button id="samplePickerGenreBtn" type="button" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg pl-3 pr-2 py-2 transition">
+          <span id="samplePickerGenreBtnLabel">Thể loại: Tất cả</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
+        </button>
+        <div id="samplePickerGenreMenu" class="hidden absolute right-0 top-full mt-1.5 w-[min(16rem,calc(100vw-2.5rem))] bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30 max-h-72 overflow-y-auto"></div>
+      </div>
+    </div>
+    <!-- Danh sách tab bài mẫu — với 45+ bài, danh sách này có thể rất dài,
+         nên bọc trong vùng CUỘN RIÊNG có chiều cao giới hạn (không để tự do
+         phình to), tránh đẩy phần "Chọn cả bài mẫu"/danh sách câu/nút Chèn
+         bị trôi ra ngoài khung popup (lỗi thực tế đã gặp khi tăng lên 45 bài). -->
+    <div id="samplePickerTabs" class="flex flex-wrap content-start gap-1.5 px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex-none max-h-28 sm:max-h-36 overflow-y-auto"></div>
+    <!-- Mô tả tiếng Việt ngắn cho bài mẫu ĐANG XEM — để người CHƯA BIẾT
+         TIẾNG ANH chọn được bài vừa sức mà không cần đọc hiểu tiêu đề Anh
+         trước (xem SAMPLE_META, renderSamplePickerDesc()). -->
+    <div id="samplePickerDesc" class="px-5 py-2.5 text-xs text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] border-b border-slate-100 dark:border-slate-800 flex-none space-y-1.5"></div>
     <!-- "Chọn cả bài mẫu này" — tick 1 lần là chọn HẾT câu của bài đang
          xem, không cần tick từng câu. Chuyển qua tab khác rồi tick tiếp ở
          đó -> chọn được NHIỀU bài mẫu nguyên vẹn cùng lúc (vd cả bài 2 VÀ
-         bài 3) trước khi bấm "Chèn vào ô nhập" MỘT LẦN duy nhất. -->
-    <label class="flex items-center gap-2 px-5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 flex-none cursor-pointer hover:bg-[var(--bg-subtle)]">
-      <input type="checkbox" id="samplePickerSelectAllCb" class="w-4 h-4 accent-[var(--accent-600)]">
+         bài 3) trước khi bấm "Chèn vào ô nhập" MỘT LẦN duy nhất. Làm TO +
+         có nền riêng để nổi bật rõ như 1 nút hành động quan trọng, không
+         còn là 1 dòng chữ nhỏ dễ lướt qua (phản hồi thực tế: "nhỏ khó xem"). -->
+    <label class="flex items-center gap-3 px-5 py-3.5 text-sm font-bold text-slate-700 dark:text-slate-200 border-b border-slate-100 dark:border-slate-800 flex-none cursor-pointer bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+      <input type="checkbox" id="samplePickerSelectAllCb" class="w-5 h-5 flex-none accent-[var(--accent-600)]">
       <span id="samplePickerSelectAllLabel">Chọn cả bài mẫu này</span>
     </label>
-    <div id="samplePickerList" class="flex-1 overflow-y-auto px-5 py-3 space-y-1"></div>
-    <div class="flex items-center justify-between gap-2 px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex-none">
-      <span id="samplePickerCount" class="text-xs font-medium text-slate-500 dark:text-slate-400 flex-none">Đã chọn: 0 câu</span>
+    <div id="samplePickerList" class="flex-1 overflow-y-auto px-5 py-3 space-y-1.5 text-[0.95rem]"></div>
+    <!-- Footer: trên mobile hẹp, chữ "Đã chọn"/"Bỏ chọn hết"/"Chèn vào ô
+         nhập" to hơn (theo yêu cầu "dễ chọn hơn") dễ bị vỡ dòng xấu nếu ép
+         cùng 1 hàng ngang — xếp dọc (flex-col) trên màn hình hẹp, quay lại
+         1 hàng ngang bình thường từ breakpoint sm trở lên. -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-5 py-4 border-t border-slate-100 dark:border-slate-800 flex-none">
+      <span id="samplePickerCount" class="text-sm font-semibold text-slate-500 dark:text-slate-400 flex-none whitespace-nowrap">Đã chọn: 0 câu</span>
       <div class="flex items-center gap-2">
-        <button id="samplePickerClearBtn" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition px-2 py-1.5 rounded-lg">Bỏ chọn hết</button>
-        <button id="samplePickerInsertBtn" class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2 rounded-xl transition active:scale-95">
+        <button id="samplePickerClearBtn" class="flex-none whitespace-nowrap text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition px-2.5 py-2 rounded-lg">Bỏ chọn hết</button>
+        <button id="samplePickerInsertBtn" class="flex-1 sm:flex-none justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition active:scale-95">
           <i data-lucide="plus" class="w-4 h-4"></i> Chèn vào ô nhập
         </button>
       </div>
@@ -1971,6 +2125,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerOverlay    = document.getElementById("samplePickerOverlay");
   const samplePickerCloseBtn   = document.getElementById("samplePickerCloseBtn");
   const samplePickerTabs       = document.getElementById("samplePickerTabs");
+  const samplePickerLevelBtn      = document.getElementById("samplePickerLevelBtn");
+  const samplePickerLevelBtnLabel = document.getElementById("samplePickerLevelBtnLabel");
+  const samplePickerLevelMenu     = document.getElementById("samplePickerLevelMenu");
+  const samplePickerGenreBtn      = document.getElementById("samplePickerGenreBtn");
+  const samplePickerGenreBtnLabel = document.getElementById("samplePickerGenreBtnLabel");
+  const samplePickerGenreMenu     = document.getElementById("samplePickerGenreMenu");
+  const samplePickerDesc       = document.getElementById("samplePickerDesc");
   const samplePickerList       = document.getElementById("samplePickerList");
   const samplePickerCount      = document.getElementById("samplePickerCount");
   const samplePickerClearBtn   = document.getElementById("samplePickerClearBtn");
@@ -2124,6 +2285,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // Bài mẫu dài, chia thành nhiều phần theo cấu trúc bài viết gốc
   // (How to Fix Your Entire Life in 1 Day) để luyện đọc từng đoạn vừa sức.
   const SAMPLE_TEXTS = [
+    "My Morning\nI wake up at six o'clock every morning.\nFirst, I brush my teeth and wash my face.\nThen I eat breakfast with my family.\nI usually eat bread and eggs.\nAfter breakfast, I get dressed and go to school.\nI feel happy when the sun is shining.",
+    "My Family\nI have a small family.\nThere are four people in my family: my father, my mother, my brother, and me.\nMy father is a teacher. He works at a school near our house.\nMy mother is a nurse. She helps sick people every day.\nMy brother is ten years old. He likes to play football.\nI love my family very much.",
+    "At the Supermarket\nYesterday, I went to the supermarket with my mother.\nWe bought rice, milk, and fresh vegetables.\nThe supermarket was very crowded because it was the weekend.\nMy mother paid for the food at the counter.\nThen we carried the bags home together.\nI was tired, but happy to help her.",
+    "Today's Weather\nToday is a sunny day.\nThe sky is blue and there are no clouds.\nIt is warm, so many people are walking outside.\nSome children are playing in the park.\nI think it will rain tomorrow, so I will stay at home.\nI like sunny days better than rainy days.",
+    "A Trip to the Beach\nLast summer, my family and I went on a trip to the beach.\nWe woke up early and drove for three hours to get there.\nWhen we arrived, the sand was warm and the water was clear blue.\nMy brother and I swam in the sea while our parents rested under an umbrella.\nIn the afternoon, we ate fresh seafood at a small restaurant near the shore.\nIt was one of the best days of the year, and we promised to go back again next summer.",
+    "Healthy Habits\nLiving a healthy life does not have to be complicated.\nYou should drink enough water every day and try to sleep at least seven hours a night.\nEating more vegetables and fruit can also make a big difference to your energy levels.\nIt is a good idea to exercise for thirty minutes, even if it is just a short walk.\nFinally, try to spend less time looking at your phone before you go to bed.\nSmall changes like these can slowly improve your health over time.",
     "How to fix your entire life in 1 day\nIf you're anything like me, you think new years resolutions are stupid.\nBecause most people go about changing their lives in the completely wrong way. They create these resolutions because everyone else does – we create a superficial meaning out of status games – but they don’t meet the requirements for true change, which goes a lot deeper than convincing yourself you’re going to be more disciplined or productive this year.\nIf you're one of these people, I'm not here to talk down on you (I tend to be a bit harsh in my writing). I’ve quit 10x more goals than I’ve achieved. I think that should be the case for most people. But the fact that people try to change their lives and utterly fail almost every time holds true.\nHowever, as much as I think new years resolutions are stupid, it’s always wise to reflect on the life you hate so you can launch yourself toward something that much better, as we will discuss.\nSo whether you want to start the business, transform your body, or take the risk toward a more meaningful life without quitting after 2 weeks, I want to share 7 ideas you probably haven’t heard before on behavior change, psychology, and productivity so you can do just that in 2026.\nThis will be comprehensive.\nThis isn’t one of those letters that you read through and forget about.\nThis is something you will want to bookmark, take notes on, and set aside time to think about.\nThe protocol at the end (to dig deep into your psyche and uncover what you truly want in life) will take about a full day to complete, with effects that last far longer than that.\nLet’s begin.",
     "I – You aren’t where you want to be because you aren’t the person who would be there\nWhen it comes to setting big goals, people tend to focus on one of the two requirements for success:\n1. Changing your actions to make progress toward the goal (least important, second order)\n2. Changing who you are so that your behavior naturally follows (most important, first order)\nMost people set a surface-level goal, hype themselves up to remain disciplined for the first few weeks, then go back to their old ways without much struggle, because they were trying to build a great life on a rotting foundation.\nIf this doesn’t make sense, let’s run through an example.\nThink of somebody successful. It can be a bodybuilder with a great physique, a founder/CEO worth hundreds of millions, or a charismatic dude who can chat up a group without a shred of anxiety entering his mind.\nDo you think the bodybuilder has to grind to eat healthy? Does the CEO have to discipline themselves to show up and lead the team? To you, it may seem like that on the surface, but the truth is that they can’t see themselves living any other way. The bodybuilder has to grind to eat unhealthily. The CEO has to force themself to lie in bed past their alarm clock, and they hate every second of it.\nTo some people, my own lifestyle seems a bit extreme and disciplined. To me, it’s natural, and I don’t say that to contrast it with any other kind of lifestyle. I simply enjoy living this way. When my mom tells me that I should take a break, go out, and have some fun I hold my tongue from telling her, if I weren’t having fun, why would I be doing what I’m doing?\nThis next sentence may sound simple, but it is baffling how many people don't get it.\nIf you want a specific outcome in life, you must have the lifestyle that creates that outcome long before you reach it.\nIf someone says they want to lose 30 pounds, I often don’t believe them. Not because I don’t think they are capable, but because there are too many times when that same person says, I can’t wait until I'm done losing weight so I can start to enjoy life again. I hate to break it to you, but if you don’t adopt the lifestyle that led to you losing the weight, for life, and find a reason with a higher gravitational pull than the one tying you to your previous ways, then you will go straight back to where you started, and you can unhappily say that you wasted the resource you will never get back: time.\nWhen you truly change yourself, all of your habits that don’t move the needle toward your goal become disgusting, because you have a deep and profound awareness of what kind of life those actions compound into. You are okay with your current standards because you are not fully aware of what they are or what they lead to. We will discuss how to uncover this, but we need to build up to that.\nYou say you want to change. You say you want to become financially free and get healthy, but your actions show otherwise for a reason. And it goes a lot deeper than you think.",
     "II – You aren’t where you want to be because you don’t want to be there\nIf you want to change who you are, you must understand how the mind works so that you can start to reprogram it.\nThe first step to understanding the mind is to understand that all behavior is goal-oriented. It's teleological. When you think about it, this is kinda obvious, but when we dig into it, most people don’t want to hear it.\nYou take a step forward because you want to reach a certain location.\nYou scratch your nose because you want to make the itch go away.\nThose ones are clear, but most of the time, your goals are unconscious. You may not realize that when you sit on the couch in the middle of the day, you are trying to burn time before your next responsibility, as one simple example.\nOn an even more unconscious and complex level, you pursue goals that can harm you, but you justify your actions in a way that is socially acceptable and doesn’t make you seem like a loser.\nAs an example, if you can’t stop procrastinating your work, you may justify it with the fact that you lack discipline, but in reality, you are attempting to achieve a goal like you always are. In this case, that goal could be to protect yourself from the judgment that comes from finishing and sharing your work.\nIf you say you want to quit your dead-end job, but stay in it without any real reason, you may start to think you don’t have enough courage, or that you were never really a risk taker, but the truth is that you are pursuing the goal of safety, predictability, and an excuse to not look like a failure to everyone else in your life who sees working a dead-end job as a sign of success.\nThe lesson here is that real change requires changing your goals.\nI don’t mean setting some surface-level goal because the act of doing that serves an unconscious goal that is actually harming you. I mean changing your point of view. Because that’s what a goal is. A goal is a projection into the future that acts as a lens of perception which allows you to notice information, ideas, and resources that aid in you achieving that goal.\nNow let’s dig a bit deeper, because if you don’t understand this, it only becomes more difficult to get out.",
@@ -2132,6 +2299,90 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     "V – Intelligence is the ability to get what you want out of life\nThere is a formula for success.\nOne ingredient is agency.\nOne ingredient is opportunity.\nThe last ingredient is intelligence.\nIf you have high agency but low opportunity, it doesn’t matter how likely you are to act toward a goal, because it isn’t a goal that will bear much fruit.\nIf you have opportunity and agency but low intelligence, then you will never be fully able to benefit from that opportunity.\nCybernetics comes from the greek word kybernetikos which means to steer or good at steering.\nIt’s also known as the art of getting what you want.\nCybernetics illustrates the properties of intelligent systems. To have a goal. Act toward that goal. Sense where you are. Compare it to the goal. And act again based on that feedback.\nYou can judge intelligence based on the system’s ability to iterate and persist with trial and error.\nA ship blown off course that corrects toward its destination. A thermostat sensing a change in heat and turning on. The pancreas excreting insulin after blood glucose spikes.\nHigh intelligence is the ability to iterate, persist, and understand the big picture. The mark of low intelligence is the inability to learn from your mistakes.\nHigh intelligence is realizing any problem can be solved on a large enough timescale. The reality is that you can achieve any goal you set your mind to.\nYour mind is the operating system for reality.\nThat system is composed of goals.\nTo become more intelligent, you must reject the known path, dive into the unknown, set new and higher goals to expand your mind, embrace the chaos and allow for growth, study the generalized principles of nature, and become a deep generalist.",
     "VI – How to launch into a completely new life in 1 day\nThe best periods of my life always came after a period of getting absolutely fed up with the lack of progress I was making.\nHow do you dig into your mind? How do you become aware of your conditioning? How do you reach profound insights and truths that change the trajectory of your life?\nThrough the simple, but often painful act of questioning.\nI want to give you a comprehensive protocol that you can use every year to reset your life and launch into a season of intense progress.\nThis will require one full day to complete, so I recommend you follow along with the exact protocol. You will need a pen, paper, and an open mind.\nWhen I observe patterns in people who successfully flip their identity, it happens fast after a build up of tension. I’ve noticed three phases that people tend to go through.\n1. Dissonance: They feel like they don’t belong in their current life, and become sufficiently fed up with their lack of progress.\n2. Uncertainty: They don’t know what comes next, so they either experiment or get lost and feel worse.\n3. Discovery: They discover what they want to pursue and make six years of progress in six months.\nThis protocol is structured so that it can be completed in one day. In the morning, you do a psychological excavation to uncover your own hidden motives. During the day, you prompt yourself with interrupts to keep you out of autopilot and contemplate your life. At night, you synthesize the insights into a direction you will start to move in tomorrow.",
     "VII – Turn your life into a video game\nYou now have all of the components that lead to a good life.\nNow, it may be helpful to organize all of your insights into one coherent plan. Pull out a new page and write down these six components: anti-vision, vision, one year goal, one month project, daily levers, and constraints.\nWhy is this so powerful? Because these components literally create your own little world. If you are meant to pursue this hierarchy of goals at this stage of your life, you will have no other option but to become obsessed.\nYou turn your life into a video game.\nBecause games are the poster child for obsession, enjoyment, and flow states. They have all the components that lead to focus and clarity.\nYour vision is how you win. Your anti-vision is what’s at stake. Your one year goal is the mission. Your one month project is the boss fight. Your daily levers are the quests. Your constraints are the rules.\nAll of these act as a concentric set of circles, like a forcefield, that guard your mind from distractions and shiny objects.\nThe more you play the game, the stronger this force becomes, and soon enough it becomes who you are, and you wouldn’t have it any other way.",
+    "At the Restaurant\nGood evening! Welcome to our restaurant. How many people are in your group?\nGood evening. There are two of us.\nPlease follow me. Here is your table. What would you like to drink?\nI would like a glass of orange juice, please.\nSure. Are you ready to order your food?\nYes. I would like a chicken salad and a bowl of soup.\nGreat choice! Your food will be ready in fifteen minutes.\nThank you very much.",
+    "The Tortoise and the Hare\nOnce upon a time, a hare laughed at a slow tortoise.\n\"You are so slow!\" said the hare. \"You will never win a race against me.\"\n\"Let's try,\" said the tortoise calmly.\nThe hare and the tortoise started the race.\nThe hare ran very fast and was soon far ahead. He felt so sure he would win that he decided to take a nap under a tree.\nThe tortoise walked slowly, but he never stopped.\nWhen the hare woke up, he saw the tortoise was almost at the finish line.\nHe ran as fast as he could, but it was too late.\nThe tortoise crossed the finish line first.\nSlow and steady wins the race.",
+    "Twinkle, Twinkle, Little Star\nTwinkle, twinkle, little star,\nHow I wonder what you are.\nUp above the world so high,\nLike a diamond in the sky.\nTwinkle, twinkle, little star,\nHow I wonder what you are.\nWhen the blazing sun is gone,\nWhen he nothing shines upon,\nThen you show your little light,\nTwinkle, twinkle, all the night.",
+    "If You're Happy and You Know It\nIf you're happy and you know it, clap your hands.\nIf you're happy and you know it, clap your hands.\nIf you're happy and you know it, and you really want to show it,\nIf you're happy and you know it, clap your hands.\nIf you're happy and you know it, stomp your feet.\nIf you're happy and you know it, stomp your feet.\nIf you're happy and you know it, and you really want to show it,\nIf you're happy and you know it, stomp your feet.",
+    "A Job Interview\nThank you for coming today. Can you tell me a little about yourself?\nOf course. I graduated from university two years ago, and I have been working as a customer service assistant since then.\nThat's great. Why do you want to work for our company?\nI have always admired your company for its friendly work environment and the opportunities for employees to grow.\nWhat do you think is your biggest strength?\nI believe my biggest strength is that I stay calm and solve problems quickly, even when I am under pressure.\nDo you have any questions for us?\nYes, could you tell me more about the training program for new employees?\nOf course. We will explain that in detail if you move to the next round.",
+    "The Fox and the Grapes\nOne hot afternoon, a fox was walking through an orchard when he noticed a bunch of ripe grapes hanging from a high branch.\n\"Just the thing to quench my thirst,\" he thought.\nHe took a running leap and jumped as high as he could, but he missed the grapes by a wide margin.\nHe tried again and again, backing up a few paces first, but he could not reach them.\nAt last, tired and out of breath, he gave up and walked away with his nose in the air.\n\"I am sure those grapes are sour anyway,\" he said to himself.\nIt is easy to despise what you cannot have.",
+    "Oh! Susanna\nI come from Alabama with a banjo on my knee,\nI'm going to Louisiana, my true love for to see.\nIt rained all night the day I left, the weather it was dry,\nThe sun so hot I froze to death; Susanna, don't you cry.\nOh, Susanna, don't you cry for me,\nI come from Alabama with a banjo on my knee.",
+    "The Benefits of Reading\nReading books regularly can improve your life in many ways.\nFirst of all, reading helps you learn new words and understand grammar more naturally than studying from a textbook alone.\nIt also improves your ability to focus, because you need to pay attention to follow the story or the ideas in the book.\nIn addition, reading about different cultures and ways of life can make you more open-minded and understanding of other people.\nMany successful people say that reading every day, even just for twenty minutes, is one of the simplest habits that changed their lives.\nIf you want to build a reading habit, start with short and interesting books instead of long and difficult ones.",
+    "Amazing Grace\nAmazing grace, how sweet the sound,\nThat saved a wretch like me.\nI once was lost, but now am found,\nWas blind, but now I see.\n'Twas grace that taught my heart to fear,\nAnd grace my fears relieved.\nHow precious did that grace appear,\nThe hour I first believed.\nThrough many dangers, toils, and snares,\nI have already come.\n'Tis grace that brought me safe thus far,\nAnd grace will lead me home.",
+    "Auld Lang Syne\nShould auld acquaintance be forgot,\nAnd never brought to mind?\nShould auld acquaintance be forgot,\nAnd days of auld lang syne?\nFor auld lang syne, my dear,\nFor auld lang syne,\nWe'll take a cup of kindness yet,\nFor auld lang syne.\nWe two have run about the hills,\nAnd picked the daisies fine.\nBut we've wandered many a weary foot,\nSince days of auld lang syne.",
+    "The Gettysburg Address\nFour score and seven years ago, our fathers brought forth on this continent a new nation, conceived in liberty, and dedicated to the proposition that all men are created equal.\nNow we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure.\nWe are met on a great battlefield of that war. We have come to dedicate a portion of that field as a final resting place for those who here gave their lives that this nation might live.\nIt is altogether fitting and proper that we should do this.\nBut, in a larger sense, we cannot dedicate, we cannot consecrate, we cannot hallow this ground.\nThe world will little note nor long remember what we say here, but it can never forget what they did here.\nIt is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced.",
+    "A Software Developer Interview\nCan you walk me through your experience as a developer?\nSure. I have worked as a backend developer for three years, mostly using Python and Java to build web applications.\nWhat do you do when you find a bug in your code?\nFirst, I try to reproduce the bug to understand exactly what is going wrong. Then I check the error logs and fix the root cause instead of just hiding the symptom.\nHow do you keep your skills up to date?\nI read documentation, follow a few tech blogs, and try to build small side projects to practice new tools.\nDo you prefer working alone or in a team?\nI enjoy both, but I think code reviews from teammates usually help me write better and cleaner code.",
+    "A Marketing Executive Interview\nTell us about a marketing campaign you are proud of.\nLast year, I planned a social media campaign for a new product launch. We focused on short videos, and sales increased by thirty percent in the first month.\nHow do you measure whether a campaign is successful?\nI look at specific numbers, such as the number of clicks, the cost per customer, and how many people actually bought the product.\nWhat is the biggest challenge in marketing today?\nI think it's standing out, because customers see hundreds of advertisements every day, so the message has to be clear and memorable very quickly.\nThank you. That gives us a good picture of your experience.",
+    "An Accounting Interview\nWhat made you choose a career in accounting?\nI have always liked working with numbers, and I enjoy making sure everything is accurate and organized.\nCan you describe your experience with financial reports?\nIn my previous job, I prepared monthly financial reports and made sure every transaction matched the company's records.\nHow do you handle a situation when the numbers don't match?\nI go back through the records step by step until I find where the difference started, instead of guessing.\nThat's an important skill in this field. Thank you for sharing.",
+    "A Human Resources Interview\nWhy are you interested in working in human resources?\nI really enjoy helping people, and I like being part of building a positive environment where employees feel supported.\nHow would you handle a conflict between two employees?\nI would listen to both sides separately first, then bring them together to find a solution that is fair for everyone.\nWhat do you think makes a company a great place to work?\nI believe clear communication, fair opportunities for growth, and respect between colleagues are the most important things.\nThank you, those are thoughtful answers.",
+    "A Sales Interview\nWhat makes you a good fit for a sales position?\nI am a good listener, and I believe that understanding what a customer truly needs is more important than simply trying to close a deal.\nHow do you deal with rejection?\nI don't take it personally. I think about what I can learn from it and move on to the next customer.\nDescribe your sales process in a few steps.\nFirst, I understand the customer's needs. Then I suggest the product that fits best, answer any questions honestly, and follow up after the sale.\nThat's a very customer-focused approach.",
+    "An English Teacher Interview\nWhy did you decide to become an English teacher?\nI love languages, and I find it very rewarding to watch my students improve step by step.\nHow do you keep your students motivated?\nI try to make lessons fun and practical, using songs, games, and real-life conversations instead of only grammar exercises.\nWhat do you do when a student is struggling?\nI slow down, go back to the basics, and try to find out exactly which part is confusing them.\nThank you, that sounds like a very supportive teaching style.",
+    "A Graphic Designer Interview\nCan you tell us about your design process?\nI usually start by understanding the client's goals, then I sketch a few ideas before moving to the computer to create the final design.\nHow do you handle feedback that you disagree with?\nI try to understand the reason behind the feedback first. Sometimes I explain my design choice, but I am always open to making changes if it helps the client.\nWhat software do you use most often?\nI mainly use Adobe Photoshop and Illustrator, but I also use Figma for website and app designs.\nGreat, your portfolio looks very professional.",
+    "A Project Manager Interview\nHow do you manage a project when the deadline suddenly changes?\nI immediately review the project scope with the team and decide what can realistically be delivered within the new deadline, then I communicate clearly with stakeholders about any trade-offs.\nHow do you keep a team motivated during a stressful project?\nI try to break the project into smaller milestones, so the team can see progress regularly instead of feeling overwhelmed by one huge goal.\nWhat is your approach to risk management?\nI identify potential risks at the beginning of the project and prepare a backup plan for the most likely ones, rather than reacting only after a problem occurs.\nThat is a very structured way of thinking about project management.",
+    "Customer Service Interview\nHello! Thank you for coming today. Can you introduce yourself?\nHello! My name is Mai. I have one year of experience working at a call center.\nWhat do you enjoy most about customer service?\nI enjoy helping people solve their problems. It makes me happy when a customer leaves satisfied.\nHow do you handle an angry customer?\nI stay calm, listen carefully, and try to find a solution as quickly as possible.\nGreat answer! We will contact you soon.",
+    "A Logistics Interview\nWhat does a typical day look like in your current logistics role?\nI usually start by checking the delivery schedule, coordinating with drivers, and making sure that any delays are reported early.\nHow do you handle a situation when a shipment is delayed?\nI inform the customer as soon as possible and look for the fastest solution, such as rerouting the shipment or arranging an alternative delivery method.\nWhat skills are most important in logistics?\nI think organization, clear communication, and staying calm under pressure are the most important skills in this field.\nThank you, those are exactly the qualities we are looking for.",
+    "At the Airport\nGood morning! May I see your passport and ticket, please?\nGood morning. Here you are.\nThank you. Do you have any luggage to check in?\nYes, I have one suitcase.\nPlease put it on the scale. ... Okay, here is your boarding pass. Your flight is at gate twelve.\nThank you. What time does boarding start?\nBoarding starts at nine thirty, one hour before the flight.\nGreat, thank you for your help.",
+    "Booking a Hotel Room\nGood afternoon, how can I help you?\nHi, I would like to book a room for two nights.\nOf course. Would you like a single room or a double room?\nA double room, please. Does it include breakfast?\nYes, breakfast is included from seven to ten in the morning.\nThat sounds great. How much is the room per night?\nIt is fifty dollars per night, so one hundred dollars in total.\nPerfect, I will take it.",
+    "Asking for Directions\nExcuse me, could you tell me how to get to the train station?\nSure. Go straight ahead for two blocks, then turn left at the traffic light.\nTurn left at the traffic light. What's next?\nAfter that, the train station is on your right. You can't miss it.\nHow long will it take to walk there?\nIt usually takes about ten minutes on foot.\nThank you so much for your help!\nYou're welcome. Have a nice trip!",
+    "At the Bank\nGood morning. I would like to open a new savings account.\nOf course. Do you already have an account with our bank?\nNo, this will be my first account here.\nNo problem. I will need your ID card and a small deposit to open the account.\nHere is my ID. How much is the minimum deposit?\nThe minimum deposit is twenty dollars. Would you also like to set up online banking?\nYes, please. That would be very convenient for me.\nGreat, I will prepare everything for you now.",
+    "At the Doctor's\nGood morning. What seems to be the problem today?\nI have had a headache and a sore throat for the past three days.\nI see. Have you had a fever as well?\nYes, a mild fever, especially in the evening.\nLet me check your throat and temperature. ... It looks like you have a mild infection. I will prescribe some medicine.\nHow often should I take the medicine?\nTake it twice a day after meals, and make sure to drink plenty of water and get enough rest.\nThank you, doctor.",
+    "The Ant and the Grasshopper\nIn a field, an ant worked hard all summer, collecting food for the winter.\nA grasshopper spent the summer singing and playing instead of working.\n\"Why don't you rest and enjoy the sunshine with me?\" asked the grasshopper.\n\"I am preparing for winter,\" said the ant. \"You should do the same.\"\nThe grasshopper just laughed and continued to play.\nWhen winter came, the grasshopper had no food and was very cold and hungry.\nThe ant, however, had plenty of food stored safely in his home.\nIt is wise to prepare today for the needs of tomorrow.",
+    "The Boy Who Cried Wolf\nA young shepherd boy watched his sheep near a village.\nTo amuse himself, he shouted, \"Wolf! Wolf! The wolf is chasing the sheep!\"\nThe villagers ran to help him, but when they arrived, they found nothing.\nThe boy laughed at how easily he had fooled them, and he did the same trick again a few days later.\nOnce again, the villagers came running, only to find out it was another joke.\nLater that week, a wolf really did appear and attacked the sheep.\nThe boy shouted for help as loudly as he could, but nobody came this time.\nThey assumed he was lying again, and the sheep were lost.\nIf you always tell lies, no one will believe you, even when you are telling the truth.",
+    "Home on the Range\nOh, give me a home where the buffalo roam,\nWhere the deer and the antelope play,\nWhere seldom is heard a discouraging word,\nAnd the skies are not cloudy all day.\nHome, home on the range,\nWhere the deer and the antelope play,\nWhere seldom is heard a discouraging word,\nAnd the skies are not cloudy all day.",
+    "She'll Be Comin' Round the Mountain\nShe'll be coming round the mountain when she comes,\nShe'll be coming round the mountain when she comes,\nShe'll be coming round the mountain,\nShe'll be coming round the mountain,\nShe'll be coming round the mountain when she comes.\nShe'll be driving six white horses when she comes,\nShe'll be driving six white horses when she comes,\nShe'll be driving six white horses,\nShe'll be driving six white horses,\nShe'll be driving six white horses when she comes.",
+    "My Bonnie Lies Over the Ocean\nMy bonnie lies over the ocean,\nMy bonnie lies over the sea,\nMy bonnie lies over the ocean,\nOh, bring back my bonnie to me.\nBring back, bring back,\nOh, bring back my bonnie to me, to me,\nBring back, bring back,\nOh, bring back my bonnie to me.",
+  ];
+
+  // Mô tả tiếng Việt + mức độ khó + THỂ LOẠI cho từng phần tử của
+  // SAMPLE_TEXTS (CÙNG THỨ TỰ, cùng độ dài) — giúp người CHƯA BIẾT TIẾNG
+  // ANH chọn được bài vừa sức, đúng chủ đề mình thích mà không cần đọc
+  // hiểu tiêu đề tiếng Anh trước. "level"/"genre" dùng để tô màu badge +
+  // lọc trong popup chọn bài mẫu (xem renderSamplePickerTabs()).
+  const SAMPLE_META = [
+    { level: "de",  levelLabel: "Dễ",        genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Buổi sáng của tôi",      descVi: "Kể lại 1 buổi sáng bình thường: thức dậy, vệ sinh cá nhân, ăn sáng, đi học." },
+    { level: "de",  levelLabel: "Dễ",        genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Gia đình của tôi",        descVi: "Giới thiệu các thành viên trong gia đình và công việc của từng người." },
+    { level: "de",  levelLabel: "Dễ",        genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Đi siêu thị",             descVi: "Đi siêu thị mua đồ ăn cùng mẹ vào ngày cuối tuần." },
+    { level: "de",  levelLabel: "Dễ",        genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Thời tiết hôm nay",       descVi: "Miêu tả 1 ngày nắng đẹp và dự đoán trời sẽ mưa vào ngày mai." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Chuyến đi biển",         descVi: "Kỳ nghỉ hè đi biển cùng gia đình: tắm biển, ăn hải sản, kỷ niệm đáng nhớ." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Thói quen sống khoẻ",    descVi: "Vài thói quen đơn giản (uống nước, ngủ đủ, tập thể dục) giúp sống khoẻ hơn." },
+    { level: "kho", levelLabel: "Khó",       genre: "phat-trien", genreLabel: "Phát triển bản thân", titleVi: "Sửa cả cuộc đời trong 1 ngày — Mở đầu", descVi: "Vì sao những lời hứa đổi đời đầu năm hầu như luôn thất bại." },
+    { level: "kho", levelLabel: "Khó",       genre: "phat-trien", genreLabel: "Phát triển bản thân", titleVi: "Phần I — Bạn chưa là người đó", descVi: "Muốn đạt mục tiêu lớn, phải thay đổi CON NGƯỜI mình trước, không chỉ thay đổi hành động." },
+    { level: "kho", levelLabel: "Khó",       genre: "phat-trien", genreLabel: "Phát triển bản thân", titleVi: "Phần II — Bạn chưa thật sự muốn",  descVi: "Mọi hành vi đều hướng tới 1 mục tiêu nào đó, kể cả khi bạn không nhận ra." },
+    { level: "kho", levelLabel: "Khó",       genre: "phat-trien", genreLabel: "Phát triển bản thân", titleVi: "Phần III — Bạn sợ trở thành người đó", descVi: "Cách niềm tin và nỗi sợ âm thầm giữ bạn mãi ở nguyên chỗ cũ." },
+    { level: "kho", levelLabel: "Khó",       genre: "phat-trien", genreLabel: "Phát triển bản thân", titleVi: "Phần IV — Tầng tâm trí của bạn",  descVi: "9 tầng phát triển của tâm trí con người, theo các mô hình tâm lý học." },
+    { level: "kho", levelLabel: "Khó",       genre: "phat-trien", genreLabel: "Phát triển bản thân", titleVi: "Phần V — Trí thông minh là gì",  descVi: "Công thức thành công: năng lực hành động + cơ hội + trí thông minh." },
+    { level: "kho", levelLabel: "Khó",       genre: "phat-trien", genreLabel: "Phát triển bản thân", titleVi: "Phần VI — Khởi động lại cuộc đời", descVi: "1 quy trình thực hành trong đúng 1 ngày để nhìn lại và đặt hướng đi mới." },
+    { level: "kho", levelLabel: "Khó",       genre: "phat-trien", genreLabel: "Phát triển bản thân", titleVi: "Phần VII — Biến cuộc đời thành trò chơi", descVi: "Dùng tầm nhìn, mục tiêu, giới hạn... để biến cuộc sống thành 1 trò chơi có mục đích." },
+    { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở nhà hàng",             descVi: "Hội thoại gọi món đơn giản giữa khách và nhân viên phục vụ." },
+    { level: "de",  levelLabel: "Dễ",        genre: "ngu-ngon",  genreLabel: "Truyện ngụ ngôn", titleVi: "Rùa và Thỏ",             descVi: "Truyện ngụ ngôn Aesop nổi tiếng: chậm mà chắc sẽ thắng cuộc." },
+    { level: "de",  levelLabel: "Dễ",        genre: "bai-hat",   genreLabel: "Bài hát",        titleVi: "Twinkle Twinkle Little Star", descVi: "Bài hát thiếu nhi kinh điển, giai điệu quen thuộc, từ vựng rất đơn giản." },
+    { level: "de",  levelLabel: "Dễ",        genre: "bai-hat",   genreLabel: "Bài hát",        titleVi: "If You're Happy and You Know It", descVi: "Bài hát thiếu nhi vui nhộn, lặp cấu trúc câu nên rất dễ nhớ." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Phỏng vấn xin việc",     descVi: "Hội thoại phỏng vấn xin việc: giới thiệu bản thân, điểm mạnh, đặt câu hỏi ngược." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "ngu-ngon",  genreLabel: "Truyện ngụ ngôn", titleVi: "Cáo và Chùm Nho",        descVi: "Truyện ngụ ngôn Aesop: chê bai thứ mình không có được." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "bai-hat",   genreLabel: "Bài hát",        titleVi: "Oh! Susanna",            descVi: "Bài dân ca Mỹ nổi tiếng thế kỷ 19 của Stephen Foster, giai điệu vui tươi." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "doi-song",  genreLabel: "Đời sống",       titleVi: "Lợi ích của việc đọc sách", descVi: "Vì sao đọc sách mỗi ngày giúp ích cho việc học tiếng Anh và cuộc sống." },
+    { level: "kho", levelLabel: "Khó",       genre: "bai-hat",   genreLabel: "Bài hát",        titleVi: "Amazing Grace",          descVi: "Thánh ca nổi tiếng nhất thế giới, ca từ cổ điển, giàu cảm xúc." },
+    { level: "kho", levelLabel: "Khó",       genre: "bai-hat",   genreLabel: "Bài hát",        titleVi: "Auld Lang Syne",         descVi: "Bài hát mừng năm mới nổi tiếng toàn cầu, dùng nhiều từ cổ (tiếng Scots)." },
+    { level: "kho", levelLabel: "Khó",       genre: "dien-van",  genreLabel: "Diễn văn",       titleVi: "Diễn văn Gettysburg",     descVi: "Bài diễn văn lịch sử nổi tiếng của Tổng thống Lincoln năm 1863." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "phong-van-nganh", genreLabel: "Phỏng vấn ngành nghề", titleVi: "Phỏng vấn ngành IT (Lập trình viên)", descVi: "Phỏng vấn vị trí lập trình viên: kinh nghiệm, cách xử lý lỗi, cách cập nhật kỹ năng." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "phong-van-nganh", genreLabel: "Phỏng vấn ngành nghề", titleVi: "Phỏng vấn ngành Marketing", descVi: "Phỏng vấn vị trí Marketing: chiến dịch đã làm, cách đo hiệu quả, thách thức ngành." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "phong-van-nganh", genreLabel: "Phỏng vấn ngành nghề", titleVi: "Phỏng vấn ngành Kế toán", descVi: "Phỏng vấn vị trí kế toán: lý do chọn nghề, kinh nghiệm báo cáo tài chính, cách xử lý sai số liệu." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "phong-van-nganh", genreLabel: "Phỏng vấn ngành nghề", titleVi: "Phỏng vấn ngành Nhân sự (HR)", descVi: "Phỏng vấn vị trí nhân sự: lý do chọn nghề, cách xử lý mâu thuẫn nhân viên." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "phong-van-nganh", genreLabel: "Phỏng vấn ngành nghề", titleVi: "Phỏng vấn ngành Bán hàng (Sales)", descVi: "Phỏng vấn vị trí bán hàng: điểm mạnh, cách đối mặt từ chối, quy trình bán hàng." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "phong-van-nganh", genreLabel: "Phỏng vấn ngành nghề", titleVi: "Phỏng vấn ngành Giáo dục (Giáo viên tiếng Anh)", descVi: "Phỏng vấn vị trí giáo viên tiếng Anh: cách tạo động lực học, cách hỗ trợ học sinh yếu." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "phong-van-nganh", genreLabel: "Phỏng vấn ngành nghề", titleVi: "Phỏng vấn ngành Thiết kế đồ hoạ", descVi: "Phỏng vấn vị trí thiết kế: quy trình làm việc, cách nhận phản hồi, phần mềm sử dụng." },
+    { level: "kho", levelLabel: "Khó",       genre: "phong-van-nganh", genreLabel: "Phỏng vấn ngành nghề", titleVi: "Phỏng vấn ngành Quản lý dự án (PM)", descVi: "Phỏng vấn vị trí quản lý dự án: xử lý deadline gấp, giữ động lực đội nhóm, quản lý rủi ro." },
+    { level: "de",  levelLabel: "Dễ",        genre: "phong-van-nganh", genreLabel: "Phỏng vấn ngành nghề", titleVi: "Phỏng vấn ngành Chăm sóc khách hàng", descVi: "Phỏng vấn vị trí chăm sóc khách hàng: kinh nghiệm, cách xử lý khách hàng khó tính." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "phong-van-nganh", genreLabel: "Phỏng vấn ngành nghề", titleVi: "Phỏng vấn ngành Logistics", descVi: "Phỏng vấn vị trí logistics: công việc hằng ngày, xử lý giao hàng trễ, kỹ năng cần có." },
+    { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở sân bay",              descVi: "Hội thoại làm thủ tục check-in và gửi hành lý tại sân bay." },
+    { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Đặt phòng khách sạn",     descVi: "Hội thoại đặt phòng khách sạn, hỏi giá và dịch vụ ăn sáng." },
+    { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Hỏi đường",              descVi: "Hội thoại hỏi đường đến nhà ga, chỉ đường đơn giản." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở ngân hàng",            descVi: "Hội thoại mở tài khoản tiết kiệm mới tại ngân hàng." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở phòng khám",           descVi: "Hội thoại khám bệnh khi bị đau họng, sốt nhẹ." },
+    { level: "de",  levelLabel: "Dễ",        genre: "ngu-ngon",  genreLabel: "Truyện ngụ ngôn", titleVi: "Kiến và Châu Chấu",      descVi: "Truyện ngụ ngôn Aesop: chăm chỉ chuẩn bị trước sẽ không lo khi khó khăn đến." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "ngu-ngon",  genreLabel: "Truyện ngụ ngôn", titleVi: "Cậu Bé Chăn Cừu Hô Có Sói", descVi: "Truyện ngụ ngôn Aesop: nói dối nhiều lần sẽ không ai còn tin mình nữa." },
+    { level: "tb",  levelLabel: "Trung bình", genre: "bai-hat",   genreLabel: "Bài hát",        titleVi: "Home on the Range",      descVi: "Bài dân ca miền Tây nước Mỹ rất nổi tiếng, viết năm 1873." },
+    { level: "de",  levelLabel: "Dễ",        genre: "bai-hat",   genreLabel: "Bài hát",        titleVi: "She'll Be Comin' Round the Mountain", descVi: "Bài dân ca Mỹ vui nhộn, cấu trúc lặp lại dễ hát theo." },
+    { level: "de",  levelLabel: "Dễ",        genre: "bai-hat",   genreLabel: "Bài hát",        titleVi: "My Bonnie Lies Over the Ocean", descVi: "Bài dân ca Scotland/Anh cổ điển, giai điệu quen thuộc với nhiều người." },
   ];
 
   // ----------------------------------------------------------------------
@@ -5644,24 +5895,211 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
   const samplePickerSelections = new Set(); // key: "sampleIdx|sentenceIdx" — giữ nguyên khi đổi tab, cho phép trộn nhiều bài
   let samplePickerActiveTab = 0;
+  let samplePickerLevelFilter = "all"; // "all" | "de" | "tb" | "kho" — xem renderSamplePickerLevelMenu()
+  let samplePickerGenreFilter = "all"; // "all" | "doi-song" | "hoi-thoai" | ... — xem renderSamplePickerGenreMenu()
+
+  const SAMPLE_LEVEL_FILTERS = [
+    { key: "all", label: "Tất cả mức", short: "Tất cả" },
+    { key: "de", label: "🟢 Dễ", short: "Dễ" },
+    { key: "tb", label: "🟡 Trung bình", short: "Trung bình" },
+    { key: "kho", label: "🔴 Khó", short: "Khó" },
+  ];
+
+  // Danh sách thể loại lấy TỰ ĐỘNG từ SAMPLE_META (không hard-code trùng 2
+  // nơi) — thứ tự xuất hiện theo thứ tự lần đầu gặp trong mảng, "Tất cả"
+  // luôn đứng đầu. Icon emoji giúp quét nhanh bằng mắt, không cần đọc hết chữ.
+  const SAMPLE_GENRE_ICONS = {
+    "doi-song": "🏠", "hoi-thoai": "💬", "ngu-ngon": "🦊", "bai-hat": "🎵",
+    "dien-van": "🎤", "phat-trien": "🚀", "phong-van-nganh": "💼",
+  };
+  const SAMPLE_GENRE_FILTERS = [{ key: "all", label: "Tất cả thể loại", short: "Tất cả" }];
+  SAMPLE_META.forEach(m => {
+    if (!SAMPLE_GENRE_FILTERS.some(g => g.key === m.genre)) {
+      const icon = SAMPLE_GENRE_ICONS[m.genre] || "";
+      SAMPLE_GENRE_FILTERS.push({ key: m.genre, label: (icon ? icon + " " : "") + m.genreLabel, short: m.genreLabel });
+    }
+  });
+
+  // Đếm số bài KHỚP nếu chọn 1 mức/thể loại cụ thể, tính CHÉO với bộ lọc
+  // còn lại đang chọn (vd đang lọc "Bài hát", hiện số (N) cạnh "Dễ" là số
+  // bài hát mức Dễ, không phải tổng số bài Dễ toàn bộ) — giống kiểu đếm
+  // facet quen thuộc trên các trang thương mại điện tử, giúp người dùng
+  // biết trước đổi bộ lọc sẽ còn lại bao nhiêu bài trước khi bấm thử.
+  function countForLevel(levelKey) {
+    return SAMPLE_META.filter(m =>
+      (levelKey === "all" || m.level === levelKey) &&
+      (samplePickerGenreFilter === "all" || m.genre === samplePickerGenreFilter)
+    ).length;
+  }
+  function countForGenre(genreKey) {
+    return SAMPLE_META.filter(m =>
+      (genreKey === "all" || m.genre === genreKey) &&
+      (samplePickerLevelFilter === "all" || m.level === samplePickerLevelFilter)
+    ).length;
+  }
+
+  // 1 bài mẫu có hiện ra trong danh sách tab hay không — phải khớp CẢ 2 bộ
+  // lọc (mức độ VÀ thể loại) cùng lúc, "all" ở bộ nào thì bỏ qua điều kiện
+  // đó. Dùng chung cho cả lúc lọc hiển thị LẪN lúc tự nhảy sang tab hợp lệ.
+  function sampleMatchesFilters(i) {
+    const meta = SAMPLE_META[i];
+    if (!meta) return true;
+    if (samplePickerLevelFilter !== "all" && meta.level !== samplePickerLevelFilter) return false;
+    if (samplePickerGenreFilter !== "all" && meta.genre !== samplePickerGenreFilter) return false;
+    return true;
+  }
+
+  // Nếu tab đang xem không còn khớp bộ lọc hiện tại, tự nhảy sang tab đầu
+  // tiên còn hợp lệ — tránh hiện mô tả/danh sách câu của 1 tab đã bị ẩn.
+  function ensureSamplePickerActiveTabVisible() {
+    if (sampleMatchesFilters(samplePickerActiveTab)) return;
+    const visibleIdx = SAMPLE_TEXTS.map((_, i) => i).filter(sampleMatchesFilters);
+    if (visibleIdx.length) samplePickerActiveTab = visibleIdx[0];
+  }
+
+  // Dropdown MỨC ĐỘ — thay cho hàng chip cuộn ngang cũ: nút gọn hiện giá
+  // trị đang chọn, bấm vào mới xổ ra danh sách đầy đủ (giống hệt cơ chế
+  // nút "Giọng đọc" đã có ở #voiceSelectBtn). Tốn RẤT ít chiều ngang so
+  // với chip, đặc biệt dễ thấy khi có nhiều lựa chọn (phản hồi thực tế:
+  // "chiếm width" của bộ chip cũ, nhất là trên mobile).
+  function renderSamplePickerLevelMenu() {
+    const current = SAMPLE_LEVEL_FILTERS.find(f => f.key === samplePickerLevelFilter);
+    samplePickerLevelBtnLabel.textContent = "Mức độ: " + (current ? current.short : "Tất cả");
+    samplePickerLevelMenu.innerHTML = "";
+    SAMPLE_LEVEL_FILTERS.forEach(f => {
+      const n = countForLevel(f.key);
+      const row = document.createElement("button");
+      row.type = "button";
+      row.disabled = n === 0;
+      row.className = "w-full flex items-center justify-between gap-2 px-3.5 py-2 text-sm text-left transition" +
+        (f.key === samplePickerLevelFilter
+          ? " bg-[var(--accent-600)] text-white font-semibold"
+          : n === 0
+            ? " text-slate-300 dark:text-slate-600 cursor-not-allowed"
+            : " text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)]");
+      row.innerHTML = `<span>${f.label}</span><span class="text-xs opacity-80 flex-none">${n} bài</span>`;
+      row.addEventListener("click", () => {
+        samplePickerLevelFilter = f.key;
+        ensureSamplePickerActiveTabVisible();
+        samplePickerLevelMenu.classList.add("hidden");
+        renderSamplePickerLevelMenu();
+        renderSamplePickerGenreMenu(); // số đếm bên genre phụ thuộc cả mức đang chọn, cần vẽ lại theo
+        renderSamplePickerTabs();
+        renderSamplePickerDesc();
+        renderSamplePickerList();
+      });
+      samplePickerLevelMenu.appendChild(row);
+    });
+  }
+
+  // Dropdown THỂ LOẠI — cùng cơ chế như dropdown mức độ, kết hợp AND với
+  // nhau (vd chọn "Dễ" + "Bài hát" cùng lúc để chỉ còn bài hát dễ).
+  function renderSamplePickerGenreMenu() {
+    const current = SAMPLE_GENRE_FILTERS.find(f => f.key === samplePickerGenreFilter);
+    samplePickerGenreBtnLabel.textContent = "Thể loại: " + (current ? current.short : "Tất cả");
+    samplePickerGenreMenu.innerHTML = "";
+    SAMPLE_GENRE_FILTERS.forEach(f => {
+      const n = countForGenre(f.key);
+      const row = document.createElement("button");
+      row.type = "button";
+      row.disabled = n === 0;
+      row.className = "w-full flex items-center justify-between gap-2 px-3.5 py-2 text-sm text-left transition" +
+        (f.key === samplePickerGenreFilter
+          ? " bg-[var(--accent-600)] text-white font-semibold"
+          : n === 0
+            ? " text-slate-300 dark:text-slate-600 cursor-not-allowed"
+            : " text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)]");
+      row.innerHTML = `<span>${f.label}</span><span class="text-xs opacity-80 flex-none">${n} bài</span>`;
+      row.addEventListener("click", () => {
+        samplePickerGenreFilter = f.key;
+        ensureSamplePickerActiveTabVisible();
+        samplePickerGenreMenu.classList.add("hidden");
+        renderSamplePickerGenreMenu();
+        renderSamplePickerLevelMenu(); // số đếm bên mức độ phụ thuộc cả thể loại đang chọn, cần vẽ lại theo
+        renderSamplePickerTabs();
+        renderSamplePickerDesc();
+        renderSamplePickerList();
+      });
+      samplePickerGenreMenu.appendChild(row);
+    });
+  }
+
+  samplePickerLevelBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    samplePickerGenreMenu.classList.add("hidden");
+    samplePickerLevelMenu.classList.toggle("hidden");
+  });
+  samplePickerGenreBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    samplePickerLevelMenu.classList.add("hidden");
+    samplePickerGenreMenu.classList.toggle("hidden");
+  });
+  document.addEventListener("click", (e) => {
+    if (!samplePickerLevelMenu.classList.contains("hidden") && !samplePickerLevelMenu.contains(e.target) && !samplePickerLevelBtn.contains(e.target)) {
+      samplePickerLevelMenu.classList.add("hidden");
+    }
+    if (!samplePickerGenreMenu.classList.contains("hidden") && !samplePickerGenreMenu.contains(e.target) && !samplePickerGenreBtn.contains(e.target)) {
+      samplePickerGenreMenu.classList.add("hidden");
+    }
+  });
 
   function renderSamplePickerTabs() {
     samplePickerTabs.innerHTML = "";
     SAMPLE_TEXTS.forEach((_, i) => {
+      const meta = SAMPLE_META[i];
+      if (!sampleMatchesFilters(i)) return;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.textContent = "Bài mẫu " + (i + 1);
-      btn.className = "sample-picker-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition" +
+      btn.className = "sample-picker-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5" +
         (i === samplePickerActiveTab
           ? " bg-[var(--accent-600)] text-white"
           : " bg-[var(--bg-subtle)] text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)]");
+      if (meta) {
+        // Chấm màu theo mức độ khó (xanh=Dễ, vàng=Trung bình, đỏ=Khó) để
+        // nhận ra ngay độ khó dù không đọc kịp chữ — đặc biệt hữu ích khi
+        // có nhiều tab xếp liền nhau.
+        const dot = document.createElement("span");
+        dot.className = "sample-level-dot sample-level-dot-" + meta.level +
+          (i === samplePickerActiveTab ? " sample-level-dot-on-accent" : "");
+        btn.appendChild(dot);
+        btn.appendChild(document.createTextNode(meta.titleVi));
+        btn.setAttribute("data-tip", meta.levelLabel + " · " + meta.genreLabel + " — " + meta.titleVi);
+      } else {
+        btn.textContent = "Bài mẫu " + (i + 1);
+      }
       btn.addEventListener("click", () => {
         samplePickerActiveTab = i;
         renderSamplePickerTabs();
+        renderSamplePickerDesc();
         renderSamplePickerList();
       });
       samplePickerTabs.appendChild(btn);
     });
+    if (!samplePickerTabs.children.length) {
+      // Không có bài nào khớp cả 2 bộ lọc (vd chọn "Dễ" + "Diễn văn") — báo
+      // rõ thay vì để trống khó hiểu, kèm gợi ý nới bộ lọc ra.
+      const empty = document.createElement("p");
+      empty.className = "text-xs text-slate-400 dark:text-slate-500 italic px-1 py-1";
+      empty.textContent = "Không có bài nào khớp cả 2 bộ lọc này — thử chọn lại mức độ hoặc thể loại khác.";
+      samplePickerTabs.appendChild(empty);
+    }
+  }
+
+  // Dòng mô tả tiếng Việt ngắn cho bài mẫu ĐANG XEM — giúp người chưa biết
+  // tiếng Anh biết bài này nói về gì và vừa sức hay chưa TRƯỚC khi chọn câu.
+  // Badge xếp RIÊNG 1 hàng phía trên, chữ mô tả xuống hàng dưới làm khối
+  // riêng — tránh trường hợp 2 badge (nhất là genre dài như "Phỏng vấn
+  // ngành nghề") chiếm hết chỗ ngang, ép phần chữ mô tả bị bóp vào 1 cột
+  // dọc rất hẹp, khó đọc trên màn hình nhỏ (lỗi thực tế đã gặp ở mobile).
+  function renderSamplePickerDesc() {
+    const meta = SAMPLE_META[samplePickerActiveTab];
+    if (!meta) { samplePickerDesc.innerHTML = ""; return; }
+    samplePickerDesc.innerHTML =
+      `<div class="flex items-center gap-2 flex-wrap">` +
+      `<span class="sample-level-badge sample-level-badge-${meta.level}">${meta.levelLabel}</span>` +
+      `<span class="sample-genre-badge">${meta.genreLabel}</span>` +
+      `</div>` +
+      `<div><b class="text-slate-800 dark:text-slate-100">${meta.titleVi}</b> — ${meta.descVi}</div>`;
   }
 
   function renderSamplePickerList() {
@@ -5670,10 +6108,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     sentences.forEach((sentence, sIdx) => {
       const key = samplePickerActiveTab + "|" + sIdx;
       const label = document.createElement("label");
-      label.className = "flex items-start gap-2.5 p-2 rounded-lg hover:bg-[var(--bg-subtle)] cursor-pointer text-sm text-slate-700 dark:text-slate-200 leading-relaxed";
+      label.className = "flex items-start gap-3 p-2.5 rounded-lg hover:bg-[var(--bg-subtle)] cursor-pointer leading-relaxed text-slate-700 dark:text-slate-200";
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
-      checkbox.className = "mt-0.5 flex-none w-4 h-4 accent-[var(--accent-600)]";
+      checkbox.className = "mt-0.5 flex-none w-5 h-5 accent-[var(--accent-600)]";
       checkbox.checked = samplePickerSelections.has(key);
       checkbox.addEventListener("change", () => {
         if (checkbox.checked) samplePickerSelections.add(key);
@@ -5723,8 +6161,17 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     samplePickerInsertBtn.classList.toggle("cursor-not-allowed", n === 0);
   }
 
-  function openSamplePicker() {
+  function openSamplePicker(levelFilter) {
+    if (levelFilter === "all" || levelFilter === "de" || levelFilter === "tb" || levelFilter === "kho") {
+      samplePickerLevelFilter = levelFilter;
+      samplePickerGenreFilter = "all"; // reset lọc thể loại để chắc chắn mức vừa chọn có bài hiện ra
+      const visibleIdx = SAMPLE_TEXTS.map((_, i) => i).filter(sampleMatchesFilters);
+      if (visibleIdx.length) samplePickerActiveTab = visibleIdx[0];
+    }
+    renderSamplePickerLevelMenu();
+    renderSamplePickerGenreMenu();
     renderSamplePickerTabs();
+    renderSamplePickerDesc();
     renderSamplePickerList();
     updateSamplePickerCount();
     samplePickerOverlay.classList.remove("hidden");
@@ -5735,7 +6182,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     samplePickerOverlay.classList.add("hidden");
   }
 
-  samplePickerBtn.addEventListener("click", openSamplePicker);
+  samplePickerBtn.addEventListener("click", () => openSamplePicker());
   samplePickerCloseBtn.addEventListener("click", closeSamplePicker);
   // Bấm ra ngoài khung (vào lớp phủ mờ) cũng đóng — KHÔNG đóng khi bấm vào
   // chính khung popup (kiểm tra target === overlay, không phải con bên trong).
@@ -6063,6 +6510,59 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   helpGuideOverlay.addEventListener("click", (e) => { if (e.target === helpGuideOverlay) helpGuideOverlay.classList.add("hidden"); });
   helpGuideTabUsageBtn.addEventListener("click", () => setHelpGuideTab("usage"));
   helpGuideTabRoadmapBtn.addEventListener("click", () => setHelpGuideTab("roadmap"));
+
+  // Tiến độ Lộ trình học — mỗi giai đoạn có 1 checkbox "Đã hoàn thành",
+  // lưu danh sách giai đoạn đã tick vào localStorage (độc lập với
+  // STORAGE_KEY chính, không phụ thuộc văn bản đang đọc) để mở lại app
+  // vẫn thấy đúng tiến độ đã học tới đâu — đúng tinh thần Lộ trình học
+  // (gợi ý nhưng không theo dõi được tiến độ thật là thiếu sót đã sửa ở đây).
+  const ROADMAP_PROGRESS_KEY = "reading-trainer-roadmap-progress-v1";
+  const roadmapStageEls = [...document.querySelectorAll(".roadmap-stage[data-stage]")];
+  function loadRoadmapDoneSet() {
+    try {
+      const raw = localStorage.getItem(ROADMAP_PROGRESS_KEY);
+      return new Set(raw ? JSON.parse(raw) : []);
+    } catch (e) { return new Set(); }
+  }
+  function saveRoadmapDoneSet(set) {
+    try { localStorage.setItem(ROADMAP_PROGRESS_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+  }
+  function renderRoadmapProgress() {
+    const done = loadRoadmapDoneSet();
+    roadmapStageEls.forEach(el => {
+      const isDone = done.has(el.dataset.stage);
+      el.classList.toggle("roadmap-stage-done", isDone);
+      const cb = el.querySelector(".roadmap-stage-done-cb");
+      if (cb) cb.checked = isDone;
+    });
+    const total = roadmapStageEls.length;
+    const n = [...done].filter(s => roadmapStageEls.some(el => el.dataset.stage === s)).length;
+    const pct = total ? Math.round((n / total) * 100) : 0;
+    const fillEl = document.getElementById("roadmapProgressFill");
+    const labelEl = document.getElementById("roadmapProgressLabel");
+    if (fillEl) fillEl.style.width = pct + "%";
+    if (labelEl) labelEl.textContent = n + "/" + total + " giai đoạn";
+  }
+  roadmapStageEls.forEach(el => {
+    const cb = el.querySelector(".roadmap-stage-done-cb");
+    if (!cb) return;
+    cb.addEventListener("change", () => {
+      const done = loadRoadmapDoneSet();
+      if (cb.checked) done.add(el.dataset.stage); else done.delete(el.dataset.stage);
+      saveRoadmapDoneSet(done);
+      renderRoadmapProgress();
+    });
+  });
+  renderRoadmapProgress();
+
+  // Nút "Mở Bài mẫu mức ..." trong từng giai đoạn — đóng modal Hướng dẫn
+  // rồi mở popup Bài mẫu đã lọc sẵn đúng mức độ khó, đỡ phải tự tìm.
+  document.querySelectorAll(".roadmap-sample-link-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      helpGuideOverlay.classList.add("hidden");
+      openSamplePicker(btn.dataset.level);
+    });
+  });
 
   minimalPairsBtn.addEventListener("click", () => {
     minimalPairsOverlay.classList.remove("hidden");
@@ -6587,6 +7087,39 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   setGroupSize(1); // mặc định an toàn trước khi loadState() có thể ghi đè
   loadState();
   syncRangeLabels();
+
+  // Chào mừng lần đầu mở app — chỉ hiện ĐÚNG 1 LẦN cho mỗi trình duyệt
+  // (lưu cờ localStorage), không che mất các modal/luồng khác vì chỉ tự
+  // bật khi app vừa tải xong, không bật lại ở lần mở sau dù còn dữ liệu cũ.
+  const ONBOARDING_SEEN_KEY = "reading-trainer-onboarding-seen-v1";
+  const onboardingOverlay = document.getElementById("onboardingOverlay");
+  const onboardingStartBtn = document.getElementById("onboardingStartBtn");
+  function closeOnboarding() {
+    onboardingOverlay.classList.add("hidden");
+    try { localStorage.setItem(ONBOARDING_SEEN_KEY, "1"); } catch (e) { /* ignore */ }
+  }
+  if (onboardingOverlay && onboardingStartBtn) {
+    let seen = false;
+    try { seen = localStorage.getItem(ONBOARDING_SEEN_KEY) === "1"; } catch (e) { /* ignore */ }
+    if (!seen) onboardingOverlay.classList.remove("hidden");
+    onboardingStartBtn.addEventListener("click", closeOnboarding);
+    onboardingOverlay.addEventListener("click", (e) => { if (e.target === onboardingOverlay) closeOnboarding(); });
+  }
+
+  // Tooltip data-tip bật khi RÊ CHUỘT (:hover) — trên di động không có
+  // hover, nên icon-only (Nghe/Lặp/Ghi âm/Shadowing...) không ai biết
+  // chạm vào sẽ làm gì cho tới khi lỡ bấm. Thêm CHẠM (touchstart) cũng bật
+  // tạm tooltip ~1.4s rồi tự tắt, không đổi layout/kích thước nút, click
+  // thật (sau chạm) vẫn chạy bình thường vì chỉ thêm/bớt 1 class CSS.
+  document.addEventListener("touchstart", (e) => {
+    const prev = document.querySelector(".tip-touch-active");
+    if (prev) prev.classList.remove("tip-touch-active");
+    const target = e.target.closest("[data-tip]");
+    if (!target) return;
+    target.classList.add("tip-touch-active");
+    clearTimeout(target._tipTouchTimer);
+    target._tipTouchTimer = setTimeout(() => target.classList.remove("tip-touch-active"), 1400);
+  }, { passive: true });
 
 })();
 </script>
