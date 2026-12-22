@@ -1553,7 +1553,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div id="minimalPairsGroupList" class="space-y-2"></div>
     </div>
 
-    <!-- BƯỚC 2: luyện từng từ của cặp âm đã chọn -->
+    <!-- BƯỚC 2 (MỚI): HƯỚNG DẪN PHÁT ÂM — giải thích BÀI BẢN cách tạo ra
+         từng âm (vị trí lưỡi/môi, có rung dây thanh hay không, mẹo phân
+         biệt nhanh) TRƯỚC khi luyện, để người học hiểu RÕ GỐC RỄ khác
+         biệt giữa 2 âm, không chỉ đoán mò qua nghe. Luôn xem được lại
+         bất cứ lúc nào qua link "Xem hướng dẫn" ở màn luyện (bước 3). -->
+    <div id="minimalPairsGuideView" class="hidden px-5 py-4 space-y-4 overflow-y-auto flex-1">
+      <button id="minimalPairsGuideBackBtn" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1">
+        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Chọn cặp âm khác
+      </button>
+      <h4 id="minimalPairsGuideTitle" class="font-bold text-slate-800 dark:text-slate-100 text-sm"></h4>
+      <div id="minimalPairsGuideBody" class="space-y-3"></div>
+      <button id="minimalPairsGuideStartBtn" class="w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-3 rounded-xl transition active:scale-95">
+        <i data-lucide="play" class="w-4 h-4"></i> <span id="minimalPairsGuideStartLabel">Bắt đầu luyện</span>
+      </button>
+    </div>
+
+    <!-- BƯỚC 3: luyện từng từ của cặp âm đã chọn -->
     <div id="minimalPairsPracticeView" class="hidden px-5 py-4 space-y-4 overflow-y-auto flex-1">
       <div class="flex items-center justify-between">
         <button id="minimalPairsBackBtn" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1">
@@ -1561,6 +1577,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         </button>
         <span id="minimalPairsProgress" class="text-xs font-semibold text-slate-400 dark:text-slate-500"></span>
       </div>
+      <!-- Mẹo phân biệt NHANH (rút từ guide) luôn hiện sẵn trong lúc luyện
+           — không cần nhớ hết hướng dẫn chi tiết, chỉ cần nhìn lại mẹo
+           này là đủ áp dụng ngay; bấm "Xem hướng dẫn đầy đủ" nếu quên gốc. -->
+      <div class="bg-[var(--accent-50)] dark:bg-[var(--accent-500)]/10 rounded-xl px-3 py-2.5 flex items-start gap-2">
+        <i data-lucide="lightbulb" class="w-4 h-4 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex-none mt-0.5"></i>
+        <p id="minimalPairsQuickTip" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      </div>
+      <button id="minimalPairsShowGuideBtn" class="text-xs font-medium text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline self-start">
+        Xem hướng dẫn phát âm đầy đủ
+      </button>
       <div class="text-center py-3">
         <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Đọc to từ này:</p>
         <p id="minimalPairsTargetWord" class="text-3xl font-extrabold text-slate-900 dark:text-white"></p>
@@ -1769,6 +1795,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const minimalPairsRecordLabel  = document.getElementById("minimalPairsRecordLabel");
   const minimalPairsResultBox    = document.getElementById("minimalPairsResultBox");
   const minimalPairsNextBtn      = document.getElementById("minimalPairsNextBtn");
+  const minimalPairsGuideView       = document.getElementById("minimalPairsGuideView");
+  const minimalPairsGuideBackBtn    = document.getElementById("minimalPairsGuideBackBtn");
+  const minimalPairsGuideTitle      = document.getElementById("minimalPairsGuideTitle");
+  const minimalPairsGuideBody       = document.getElementById("minimalPairsGuideBody");
+  const minimalPairsGuideStartBtn   = document.getElementById("minimalPairsGuideStartBtn");
+  const minimalPairsGuideStartLabel = document.getElementById("minimalPairsGuideStartLabel");
+  const minimalPairsQuickTip        = document.getElementById("minimalPairsQuickTip");
+  const minimalPairsShowGuideBtn    = document.getElementById("minimalPairsShowGuideBtn");
   const groupSizeToggleEl   = document.getElementById("groupSizeToggle");
   const fontScaleToggleEl   = document.getElementById("fontScaleToggle");
   const shadowingSpeedToggleEl = document.getElementById("shadowingSpeedToggle");
@@ -3725,19 +3759,110 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // ----------------------------------------------------------------------
   const MINIMAL_PAIR_GROUPS = [
     { id: "th-s", label: "TH (θ) ↔ S — \"think\" hay bị đọc thành \"sink\"",
-      pairs: [["think", "sink"], ["thing", "sing"], ["thin", "sin"], ["path", "pass"], ["mouth", "mouse"]] },
+      pairs: [["think", "sink"], ["thing", "sing"], ["thin", "sin"], ["path", "pass"], ["mouth", "mouse"]],
+      guide: {
+        a: { sound: "TH /θ/ (think)", desc: "Đặt ĐẦU LƯỠI chạm nhẹ vào mặt sau 2 hàm răng trên (hoặc thè nhẹ ra giữa 2 hàm răng), đẩy hơi ra qua khe hở đó. KHÔNG rung dây thanh." },
+        b: { sound: "S (sink)", desc: "Đầu lưỡi đưa GẦN (không chạm) phần lợi sau răng trên, hơi thoát qua khe rất hẹp, nghe như tiếng \"xì\". Không rung dây thanh." },
+        tip: "Nói chậm trước gương: TH phải THẤY đầu lưỡi thò ra giữa răng; S thì lưỡi giấu hẳn trong miệng, không thò ra ngoài."
+      } },
     { id: "r-l", label: "R ↔ L — \"right\" hay bị đọc thành \"light\"",
-      pairs: [["right", "light"], ["read", "lead"], ["correct", "collect"], ["grass", "glass"], ["rice", "lice"]] },
+      pairs: [["right", "light"], ["read", "lead"], ["correct", "collect"], ["grass", "glass"], ["rice", "lice"]],
+      guide: {
+        a: { sound: "R (right)", desc: "Cong đầu lưỡi lên nhưng KHÔNG chạm vòm miệng, giữ lưỡi lơ lửng giữa khoang miệng, môi hơi tròn như sắp huýt sáo." },
+        b: { sound: "L (light)", desc: "Đầu lưỡi CHẠM hẳn vào vị trí ngay sau răng cửa trên, 2 bên lưỡi hạ xuống để hơi thoát ra 2 bên." },
+        tip: "Chạm hay không chạm là điểm khác biệt chính: L có lưỡi CHẠM rõ vào lợi trên; R lưỡi lơ lửng, không chạm gì cả."
+      } },
     { id: "v-w", label: "V ↔ W — \"vet\" hay bị đọc thành \"wet\"",
-      pairs: [["vet", "wet"], ["vine", "wine"], ["vest", "west"], ["verse", "worse"]] },
+      pairs: [["vet", "wet"], ["vine", "wine"], ["vest", "west"], ["verse", "worse"]],
+      guide: {
+        a: { sound: "V (vet)", desc: "RĂNG TRÊN chạm nhẹ vào MÔI DƯỚI, hơi thoát liên tục qua khe đó. CÓ rung dây thanh (đặt tay lên cổ sẽ thấy rung)." },
+        b: { sound: "W (wet)", desc: "HAI MÔI tròn lại như chuẩn bị huýt sáo/thổi nến, không dùng răng chạm môi, rồi bật mở ra." },
+        tip: "V luôn thấy RĂNG chạm MÔI DƯỚI; W chỉ dùng 2 MÔI tròn lại, hoàn toàn không dùng răng."
+      } },
     { id: "b-p", label: "B ↔ P — \"big\" hay bị đọc thành \"pig\"",
-      pairs: [["bet", "pet"], ["big", "pig"], ["back", "pack"], ["cab", "cap"]] },
+      pairs: [["bet", "pet"], ["big", "pig"], ["back", "pack"], ["cab", "cap"]],
+      guide: {
+        a: { sound: "B (big)", desc: "Hai môi mím chặt rồi bật mở. CÓ rung dây thanh — đặt tay lên cổ họng sẽ thấy rung ngay khi bật ra." },
+        b: { sound: "P (pig)", desc: "Hai môi mím chặt rồi bật mở giống hệt B nhưng KHÔNG rung dây thanh, thường kèm luồng hơi bật mạnh hơn (đặt tay trước miệng sẽ thấy hơi phả rõ)." },
+        tip: "Đặt tay lên cổ họng lúc bật âm — rung là B, không rung là P."
+      } },
     { id: "s-z", label: "S ↔ Z — \"sue\" hay bị đọc thành \"zoo\"",
-      pairs: [["sue", "zoo"], ["ice", "eyes"], ["race", "raise"], ["loose", "lose"], ["price", "prize"]] },
+      pairs: [["sue", "zoo"], ["ice", "eyes"], ["race", "raise"], ["loose", "lose"], ["price", "prize"]],
+      guide: {
+        a: { sound: "S (sue)", desc: "Hơi thoát qua khe hẹp giữa lưỡi và lợi trên. KHÔNG rung dây thanh — nghe như tiếng \"xì\"." },
+        b: { sound: "Z (zoo)", desc: "Vị trí lưỡi y hệt S nhưng CÓ rung dây thanh — nghe như tiếng vo ve của côn trùng." },
+        tip: "Giữ nguyên vị trí lưỡi như lúc đọc S, chỉ thêm rung ở cổ họng là ra được Z."
+      } },
     { id: "sh-s", label: "SH ↔ S — \"ship\" hay bị đọc thành \"sip\"",
-      pairs: [["ship", "sip"], ["shoe", "sue"], ["wash", "was"], ["shin", "sin"]] },
+      pairs: [["ship", "sip"], ["shoe", "sue"], ["wash", "was"], ["shin", "sin"]],
+      guide: {
+        a: { sound: "SH /ʃ/ (ship)", desc: "Lưỡi lùi vào trong một chút so với S, môi hơi tròn/đưa ra phía trước, hơi thoát qua khe RỘNG hơn." },
+        b: { sound: "S (sip)", desc: "Lưỡi tiến gần lợi trên hơn SH, môi kéo ngang (như đang cười nhẹ), khe hơi hẹp hơn." },
+        tip: "Nhìn môi trong gương: SH thì môi TRÒN/chu ra phía trước; S thì môi KÉO NGANG."
+      } },
     { id: "short-long-i", label: "I ngắn (ɪ) ↔ I dài (iː) — \"ship\" ↔ \"sheep\"",
-      pairs: [["ship", "sheep"], ["sit", "seat"], ["live", "leave"], ["fill", "feel"], ["chip", "cheap"]] },
+      pairs: [["ship", "sheep"], ["sit", "seat"], ["live", "leave"], ["fill", "feel"], ["chip", "cheap"]],
+      guide: {
+        a: { sound: "I ngắn /ɪ/ (ship)", desc: "Miệng mở rộng hơn, lưỡi THẤP và LƠI hơn, âm phát RẤT NGẮN gọn." },
+        b: { sound: "I dài /iː/ (sheep)", desc: "Miệng hẹp lại, lưỡi CĂNG và CAO hơn, kéo DÀI âm ra rõ rệt — dài gấp đôi so với I ngắn." },
+        tip: "Đo bằng ĐỘ DÀI khi đọc: I dài phải NGÂN lâu hơn hẳn I ngắn, không chỉ khác độ mở miệng."
+      } },
+    { id: "ch-sh", label: "CH (tʃ) ↔ SH (ʃ) — \"chip\" hay bị đọc thành \"ship\"",
+      pairs: [["chip", "ship"], ["cheap", "sheep"], ["catch", "cash"], ["chew", "shoe"]],
+      guide: {
+        a: { sound: "CH /tʃ/ (chip)", desc: "Là ÂM GHÉP: bắt đầu bằng cách CHẶN hơi hoàn toàn (giống bật âm T) rồi mới bật ra thành tiếng xì — nghe như \"chờ\" bật nhanh." },
+        b: { sound: "SH /ʃ/ (ship)", desc: "Chỉ có tiếng xì liên tục ngay từ đầu, KHÔNG có giai đoạn chặn hơi trước." },
+        tip: "CH có tiếng \"tắc\" ở đầu (giống chữ T); SH thì xì liền mạch ngay từ đầu, không có tiếng tắc nào."
+      } },
+    { id: "j-y", label: "J (dʒ) ↔ Y (j) — \"jet\" hay bị đọc thành \"yet\"",
+      pairs: [["jet", "yet"], ["jam", "yam"], ["joke", "yolk"]],
+      guide: {
+        a: { sound: "J /dʒ/ (jet)", desc: "Giống CH nhưng CÓ rung dây thanh — chặn hơi rồi bật ra thành tiếng rung kiểu \"dz\"." },
+        b: { sound: "Y /j/ (yet)", desc: "Lưỡi nâng cao gần vòm miệng, hơi thoát liên tục ngay từ đầu, KHÔNG có giai đoạn chặn hơi." },
+        tip: "Đặt tay lên cổ: J rung mạnh và có tiếng \"tắc\" ở đầu; Y chỉ lướt nhẹ, không tắc, rung ít hơn hẳn."
+      } },
+    { id: "f-p", label: "F ↔ P — \"fit\" hay bị đọc thành \"pit\"",
+      pairs: [["fit", "pit"], ["fine", "pine"], ["fan", "pan"], ["leaf", "leap"]],
+      guide: {
+        a: { sound: "F (fit)", desc: "RĂNG TRÊN chạm MÔI DƯỚI (giống V nhưng không rung), hơi thoát liên tục qua khe đó." },
+        b: { sound: "P (pit)", desc: "HAI MÔI mím lại rồi bật mở, không dùng răng, không rung dây thanh." },
+        tip: "F luôn có RĂNG chạm MÔI DƯỚI; P chỉ dùng 2 môi, hoàn toàn không chạm răng."
+      } },
+    { id: "l-n", label: "L ↔ N — \"light\" hay bị đọc thành \"night\" (hay gặp ở giọng Bắc)",
+      pairs: [["light", "night"], ["low", "no"], ["lot", "not"], ["lice", "nice"]],
+      guide: {
+        a: { sound: "L (light)", desc: "Đầu lưỡi chạm lợi trên, HẠ 2 BÊN lưỡi để hơi thoát ra qua MIỆNG." },
+        b: { sound: "N (night)", desc: "Đầu lưỡi chạm lợi trên GIỐNG HỆT vị trí của L, nhưng hơi thoát ra qua MŨI thay vì miệng." },
+        tip: "Thử bịt mũi khi đọc: N sẽ bị nghẹt/biến âm vì N cần thoát hơi qua mũi; L thì không ảnh hưởng gì vì L không dùng đến mũi."
+      } },
+    { id: "t-d", label: "T ↔ D (cuối từ) — \"bet\" hay bị đọc thành \"bed\"",
+      pairs: [["bet", "bed"], ["wait", "wade"], ["cart", "card"], ["writer", "rider"]],
+      guide: {
+        a: { sound: "T (bet)", desc: "Lưỡi chạm lợi trên rồi bật ra, KHÔNG rung dây thanh, thường có hơi bật nhẹ ở cuối." },
+        b: { sound: "D (bed)", desc: "Vị trí lưỡi y hệt T nhưng CÓ rung dây thanh." },
+        tip: "Đặt tay lên cổ họng ngay lúc kết thúc từ — rung là D, không rung là T."
+      } },
+    { id: "k-g", label: "K ↔ G — \"back\" hay bị đọc thành \"bag\"",
+      pairs: [["back", "bag"], ["cap", "gap"], ["coat", "goat"], ["pick", "pig"]],
+      guide: {
+        a: { sound: "K (back)", desc: "Phần sau lưỡi chạm vòm miệng mềm (gần họng) rồi bật ra, KHÔNG rung dây thanh." },
+        b: { sound: "G (bag)", desc: "Vị trí lưỡi giống hệt K nhưng CÓ rung dây thanh." },
+        tip: "Đặt tay lên cổ họng — rung là G, không rung là K."
+      } },
+    { id: "ae-uh", label: "Nguyên âm A ↔ Ă (æ ↔ ʌ) — \"cat\" hay bị đọc thành \"cut\"",
+      pairs: [["cat", "cut"], ["bat", "but"], ["hat", "hut"], ["ran", "run"]],
+      guide: {
+        a: { sound: "/æ/ (cat)", desc: "Miệng mở khá rộng, lưỡi hạ thấp và hơi đưa ra trước, âm nghe \"toe toét\", kéo nhẹ hơi dài." },
+        b: { sound: "/ʌ/ (cut)", desc: "Miệng mở vừa phải, lưỡi ở GIỮA khoang miệng, âm ngắn gọn — giống \"ă\" tiếng Việt nhưng miệng mở hơn." },
+        tip: "CAT thì miệng mở toang, lưỡi đưa ra phía trước; CUT thì miệng khép hơn, lưỡi ở giữa, âm ngắn và gọn hơn hẳn."
+      } },
+    { id: "e-ae", label: "Nguyên âm E ↔ A (ɛ ↔ æ) — \"bed\" hay bị đọc thành \"bad\"",
+      pairs: [["bed", "bad"], ["pen", "pan"], ["said", "sad"], ["men", "man"]],
+      guide: {
+        a: { sound: "/ɛ/ (bed)", desc: "Miệng mở vừa phải, lưỡi ở vị trí giữa, gần giống âm \"e\" tiếng Việt." },
+        b: { sound: "/æ/ (bad)", desc: "Miệng mở RỘNG HƠN rõ rệt so với E, lưỡi hạ thấp hơn, gần như nhe răng khi đọc." },
+        tip: "Soi gương khi đọc: BAD phải mở miệng rộng hơn hẳn BED, gần như nhe cả hàm răng ra."
+      } },
   ];
 
   const HOMOPHONE_GROUPS = [
@@ -5558,6 +5683,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let minimalPairsPracticeList = []; // [{ target, confusable }, ...] phẳng hoá từ group đang luyện
   let minimalPairsIndex = 0;
   let minimalPairsRecognitionHandle = null;
+  let minimalPairsCurrentGroupId = null; // group đang xem hướng dẫn/đang luyện dở — để nút "Bắt đầu luyện" biết nên RESUME hay làm MỚI
 
   function renderMinimalPairsGroupList() {
     minimalPairsGroupList.innerHTML = MINIMAL_PAIR_GROUPS.map(g => `
@@ -5566,13 +5692,55 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       </button>
     `).join("");
     minimalPairsGroupList.querySelectorAll(".minimal-pairs-group-btn").forEach(btn => {
-      btn.addEventListener("click", () => startMinimalPairsGroup(btn.dataset.groupId));
+      btn.addEventListener("click", () => showMinimalPairsGuide(btn.dataset.groupId));
     });
+  }
+
+  // BƯỚC 2 — Hướng dẫn phát âm BÀI BẢN cho cặp âm vừa chọn: giải thích rõ
+  // cách tạo ra TỪNG âm (vị trí lưỡi/môi, có rung dây thanh hay không)
+  // + 1 mẹo phân biệt nhanh, trước khi cho luyện thật. Hàm này dùng
+  // chung cho CẢ 2 trường hợp: lần đầu chọn group (từ màn chọn) lẫn bấm
+  // "Xem hướng dẫn đầy đủ" giữa lúc đang luyện dở (không mất tiến độ).
+  function showMinimalPairsGuide(groupId) {
+    const group = MINIMAL_PAIR_GROUPS.find(g => g.id === groupId);
+    if (!group) return;
+    minimalPairsGuideTitle.textContent = group.label;
+    minimalPairsGuideBody.innerHTML = `
+      <div class="rounded-xl ring-1 ring-slate-200 dark:ring-slate-700 p-3">
+        <p class="text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] mb-1">${group.guide.a.sound}</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${group.guide.a.desc}</p>
+      </div>
+      <div class="rounded-xl ring-1 ring-slate-200 dark:ring-slate-700 p-3">
+        <p class="text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] mb-1">${group.guide.b.sound}</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${group.guide.b.desc}</p>
+      </div>
+      <div class="bg-[var(--accent-50)] dark:bg-[var(--accent-500)]/10 rounded-xl px-3 py-2.5 flex items-start gap-2">
+        <i data-lucide="lightbulb" class="w-4 h-4 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex-none mt-0.5"></i>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><span class="font-bold">Mẹo phân biệt nhanh:</span> ${group.guide.tip}</p>
+      </div>
+    `;
+    if (window.lucide) lucide.createIcons({ root: minimalPairsGuideBody });
+    // Đang luyện dở ĐÚNG group này -> nút chính phải là "Tiếp tục luyện"
+    // (quay lại ĐÚNG từ đang dở, không mất tiến độ); group KHÁC hoặc
+    // chưa luyện lần nào -> "Bắt đầu luyện" (làm mới danh sách từ).
+    const resuming = minimalPairsCurrentGroupId === groupId && minimalPairsPracticeList.length > 0;
+    minimalPairsGuideStartLabel.textContent = resuming ? "Tiếp tục luyện" : "Bắt đầu luyện";
+    minimalPairsGuideStartBtn.dataset.groupId = groupId;
+    minimalPairsGroupView.classList.add("hidden");
+    minimalPairsPracticeView.classList.add("hidden");
+    minimalPairsGuideView.classList.remove("hidden");
   }
 
   function startMinimalPairsGroup(groupId) {
     const group = MINIMAL_PAIR_GROUPS.find(g => g.id === groupId);
     if (!group) return;
+    // Nếu đang XEM LẠI hướng dẫn của group ĐANG LUYỆN DỞ -> chỉ quay lại
+    // màn luyện, GIỮ NGUYÊN tiến độ (không dựng lại danh sách/reset về từ 1).
+    if (minimalPairsCurrentGroupId === groupId && minimalPairsPracticeList.length > 0) {
+      minimalPairsGuideView.classList.add("hidden");
+      minimalPairsPracticeView.classList.remove("hidden");
+      return;
+    }
     // Mỗi cặp [A, B] trong group tạo ra 2 lượt luyện riêng: luyện A (dễ
     // nhầm với B) rồi luyện B (dễ nhầm với A) — luyện đủ CẢ 2 CHIỀU chứ
     // không chỉ 1 từ, vì người học có thể lẫn theo cả 2 hướng.
@@ -5582,7 +5750,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       minimalPairsPracticeList.push({ target: b, confusable: a });
     });
     minimalPairsIndex = 0;
-    minimalPairsGroupView.classList.add("hidden");
+    minimalPairsCurrentGroupId = groupId;
+    minimalPairsQuickTip.textContent = group.guide.tip;
+    minimalPairsGuideView.classList.add("hidden");
     minimalPairsPracticeView.classList.remove("hidden");
     renderMinimalPairsCurrent();
   }
@@ -5614,6 +5784,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (voice) u.voice = voice;
     window.speechSynthesis.speak(u);
   }
+
 
   async function recordAndScoreMinimalPair() {
     const cur = minimalPairsPracticeList[minimalPairsIndex];
@@ -5663,11 +5834,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   minimalPairsBtn.addEventListener("click", () => {
     minimalPairsOverlay.classList.remove("hidden");
     minimalPairsGroupView.classList.remove("hidden");
+    minimalPairsGuideView.classList.add("hidden");
     minimalPairsPracticeView.classList.add("hidden");
     if (!minimalPairsGroupList.children.length) renderMinimalPairsGroupList();
   });
   minimalPairsCloseBtn.addEventListener("click", () => { minimalPairsOverlay.classList.add("hidden"); window.speechSynthesis.cancel(); });
   minimalPairsOverlay.addEventListener("click", (e) => { if (e.target === minimalPairsOverlay) { minimalPairsOverlay.classList.add("hidden"); window.speechSynthesis.cancel(); } });
+  minimalPairsGuideBackBtn.addEventListener("click", () => {
+    minimalPairsGuideView.classList.add("hidden");
+    minimalPairsGroupView.classList.remove("hidden");
+  });
+  minimalPairsGuideStartBtn.addEventListener("click", () => startMinimalPairsGroup(minimalPairsGuideStartBtn.dataset.groupId));
+  minimalPairsShowGuideBtn.addEventListener("click", () => showMinimalPairsGuide(minimalPairsCurrentGroupId));
   minimalPairsBackBtn.addEventListener("click", () => {
     minimalPairsPracticeView.classList.add("hidden");
     minimalPairsGroupView.classList.remove("hidden");
