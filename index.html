@@ -1091,6 +1091,14 @@
     </div>
 
     <div class="flex items-center gap-2">
+      <!-- LUYỆN ÂM KHÓ (minimal pairs) — tính năng luyện phát âm ĐỘC LẬP
+           với bài đọc đang dán (không cần dán văn bản trước mới dùng
+           được), nên đặt ở HEADER (luôn thấy, luôn bấm được) thay vì
+           trong khung nhập/thanh công cụ kết quả. Xem #minimalPairsOverlay. -->
+      <button id="minimalPairsBtn" aria-label="Luyện âm khó (minimal pairs)" data-tip="Luyện âm khó" data-tip-below
+        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        <i data-lucide="ear" class="w-[18px] h-[18px]"></i>
+      </button>
       <!-- Chọn màu chủ đề website: popover 8 lựa chọn (Indigo mặc định +
            Hồng/Xanh lá/Xanh dương/Cam/Đỏ/Tím/Pastel) — đổi TOÀN BỘ màu
            nhấn (nút, viền active, highlight...) qua biến CSS --accent-*,
@@ -1353,6 +1361,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <button id="samplePickerBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Chọn bài mẫu hoặc từng câu để chèn vào ô nhập" data-tip="Bài mẫu">
         <i data-lucide="file-plus-2" class="w-4 h-4"></i> <span class="hidden sm:inline">Bài mẫu</span>
       </button>
+      <!-- NHẬP TỪ LINK — dán URL 1 bài báo/trang web, app tự lấy phần nội
+           dung chính (bỏ menu/quảng cáo) điền vào ô nhập, đỡ phải copy tay
+           từng đoạn. Dùng dịch vụ đọc nội dung công khai r.jina.ai (miễn
+           phí, không cần tài khoản) — xem hàm importFromUrl(). -->
+      <button id="urlImportBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Nhập bài đọc từ link web" data-tip="Nhập từ link">
+        <i data-lucide="link-2" class="w-4 h-4"></i> <span class="hidden sm:inline">Nhập từ link</span>
+      </button>
       <button id="clearBtn" class="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95">
         <i data-lucide="trash-2" class="w-4 h-4"></i> Xoá hết
       </button>
@@ -1478,6 +1493,93 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   <p id="wordDetailEn" class="font-extrabold text-lg text-slate-900 dark:text-white pr-5"></p>
   <p id="wordDetailIpa" class="font-mono font-bold text-[var(--accent-600)] dark:text-[var(--accent-300)] text-sm mt-1"></p>
   <p id="wordDetailVi" class="text-slate-700 dark:text-slate-200 text-sm mt-2 leading-relaxed"></p>
+</div>
+
+<!-- ================================================================
+     NHẬP BÀI ĐỌC TỪ LINK — dán URL 1 bài báo/trang web, app gọi dịch vụ
+     đọc nội dung công khai r.jina.ai (miễn phí, không cần tài khoản/API
+     key, tự bóc phần nội dung chính + bỏ menu/quảng cáo) rồi điền kết quả
+     vào ô nhập để người dùng TỰ XEM LẠI/SỬA trước khi bấm "Xử lý văn bản"
+     — không tự động xử lý luôn, vì nội dung lấy tự động đôi khi còn dư
+     dòng rác (tiêu đề lặp, link điều hướng) cần người dùng xoá bớt tay.
+     Nếu dịch vụ này lỗi/chặn, báo rõ để người dùng quay lại copy tay như
+     cũ — KHÔNG để treo hay báo lỗi khó hiểu. -->
+<div id="urlImportOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-md">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+      <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i data-lucide="link-2" class="w-4 h-4 text-[var(--accent-500)]"></i> Nhập bài đọc từ link
+      </h3>
+      <button id="urlImportCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="px-5 py-4 space-y-3">
+      <p class="text-xs text-slate-500 dark:text-slate-400">Dán link 1 bài báo/trang tiếng Anh — app sẽ tự lấy phần nội dung chính điền vào ô nhập (bạn xem lại/sửa trước khi xử lý). Một số trang có thể chặn lấy nội dung tự động.</p>
+      <input id="urlImportInput" type="url" inputmode="url" placeholder="https://..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]/60 focus:border-[var(--accent-400)] transition">
+      <p id="urlImportStatus" class="text-xs min-h-[1rem]"></p>
+    </div>
+    <div class="px-5 py-4 border-t border-slate-100 dark:border-slate-800">
+      <button id="urlImportSubmitBtn" class="w-full inline-flex items-center justify-center gap-2 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-3 rounded-xl transition active:scale-95 disabled:opacity-50 disabled:pointer-events-none">
+        <i data-lucide="download-cloud" class="w-4 h-4"></i> <span id="urlImportSubmitLabel">Lấy nội dung</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     LUYỆN ÂM KHÓ (minimal pairs) — tập các cặp âm người Việt hay nhầm
+     khi nói tiếng Anh (vd "think" nói giống "sink" vì nhầm âm TH thành
+     S). Chọn 1 cặp âm -> app lần lượt đưa TỪNG TỪ VÍ DỤ, đọc mẫu, rồi
+     người học tự đọc lại + ghi âm — app DÙNG LẠI đúng engine nhận diện
+     giọng nói + chấm độ giống đã có cho Shadowing (startShadowRecognition,
+     wordSimilarity), so khớp xem giọng đọc GẦN từ ĐANG LUYỆN hay GẦN từ
+     DỄ NHẦM hơn, để biết chính xác đang lẫn âm nào. Độc lập hoàn toàn với
+     bài đọc đang dán (không cần xử lý văn bản trước mới dùng được). -->
+<div id="minimalPairsOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-md max-h-[85vh] flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
+      <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i data-lucide="ear" class="w-4 h-4 text-[var(--accent-500)]"></i> Luyện âm khó
+      </h3>
+      <button id="minimalPairsCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- BƯỚC 1: chọn cặp âm muốn luyện -->
+    <div id="minimalPairsGroupView" class="px-5 py-4 space-y-3 overflow-y-auto">
+      <p class="text-xs text-slate-500 dark:text-slate-400">Chọn 1 cặp âm người Việt hay nhầm khi nói tiếng Anh để luyện riêng:</p>
+      <div id="minimalPairsGroupList" class="space-y-2"></div>
+    </div>
+
+    <!-- BƯỚC 2: luyện từng từ của cặp âm đã chọn -->
+    <div id="minimalPairsPracticeView" class="hidden px-5 py-4 space-y-4 overflow-y-auto flex-1">
+      <div class="flex items-center justify-between">
+        <button id="minimalPairsBackBtn" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1">
+          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Chọn cặp âm khác
+        </button>
+        <span id="minimalPairsProgress" class="text-xs font-semibold text-slate-400 dark:text-slate-500"></span>
+      </div>
+      <div class="text-center py-3">
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Đọc to từ này:</p>
+        <p id="minimalPairsTargetWord" class="text-3xl font-extrabold text-slate-900 dark:text-white"></p>
+        <p id="minimalPairsTargetIpa" class="font-mono font-semibold text-[var(--accent-600)] dark:text-[var(--accent-400)] mt-1 text-sm"></p>
+      </div>
+      <div class="flex gap-2">
+        <button id="minimalPairsListenBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
+          <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe mẫu
+        </button>
+        <button id="minimalPairsRecordBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95 disabled:opacity-50 disabled:pointer-events-none">
+          <i data-lucide="mic" class="w-4 h-4"></i> <span id="minimalPairsRecordLabel">Ghi âm & chấm</span>
+        </button>
+      </div>
+      <div id="minimalPairsResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed"></div>
+      <button id="minimalPairsNextBtn" class="hidden w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+        Từ tiếp theo <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
 </div>
 
 <!-- ================================================================
@@ -1645,6 +1747,28 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerSelectAllCb    = document.getElementById("samplePickerSelectAllCb");
   const samplePickerSelectAllLabel = document.getElementById("samplePickerSelectAllLabel");
   const clearBtn            = document.getElementById("clearBtn");
+  const urlImportBtn          = document.getElementById("urlImportBtn");
+  const urlImportOverlay      = document.getElementById("urlImportOverlay");
+  const urlImportCloseBtn     = document.getElementById("urlImportCloseBtn");
+  const urlImportInput        = document.getElementById("urlImportInput");
+  const urlImportStatus       = document.getElementById("urlImportStatus");
+  const urlImportSubmitBtn    = document.getElementById("urlImportSubmitBtn");
+  const urlImportSubmitLabel  = document.getElementById("urlImportSubmitLabel");
+  const minimalPairsBtn          = document.getElementById("minimalPairsBtn");
+  const minimalPairsOverlay      = document.getElementById("minimalPairsOverlay");
+  const minimalPairsCloseBtn     = document.getElementById("minimalPairsCloseBtn");
+  const minimalPairsGroupView    = document.getElementById("minimalPairsGroupView");
+  const minimalPairsGroupList    = document.getElementById("minimalPairsGroupList");
+  const minimalPairsPracticeView = document.getElementById("minimalPairsPracticeView");
+  const minimalPairsBackBtn      = document.getElementById("minimalPairsBackBtn");
+  const minimalPairsProgress     = document.getElementById("minimalPairsProgress");
+  const minimalPairsTargetWord   = document.getElementById("minimalPairsTargetWord");
+  const minimalPairsTargetIpa    = document.getElementById("minimalPairsTargetIpa");
+  const minimalPairsListenBtn    = document.getElementById("minimalPairsListenBtn");
+  const minimalPairsRecordBtn    = document.getElementById("minimalPairsRecordBtn");
+  const minimalPairsRecordLabel  = document.getElementById("minimalPairsRecordLabel");
+  const minimalPairsResultBox    = document.getElementById("minimalPairsResultBox");
+  const minimalPairsNextBtn      = document.getElementById("minimalPairsNextBtn");
   const groupSizeToggleEl   = document.getElementById("groupSizeToggle");
   const fontScaleToggleEl   = document.getElementById("fontScaleToggle");
   const shadowingSpeedToggleEl = document.getElementById("shadowingSpeedToggle");
@@ -3592,6 +3716,30 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // điểm chưa chuẩn" — trước đây đòi khớp ký tự TUYỆT ĐỐI nên các câu có
   // từ đồng âm luôn bị trừ điểm dù đọc đúng.
   // ----------------------------------------------------------------------
+  // ----------------------------------------------------------------------
+  // DỮ LIỆU "LUYỆN ÂM KHÓ" (minimal pairs) — các cặp âm người Việt hay
+  // nhầm khi nói tiếng Anh, mỗi cặp kèm vài CẶP TỪ THẬT (khác nhau ĐÚNG 1
+  // âm) để luyện phân biệt. Đây là danh sách cố định soạn tay (không lấy
+  // từ từ điển), vì cần CHỌN ĐÚNG từ đơn giản, quen thuộc, có nghĩa rõ
+  // ràng — không phải mọi từ có âm đó đều phù hợp để luyện.
+  // ----------------------------------------------------------------------
+  const MINIMAL_PAIR_GROUPS = [
+    { id: "th-s", label: "TH (θ) ↔ S — \"think\" hay bị đọc thành \"sink\"",
+      pairs: [["think", "sink"], ["thing", "sing"], ["thin", "sin"], ["path", "pass"], ["mouth", "mouse"]] },
+    { id: "r-l", label: "R ↔ L — \"right\" hay bị đọc thành \"light\"",
+      pairs: [["right", "light"], ["read", "lead"], ["correct", "collect"], ["grass", "glass"], ["rice", "lice"]] },
+    { id: "v-w", label: "V ↔ W — \"vet\" hay bị đọc thành \"wet\"",
+      pairs: [["vet", "wet"], ["vine", "wine"], ["vest", "west"], ["verse", "worse"]] },
+    { id: "b-p", label: "B ↔ P — \"big\" hay bị đọc thành \"pig\"",
+      pairs: [["bet", "pet"], ["big", "pig"], ["back", "pack"], ["cab", "cap"]] },
+    { id: "s-z", label: "S ↔ Z — \"sue\" hay bị đọc thành \"zoo\"",
+      pairs: [["sue", "zoo"], ["ice", "eyes"], ["race", "raise"], ["loose", "lose"], ["price", "prize"]] },
+    { id: "sh-s", label: "SH ↔ S — \"ship\" hay bị đọc thành \"sip\"",
+      pairs: [["ship", "sip"], ["shoe", "sue"], ["wash", "was"], ["shin", "sin"]] },
+    { id: "short-long-i", label: "I ngắn (ɪ) ↔ I dài (iː) — \"ship\" ↔ \"sheep\"",
+      pairs: [["ship", "sheep"], ["sit", "seat"], ["live", "leave"], ["fill", "feel"], ["chip", "cheap"]] },
+  ];
+
   const HOMOPHONE_GROUPS = [
     ["to", "too", "two"], ["their", "there", "theyre"], ["your", "youre"],
     ["its", "it's"], ["for", "four", "fore"], ["here", "hear"], ["right", "write"],
@@ -5308,6 +5456,232 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   });
 
   expandInputBtn.addEventListener("click", expandInputCard);
+
+  // ------------------------------------------------------------------
+  // NHẬP BÀI ĐỌC TỪ LINK — gọi dịch vụ đọc nội dung công khai r.jina.ai
+  // (miễn phí, không cần API key): chỉ cần GHÉP "https://r.jina.ai/" +
+  // URL gốc (KHÔNG encodeURIComponent cả URL, vì dịch vụ này đọc phần
+  // sau làm 1 URL đầy đủ, encode sẽ làm hỏng dấu / : ? & bên trong URL
+  // gốc). Trả về text dạng Markdown đã bóc sẵn phần nội dung chính; dọn
+  // bớt cú pháp Markdown (link, ảnh, heading #, ngang ---) + vài dòng mở
+  // đầu kiểu "Title:/URL Source:/Published Time:" cho sạch hơn, nhưng
+  // KHÔNG cố gắng hoàn hảo 100% — người dùng vẫn tự xem/sửa trước khi xử
+  // lý (đổ thẳng vào ô nhập, không tự bấm "Xử lý văn bản" giúp).
+  // ------------------------------------------------------------------
+  function cleanImportedMarkdown(md) {
+    let text = md;
+    // Bỏ các dòng mở đầu dạng "Nhãn: giá trị" (Title/URL Source/Published Time...)
+    text = text.replace(/^(Title|URL Source|Published Time|Markdown Content)\s*:.*$/gim, "");
+    // Ảnh markdown ![alt](url) -> bỏ hẳn (không cần trong bài đọc)
+    text = text.replace(/!\[[^\]]*\]\([^)]*\)/g, "");
+    // Link markdown [chữ](url) -> chỉ giữ phần chữ hiển thị
+    text = text.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+    // Heading markdown (#, ##...) -> bỏ dấu #, giữ chữ
+    text = text.replace(/^#{1,6}\s*/gm, "");
+    // Gạch ngang phân cách (---, ***, ___ đứng riêng 1 dòng) -> bỏ
+    text = text.replace(/^[-*_]{3,}\s*$/gm, "");
+    // Gộp nhiều dòng trống liên tiếp thành 1 (giữ ranh giới đoạn)
+    text = text.replace(/\n{3,}/g, "\n\n");
+    return text.trim();
+  }
+
+  function setUrlImportBusy(busy, msg) {
+    urlImportSubmitBtn.disabled = busy;
+    urlImportSubmitLabel.textContent = busy ? "Đang lấy nội dung..." : "Lấy nội dung";
+    if (msg !== undefined) {
+      urlImportStatus.textContent = msg;
+      urlImportStatus.className = "text-xs min-h-[1rem] " + (busy ? "text-slate-500 dark:text-slate-400" : "");
+    }
+  }
+
+  async function importFromUrl() {
+    const raw = urlImportInput.value.trim();
+    if (!raw) { urlImportStatus.textContent = "Dán link bài báo/trang web vào đây trước."; urlImportStatus.className = "text-xs min-h-[1rem] text-rose-600 dark:text-rose-400"; return; }
+    let targetUrl = raw;
+    if (!/^https?:\/\//i.test(targetUrl)) targetUrl = "https://" + targetUrl; // người dùng quên gõ https:// vẫn chạy được
+    setUrlImportBusy(true, "Đang tải nội dung, có thể mất vài giây...");
+    try {
+      const res = await fetch("https://r.jina.ai/" + targetUrl);
+      if (!res.ok) {
+        // 429 = dịch vụ miễn phí giới hạn lượt gọi/phút; các lỗi khác (404,
+        // 403...) thường do trang nguồn chặn hoặc không tồn tại.
+        const reason = res.status === 429
+          ? "Dịch vụ lấy nội dung đang bị giới hạn lượt gọi, đợi 1 phút rồi thử lại."
+          : `Không lấy được nội dung (mã lỗi ${res.status}) — trang này có thể chặn lấy tự động, thử copy tay.`;
+        setUrlImportBusy(false, reason);
+        urlImportStatus.className = "text-xs min-h-[1rem] text-rose-600 dark:text-rose-400";
+        return;
+      }
+      const text = await res.text();
+      const cleaned = cleanImportedMarkdown(text);
+      if (!cleaned) {
+        setUrlImportBusy(false, "Không tìm thấy nội dung đọc được ở trang này — thử copy tay.");
+        urlImportStatus.className = "text-xs min-h-[1rem] text-rose-600 dark:text-rose-400";
+        return;
+      }
+      // Giới hạn độ dài — bài quá dài làm việc tra IPA/nghĩa từng từ (gọi
+      // mạng) sau này rất chậm; cắt bớt và báo rõ cho người dùng biết.
+      const MAX_CHARS = 20000;
+      const truncated = cleaned.length > MAX_CHARS;
+      const finalText = truncated ? cleaned.slice(0, MAX_CHARS) + "\n\n(… đã cắt bớt vì bài quá dài, bạn có thể tự dán thêm phần còn lại)" : cleaned;
+      inputText.value = finalText;
+      expandInputCard(); // luôn MỞ RA để người dùng XEM LẠI/SỬA nội dung tự động lấy về trước khi xử lý
+      urlImportOverlay.classList.add("hidden");
+      urlImportInput.value = "";
+      setUrlImportBusy(false, "");
+      statusEl.textContent = "Đã lấy nội dung từ link — xem lại rồi bấm \"Xử lý văn bản\" khi sẵn sàng.";
+    } catch (err) {
+      // Lỗi mạng/CORS thật sự (dịch vụ sập, bị chặn ở mạng người dùng...).
+      setUrlImportBusy(false, "Lỗi kết nối tới dịch vụ lấy nội dung — kiểm tra mạng hoặc thử copy tay.");
+      urlImportStatus.className = "text-xs min-h-[1rem] text-rose-600 dark:text-rose-400";
+    }
+  }
+
+  urlImportBtn.addEventListener("click", () => {
+    urlImportOverlay.classList.remove("hidden");
+    urlImportStatus.textContent = "";
+    urlImportInput.focus();
+  });
+  urlImportCloseBtn.addEventListener("click", () => urlImportOverlay.classList.add("hidden"));
+  urlImportOverlay.addEventListener("click", (e) => { if (e.target === urlImportOverlay) urlImportOverlay.classList.add("hidden"); });
+  urlImportSubmitBtn.addEventListener("click", importFromUrl);
+  urlImportInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); importFromUrl(); } });
+
+  // ------------------------------------------------------------------
+  // LUYỆN ÂM KHÓ (minimal pairs) — độc lập hoàn toàn với bài đọc đang
+  // dán. Tái sử dụng startShadowRecognition() (nhận diện giọng nói) và
+  // wordSimilarity() (độ giống 0-1 giữa 2 từ) đã có cho Shadowing, KHÔNG
+  // cần dựng lại DOM "item" đầy đủ như sentence-block — chỉ cần so khớp
+  // transcript với 2 từ (từ đang luyện + từ dễ nhầm) để biết đang lẫn âm
+  // nào, không cần highlight/karaoke như lúc đọc cả câu.
+  // ------------------------------------------------------------------
+  let minimalPairsPracticeList = []; // [{ target, confusable }, ...] phẳng hoá từ group đang luyện
+  let minimalPairsIndex = 0;
+  let minimalPairsRecognitionHandle = null;
+
+  function renderMinimalPairsGroupList() {
+    minimalPairsGroupList.innerHTML = MINIMAL_PAIR_GROUPS.map(g => `
+      <button type="button" class="minimal-pairs-group-btn w-full text-left px-4 py-3 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-sm font-medium text-slate-700 dark:text-slate-200" data-group-id="${g.id}">
+        ${g.label}
+      </button>
+    `).join("");
+    minimalPairsGroupList.querySelectorAll(".minimal-pairs-group-btn").forEach(btn => {
+      btn.addEventListener("click", () => startMinimalPairsGroup(btn.dataset.groupId));
+    });
+  }
+
+  function startMinimalPairsGroup(groupId) {
+    const group = MINIMAL_PAIR_GROUPS.find(g => g.id === groupId);
+    if (!group) return;
+    // Mỗi cặp [A, B] trong group tạo ra 2 lượt luyện riêng: luyện A (dễ
+    // nhầm với B) rồi luyện B (dễ nhầm với A) — luyện đủ CẢ 2 CHIỀU chứ
+    // không chỉ 1 từ, vì người học có thể lẫn theo cả 2 hướng.
+    minimalPairsPracticeList = [];
+    group.pairs.forEach(([a, b]) => {
+      minimalPairsPracticeList.push({ target: a, confusable: b });
+      minimalPairsPracticeList.push({ target: b, confusable: a });
+    });
+    minimalPairsIndex = 0;
+    minimalPairsGroupView.classList.add("hidden");
+    minimalPairsPracticeView.classList.remove("hidden");
+    renderMinimalPairsCurrent();
+  }
+
+  async function renderMinimalPairsCurrent() {
+    const cur = minimalPairsPracticeList[minimalPairsIndex];
+    if (!cur) return;
+    minimalPairsProgress.textContent = `${minimalPairsIndex + 1}/${minimalPairsPracticeList.length}`;
+    minimalPairsTargetWord.textContent = cur.target;
+    minimalPairsTargetIpa.textContent = "...";
+    minimalPairsResultBox.classList.add("hidden");
+    minimalPairsNextBtn.classList.add("hidden");
+    minimalPairsRecordBtn.disabled = false;
+    minimalPairsRecordLabel.textContent = "Ghi âm & chấm";
+    const ipa = await fetchWordIPA(cur.target);
+    // Phòng hờ người dùng bấm "Từ tiếp theo" rất nhanh trong lúc IPA của
+    // từ CŨ còn đang tải dở -> không ghi đè nhầm lên từ MỚI đang hiện.
+    if (minimalPairsPracticeList[minimalPairsIndex] !== cur) return;
+    minimalPairsTargetIpa.textContent = ipa || "";
+  }
+
+  function speakMinimalPairsWord(word) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = "en-US";
+    u.rate = readNumberInput(rateInput, 1.0, 0.3, 2.5);
+    const voice = getPreferredVoice();
+    if (voice) u.voice = voice;
+    window.speechSynthesis.speak(u);
+  }
+
+  async function recordAndScoreMinimalPair() {
+    const cur = minimalPairsPracticeList[minimalPairsIndex];
+    if (!cur) return;
+    if (!SpeechRecognitionCtor) {
+      minimalPairsResultBox.classList.remove("hidden");
+      minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300";
+      minimalPairsResultBox.textContent = "Trình duyệt này không hỗ trợ nhận diện giọng nói — hãy dùng Chrome hoặc Edge để luyện phần này.";
+      return;
+    }
+    minimalPairsRecordBtn.disabled = true;
+    minimalPairsRecordLabel.textContent = "Đang nghe...";
+    minimalPairsRecognitionHandle = startShadowRecognition();
+    if (!minimalPairsRecognitionHandle) {
+      minimalPairsRecordBtn.disabled = false;
+      minimalPairsRecordLabel.textContent = "Ghi âm & chấm";
+      return;
+    }
+    // Cho người học ~2.2s để đọc xong 1 từ ngắn rồi mới hỏi kết quả nhận
+    // diện — đủ thời gian nói nhưng không chờ quá lâu.
+    await new Promise(r => setTimeout(r, 2200));
+    const transcript = await minimalPairsRecognitionHandle.finish();
+    minimalPairsRecordBtn.disabled = false;
+    minimalPairsRecordLabel.textContent = "Ghi âm lại";
+    const said = (transcript || "").toLowerCase().trim().split(/\s+/)[0] || "";
+    minimalPairsResultBox.classList.remove("hidden");
+    minimalPairsNextBtn.classList.remove("hidden");
+    if (!said) {
+      minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-slate-100 dark:bg-slate-700/40 text-slate-600 dark:text-slate-300";
+      minimalPairsResultBox.textContent = "Chưa nhận ra giọng nói — thử đọc to và rõ hơn, gần micro hơn.";
+      return;
+    }
+    const simTarget = wordSimilarity(said, cur.target);
+    const simConfusable = wordSimilarity(said, cur.confusable);
+    if (simTarget >= 0.75 && simTarget >= simConfusable) {
+      minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+      minimalPairsResultBox.textContent = `Đúng rồi! App nghe ra "${said}" — giống "${cur.target}". 👍`;
+    } else if (simConfusable > simTarget) {
+      minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300";
+      minimalPairsResultBox.textContent = `App nghe ra "${said}" — giống "${cur.confusable}" hơn là "${cur.target}". Có thể bạn đang lẫn âm, thử đọc chậm và rõ hơn, nhấn mạnh đúng âm cần luyện.`;
+    } else {
+      minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-slate-100 dark:bg-slate-700/40 text-slate-600 dark:text-slate-300";
+      minimalPairsResultBox.textContent = `App nghe ra "${said}" — chưa khớp rõ với từ nào trong 2 từ, thử đọc lại.`;
+    }
+  }
+
+  minimalPairsBtn.addEventListener("click", () => {
+    minimalPairsOverlay.classList.remove("hidden");
+    minimalPairsGroupView.classList.remove("hidden");
+    minimalPairsPracticeView.classList.add("hidden");
+    if (!minimalPairsGroupList.children.length) renderMinimalPairsGroupList();
+  });
+  minimalPairsCloseBtn.addEventListener("click", () => { minimalPairsOverlay.classList.add("hidden"); window.speechSynthesis.cancel(); });
+  minimalPairsOverlay.addEventListener("click", (e) => { if (e.target === minimalPairsOverlay) { minimalPairsOverlay.classList.add("hidden"); window.speechSynthesis.cancel(); } });
+  minimalPairsBackBtn.addEventListener("click", () => {
+    minimalPairsPracticeView.classList.add("hidden");
+    minimalPairsGroupView.classList.remove("hidden");
+    window.speechSynthesis.cancel();
+  });
+  minimalPairsListenBtn.addEventListener("click", () => {
+    const cur = minimalPairsPracticeList[minimalPairsIndex];
+    if (cur) speakMinimalPairsWord(cur.target);
+  });
+  minimalPairsRecordBtn.addEventListener("click", recordAndScoreMinimalPair);
+  minimalPairsNextBtn.addEventListener("click", () => {
+    minimalPairsIndex = (minimalPairsIndex + 1) % minimalPairsPracticeList.length;
+    renderMinimalPairsCurrent();
+  });
 
   toggleEnBtn.addEventListener("click", () => { setShowEn(!showEn); saveState(); });
   toggleIpaBtn.addEventListener("click", () => { setShowIpa(!showIpa); saveState(); });
