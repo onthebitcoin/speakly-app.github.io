@@ -769,6 +769,52 @@
   .dark .shadowing-speed-btn.active { background: var(--accent-500); color: #fff; }
   .dark .shadowing-speed-btn.active:hover { background: var(--accent-400); }
 
+  /* Modal "Hướng dẫn" — tab switcher (Cách dùng / Lộ trình) + khối
+     <details> gọn gàng cho từng mục hướng dẫn + thẻ từng giai đoạn lộ
+     trình học, tách biệt hẳn phong cách để không lẫn với nội dung bài
+     đọc chính của app. */
+  .help-guide-tab-btn {
+    padding: 8px 14px; border-radius: 10px 10px 0 0; font-size: .82rem; font-weight: 700;
+    color: #64748b; border-bottom: 2px solid transparent; transition: background .15s, color .15s;
+  }
+  .help-guide-tab-btn:hover { background: var(--bg-subtle); }
+  .help-guide-tab-btn.active { color: var(--accent-600); border-bottom-color: var(--accent-600); }
+  .dark .help-guide-tab-btn { color: #94a3b8; }
+  .dark .help-guide-tab-btn.active { color: var(--accent-400); border-bottom-color: var(--accent-400); }
+
+  .help-guide-item {
+    border: 1px solid #e2e8f0; border-radius: 12px; padding: 2px 14px;
+  }
+  .dark .help-guide-item { border-color: #334155; }
+  .help-guide-item summary {
+    padding: 10px 0; font-size: .88rem; font-weight: 700; color: #334155; cursor: pointer;
+    list-style: none;
+  }
+  .help-guide-item summary::-webkit-details-marker { display: none; }
+  .dark .help-guide-item summary { color: #e2e8f0; }
+  .help-guide-item-body { padding: 0 0 12px 0; }
+  .help-guide-item-body p { font-size: .82rem; color: #64748b; line-height: 1.6; margin-top: 4px; }
+  .dark .help-guide-item-body p { color: #94a3b8; }
+  .help-guide-item-body b { color: var(--accent-600); }
+  .dark .help-guide-item-body b { color: var(--accent-400); }
+
+  .roadmap-stage {
+    border-left: 3px solid var(--accent-500); border-radius: 0 12px 12px 0;
+    background: var(--bg-subtle); padding: 12px 14px;
+  }
+  .roadmap-stage-head { font-weight: 800; font-size: .9rem; color: #334155; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dark .roadmap-stage-head { color: #e2e8f0; }
+  .roadmap-stage-badge {
+    font-size: .68rem; font-weight: 800; color: #fff; background: var(--accent-600);
+    padding: 2px 9px; border-radius: 9999px; white-space: nowrap;
+  }
+  .dark .roadmap-stage-badge { background: var(--accent-500); }
+  .roadmap-stage-goal { font-size: .78rem; color: #64748b; font-style: italic; margin-top: 4px; }
+  .dark .roadmap-stage-goal { color: #94a3b8; }
+  .roadmap-stage ul { margin-top: 8px; padding-left: 18px; list-style: disc; }
+  .roadmap-stage li { font-size: .82rem; color: #475569; line-height: 1.6; margin-bottom: 4px; }
+  .dark .roadmap-stage li { color: #cbd5e1; }
+
   /* Ẩn hẳn dòng IPA/nghĩa trong toàn bộ văn bản khi người dùng bấm tắt —
      giúp tập trung đọc thuần tiếng Anh, bật lại bất cứ lúc nào. */
   #fullTextBlock.hide-en .word-en { display: none; }
@@ -1091,6 +1137,13 @@
     </div>
 
     <div class="flex items-center gap-2">
+      <!-- HƯỚNG DẪN SỬ DỤNG + LỘ TRÌNH HỌC — đặt NGAY ĐẦU hàng icon phụ
+           (luôn thấy đầu tiên) vì đây là nơi người mới vào app nên xem
+           trước tiên để biết dùng gì, theo thứ tự nào. Xem #helpGuideOverlay. -->
+      <button id="helpGuideBtn" aria-label="Hướng dẫn sử dụng & lộ trình học" data-tip="Hướng dẫn" data-tip-below
+        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        <i data-lucide="help-circle" class="w-[18px] h-[18px]"></i>
+      </button>
       <!-- LUYỆN ÂM KHÓ (minimal pairs) — tính năng luyện phát âm ĐỘC LẬP
            với bài đọc đang dán (không cần dán văn bản trước mới dùng
            được), nên đặt ở HEADER (luôn thấy, luôn bấm được) thay vì
@@ -1609,6 +1662,158 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 </div>
 
 <!-- ================================================================
+     HƯỚNG DẪN SỬ DỤNG + LỘ TRÌNH HỌC — 2 tab trong 1 modal:
+     (1) "Cách dùng app" — giải thích TỪNG tính năng theo nhóm, dùng
+         <details> để gọn (bấm mở ra mới đọc phần cần, không cuộn dài).
+     (2) "Lộ trình học" — gợi ý LÀM GÌ TRƯỚC-SAU theo từng giai đoạn để
+         tiến bộ thật sự, không chỉ liệt kê tính năng rồi để người dùng
+         tự mò thứ tự dùng hợp lý. Đây là nơi người MỚI vào app nên xem
+         đầu tiên (nút đặt ngay đầu hàng icon header). -->
+<div id="helpGuideOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
+      <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i data-lucide="help-circle" class="w-4 h-4 text-[var(--accent-500)]"></i> Hướng dẫn
+      </h3>
+      <button id="helpGuideCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="flex gap-1 px-5 pt-3 flex-none border-b border-slate-100 dark:border-slate-800">
+      <button id="helpGuideTabUsageBtn" data-tab="usage" class="help-guide-tab-btn active">Cách dùng app</button>
+      <button id="helpGuideTabRoadmapBtn" data-tab="roadmap" class="help-guide-tab-btn">Lộ trình học</button>
+    </div>
+    <div class="overflow-y-auto flex-1 px-5 py-4">
+      <!-- TAB 1: CÁCH DÙNG APP -->
+      <div id="helpGuideUsagePanel" class="space-y-2">
+        <details class="help-guide-item" open>
+          <summary>📋 Nhập bài đọc</summary>
+          <div class="help-guide-item-body">
+            <p>Dán trực tiếp đoạn văn tiếng Anh vào ô nhập, hoặc bấm <b>"Bài mẫu"</b> để chọn sẵn cả bài hoặc từng câu có sẵn, hoặc bấm <b>"Nhập từ link"</b> để app tự lấy nội dung từ 1 trang báo/web.</p>
+            <p>Xong thì bấm <b>"Xử lý văn bản"</b> — app tách từng từ, tra IPA + nghĩa tiếng Việt cho cả bài.</p>
+          </div>
+        </details>
+        <details class="help-guide-item">
+          <summary>🔊 Đọc bài</summary>
+          <div class="help-guide-item-body">
+            <p><b>"Đọc toàn bộ"</b>: đọc hết từ đầu đến cuối, tự chuyển câu. Nút 🔊 cạnh mỗi câu: chỉ đọc riêng câu đó.</p>
+            <p><b>"Lặp lại"</b>: lặp liên tục cả bài. <b>"Dừng ngay"</b>: dừng bất cứ lúc nào. Từ đang đọc tự sáng lên để dễ dõi theo.</p>
+          </div>
+        </details>
+        <details class="help-guide-item">
+          <summary>👁️ Ẩn/hiện Anh · IPA · Nghĩa</summary>
+          <div class="help-guide-item-body">
+            <p>3 icon mắt trên thanh công cụ: ẩn/hiện riêng từng dòng. Mẹo tự kiểm tra: ẩn 1 dòng, tự đoán trong đầu, rồi hiện lại để so.</p>
+            <p><b>"Dịch cả câu"</b> (trong popover "Thêm"): dịch nguyên câu theo ngữ cảnh, khác với nghĩa từng từ riêng lẻ.</p>
+          </div>
+        </details>
+        <details class="help-guide-item">
+          <summary>🎤 Ghi âm & chấm điểm từng câu</summary>
+          <div class="help-guide-item-body">
+            <p>Bấm icon mic cạnh câu để ghi âm giọng mình đọc. App so với câu gốc, tô màu từ sai (đỏ)/gần đúng (vàng). Nghe lại bản ghi bất cứ lúc nào.</p>
+          </div>
+        </details>
+        <details class="help-guide-item">
+          <summary>🔁 Luyện Shadowing</summary>
+          <div class="help-guide-item-body">
+            <p>Mở cài đặt Shadowing (icon vòng lặp) để chỉnh tốc độ, bật/tắt giọng máy đọc mẫu, bật/tắt ghi âm. App tự chuyển qua từng câu, đếm ngược "Chuẩn bị" trước khi tới lượt bạn, highlight từng từ theo nhịp để biết đọc đến đâu.</p>
+          </div>
+        </details>
+        <details class="help-guide-item">
+          <summary>🖥️ Chế độ Tập trung</summary>
+          <div class="help-guide-item-body">
+            <p>Toàn màn hình, câu đang đọc phóng to, các câu khác mờ đi để không bị phân tâm. Có icon cài đặt tốc độ/giọng ngay trong màn này, không cần thoát ra mới chỉnh được.</p>
+          </div>
+        </details>
+        <details class="help-guide-item">
+          <summary>👂 Luyện âm khó (minimal pairs)</summary>
+          <div class="help-guide-item-body">
+            <p>15 cặp âm người Việt hay nhầm (th/s, r/l, v/w...). Xem <b>Hướng dẫn phát âm</b> trước (vị trí lưỡi/môi, mẹo phân biệt), rồi luyện từng từ: nghe mẫu, đọc lại, app chấm xem giọng bạn giống từ nào trong cặp.</p>
+          </div>
+        </details>
+        <details class="help-guide-item">
+          <summary>⚙️ Tuỳ chỉnh khác</summary>
+          <div class="help-guide-item-body">
+            <p>Tốc độ đọc, giọng đọc (đổi được cả lúc đang đọc dở, qua icon cài đặt riêng hoặc trong Tập trung), cỡ chữ, số câu gộp 1 khối, màu giao diện, chế độ tối/sáng — tất cả tự lưu lại cho lần mở app sau.</p>
+          </div>
+        </details>
+        <details class="help-guide-item">
+          <summary>📤 Xuất bài đọc</summary>
+          <div class="help-guide-item-body">
+            <p>Copy toàn bộ, tải file .txt, hoặc in ra giấy — trong popover "Thêm" (hoặc icon riêng trên desktop).</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- TAB 2: LỘ TRÌNH HỌC -->
+      <div id="helpGuideRoadmapPanel" class="hidden space-y-3">
+        <p class="text-xs text-slate-500 dark:text-slate-400 italic">Lộ trình chỉ mang tính gợi ý, điều chỉnh theo tốc độ học của riêng bạn — quan trọng nhất là ĐỀU ĐẶN mỗi ngày, hơn là làm dồn 1 lúc rồi nghỉ dài.</p>
+
+        <div class="roadmap-stage">
+          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 1-2</span> Làm quen</div>
+          <p class="roadmap-stage-goal">Mục tiêu: quen mặt chữ – IPA – nghĩa, tập đọc đúng từng từ.</p>
+          <ul>
+            <li>Dán đoạn ngắn 5-10 câu/ngày — ưu tiên bấm "Bài mẫu" cho nhanh, khỏi mất công tìm bài.</li>
+            <li>Hiện đủ cả 3 dòng Anh · IPA · Nghĩa.</li>
+            <li>Dùng Chế độ Tập trung, đọc từng câu + bấm "Lặp lại" vài lần mỗi câu.</li>
+            <li>10-15 phút/ngày là đủ, không cần vội.</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-stage">
+          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 3-4</span> Shadowing cơ bản</div>
+          <p class="roadmap-stage-goal">Mục tiêu: tập phản xạ đọc đuổi theo nhịp, chưa cần quá chuẩn.</p>
+          <ul>
+            <li>Mở cài đặt Shadowing: tốc độ "Chậm", TẮT ghi âm (chưa cần chấm điểm vội).</li>
+            <li>Luyện cả đoạn 1 lượt/ngày.</li>
+            <li>Thấy quen rồi thì tăng dần lên tốc độ "Vừa".</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-stage">
+          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 5-6</span> Shadowing có chấm điểm</div>
+          <p class="roadmap-stage-goal">Mục tiêu: biết chính xác từ nào đọc sai để sửa đúng chỗ.</p>
+          <ul>
+            <li>Bật "Ghi âm + chấm điểm" trong cài đặt Shadowing.</li>
+            <li>Sau mỗi lượt, xem từ nào bị tô đỏ/vàng — đó là từ cần sửa.</li>
+            <li>Nghe lại bản ghi âm của mình, so với giọng mẫu.</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-stage">
+          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Song song từ tuần 5</span> Luyện âm khó riêng</div>
+          <p class="roadmap-stage-goal">Mục tiêu: sửa tận gốc các âm hay sai, không chỉ sửa từng từ lẻ tẻ.</p>
+          <ul>
+            <li>Nhìn lại các từ hay bị tô đỏ ở Shadowing, đoán xem mình hay sai ÂM gì (vd toàn sai từ có "th" → chọn luyện cặp TH/S).</li>
+            <li>Vào "Luyện âm khó", đọc kỹ phần Hướng dẫn phát âm TRƯỚC khi luyện.</li>
+            <li>5-10 phút/ngày, chỉ 1-2 cặp âm, không cần luyện hết 15 cặp cùng lúc.</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-stage">
+          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 7+</span> Tăng độ khó</div>
+          <p class="roadmap-stage-goal">Mục tiêu: đọc tự nhiên hơn, bớt phụ thuộc gợi ý.</p>
+          <ul>
+            <li>Ẩn bớt IPA/Nghĩa, chỉ giữ tiếng Anh — tự nhớ lại, cần mới bật lại xem.</li>
+            <li>Dùng "Nhập từ link" để đọc tin tức/bài báo thật thay vì chỉ bài mẫu.</li>
+            <li>Tăng dần tốc độ đọc lên 1.0×-1.2×.</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-stage">
+          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Duy trì</span> Giữ nhịp học lâu dài</div>
+          <p class="roadmap-stage-goal">Mục tiêu: không bị quên, tiến bộ đều.</p>
+          <ul>
+            <li>15-20 phút/ngày, luân phiên: 1 bài đọc mới + 1 lượt Shadowing + 1 chút luyện âm khó.</li>
+            <li>Đổi bài đọc thường xuyên (link mới, bài mẫu khác) để không bị nhàm chán.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
      CHỌN CÂU TỪ BÀI MẪU — khác với dropdown "Bài mẫu..." (nạp NGUYÊN 1
      bài mẫu, thay hết nội dung ô nhập), popup này cho chọn TỪNG CÂU theo
      ý muốn (1 câu, 2 câu, 3 câu...), kể cả TRỘN câu từ NHIỀU bài mẫu khác
@@ -1780,6 +1985,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const urlImportStatus       = document.getElementById("urlImportStatus");
   const urlImportSubmitBtn    = document.getElementById("urlImportSubmitBtn");
   const urlImportSubmitLabel  = document.getElementById("urlImportSubmitLabel");
+  const helpGuideBtn           = document.getElementById("helpGuideBtn");
+  const helpGuideOverlay       = document.getElementById("helpGuideOverlay");
+  const helpGuideCloseBtn      = document.getElementById("helpGuideCloseBtn");
+  const helpGuideTabUsageBtn   = document.getElementById("helpGuideTabUsageBtn");
+  const helpGuideTabRoadmapBtn = document.getElementById("helpGuideTabRoadmapBtn");
+  const helpGuideUsagePanel    = document.getElementById("helpGuideUsagePanel");
+  const helpGuideRoadmapPanel  = document.getElementById("helpGuideRoadmapPanel");
   const minimalPairsBtn          = document.getElementById("minimalPairsBtn");
   const minimalPairsOverlay      = document.getElementById("minimalPairsOverlay");
   const minimalPairsCloseBtn     = document.getElementById("minimalPairsCloseBtn");
@@ -5830,6 +6042,27 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       minimalPairsResultBox.textContent = `App nghe ra "${said}" — chưa khớp rõ với từ nào trong 2 từ, thử đọc lại.`;
     }
   }
+
+  // ------------------------------------------------------------------
+  // HƯỚNG DẪN SỬ DỤNG + LỘ TRÌNH HỌC — modal tĩnh (nội dung soạn sẵn
+  // trong HTML, dùng <details> để gọn), chỉ cần JS xử lý mở/đóng + chuyển
+  // tab. Nhớ tab đang xem lần cuối trong lúc phiên làm việc (không cần
+  // lưu localStorage, mở lại app thì về tab "Cách dùng" mặc định).
+  // ------------------------------------------------------------------
+  function setHelpGuideTab(tab) {
+    const isUsage = tab === "usage";
+    helpGuideTabUsageBtn.classList.toggle("active", isUsage);
+    helpGuideTabRoadmapBtn.classList.toggle("active", !isUsage);
+    helpGuideUsagePanel.classList.toggle("hidden", !isUsage);
+    helpGuideRoadmapPanel.classList.toggle("hidden", isUsage);
+  }
+  helpGuideBtn.addEventListener("click", () => {
+    helpGuideOverlay.classList.remove("hidden");
+  });
+  helpGuideCloseBtn.addEventListener("click", () => helpGuideOverlay.classList.add("hidden"));
+  helpGuideOverlay.addEventListener("click", (e) => { if (e.target === helpGuideOverlay) helpGuideOverlay.classList.add("hidden"); });
+  helpGuideTabUsageBtn.addEventListener("click", () => setHelpGuideTab("usage"));
+  helpGuideTabRoadmapBtn.addEventListener("click", () => setHelpGuideTab("roadmap"));
 
   minimalPairsBtn.addEventListener("click", () => {
     minimalPairsOverlay.classList.remove("hidden");
