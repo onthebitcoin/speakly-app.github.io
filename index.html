@@ -2179,6 +2179,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     let temp = cleaned;
     abbreviations.forEach((abbr, idx) => { temp = temp.split(abbr).join(`__ABBR${idx}__`); });
 
+    // BẢO VỆ VIẾT TẮT DẠNG ACRONYM NHIỀU CHỮ CÁI CÓ CHẤM (vd "U.S.A.",
+    // "U.K.", "N.A.S.A.", "e.t.c.") — khác danh sách CỐ ĐỊNH ở trên (chỉ
+    // bắt được vài từ đã liệt kê sẵn), đây là quy tắc TỔNG QUÁT: bất kỳ
+    // cụm ≥2 chữ cái liên tiếp mỗi chữ theo sau 1 dấu chấm, KHÔNG có
+    // khoảng trắng xen giữa, đều được bảo vệ toàn bộ (kể cả dấu chấm
+    // cuối cùng) — lỗi thực tế đã gặp: "U.S.A. is a big country." bị tách
+    // thành 2 câu sai ("U.S.A." và "is a big country.") vì dấu chấm sau
+    // "A" đứng trước khoảng trắng bị hiểu nhầm là kết câu.
+    temp = temp.replace(/\b(?:[A-Za-z]\.){2,}/g, (m) => m.replace(/\./g, "__ACRONYMDOT__"));
+
     // BẢO VỆ DẤU CHẤM THẬP PHÂN trong số (vd "$3.14", "v2.0"): nếu không,
     // bộ tách câu bên dưới hiểu nhầm dấu chấm này là dấu kết câu, và vì
     // không có khoảng trắng theo sau nên regex KHÔNG TÌM ĐƯỢC ranh giới
@@ -2235,6 +2245,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       .flatMap(s => {
         let restored = s.trim();
         restored = restored.split("__DECIMALPOINT__").join(".");
+        restored = restored.split("__ACRONYMDOT__").join(".");
         abbreviations.forEach((abbr, idx) => { restored = restored.split(`__ABBR${idx}__`).join(abbr); });
         // Câu quá dài (nhiều mệnh đề ghép bằng –/—/;/:/,) được chia nhỏ ra
         // thành nhiều khối ngắn hơn, dễ đọc/luyện hơn (xem splitLongSentence).
@@ -2333,9 +2344,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   //       từ điển trên; retry tối đa 3 lần nếu lỗi tạm thời (không retry
   //       khi API trả 404 thật sự không có từ, để đỡ tốn thời gian).
   // ----------------------------------------------------------------------
+  // ĐÈ SỬA 1 SỐ MỤC SAI trong từ điển offline LỚN (window.IPA_DICTIONARY) —
+  // từ điển 125k từ lấy từ CMU Pronouncing Dictionary vốn có cả cách viết
+  // tắt địa chỉ (vd "dr" = viết tắt của "Drive" trong tên đường) khiến từ
+  // "Dr." dùng làm CHỨC DANH ("Dr. Smith" = Doctor Smith) bị tra NHẦM ra
+  // phát âm của "drive" (lỗi thực tế phát hiện khi rà soát). Kiểm tra
+  // bảng này TRƯỚC CẢ từ điển lớn vì đây là các từ đã BIẾT CHẮC sai.
+  const IPA_CORRECTIONS = { "dr": "/ˈdɑktər/" };
+
   async function fetchWordIPA(word, attempt = 0) {
     const key = word.toLowerCase();
     if (ipaCache.has(key)) return ipaCache.get(key);
+    if (IPA_CORRECTIONS[key]) { ipaCache.set(key, IPA_CORRECTIONS[key]); return IPA_CORRECTIONS[key]; }
     const bigDict = window.IPA_DICTIONARY;
     if (bigDict && bigDict[key]) { ipaCache.set(key, bigDict[key]); return bigDict[key]; }
     if (LOCAL_IPA_FALLBACK[key]) { ipaCache.set(key, LOCAL_IPA_FALLBACK[key]); return LOCAL_IPA_FALLBACK[key]; }
@@ -4267,7 +4287,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // cái đơn [A-Za-z']+ bắt mất "e" và "g" thành 2 ô riêng (lỗi thực tế đã
     // gặp). Số có thể có dấu ":" (giờ "3:30") hoặc "/" (ngày "12/25/2026")
     // làm dấu phân cách bên trong, không chỉ "." và "," như trước.
-    const tokenRegex = /[A-Za-z]+(?:\.[A-Za-z]+)+\.?|[0-9]+(?:[.,:/][0-9]+)*(?:st|nd|rd|th)?|[A-Za-z']+|[^A-Za-z0-9']+/gi;
+    // MỞ RỘNG thêm dải ký tự Latin có dấu (\u00C0-\u024F: é, ï, ñ, ü, ø, œ...)
+    // vào nhóm "chữ cái" — nếu không, các từ mượn tiếng Anh thông dụng có
+    // dấu (café, résumé, naïve, piñata...) bị tách VỠ thành nhiều ô sai +
+    // tra nhầm IPA/nghĩa theo PHẦN THỪA (lỗi thực tế phát hiện khi rà soát:
+    // "résumé" vỡ thành "ré" + "sumé", tra ra IPA/nghĩa của "r" và "sum").
+    const LETTER_CLASS = "A-Za-z\\u00C0-\\u024F";
+    const tokenRegex = new RegExp(`[${LETTER_CLASS}]+(?:\\.[${LETTER_CLASS}]+)+\\.?|[0-9]+(?:[.,:/][0-9]+)*(?:st|nd|rd|th)?|[${LETTER_CLASS}']+|[^${LETTER_CLASS}0-9']+`, "gi");
     let match;
     // Thu thập TOÀN BỘ token trước (mảng), để có thể "nhìn trước" token kế
     // tiếp — cần thiết cho ký hiệu tiền tệ (vd "$" trong "$3.14") phải gắn
@@ -4278,7 +4304,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       const start = match.index;
       let type = "punct";
       if (/^[0-9]/.test(token)) type = "number";
-      else if (/[A-Za-z']/.test(token)) type = "word";
+      else if (new RegExp(`[${LETTER_CLASS}']`).test(token)) type = "word";
       tokens.push({ token, start, end: start + token.length, type });
     }
 
@@ -4687,7 +4713,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const cleanWord = (w) => {
       const lw = w.toLowerCase();
       if (DOTTED_ABBR_KEYS.has(lw)) return lw;
-      return w.replace(/[^A-Za-z']/g, "");
+      // BỎ DẤU (é/ï/ñ/ü... -> e/i/n/u...) TRƯỚC KHI tra từ điển — từ điển
+      // offline 125k từ (CMU Pronouncing Dictionary) không có mục nào mang
+      // dấu, nên giữ nguyên dấu sẽ luôn tra ra rỗng ("?"); bỏ dấu cho cơ
+      // hội khớp đúng (vd "café" -> "cafe", "naïve" -> "naive") — vẫn tốt
+      // hơn hẳn so với trước đây (ký tự có dấu bị coi là DẤU CÂU khiến cả
+      // từ vỡ thành nhiều ô sai, xem tokenRegex ở buildWordCellsForSentence()).
+      const noAccent = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return noAccent.replace(/[^A-Za-z']/g, "");
     };
 
     // Tra cứu nhanh: từ (key) -> danh sách TẤT CẢ ô đang dùng từ đó, để khi
