@@ -7790,6 +7790,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   dictationListenBtn.addEventListener("click", () => speakDictationSentence(currentItems[dictationIndex]?.sentence || "", false));
   dictationListenSlowBtn.addEventListener("click", () => speakDictationSentence(currentItems[dictationIndex]?.sentence || "", true));
   dictationCheckBtn.addEventListener("click", checkDictationAnswer);
+  // Enter (không giữ Shift) = Kiểm tra luôn, khỏi phải rời bàn phím bấm
+  // chuột — quy ước quen thuộc ở hầu hết form nhập liệu. Shift+Enter vẫn
+  // xuống dòng bình thường phòng ai muốn gõ nhiều dòng.
+  dictationInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      checkDictationAnswer();
+    }
+  });
   dictationRevealBtn.addEventListener("click", revealDictationAnswer);
   // Bấm 1 từ SAI/THIẾU trong kết quả chấm -> nghe lại RIÊNG đúng từ đó
   // (event delegation vì các nút này được tạo động mỗi lần chấm điểm,
