@@ -3263,6 +3263,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "How long does it take to walk there?", options: ["Five minutes", "Ten minutes", "Twenty minutes", "Half an hour"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("At the Bank"),
+      questions: [
+        { q: "What does the customer want to do?", options: ["Withdraw money", "Open a savings account", "Get a loan", "Exchange currency"], answer: 1 },
+        { q: "What does the customer need to bring?", options: ["A passport only", "ID card and a deposit", "Just cash", "A letter from work"], answer: 1 },
+        { q: "What is the minimum deposit?", options: ["Ten dollars", "Twenty dollars", "Fifty dollars", "A hundred dollars"], answer: 1 },
+        { q: "What else does the customer agree to set up?", options: ["A credit card", "Online banking", "A new phone plan", "Insurance"], answer: 1 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("At the Doctor's"),
+      questions: [
+        { q: "What symptoms does the patient have?", options: ["Stomachache only", "Headache and sore throat", "Broken arm", "Toothache"], answer: 1 },
+        { q: "How long has the patient had these symptoms?", options: ["One day", "Three days", "A week", "A month"], answer: 1 },
+        { q: "What does the doctor say the patient has?", options: ["A broken bone", "A mild infection", "An allergy", "Nothing serious"], answer: 1 },
+        { q: "How often should the patient take the medicine?", options: ["Once a day", "Twice a day after meals", "Only at night", "Every hour"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
