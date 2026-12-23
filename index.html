@@ -298,6 +298,21 @@
   .dark .word-cell.speaking .word-ipa { color: #ffffff; }
   .dark .word-cell.speaking .word-vi { color: #e0e7ff; }
 
+  /* LUYỆN SHADOWING — lúc "Đến lượt bạn" (tự đọc lại câu), zoom to RÕ
+     RÀNG hơn hẳn mức 4.5% dùng chung cho lúc nghe mẫu bình thường ở trên
+     (quá nhỏ để liếc nhanh trong lúc đang tự đọc) — zoom THẲNG vào đúng
+     từ đó NGAY TRONG CÂU (không tách ra 1 khung chữ riêng ngoài câu).
+     z-index cao hơn + scale lớn hơn hẳn .speaking để từ nổi hẳn lên trên,
+     đè nhẹ qua từ bên cạnh (transform không đẩy layout, chỉ đè hình ảnh
+     — chấp nhận được vì chỉ 1 từ phóng to tại 1 thời điểm). */
+  .word-cell.shadow-your-turn-word {
+    transform: scale(1.5);
+    z-index: 5;
+  }
+  @media (max-width: 639px) {
+    .word-cell.shadow-your-turn-word { transform: scale(1.35); }
+  }
+
   /* Dấu câu gắn liền sau từ (., , ! ? "...) — không phải 1 "từ" riêng */
   .punct-text { color: #94a3b8; font-weight: 600; align-self: flex-end; margin-bottom: 16px; }
 
@@ -524,20 +539,6 @@
   .dark .shadow-turn-ring-inner { background: #241b3d; color: #c4b5fd; }
   .dark .badge-prep .shadow-turn-ring-inner { background: #2e2109; color: #fcd34d; }
   .shadow-turn-text { flex: 1; min-width: 0; }
-  /* TỪ ĐANG ĐẾN LƯỢT ĐỌC — phóng to RÕ RÀNG (không phải mức 4.5% của
-     .word-cell.speaking dùng chung cho lúc nghe mẫu bình thường, quá nhỏ
-     để liếc nhanh trong lúc đang tự đọc) ngay trong thẻ "Đến lượt bạn",
-     giúp biết NGAY đang ở từ nào mà không cần nhìn chữ nhỏ trong cả câu.
-     Đổi từ -> phát hiệu ứng "pop" ngắn (shadowBigWordPop) để mắt tự nhận
-     ra có thay đổi, không cần nhìn chăm chăm mới biết đã sang từ mới. */
-  .shadow-turn-current-word {
-    font-weight: 800; font-size: 1.3rem; color: #6d28d9; line-height: 1.2;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    animation: shadowBigWordPop .22s ease-out;
-  }
-  .dark .shadow-turn-current-word { color: #c4b5fd; }
-  @keyframes shadowBigWordPop { from { transform: scale(0.82); opacity: .5; } to { transform: scale(1); opacity: 1; } }
-  @media (max-width: 640px) { .shadow-turn-current-word { font-size: 1.1rem; } }
   .shadow-turn-title { font-weight: 800; font-size: .88rem; color: #6d28d9; line-height: 1.3; }
   .badge-prep .shadow-turn-title { color: #b45309; }
   .dark .shadow-turn-title { color: #c4b5fd; }
@@ -4280,32 +4281,27 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // Dựng khung thẻ 1 LẦN DUY NHẤT (xem giải thích ở prepareForSentence()
       // phía trên) — màu TÍM (mặc định, không phải badge-prep) báo đây là
       // "ĐẾN LƯỢT BẠN" — khác hẳn màu hổ phách lúc còn đang "Chuẩn bị".
-      let ringEl = null, numEl = null, subEl = null, bigWordEl = null;
+      let ringEl = null, numEl = null, subEl = null;
       if (badge) {
         badge.classList.remove("badge-prep");
         badge.innerHTML = `<div class="shadow-turn-ring" style="--p:100"><div class="shadow-turn-ring-inner"></div></div>
-          <div class="shadow-turn-text">
-            <div class="shadow-turn-title">🎤 Đến lượt bạn! <span class="shadow-turn-current-word"></span></div>
-            <div class="shadow-turn-sub"></div>
-          </div>
+          <div class="shadow-turn-text"><div class="shadow-turn-title">🎤 Đến lượt bạn!</div><div class="shadow-turn-sub"></div></div>
           <button type="button" class="shadow-turn-badge-stop" aria-label="Dừng đọc">Dừng</button>`;
         ringEl = badge.querySelector(".shadow-turn-ring");
         numEl = badge.querySelector(".shadow-turn-ring-inner");
         subEl = badge.querySelector(".shadow-turn-sub");
-        bigWordEl = badge.querySelector(".shadow-turn-current-word");
         const stopBtn = badge.querySelector(".shadow-turn-badge-stop");
         if (stopBtn) stopBtn.addEventListener("click", (e) => { e.stopPropagation(); stopAll(); });
       }
       const startTime = Date.now();
       let timer = null;
       let done = false;
-      let lastWordIdx = -1;
       const finish = () => {
         if (done) return;
         done = true;
         if (timer) clearTimeout(timer);
         activeShadowWait = null;
-        words.forEach(w => w.classList.remove("speaking"));
+        words.forEach(w => w.classList.remove("speaking", "shadow-your-turn-word"));
         if (badge) badge.classList.add("hidden");
         if (item.recordBtnEl) item.recordBtnEl.classList.remove("sentence-record-btn-active");
         if (statusEl.textContent.indexOf("Đến lượt bạn") !== -1) statusEl.textContent = "";
@@ -4330,17 +4326,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         if (words.length) {
           const progress = Math.min(1, elapsed / durationMs);
           const idx = Math.min(words.length - 1, Math.floor(progress * words.length));
-          words.forEach((w, wi) => w.classList.toggle("speaking", wi === idx));
-          // Chỉ cập nhật + phát lại hiệu ứng "pop" khi THỰC SỰ sang từ mới
-          // (không phải mỗi tick 150ms) — tránh giật/nhấp nháy liên tục.
-          if (bigWordEl && idx !== lastWordIdx) {
-            lastWordIdx = idx;
-            const wordText = words[idx].querySelector(".word-en")?.textContent || words[idx].textContent || "";
-            bigWordEl.textContent = wordText;
-            bigWordEl.style.animation = "none";
-            void bigWordEl.offsetWidth; // ép trình duyệt tính lại style để animation chạy lại từ đầu
-            bigWordEl.style.animation = "";
-          }
+          // "shadow-your-turn-word" (riêng cho lúc tự đọc lại, zoom to RÕ
+          // RÀNG hơn hẳn mức 4.5% của .speaking dùng chung lúc nghe mẫu
+          // bình thường) — zoom THẲNG vào đúng từ đó trong câu (không phải
+          // 1 khung chữ tách rời ngoài câu như bản trước, theo đúng yêu
+          // cầu "zoom vô từ trong câu luôn").
+          words.forEach((w, wi) => {
+            w.classList.toggle("speaking", wi === idx);
+            w.classList.toggle("shadow-your-turn-word", wi === idx);
+          });
         }
         if (elapsed >= durationMs) { finish(); return; }
         timer = setTimeout(tick, 150);
@@ -6171,7 +6165,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     currentItems.forEach(item => {
       if (item.sentenceBlockEl) item.sentenceBlockEl.classList.remove("active-playing", "sentence-prepping");
       if (item.shadowTurnBadgeEl) { item.shadowTurnBadgeEl.classList.add("hidden"); item.shadowTurnBadgeEl.classList.remove("badge-prep"); } // dọn sạch badge "đến lượt bạn" còn sót (an toàn kép cùng stopShadowWait() ở trên)
-      if (item.wordSpans) item.wordSpans.forEach(cell => cell.classList.remove("speaking"));
+      if (item.wordSpans) item.wordSpans.forEach(cell => cell.classList.remove("speaking", "shadow-your-turn-word"));
       setSentencePlayButtonState(item, false);
       setSentenceRepeatState(item, false); // dừng hẳn = tắt luôn mọi trạng thái lặp đang bật
     });
@@ -7822,10 +7816,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isFocusMode) exitFocusMode(); });
-  // Người dùng có thể thoát fullscreen THẬT bằng Esc ở cấp hệ thống (không
-  // qua nút của app) — "fullscreenchange" báo lại để overlay CSS cũng tắt
-  // theo, tránh tình trạng overlay còn hiện nhưng trình duyệt đã hết fullscreen.
-  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && isFocusMode) exitFocusMode(); });
+  // KHÔNG tự thoát Tập trung khi mất fullscreen THẬT (Fullscreen API) —
+  // ĐÃ TỪNG làm vậy (nghe "fullscreenchange" rồi gọi exitFocusMode()) và
+  // gây lỗi thực tế: xin quyền micro để Luyện Shadowing (getUserMedia)
+  // khiến nhiều trình duyệt TỰ ĐỘNG thoát fullscreen thật (để hộp thoại
+  // xin quyền hiện rõ, không bị fullscreen che) — việc đó kích hoạt
+  // "fullscreenchange" dù người dùng KHÔNG hề bấm Thoát, làm app tưởng
+  // nhầm là muốn thoát và tự đóng cả màn hình Tập trung đang luyện dở.
+  // Giao diện Tập trung CHỈ là overlay CSS (#focusOverlay + class
+  // "focus-active"), KHÔNG phụ thuộc Fullscreen API thật để hoạt động —
+  // mất fullscreen thật (do xin quyền mic, do trình duyệt tự ý...) không
+  // ảnh hưởng gì tới trải nghiệm, chỉ là thanh địa chỉ/tab hiện lại thôi,
+  // người dùng vẫn bấm "Thoát" hoặc Esc (xem listener phía trên) để thoát
+  // hẳn khi THỰC SỰ muốn.
 
   // ------------------------------------------------------------------
   // CHỌN GIỌNG ĐỌC: Web Speech API liệt kê giọng theo trình duyệt/hệ điều
