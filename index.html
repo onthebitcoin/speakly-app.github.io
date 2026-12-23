@@ -3861,6 +3861,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   //     ĐÚNG, không phụ thuộc API đoán.
   // ----------------------------------------------------------------------
   const LOCAL_VI_FALLBACK = {
+    "what": "gì, cái gì",
     "don't": "đừng / không (= do not)", "doesn't": "không (= does not)", "didn't": "đã không (= did not)",
     "isn't": "không phải (= is not)", "aren't": "không phải (= are not)", "wasn't": "đã không phải (= was not)",
     "weren't": "đã không phải (= were not)", "can't": "không thể (= cannot)", "couldn't": "đã không thể (= could not)",
@@ -7832,6 +7833,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       words: ["i", "you", "he", "she", "it", "we", "they", "my", "your", "his", "her", "our", "their"] },
     { id: "gioi-tu", level: "tb", titleVi: "Giới từ chỉ nơi chốn (in/on/at)", icon: "📍",
       words: ["in the box", "on the table", "at home", "in the kitchen", "on the wall", "at school", "in the car", "on the bus"] },
+    { id: "tu-de-hoi", level: "tb", titleVi: "Từ để hỏi (what/where/when...)", icon: "❓",
+      words: ["what", "where", "when", "who", "why", "how", "which", "whose"] },
+    { id: "dong-tu-khuyet-thieu", level: "tb", titleVi: "Động từ khuyết thiếu (can/should/must...)", icon: "🔑",
+      words: ["can", "could", "should", "must", "may", "might", "will", "would"] },
   ];
   const WORD_LEARN_LEVEL_LABEL = { de: "🟢 Mới bắt đầu", tb: "🟡 Cơ bản", kho: "🔴 Nâng cao" };
 
@@ -8034,6 +8039,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       body: "Đại từ CHỦ NGỮ (đứng đầu câu, làm người/vật thực hiện hành động): I, you, he, she, it, we, they — \"She works here.\" Tính từ SỞ HỮU (đứng trước danh từ, chỉ \"của ai\"): my, your, his, her, its, our, their — \"This is her book.\" Lỗi hay gặp: nhầm \"he/his\" và \"she/her\" (do tiếng Việt chỉ có 1 từ \"anh ấy/cô ấy\" không phân biệt rõ như tiếng Anh), và quên \"it\"/\"its\" dùng cho ĐỒ VẬT/CON VẬT, không dùng \"he/she\" như người." },
     { icon: "📍", title: "Ngữ pháp: giới từ chỉ nơi chốn in / on / at",
       body: "\"In\" dùng cho không gian KÍN, bên TRONG 1 khu vực: in the box, in the room, in the city. \"On\" dùng cho bề mặt, TRÊN 1 vật: on the table, on the wall, on the bus (coi phương tiện công cộng lớn như 1 bề mặt). \"At\" dùng cho 1 ĐIỂM/địa chỉ cụ thể, không quan tâm không gian rộng hẹp: at home, at school, at the door. Mẹo nhớ nhanh: IN = bên trong, ON = bề mặt tiếp xúc, AT = 1 điểm chính xác." },
+    { icon: "❓", title: "Ngữ pháp: từ để hỏi what/where/when/who/why/how",
+      body: "Đứng ĐẦU câu hỏi, sau đó mới đến do/does/did/is/are (giống câu hỏi Yes/No nhưng thêm từ hỏi lên trước): What is your name? (hỏi CÁI GÌ) — Where do you live? (hỏi Ở ĐÂU) — When does it start? (hỏi KHI NÀO) — Who is she? (hỏi AI) — Why are you late? (hỏi TẠI SAO) — How do you feel? (hỏi NHƯ THẾ NÀO). Riêng \"which\" (cái nào, trong 1 số lựa chọn có sẵn) và \"whose\" (của ai) thường đứng trước danh từ: Which book do you want? Whose bag is this?" },
+    { icon: "🔑", title: "Ngữ pháp: động từ khuyết thiếu can/could/should/must...",
+      body: "Đứng TRƯỚC động từ chính, động từ chính LUÔN ở dạng NGUYÊN MẪU (không thêm s/ed/ing) dù chủ ngữ là gì — \"She can swim.\" (không phải \"cans\" hay \"to swim\"). Ý nghĩa: CAN = có khả năng/được phép (can swim = biết bơi); COULD = có thể (lịch sự hơn can, hoặc khả năng trong quá khứ); SHOULD = nên (lời khuyên); MUST = phải (bắt buộc, cần thiết); MAY/MIGHT = có thể (khả năng không chắc chắn); WILL = sẽ (tương lai); WOULD = sẽ (lịch sự hơn will, hoặc trong câu giả định)." },
   ];
 
   function renderWordLearnTips() {
