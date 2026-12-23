@@ -2231,6 +2231,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-5 py-4 border-t border-slate-100 dark:border-slate-800 flex-none">
       <span id="samplePickerCount" class="text-sm font-semibold text-slate-500 dark:text-slate-400 flex-none whitespace-nowrap">Đã chọn: 0 câu</span>
       <div class="flex items-center gap-2">
+        <!-- "Chèn vào ô nhập" LUÔN NỐI THÊM (không thay thế) vào nội dung
+             đang có sẵn trong ô nhập — nếu ô nhập còn bài cũ, bài mới sẽ bị
+             DÍNH LIỀN vào sau, rối. Thêm nút xoá NGAY TẠI ĐÂY để xoá nội
+             dung đang nhập trước khi chọn/chèn bài mới, không cần đóng
+             khung này rồi mở nút "Xoá hết" ở ngoài rồi mở lại từ đầu -
+             tiện hơn hẳn khi muốn thay hẳn bài đang đọc bằng 1 bài mẫu mới. -->
+        <button id="samplePickerClearInputBtn" type="button" title="Xoá sạch nội dung đang có trong ô nhập (không phải bỏ tick chọn)"
+          class="flex-none whitespace-nowrap inline-flex items-center gap-1 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition px-2.5 py-2 rounded-lg">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xoá ô nhập
+        </button>
         <button id="samplePickerClearBtn" class="flex-none whitespace-nowrap text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition px-2.5 py-2 rounded-lg">Bỏ chọn hết</button>
         <button id="samplePickerInsertBtn" class="flex-1 sm:flex-none justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition active:scale-95">
           <i data-lucide="plus" class="w-4 h-4"></i> Chèn vào ô nhập
@@ -2402,6 +2412,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerList       = document.getElementById("samplePickerList");
   const samplePickerCount      = document.getElementById("samplePickerCount");
   const samplePickerClearBtn   = document.getElementById("samplePickerClearBtn");
+  const samplePickerClearInputBtn = document.getElementById("samplePickerClearInputBtn");
   const samplePickerInsertBtn  = document.getElementById("samplePickerInsertBtn");
   const samplePickerSelectAllCb    = document.getElementById("samplePickerSelectAllCb");
   const samplePickerSelectAllLabel = document.getElementById("samplePickerSelectAllLabel");
@@ -6651,14 +6662,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     closeSamplePicker();
   });
 
-  clearBtn.addEventListener("click", () => {
-    // Nút này NẰM NGAY CẠNH "Xử lý văn bản", dễ bấm nhầm — và xoá là MẤT
-    // LUÔN, không có cách lấy lại (không giống undo). Chỉ hỏi xác nhận
-    // khi THỰC SỰ có gì để mất (ô nhập đang trống thì xoá cũng vô hại,
-    // không cần hỏi làm phiền).
-    if (inputText.value.trim() && !confirm("Xoá hết đoạn văn đang nhập và toàn bộ kết quả đã xử lý? Không thể hoàn tác lại được.")) {
-      return;
-    }
+  // Xoá sạch nội dung đang nhập + mọi kết quả đã xử lý — dùng chung cho cả
+  // nút "Xoá hết" ở thanh công cụ chính VÀ nút "Xoá ô nhập" trong khung
+  // "Chọn câu từ bài mẫu" (2 nơi cùng 1 hành động, viết 1 lần, tránh lệch
+  // nhau nếu sau này sửa logic xoá mà quên đồng bộ chỗ còn lại).
+  function clearInputAndResults() {
     inputText.value = "";
     fullTextBlock.innerHTML = "";
     statusEl.textContent = "";
@@ -6668,8 +6676,43 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     currentItems = [];
     allWordCells = [];
     stopAll();
-    expandInputCard(); // xoá hết -> chắc chắn người dùng muốn nhập lại, mở khung nhập ra
     saveState();
+  }
+
+  clearBtn.addEventListener("click", () => {
+    // Nút này NẰM NGAY CẠNH "Xử lý văn bản", dễ bấm nhầm — và xoá là MẤT
+    // LUÔN, không có cách lấy lại (không giống undo). Chỉ hỏi xác nhận
+    // khi THỰC SỰ có gì để mất (ô nhập đang trống thì xoá cũng vô hại,
+    // không cần hỏi làm phiền).
+    if (inputText.value.trim() && !confirm("Xoá hết đoạn văn đang nhập và toàn bộ kết quả đã xử lý? Không thể hoàn tác lại được.")) {
+      return;
+    }
+    clearInputAndResults();
+    expandInputCard(); // xoá hết -> chắc chắn người dùng muốn nhập lại, mở khung nhập ra
+  });
+
+  // Nút "Xoá ô nhập" NGAY TRONG khung "Chọn câu từ bài mẫu" — tiện cho lúc
+  // muốn THAY HẲN bài đang đọc bằng 1 bài mẫu mới, không cần đóng khung
+  // này ra ngoài bấm "Xoá hết" rồi mở lại từ đầu. Dùng chung logic xoá +
+  // xác nhận với nút chính, nhưng KHÔNG đóng khung chọn bài mẫu lại (để
+  // chọn/chèn bài mới ngay sau khi xoá) và KHÔNG mở khung nhập ra (đang
+  // mở khung chọn bài mẫu, mở thêm khung nhập đè lên sẽ rối).
+  samplePickerClearInputBtn.addEventListener("click", () => {
+    if (inputText.value.trim() && !confirm("Xoá hết đoạn văn đang nhập và toàn bộ kết quả đã xử lý? Không thể hoàn tác lại được.")) {
+      return;
+    }
+    clearInputAndResults();
+    if (samplePickerCount) {
+      // Phản hồi ngắn gọn ngay tại chỗ, giống mẫu đã làm cho lỗi "chưa
+      // tick câu nào" — xác nhận đã xoá xong, khỏi phải nhìn ra ngoài
+      // khung chọn bài mẫu mới biết có xoá thành công hay không.
+      samplePickerCount.classList.add("text-emerald-600", "dark:text-emerald-400", "font-bold");
+      samplePickerCount.textContent = "✓ Đã xoá sạch ô nhập — chọn bài mới để chèn vào nhé";
+      setTimeout(() => {
+        samplePickerCount.classList.remove("text-emerald-600", "dark:text-emerald-400", "font-bold");
+        updateSamplePickerCount();
+      }, 2200);
+    }
   });
 
   expandInputBtn.addEventListener("click", expandInputCard);
