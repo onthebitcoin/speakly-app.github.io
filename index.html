@@ -1809,6 +1809,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         </button>
       </div>
       <div id="minimalPairsResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed"></div>
+      <!-- "Nghe lại" bản ghi giọng của chính mình — phản hồi thực tế: trước
+           đây chỉ nhận diện giọng nói để chấm điểm, KHÔNG lưu lại âm thanh
+           nào cả nên không có gì để nghe lại (khác hẳn phần Ghi âm & chấm
+           từng câu đã có sẵn tính năng này từ trước). Ẩn sẵn, chỉ hiện sau
+           khi ghi âm xong VÀ trình duyệt/máy ghi được (vài trường hợp hiếm
+           không ghi được vẫn chấm điểm bình thường, chỉ là không nghe lại). -->
+      <button id="minimalPairsPlayBtn" class="hidden w-full inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95"></button>
       <button id="minimalPairsNextBtn" class="hidden w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
         Từ tiếp theo <i data-lucide="chevron-right" class="w-4 h-4"></i>
       </button>
@@ -1867,6 +1874,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         </button>
       </div>
       <div id="wordLearnResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed"></div>
+      <button id="wordLearnPlayBtn" class="hidden w-full inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95"></button>
       <button id="wordLearnNextBtn" class="hidden w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
         Từ tiếp theo <i data-lucide="chevron-right" class="w-4 h-4"></i>
       </button>
@@ -2477,6 +2485,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const minimalPairsRecordBtn    = document.getElementById("minimalPairsRecordBtn");
   const minimalPairsRecordLabel  = document.getElementById("minimalPairsRecordLabel");
   const minimalPairsResultBox    = document.getElementById("minimalPairsResultBox");
+  const minimalPairsPlayBtn      = document.getElementById("minimalPairsPlayBtn");
   const minimalPairsNextBtn      = document.getElementById("minimalPairsNextBtn");
   const minimalPairsGuideView       = document.getElementById("minimalPairsGuideView");
   const minimalPairsGuideBackBtn    = document.getElementById("minimalPairsGuideBackBtn");
@@ -2503,6 +2512,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const wordLearnRecordBtn     = document.getElementById("wordLearnRecordBtn");
   const wordLearnRecordLabel   = document.getElementById("wordLearnRecordLabel");
   const wordLearnResultBox     = document.getElementById("wordLearnResultBox");
+  const wordLearnPlayBtn       = document.getElementById("wordLearnPlayBtn");
   const wordLearnNextBtn       = document.getElementById("wordLearnNextBtn");
   const wordLearnTipsPanel     = document.getElementById("wordLearnTipsPanel");
   const learningPathSetup           = document.getElementById("learningPathSetup");
@@ -4079,6 +4089,48 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       audio.play().catch(() => { setUI(false); currentlyPlayingStopFn = null; });
       setUI(true);
     });
+  }
+
+  // ----------------------------------------------------------------------
+  // GHI ÂM THẬT (để "Nghe lại" sau) + CHẤM ĐIỂM BẰNG NHẬN DIỆN GIỌNG NÓI,
+  // chạy SONG SONG trong 1 lượt — dùng chung cho Học từ & Luyện âm khó.
+  // Phản hồi thực tế: 2 nơi này trước đây CHỈ nhận diện giọng nói để chấm
+  // (startShadowRecognition), KHÔNG lưu lại âm thanh nào cả — khác hẳn
+  // phần "Ghi âm & chấm điểm từng câu" (đọc cả bài) đã có sẵn ghi âm +
+  // nghe lại từ trước. Thêm MediaRecorder chạy CÙNG LÚC với nhận diện,
+  // dùng CHUNG 1 stream mic đã có (getSharedMicStream — không xin quyền
+  // thêm lần nào). Nếu trình duyệt/máy không ghi được (hiếm, vd thiếu
+  // MediaRecorder) vẫn chấm điểm bình thường bằng transcript, chỉ audioUrl
+  // trả về null — không chặn luồng chấm điểm chính.
+  // ----------------------------------------------------------------------
+  async function recordWithPlaybackAndScore(durationMs) {
+    const recognitionHandle = startShadowRecognition();
+    let recorder = null;
+    let chunks = [];
+    if (supportsRecording) {
+      try {
+        const stream = await getSharedMicStream();
+        const mimeType = ["audio/webm", "audio/ogg", "audio/mp4"].find(t => window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(t)) || "";
+        recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        recorder.start();
+      } catch (e) { recorder = null; } // không có mic/bị từ chối quyền -> vẫn chấm điểm bằng nhận diện, chỉ không nghe lại được
+    }
+    await new Promise(r => setTimeout(r, durationMs));
+    const transcript = recognitionHandle ? await recognitionHandle.finish() : null;
+    let audioUrl = null;
+    if (recorder && recorder.state !== "inactive") {
+      audioUrl = await new Promise(resolve => {
+        recorder.onstop = () => {
+          try {
+            const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+            resolve(blob.size > 0 ? URL.createObjectURL(blob) : null);
+          } catch (e) { resolve(null); }
+        };
+        try { recorder.stop(); } catch (e) { resolve(null); }
+      });
+    }
+    return { transcript, audioUrl };
   }
 
   function renderWholeShadowRecordPanel() {
@@ -6866,7 +6918,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // ------------------------------------------------------------------
   let minimalPairsPracticeList = []; // [{ target, confusable }, ...] phẳng hoá từ group đang luyện
   let minimalPairsIndex = 0;
-  let minimalPairsRecognitionHandle = null;
   let minimalPairsCurrentGroupId = null; // group đang xem hướng dẫn/đang luyện dở — để nút "Bắt đầu luyện" biết nên RESUME hay làm MỚI
 
   function renderMinimalPairsGroupList() {
@@ -7104,6 +7155,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     minimalPairsProgress.textContent = `${minimalPairsIndex + 1}/${minimalPairsPracticeList.length}`;
     minimalPairsTargetWord.textContent = cur.target;
     minimalPairsResultBox.classList.add("hidden");
+    minimalPairsPlayBtn.classList.add("hidden"); // chuyển từ -> nút Nghe lại của từ CŨ không còn phù hợp, ẩn đi (ghi âm xong sẽ tự hiện lại cho từ mới)
+    if (currentlyPlayingStopFn) currentlyPlayingStopFn(); // phòng hờ bản ghi CŨ còn đang phát ngầm khi đã chuyển sang từ mới
     minimalPairsNextBtn.classList.add("hidden");
     minimalPairsRecordBtn.disabled = false;
     minimalPairsRecordLabel.textContent = "Ghi âm & chấm";
@@ -7134,6 +7187,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
 
 
+  // Giữ URL bản ghi HIỆN TẠI để nút "Nghe lại" (wireRecordPlayButton) luôn
+  // lấy đúng bản mới nhất; dọn URL cũ khi ghi lại/chuyển từ, tránh rò rỉ
+  // bộ nhớ (URL.createObjectURL giữ tham chiếu Blob trong bộ nhớ tới khi
+  // revoke, xem MDN).
+  let minimalPairsLastAudioUrl = null;
+  wireRecordPlayButton(minimalPairsPlayBtn, () => minimalPairsLastAudioUrl, "w-4 h-4");
+
   async function recordAndScoreMinimalPair() {
     const cur = minimalPairsPracticeList[minimalPairsIndex];
     if (!cur) return;
@@ -7145,18 +7205,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     }
     minimalPairsRecordBtn.disabled = true;
     minimalPairsRecordLabel.textContent = "Đang nghe...";
-    minimalPairsRecognitionHandle = startShadowRecognition();
-    if (!minimalPairsRecognitionHandle) {
-      minimalPairsRecordBtn.disabled = false;
-      minimalPairsRecordLabel.textContent = "Ghi âm & chấm";
-      return;
-    }
-    // Cho người học ~2.2s để đọc xong 1 từ ngắn rồi mới hỏi kết quả nhận
-    // diện — đủ thời gian nói nhưng không chờ quá lâu.
-    await new Promise(r => setTimeout(r, 2200));
-    const transcript = await minimalPairsRecognitionHandle.finish();
+    minimalPairsPlayBtn.classList.add("hidden"); // ẩn nút Nghe lại của lượt TRƯỚC trong lúc ghi lượt mới
+    // Ghi âm THẬT (để Nghe lại) + nhận diện (để chấm) CÙNG LÚC — xem giải
+    // thích đầy đủ tại recordWithPlaybackAndScore(). Cho người học ~2.2s
+    // để đọc xong 1 từ ngắn rồi mới hỏi kết quả.
+    const { transcript, audioUrl } = await recordWithPlaybackAndScore(2200);
+    if (minimalPairsLastAudioUrl) URL.revokeObjectURL(minimalPairsLastAudioUrl);
+    minimalPairsLastAudioUrl = audioUrl;
     minimalPairsRecordBtn.disabled = false;
     minimalPairsRecordLabel.textContent = "Ghi âm lại";
+    if (audioUrl) minimalPairsPlayBtn.classList.remove("hidden"); // chỉ hiện khi THỰC SỰ ghi được (vài máy/trình duyệt hiếm không hỗ trợ)
     const said = (transcript || "").toLowerCase().trim().split(/\s+/)[0] || "";
     minimalPairsResultBox.classList.remove("hidden");
     minimalPairsNextBtn.classList.remove("hidden");
@@ -7294,7 +7352,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
   let wordLearnPracticeWords = []; // mảng từ (string) của nhóm đang học
   let wordLearnIndex = 0;
-  let wordLearnRecognitionHandle = null;
   let wordLearnCurrentGroupId = null;
 
   function startWordLearnGroup(groupId) {
@@ -7316,6 +7373,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     wordLearnTargetIpa.textContent = "...";
     wordLearnTargetVi.textContent = "";
     wordLearnResultBox.classList.add("hidden");
+    wordLearnPlayBtn.classList.add("hidden"); // chuyển từ -> nút Nghe lại của từ CŨ không còn phù hợp
+    if (currentlyPlayingStopFn) currentlyPlayingStopFn(); // phòng hờ bản ghi CŨ còn đang phát ngầm
     wordLearnNextBtn.classList.add("hidden");
     wordLearnRecordBtn.disabled = false;
     wordLearnRecordLabel.textContent = "Đọc theo & chấm";
@@ -7340,6 +7399,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     window.speechSynthesis.speak(u);
   }
 
+  let wordLearnLastAudioUrl = null;
+  wireRecordPlayButton(wordLearnPlayBtn, () => wordLearnLastAudioUrl, "w-4 h-4");
+
   async function recordAndScoreWordLearn() {
     const word = wordLearnPracticeWords[wordLearnIndex];
     if (!word) return;
@@ -7351,16 +7413,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     }
     wordLearnRecordBtn.disabled = true;
     wordLearnRecordLabel.textContent = "Đang nghe...";
-    wordLearnRecognitionHandle = startShadowRecognition();
-    if (!wordLearnRecognitionHandle) {
-      wordLearnRecordBtn.disabled = false;
-      wordLearnRecordLabel.textContent = "Đọc theo & chấm";
-      return;
-    }
-    await new Promise(r => setTimeout(r, 2200));
-    const transcript = await wordLearnRecognitionHandle.finish();
+    wordLearnPlayBtn.classList.add("hidden"); // ẩn nút Nghe lại của lượt TRƯỚC trong lúc ghi lượt mới
+    const { transcript, audioUrl } = await recordWithPlaybackAndScore(2200);
+    if (wordLearnLastAudioUrl) URL.revokeObjectURL(wordLearnLastAudioUrl);
+    wordLearnLastAudioUrl = audioUrl;
     wordLearnRecordBtn.disabled = false;
     wordLearnRecordLabel.textContent = "Đọc lại";
+    if (audioUrl) wordLearnPlayBtn.classList.remove("hidden"); // chỉ hiện khi THỰC SỰ ghi được
     const said = (transcript || "").toLowerCase().trim().split(/\s+/)[0] || "";
     wordLearnResultBox.classList.remove("hidden");
     wordLearnNextBtn.classList.remove("hidden");
