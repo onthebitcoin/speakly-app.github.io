@@ -6557,6 +6557,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   });
 
   clearBtn.addEventListener("click", () => {
+    // Nút này NẰM NGAY CẠNH "Xử lý văn bản", dễ bấm nhầm — và xoá là MẤT
+    // LUÔN, không có cách lấy lại (không giống undo). Chỉ hỏi xác nhận
+    // khi THỰC SỰ có gì để mất (ô nhập đang trống thì xoá cũng vô hại,
+    // không cần hỏi làm phiền).
+    if (inputText.value.trim() && !confirm("Xoá hết đoạn văn đang nhập và toàn bộ kết quả đã xử lý? Không thể hoàn tác lại được.")) {
+      return;
+    }
     inputText.value = "";
     fullTextBlock.innerHTML = "";
     statusEl.textContent = "";
