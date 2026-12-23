@@ -52,3 +52,11 @@ trực tiếp bằng `file://`, không cần server, không bị chặn bởi CO
 Một file HTML duy nhất, không cần build. Dùng CDN cho: Tailwind CSS (Play
 CDN), Google Fonts (Inter), Lucide Icons. Muốn chạy hoàn toàn offline thì tải
 3 tài nguyên CDN đó về máy và đổi link trong phần `<head>`.
+
+## Tác giả & Ủng hộ
+
+Được làm bởi **Thanh Nguyen** · Liên hệ: 0862 783 998
+
+Thấy app hữu ích? Mời mình 1 ly cà phê ☕ — Techcombank **7874687979**
+(Nguyen Ngoc Thanh). Hoàn toàn tự nguyện, không bắt buộc để dùng app — mọi
+tính năng vẫn miễn phí và dùng được bình thường.

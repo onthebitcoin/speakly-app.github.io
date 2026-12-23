@@ -1588,8 +1588,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <div id="readerBottomSpacer" style="height:0px;"></div>
     <style>@media print { #readerBottomSpacer { display: none !important; } }</style>
   </section>
-
 </main>
+
+<!-- ============================================================
+     FOOTER — thông tin liên hệ tác giả + ủng hộ "mời ly cà phê" (donate)
+     tự nguyện, HOÀN TOÀN không bắt buộc để dùng app (mọi tính năng vẫn
+     miễn phí/dùng được bình thường không cần donate gì cả). In ngay cuối
+     trang, không che/ảnh hưởng luồng đọc chính phía trên. Ẩn khi đang ở
+     Chế độ Tập trung (focus-active) hoặc khi IN (đã có @media print ẩn
+     #headerBar/toolbar...) — footer không có ích gì lúc đó, chỉ chiếm chỗ. -->
+<footer id="appFooter" class="border-t border-slate-200/80 dark:border-slate-800 py-6 px-4 text-center text-xs text-slate-500 dark:text-slate-400 print:hidden">
+  <div class="max-w-6xl mx-auto space-y-1.5">
+    <p>Được làm bởi <span class="font-semibold text-slate-700 dark:text-slate-300">Thanh Nguyen</span> · Liên hệ: <a href="tel:0862783998" class="hover:text-[var(--accent-600)] hover:underline">0862 783 998</a></p>
+    <p>Thấy app hữu ích? Mời mình 1 ly cà phê ☕ — Techcombank <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">7874687979</span> (Nguyen Ngoc Thanh)</p>
+  </div>
+</footer>
+<style>@media print { #appFooter { display: none !important; } }</style>
+<style>body.focus-active #appFooter { display: none !important; }</style>
 
 <!-- ============================================================
      OVERLAY TOÀN MÀN HÌNH TẬP TRUNG ĐỌC — khi bật: #printArea (văn bản)
