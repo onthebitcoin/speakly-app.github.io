@@ -1526,6 +1526,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           </button>
           <div id="voiceSelectMenu" class="hidden absolute left-0 right-0 sm:w-80 top-full mt-1.5 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30 max-h-72 overflow-y-auto"></div>
         </div>
+        <!-- Gợi ý cách có THÊM giọng hay hơn — app chỉ dùng được giọng
+             MÁY/TRÌNH DUYỆT đã CÀI SẴN (Web Speech API), không tự "thêm"
+             giọng mới được, nên cách thực tế nhất là hướng người dùng
+             cài thêm giọng ở hệ điều hành hoặc đổi trình duyệt. -->
+        <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5 leading-snug">
+          💡 Giọng có dấu ⭐ Đề xuất là giọng tự nhiên nhất đang có trên máy bạn. Muốn nhiều giọng hay hơn nữa (giọng "Natural"/"Enhanced", truyền cảm gần như người thật)? Dùng trình duyệt <b>Microsoft Edge</b> (có sẵn rất nhiều giọng Natural miễn phí) hoặc vào Cài đặt máy → cài thêm giọng đọc tiếng Anh.
+        </p>
       </div>
     </div>
 
@@ -8608,23 +8615,35 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // được khuyến nghị rộng rãi cho Web Speech API (vd dự án tham khảo
   // "web-speech-recommended-voices" trên GitHub, và khảo sát thực tế giọng
   // Edge/Chrome/Safari của vài trang TTS khác): giọng Apple rõ/tự nhiên
-  // (Samantha, Alex, Daniel, Karen, Moira, Tessa), giọng Google trên Chrome
-  // (Google US/UK English), và giọng "Natural" (neural, chất lượng cao
-  // nhất hiện có miễn phí) của Microsoft Edge (Aria/Jenny/Guy/Ava/Andrew/
-  // Emma/Ana cho Mỹ; Sonia/Ryan/Libby cho Anh; Natasha cho Úc...). Càng
-  // đứng TRƯỚC trong mảng = càng ưu tiên hiện lên đầu danh sách của nhóm.
+  // (Samantha, Alex, Daniel, Karen, Moira, Tessa) VÀ các giọng Apple
+  // "Premium/Enhanced" chất lượng cao hơn hẳn (nghe gần như người thật,
+  // có trên macOS/iOS bản mới — Ava, Evan, Nathan, Tom, Zoe, Allison,
+  // Susan, Nicky), giọng Google trên Chrome (Google US/UK English), và
+  // TOÀN BỘ các giọng "Natural" (neural, chất lượng cao nhất hiện có
+  // MIỄN PHÍ, rất truyền cảm/tự nhiên) của Microsoft Edge — liệt kê đầy
+  // đủ theo từng vùng giọng (nguồn: danh sách giọng Azure/Edge TTS công
+  // khai) thay vì chỉ vài tên như trước, để BẤT KỂ máy người dùng có
+  // giọng Edge Natural nào cũng được nhận diện và ưu tiên lên đầu — đây
+  // là các giọng tốt nhất hiện có cho web, nghe tự nhiên đủ để người bản
+  // xứ nghe cũng không thấy gượng. Càng đứng TRƯỚC trong mảng = càng ưu
+  // tiên hiện lên đầu danh sách của nhóm.
   // ------------------------------------------------------------------
   const RECOMMENDED_VOICE_PATTERNS = [
-    /^samantha\b/i, /^alex$/i,
-    /google\s*us\s*english/i,
-    /microsoft\s+(aria|jenny|guy|ava|andrew|emma|ana)\b.*natural/i,
-    /microsoft\s+(aria|jenny|guy|ava|andrew|emma|ana)\b/i,
-    /^daniel\b/i,
-    /google\s*uk\s*english/i,
-    /microsoft\s+(sonia|ryan|libby)\b.*natural/i,
-    /microsoft\s+(sonia|ryan|libby)\b/i,
-    /^karen\b/i, /^moira\b/i, /^tessa\b/i,
-    /microsoft\s+(natasha|connor|neerja|prabhat|clara|liam)\b/i,
+    // Apple — giọng cổ điển rõ, tự nhiên
+    /^samantha\b/i, /^alex$/i, /^daniel\b/i, /^karen\b/i, /^moira\b/i, /^tessa\b/i,
+    // Apple — giọng "Premium/Enhanced" (macOS/iOS bản mới), chất lượng
+    // cao hơn hẳn bản cổ điển cùng tên, nghe gần như người thật.
+    /^(ava|evan|nathan|tom|zoe|allison|susan|nicky|aaron|nicky)\b.*(premium|enhanced)/i,
+    // Google (Chrome/ChromeOS/Android)
+    /google\s*us\s*english/i, /google\s*uk\s*english/i,
+    // Microsoft Edge Neural — Mỹ (US)
+    /microsoft\s+(jenny|guy|aria|davis|amber|ana|andrew|ashley|brian|christopher|cora|elizabeth|eric|jacob|jane|jason|michelle|monica|nancy|roger|sara|steffan|tony)\b/i,
+    // Microsoft Edge Neural — Anh (GB)
+    /microsoft\s+(libby|ryan|sonia|abbi|alfie|bella|elliot|ethan|hollie|maisie|noah|oliver|olivia|thomas)\b/i,
+    // Microsoft Edge Neural — Úc (AU)
+    /microsoft\s+(natasha|william|annette|carly|darren|duncan|elsie|freya|joanne|ken|kim|neil|tim|tina)\b/i,
+    // Microsoft Edge Neural — Canada/Ireland/Ấn Độ/Nam Phi
+    /microsoft\s+(clara|liam|connor|emily|neerja|prabhat|leah|luke)\b/i,
   ];
   function isRecommendedVoice(name) { return RECOMMENDED_VOICE_PATTERNS.some(re => re.test(name)); }
   function recommendedRank(name) {
