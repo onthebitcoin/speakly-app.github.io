@@ -1187,7 +1187,7 @@
        thay vì mép dưới MÀN HÌNH THẬT) — lỗi CSS kinh điển khi filter trên
        ancestor phá vỡ fixed-positioning bình thường của descendant. -->
   <div id="headerBar" class="border-b border-slate-200/80 dark:border-slate-800 bg-[var(--bg-page)]/90 backdrop-blur-md">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 flex-wrap">
     <div class="flex items-center gap-2.5">
       <div class="w-9 h-9 rounded-xl bg-[var(--accent-600)] dark:bg-[var(--accent-500)] flex items-center justify-center text-white shadow-sm shadow-[var(--accent-600)]/30">
         <i data-lucide="book-open-text" class="w-5 h-5"></i>
@@ -1198,7 +1198,15 @@
       </div>
     </div>
 
-    <div class="flex items-center gap-2">
+    <!-- BUG đã phát hiện khi tự kiểm tra: ở màn hình hẹp (~375px), 6 icon
+         (Hướng dẫn/Luyện âm khó/Học từ/Màu/Sáng-Tối/Tài khoản) CỘNG logo
+         rộng hơn cả viewport (409-432px > 375px) -> hàng icon bị TRÀN ra
+         ngoài, icon cuối + menu xổ xuống từ nó bị CẮT MẤT 1 phần, chữ
+         trong menu đọc không trọn vẹn. Thêm flex-wrap ở hàng cha (trên) để
+         hàng icon tự XUỐNG DÒNG RIÊNG khi không đủ chỗ, thay vì tràn ra
+         ngoài màn hình; justify-center để hàng icon khi xuống dòng riêng
+         vẫn nằm giữa cân đối, không lệch trái dính logo. -->
+    <div class="flex items-center gap-2 flex-wrap justify-center">
       <!-- HƯỚNG DẪN SỬ DỤNG + LỘ TRÌNH HỌC — đặt NGAY ĐẦU hàng icon phụ
            (luôn thấy đầu tiên) vì đây là nơi người mới vào app nên xem
            trước tiên để biết dùng gì, theo thứ tự nào. Xem #helpGuideOverlay. -->
@@ -1264,6 +1272,14 @@
         <div id="accountMenu" class="hidden absolute right-0 top-full mt-2 w-60 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-3 z-30">
           <p id="accountEmailText" class="text-xs text-slate-500 dark:text-slate-400 px-1 mb-1 truncate"></p>
           <div id="accountProgressSummary" class="hidden text-xs text-slate-500 dark:text-slate-400 px-1 mb-2 space-y-0.5"></div>
+          <!-- Nút hành động nhanh: đưa THẲNG tới đúng bài/nhóm nên học HÔM
+               NAY (tính theo Lộ trình theo ngày đã tạo) — không bắt người
+               dùng tự nhớ coi mình đang tới đâu rồi tự mở app, tự lục lại.
+               Chỉ hiện khi ĐÃ có Lộ trình học (updateAccountContinueBtn()). -->
+          <button id="accountContinueBtn" class="hidden w-full flex items-center gap-2 text-left text-sm font-semibold text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] px-2.5 py-2 rounded-lg transition mb-1.5">
+            <i data-lucide="play" class="w-4 h-4 flex-none"></i>
+            <span id="accountContinueLabel" class="truncate">Tiếp tục học hôm nay</span>
+          </button>
           <button id="accountSyncBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-2 py-2 rounded-lg transition disabled:opacity-60 disabled:cursor-not-allowed">
             <span id="accountSyncIconWrap" class="inline-flex flex-none"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
             <span id="accountSyncLabel">Đồng bộ tiến độ ngay</span>
@@ -2333,7 +2349,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // giấu khoá này.
   // ----------------------------------------------------------------------
   const SUPABASE_URL = "";      // vd: "https://abcdefgh.supabase.co"
-  const SUPABASE_ANON_KEY = ""; // vd: "eyJhbGciOiJIUzI1NiIs..."
+  const SUPABASE_ANON_KEY = ""; // vd: "eyJhbG...NiIs..."
 
   // Tự động đồng bộ tiến độ lên Supabase mỗi khi có thay đổi (học xong 1
   // nhóm từ, tick xong 1 ngày Lộ trình...) NẾU đang đăng nhập — không bắt
@@ -2473,6 +2489,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const accountAvatarInitial = document.getElementById("accountAvatarInitial");
   const accountEmailText     = document.getElementById("accountEmailText");
   const accountProgressSummary = document.getElementById("accountProgressSummary");
+  const accountContinueBtn   = document.getElementById("accountContinueBtn");
+  const accountContinueLabel = document.getElementById("accountContinueLabel");
   const accountSyncBtn       = document.getElementById("accountSyncBtn");
   const accountSignOutBtn    = document.getElementById("accountSignOutBtn");
   const statusEl            = document.getElementById("status");
@@ -6776,6 +6794,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (set.has(groupId)) return;
     set.add(groupId);
     try { localStorage.setItem(MINIMAL_PAIRS_PROGRESS_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+    recordActivityToday();
     scheduleAutoSync();
   }
 
@@ -7054,6 +7073,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (set.has(groupId)) return;
     set.add(groupId);
     try { localStorage.setItem(WORD_LEARN_PROGRESS_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+    recordActivityToday();
     scheduleAutoSync();
   }
 
@@ -7241,6 +7261,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
   function saveRoadmapDoneSet(set) {
     try { localStorage.setItem(ROADMAP_PROGRESS_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+    recordActivityToday();
     scheduleAutoSync();
   }
   function renderRoadmapProgress() {
@@ -7342,6 +7363,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
   function saveLearningPath(state) {
     try { localStorage.setItem(LEARNING_PATH_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+    recordActivityToday();
     scheduleAutoSync();
   }
 
@@ -8118,6 +8140,42 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let authMode = "signin"; // "signin" | "signup"
   let currentUser = null;
 
+  // ----------------------------------------------------------------------
+  // CHUỖI NGÀY HỌC LIÊN TỤC ("streak") — lưu lại MỖI NGÀY có hoạt động học
+  // thật sự (hoàn thành 1 mục ở Lộ trình/Học từ/Luyện âm/Luyện âm khó),
+  // hiện số ngày liên tục trong menu tài khoản để tạo động lực quay lại
+  // mỗi ngày — mẫu "streak" quen thuộc (Duolingo...) nhưng làm đơn giản,
+  // chỉ cần 1 mảng ngày (YYYY-MM-DD) trong localStorage, không cần server
+  // tính toán riêng. Gộp (union) khi đồng bộ đăng nhập giống các tiến độ
+  // khác — không bao giờ mất ngày đã học ở máy khác.
+  // ----------------------------------------------------------------------
+  const ACTIVITY_DATES_KEY = "reading-trainer-activity-dates-v1";
+  function todayDateStr(d = new Date()) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function loadActivityDatesSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(ACTIVITY_DATES_KEY)) || []); } catch (e) { return new Set(); }
+  }
+  function recordActivityToday() {
+    const set = loadActivityDatesSet();
+    const today = todayDateStr();
+    if (set.has(today)) return; // đã ghi hôm nay rồi, khỏi ghi lại nhiều lần vô ích
+    set.add(today);
+    try { localStorage.setItem(ACTIVITY_DATES_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+  }
+  // Đếm NGƯỢC từ hôm nay: nếu hôm nay CHƯA học gì thì bắt đầu đếm từ hôm
+  // qua (không huỷ chuỗi oan chỉ vì chưa kịp học trong ngày, miễn hôm qua
+  // trở về trước có học liên tục không đứt quãng ngày nào).
+  function computeStudyStreak() {
+    const set = loadActivityDatesSet();
+    if (!set.size) return 0;
+    let streak = 0;
+    const d = new Date();
+    if (!set.has(todayDateStr(d))) d.setDate(d.getDate() - 1);
+    while (set.has(todayDateStr(d))) { streak++; d.setDate(d.getDate() - 1); }
+    return streak;
+  }
+
   function collectLocalProgressSnapshot() {
     const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
     return {
@@ -8126,6 +8184,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       learningPath: read(typeof LEARNING_PATH_KEY !== "undefined" ? LEARNING_PATH_KEY : "reading-trainer-learning-path-v1"),
       wordLearn: read(typeof WORD_LEARN_PROGRESS_KEY !== "undefined" ? WORD_LEARN_PROGRESS_KEY : "reading-trainer-word-learn-progress-v1"),
       minimalPairs: read(typeof MINIMAL_PAIRS_PROGRESS_KEY !== "undefined" ? MINIMAL_PAIRS_PROGRESS_KEY : "reading-trainer-minimal-pairs-progress-v1"),
+      activityDates: read(ACTIVITY_DATES_KEY),
     };
   }
 
@@ -8137,6 +8196,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     write(typeof LEARNING_PATH_KEY !== "undefined" ? LEARNING_PATH_KEY : "reading-trainer-learning-path-v1", snapshot.learningPath);
     write(typeof WORD_LEARN_PROGRESS_KEY !== "undefined" ? WORD_LEARN_PROGRESS_KEY : "reading-trainer-word-learn-progress-v1", snapshot.wordLearn);
     write(typeof MINIMAL_PAIRS_PROGRESS_KEY !== "undefined" ? MINIMAL_PAIRS_PROGRESS_KEY : "reading-trainer-minimal-pairs-progress-v1", snapshot.minimalPairs);
+    write(ACTIVITY_DATES_KEY, snapshot.activityDates);
   }
 
   // Gộp dữ liệu LOCAL (máy đang dùng, có thể đã học 1 ít ở chế độ khách
@@ -8158,6 +8218,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       wordLearn: unionArrays(local.wordLearn, remote.wordLearn),
       minimalPairs: unionArrays(local.minimalPairs, remote.minimalPairs),
       learningPath: remote.learningPath || local.learningPath || null,
+      activityDates: unionArrays(local.activityDates, remote.activityDates),
     };
     if (merged.main && local.main && local.main.text && local.main.text.trim() && local.main.text !== merged.main.text) {
       merged.main = { ...merged.main, text: local.main.text };
@@ -8241,6 +8302,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (!accountProgressSummary) return;
     const lines = [];
     try {
+      const streak = computeStudyStreak();
+      // Chỉ khoe streak khi >= 1 — bằng 0 (chưa học ngày nào / đứt chuỗi)
+      // thì im lặng, tránh cảm giác "chê" người mới chưa học gì.
+      if (streak >= 1) lines.push(`🔥 Chuỗi ngày học: ${streak} ngày liên tục`);
+    } catch (e) { /* ignore */ }
+    try {
       const lp = loadLearningPath();
       if (lp && lp.level && lp.genres && lp.genres.length) {
         const totalDays = buildLearningPathDays(lp.level, lp.genres).length;
@@ -8258,10 +8325,54 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     } catch (e) { /* ignore */ }
     if (!lines.length) {
       accountProgressSummary.classList.add("hidden");
-      return;
+    } else {
+      accountProgressSummary.innerHTML = lines.map(l => `<p>${l}</p>`).join("");
+      accountProgressSummary.classList.remove("hidden");
     }
-    accountProgressSummary.innerHTML = lines.map(l => `<p>${l}</p>`).join("");
-    accountProgressSummary.classList.remove("hidden");
+    updateAccountContinueBtn();
+  }
+
+  // Nút "Tiếp tục học hôm nay" trong menu tài khoản — tính ĐÚNG NGÀY nên
+  // học tiếp theo trong Lộ trình học (ngày ĐẦU TIÊN chưa tick "Đã học",
+  // y hệt cách tính "Hôm nay nên học" ở renderLearningPathView()) rồi đưa
+  // thẳng vào đúng bài/nhóm của ngày đó khi bấm — không cần mở Hướng dẫn
+  // sử dụng > tab Lộ trình > cuộn tìm ngày hiện tại như trước. Chỉ hiện
+  // khi ĐÃ tạo Lộ trình học (chưa tạo thì ẩn, tránh nút vô nghĩa).
+  function updateAccountContinueBtn() {
+    if (!accountContinueBtn) return;
+    try {
+      const lp = loadLearningPath();
+      if (!lp || !lp.level || !lp.genres || !lp.genres.length) { accountContinueBtn.classList.add("hidden"); return; }
+      const days = buildLearningPathDays(lp.level, lp.genres);
+      const doneSet = new Set(lp.doneDays || []);
+      const firstUndone = days.find(d => !doneSet.has(d.day));
+      if (!firstUndone) {
+        accountContinueLabel.textContent = "🎉 Đã xong lộ trình — xem lại/ôn tập";
+        accountContinueBtn.dataset.allDone = "1";
+      } else {
+        accountContinueLabel.textContent = `▶ Ngày ${firstUndone.day}: ${firstUndone.title}`;
+        accountContinueBtn.dataset.allDone = "";
+      }
+      accountContinueBtn.classList.remove("hidden");
+    } catch (e) { accountContinueBtn.classList.add("hidden"); }
+  }
+  if (accountContinueBtn) {
+    accountContinueBtn.addEventListener("click", () => {
+      accountMenu.classList.add("hidden");
+      try {
+        if (accountContinueBtn.dataset.allDone === "1") {
+          helpGuideOverlay.classList.remove("hidden");
+          helpGuideTabRoadmapBtn.click();
+          return;
+        }
+        const lp = loadLearningPath();
+        if (!lp) return;
+        const days = buildLearningPathDays(lp.level, lp.genres);
+        const doneSet = new Set(lp.doneDays || []);
+        const firstUndone = days.find(d => !doneSet.has(d.day));
+        if (firstUndone) runLearningPathAction(firstUndone.action);
+      } catch (e) { /* ignore */ }
+    });
   }
 
   function showAuthError(message) {
