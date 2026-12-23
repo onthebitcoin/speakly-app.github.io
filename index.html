@@ -1975,7 +1975,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <button id="dictationListenBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
           <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe câu này
         </button>
-        <button id="dictationListenSlowBtn" class="flex-none inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95" title="Nghe chậm lại">
+        <button id="dictationListenSlowBtn" aria-label="Nghe chậm lại" data-tip="Nghe chậm" class="flex-none inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
           <i data-lucide="turtle" class="w-4 h-4"></i>
         </button>
       </div>
@@ -3260,6 +3260,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       const btn = document.createElement("button");
       btn.type = "button";
       btn.title = opt.label;
+      btn.setAttribute("aria-label", "Màu chủ đề " + opt.label); // nút chỉ có 1 chấm màu, không chữ -> cần aria-label riêng cho trình đọc màn hình (title không đủ tin cậy)
       btn.dataset.themeKey = opt.key;
       btn.className = "theme-swatch" + (opt.key === current ? " active" : "");
       // vòng ngoài = màu nền đã chọn, chấm trong = màu nhấn — cho thấy rõ
