@@ -1570,6 +1570,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <i data-lucide="focus" class="w-4 h-4 text-[var(--accent-500)]"></i> Chế độ tập trung đọc
     </span>
     <div class="flex items-center gap-2">
+      <!-- MỚI: "Sửa nội dung" — trước đây phải bấm "Thoát" (thoát hẳn Tập
+           trung) RỒI tự tìm nút "Sửa văn bản" bên ngoài mới sửa được bài
+           đang đọc, khá vòng vo. Nút này gộp 2 bước làm 1: thoát Tập
+           trung + mở lại ngay khung nhập (xem editContentFromFocusBtn
+           handler) để sửa liền, không cần tự đi tìm. -->
+      <button id="editContentFromFocusBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2 rounded-xl transition active:scale-95" aria-label="Thoát Tập trung và sửa nội dung bài đọc" data-tip="Sửa nội dung">
+        <i data-lucide="pencil-line" class="w-4 h-4"></i> <span class="hidden sm:inline">Sửa nội dung</span>
+      </button>
       <!-- Cài đặt NGAY TRONG màn hình Tập trung — tốc độ đọc + giọng đọc
            là 2 thiết lập hay cần chỉnh lại GIỮA LÚC đang đọc (vd thấy đọc
            hơi nhanh/giọng chưa ưng), trước đây phải Thoát hẳn chế độ Tập
@@ -1577,7 +1585,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
            chỉnh xong áp dụng NGAY (không cần thoát/đọc lại từ đầu) — 2
            khối "Tốc độ đọc"/"Giọng đọc" chính là DOM gốc được CHUYỂN VÀO
            ĐÂY (không tạo bản sao, xem enterFocusMode()/exitFocusMode()),
-           nên mọi state/sự kiện giữ nguyên, không cần đồng bộ 2 nơi. -->
+           nên mọi state/sự kiện giữ nguyên, không cần đồng bộ 2 nơi. Khi
+           đang Luyện Shadowing, khối "Nhịp Shadowing" (Chậm/Vừa/Nhanh)
+           cũng được chuyển vào đây — trước đây CHỈ có "Tốc độ đọc" (tốc
+           độ giọng máy) ở popover này, không điều khiển được nhịp chờ
+           Shadowing thực tế khiến chỉnh "tốc độ" tưởng không có tác dụng
+           gì khi đang Shadowing (xem syncShadowingSpeedGroupInFocus()). -->
       <div class="relative">
         <button id="focusSettingsBtn" aria-label="Tốc độ đọc & giọng đọc" data-tip="Tốc độ & giọng đọc" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-600 dark:text-slate-300 font-medium text-sm px-3 py-2 rounded-xl transition active:scale-95">
           <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
@@ -2150,8 +2163,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <input type="checkbox" id="shadowingVoiceCb" class="w-4 h-4 accent-[var(--accent-600)]">
       </label>
 
-      <div class="flex items-center justify-between">
-        <span class="text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5"></i> Tốc độ đọc</span>
+      <div id="shadowingSpeedGroup" class="flex items-center justify-between">
+        <span class="text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5"></i> Nhịp Shadowing (chờ đến lượt bạn)</span>
         <div id="shadowingSpeedToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
           <button type="button" class="shadowing-speed-btn" data-speed="1.5">Chậm</button>
           <button type="button" class="shadowing-speed-btn" data-speed="1">Vừa</button>
@@ -2334,6 +2347,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const warningBanner       = document.getElementById("warningBanner");
   const warningBannerText   = document.getElementById("warningBannerText");
 
+  const inputCard            = document.getElementById("inputCard");
   const inputCardSummary     = document.getElementById("inputCardSummary");
   const inputCardSummaryText = document.getElementById("inputCardSummaryText");
   const inputCardBody        = document.getElementById("inputCardBody");
@@ -2366,6 +2380,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const focusBottomBar      = document.getElementById("focusBottomBar");
   const focusSettingsBtn    = document.getElementById("focusSettingsBtn");
   const focusSettingsPanel  = document.getElementById("focusSettingsPanel");
+  const editContentFromFocusBtn = document.getElementById("editContentFromFocusBtn");
+  const shadowingSpeedGroup = document.getElementById("shadowingSpeedGroup");
   const resultsSettingsOverlay   = document.getElementById("resultsSettingsOverlay");
   const resultsSettingsCloseBtn  = document.getElementById("resultsSettingsCloseBtn");
   const resultsSettingsPanelBody = document.getElementById("resultsSettingsPanelBody");
@@ -2593,6 +2609,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     document.querySelectorAll(".shadowing-on-dot").forEach(dot => {
       dot.classList.toggle("hidden", !active);
     });
+    // Nếu đang ở Tập trung, đưa luôn khối "Nhịp Shadowing" vào popover cài
+    // đặt của Tập trung khi BẬT (và trả lại chỗ cũ khi TẮT) — nếu không,
+    // nút "Tốc độ" duy nhất hiện trong Tập trung lúc Shadowing không điều
+    // khiển được gì cả (xem giải thích ở khai báo syncShadowingSpeedGroupInFocus()).
+    syncShadowingSpeedGroupInFocus();
   }
 
   function setShadowingSpeedMultiplier(speed) {
@@ -7354,6 +7375,29 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let toolbarOriginalParent = null, toolbarOriginalNext = null;
   let rateGroupOriginalParent = null, rateGroupOriginalNext = null;
   let voiceGroupOriginalParent = null, voiceGroupOriginalNext = null;
+  // FIX: trước đây popover cài đặt của Tập trung CHỈ chứa "Tốc độ đọc"
+  // (tốc độ giọng máy TTS) — khi đang Luyện Shadowing, nhịp đọc THỰC TẾ
+  // (thời gian chờ "đến lượt bạn") lại do shadowingSpeedMultiplier quyết
+  // định, một biến HOÀN TOÀN KHÁC không có mặt ở đây, nên chỉnh "Tốc độ"
+  // trong Tập trung không thấy có tác dụng gì khi đang Shadowing — đây
+  // chính là lỗi "chỉnh tốc độ chưa hoạt động đúng" người dùng phản hồi.
+  // Sửa bằng cách chuyển THÊM khối "Nhịp Shadowing" vào popover này mỗi
+  // khi Shadowing đang bật (xem syncShadowingSpeedGroupInFocus()).
+  let shadowingSpeedGroupOriginalParent = null, shadowingSpeedGroupOriginalNext = null;
+  let shadowingSpeedGroupInFocusPanel = false;
+  function syncShadowingSpeedGroupInFocus() {
+    if (!shadowingSpeedGroup) return;
+    const shouldBeInFocus = isFocusMode && shadowingModeActive;
+    if (shouldBeInFocus && !shadowingSpeedGroupInFocusPanel) {
+      shadowingSpeedGroupOriginalParent = shadowingSpeedGroup.parentNode;
+      shadowingSpeedGroupOriginalNext = shadowingSpeedGroup.nextSibling;
+      focusSettingsPanel.appendChild(shadowingSpeedGroup);
+      shadowingSpeedGroupInFocusPanel = true;
+    } else if (!shouldBeInFocus && shadowingSpeedGroupInFocusPanel) {
+      shadowingSpeedGroupOriginalParent.insertBefore(shadowingSpeedGroup, shadowingSpeedGroupOriginalNext);
+      shadowingSpeedGroupInFocusPanel = false;
+    }
+  }
 
   // Nút "Mở rộng"/"Thu nhỏ" (focusModeBtn) dùng CHUNG 1 nút cho cả vào và
   // ra khỏi chế độ toàn màn hình — icon + nhãn chữ phải đổi động theo
@@ -7396,6 +7440,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // không cần Thoát ra ngoài (xem giải thích ở nút focusSettingsBtn).
     focusSettingsPanel.appendChild(rateSettingGroup);
     focusSettingsPanel.appendChild(voiceSettingGroup);
+    syncShadowingSpeedGroupInFocus(); // nếu đang Shadowing dở từ trước khi vào Tập trung, chuyển luôn khối "Nhịp Shadowing" vào đây
     focusOverlay.classList.remove("hidden");
     focusOverlay.classList.add("flex");
     document.body.classList.add("overflow-hidden"); // chặn trang nền cuộn theo khi overlay đang mở
@@ -7413,6 +7458,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   function exitFocusMode() {
     if (!isFocusMode) return;
     isFocusMode = false;
+    syncShadowingSpeedGroupInFocus(); // trả khối "Nhịp Shadowing" (nếu có) về đúng chỗ cũ TRƯỚC khi trả rateSettingGroup/voiceSettingGroup, tránh lệch thứ tự insertBefore
     printAreaOriginalParent.insertBefore(printArea, printAreaOriginalNext);
     toolbarOriginalParent.insertBefore(resultsToolbar, toolbarOriginalNext);
     rateGroupOriginalParent.insertBefore(rateSettingGroup, rateGroupOriginalNext);
@@ -7430,6 +7476,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   focusModeBtn.addEventListener("click", () => { isFocusMode ? exitFocusMode() : enterFocusMode(); });
   printAreaFocusBtn.addEventListener("click", () => { if (!isFocusMode) enterFocusMode(); });
   exitFocusModeBtn.addEventListener("click", exitFocusMode);
+  // "Sửa nội dung" — gộp 2 bước (thoát Tập trung + mở lại khung nhập) làm
+  // 1 bấm duy nhất: trước đây phải tự thoát rồi tự tìm nút "Sửa văn bản"
+  // ở khung nhập bên ngoài (khung này THU GỌN lại sau khi xử lý xong văn
+  // bản, không hiện sẵn) — người mới dễ không biết sửa ở đâu.
+  if (editContentFromFocusBtn) {
+    editContentFromFocusBtn.addEventListener("click", () => {
+      exitFocusMode();
+      expandInputCard();
+      inputCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      inputText.focus();
+    });
+  }
   focusSettingsBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     focusSettingsPanel.classList.toggle("hidden");
