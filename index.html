@@ -1206,6 +1206,17 @@
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="ear" class="w-[18px] h-[18px]"></i>
       </button>
+      <!-- HỌC TỪ & MẸO TIẾNG ANH — dành cho người hoàn toàn mới, CHƯA CẦN
+           dán bài đọc gì cả: chọn sẵn 1 nhóm từ cơ bản -> nghe mẫu -> đọc
+           theo -> app chấm, không phải gõ/viết gì. Nhóm từ xếp từ DỄ nhất
+           (chào hỏi, số đếm, màu sắc) tới KHÓ hơn (âm khó, từ nhiều âm
+           tiết) để học tuần tự, không bị ngợp ngay từ đầu. Tab 2 là các
+           mẹo học tiếng Anh ngắn gọn, đọc là hiểu ngay, không lý thuyết
+           hàn lâm. Xem #wordLearnOverlay. -->
+      <button id="wordLearnBtn" aria-label="Học từ & mẹo tiếng Anh" data-tip="Học từ & mẹo" data-tip-below
+        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        <i data-lucide="graduation-cap" class="w-[18px] h-[18px]"></i>
+      </button>
       <!-- Chọn màu chủ đề website: popover 8 lựa chọn (Indigo mặc định +
            Hồng/Xanh lá/Xanh dương/Cam/Đỏ/Tím/Pastel) — đổi TOÀN BỘ màu
            nhấn (nút, viền active, highlight...) qua biến CSS --accent-*,
@@ -1719,6 +1730,68 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 </div>
 
 <!-- ================================================================
+     HỌC TỪ & MẸO TIẾNG ANH — dành RIÊNG cho người mới hoàn toàn, không
+     cần dán bài đọc trước: chọn 1 nhóm từ cơ bản có sẵn -> nghe mẫu ->
+     đọc theo -> app chấm, hoàn toàn không phải gõ/viết chữ nào (giống
+     triết lý "Luyện âm khó" nhưng tập trung vào TỪ VỰNG thông dụng, xếp
+     từ dễ -> khó, thay vì cặp âm dễ nhầm). Tab 2 gom các mẹo học tiếng
+     Anh ngắn gọn, thực tế, không lý thuyết dài dòng. -->
+<div id="wordLearnOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
+      <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i data-lucide="graduation-cap" class="w-4 h-4 text-[var(--accent-500)]"></i> Học từ & Mẹo tiếng Anh
+      </h3>
+      <button id="wordLearnCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="flex gap-1 px-5 pt-3 flex-none border-b border-slate-100 dark:border-slate-800">
+      <button id="wordLearnTabWordsBtn" data-tab="words" class="help-guide-tab-btn active">Học từ cơ bản</button>
+      <button id="wordLearnTabTipsBtn" data-tab="tips" class="help-guide-tab-btn">Mẹo học tiếng Anh</button>
+    </div>
+
+    <!-- TAB 1 — BƯỚC 1: chọn nhóm từ muốn học, xếp theo 3 mức dễ->khó -->
+    <div id="wordLearnGroupView" class="overflow-y-auto flex-1 px-5 py-4 space-y-4">
+      <p class="text-xs text-slate-500 dark:text-slate-400">Chọn 1 nhóm từ để học — không cần gõ gì cả, chỉ cần nghe và đọc theo. Học hết nhóm "Mới bắt đầu" trước khi sang nhóm khó hơn.</p>
+      <div id="wordLearnGroupList" class="space-y-4"></div>
+    </div>
+
+    <!-- TAB 1 — BƯỚC 2: học/luyện từng từ của nhóm đã chọn -->
+    <div id="wordLearnPracticeView" class="hidden px-5 py-4 space-y-4 overflow-y-auto flex-1">
+      <div class="flex items-center justify-between">
+        <button id="wordLearnBackBtn" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1">
+          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Chọn nhóm từ khác
+        </button>
+        <span id="wordLearnProgress" class="text-xs font-semibold text-slate-400 dark:text-slate-500"></span>
+      </div>
+      <div class="text-center py-3">
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Nghe rồi đọc theo từ này:</p>
+        <p id="wordLearnTargetWord" class="text-3xl font-extrabold text-slate-900 dark:text-white"></p>
+        <p id="wordLearnTargetIpa" class="font-mono font-semibold text-[var(--accent-600)] dark:text-[var(--accent-400)] mt-1 text-sm"></p>
+        <p id="wordLearnTargetVi" class="text-slate-500 dark:text-slate-400 text-sm mt-1"></p>
+      </div>
+      <div class="flex gap-2">
+        <button id="wordLearnListenBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
+          <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe mẫu
+        </button>
+        <button id="wordLearnRecordBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95 disabled:opacity-50 disabled:pointer-events-none">
+          <i data-lucide="mic" class="w-4 h-4"></i> <span id="wordLearnRecordLabel">Đọc theo & chấm</span>
+        </button>
+      </div>
+      <div id="wordLearnResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed"></div>
+      <button id="wordLearnNextBtn" class="hidden w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+        Từ tiếp theo <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- TAB 2 — MẸO HỌC TIẾNG ANH: ngắn gọn, thực tế, dùng <details> giống
+         Hướng dẫn sử dụng để gọn, bấm mở ra mới đọc phần cần. -->
+    <div id="wordLearnTipsPanel" class="hidden overflow-y-auto flex-1 px-5 py-4 space-y-2"></div>
+  </div>
+</div>
+
+<!-- ================================================================
      HƯỚNG DẪN SỬ DỤNG + LỘ TRÌNH HỌC — 2 tab trong 1 modal:
      (1) "Cách dùng app" — giải thích TỪNG tính năng theo nhóm, dùng
          <details> để gọn (bấm mở ra mới đọc phần cần, không cuộn dài).
@@ -1786,6 +1859,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <summary>👂 Luyện âm khó (minimal pairs)</summary>
           <div class="help-guide-item-body">
             <p>15 cặp âm người Việt hay nhầm (th/s, r/l, v/w...). Xem <b>Hướng dẫn phát âm</b> trước (vị trí lưỡi/môi, mẹo phân biệt), rồi luyện từng từ: nghe mẫu, đọc lại, app chấm xem giọng bạn giống từ nào trong cặp.</p>
+          </div>
+        </details>
+        <details class="help-guide-item">
+          <summary>🎓 Học từ & Mẹo tiếng Anh</summary>
+          <div class="help-guide-item-body">
+            <p>Dành cho người hoàn toàn mới, chưa cần dán bài đọc gì cả: chọn 1 nhóm từ cơ bản (chào hỏi, số đếm, màu sắc...) xếp từ dễ tới khó, nghe mẫu rồi đọc theo, app chấm điểm — không phải gõ/viết gì. Tab "Mẹo học tiếng Anh" trong cùng modal có các mẹo ngắn gọn, thực tế để học hiệu quả hơn.</p>
           </div>
         </details>
         <details class="help-guide-item">
@@ -2176,6 +2255,25 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const minimalPairsGuideStartLabel = document.getElementById("minimalPairsGuideStartLabel");
   const minimalPairsQuickTip        = document.getElementById("minimalPairsQuickTip");
   const minimalPairsShowGuideBtn    = document.getElementById("minimalPairsShowGuideBtn");
+  const wordLearnBtn           = document.getElementById("wordLearnBtn");
+  const wordLearnOverlay       = document.getElementById("wordLearnOverlay");
+  const wordLearnCloseBtn      = document.getElementById("wordLearnCloseBtn");
+  const wordLearnTabWordsBtn   = document.getElementById("wordLearnTabWordsBtn");
+  const wordLearnTabTipsBtn    = document.getElementById("wordLearnTabTipsBtn");
+  const wordLearnGroupView     = document.getElementById("wordLearnGroupView");
+  const wordLearnGroupList     = document.getElementById("wordLearnGroupList");
+  const wordLearnPracticeView  = document.getElementById("wordLearnPracticeView");
+  const wordLearnBackBtn       = document.getElementById("wordLearnBackBtn");
+  const wordLearnProgress      = document.getElementById("wordLearnProgress");
+  const wordLearnTargetWord    = document.getElementById("wordLearnTargetWord");
+  const wordLearnTargetIpa     = document.getElementById("wordLearnTargetIpa");
+  const wordLearnTargetVi      = document.getElementById("wordLearnTargetVi");
+  const wordLearnListenBtn     = document.getElementById("wordLearnListenBtn");
+  const wordLearnRecordBtn     = document.getElementById("wordLearnRecordBtn");
+  const wordLearnRecordLabel   = document.getElementById("wordLearnRecordLabel");
+  const wordLearnResultBox     = document.getElementById("wordLearnResultBox");
+  const wordLearnNextBtn       = document.getElementById("wordLearnNextBtn");
+  const wordLearnTipsPanel     = document.getElementById("wordLearnTipsPanel");
   const groupSizeToggleEl   = document.getElementById("groupSizeToggle");
   const fontScaleToggleEl   = document.getElementById("fontScaleToggle");
   const shadowingSpeedToggleEl = document.getElementById("shadowingSpeedToggle");
@@ -6510,6 +6608,233 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   helpGuideOverlay.addEventListener("click", (e) => { if (e.target === helpGuideOverlay) helpGuideOverlay.classList.add("hidden"); });
   helpGuideTabUsageBtn.addEventListener("click", () => setHelpGuideTab("usage"));
   helpGuideTabRoadmapBtn.addEventListener("click", () => setHelpGuideTab("roadmap"));
+
+  // ------------------------------------------------------------------
+  // HỌC TỪ & MẸO TIẾNG ANH — dành riêng cho người CHƯA BIẾT GÌ: học từng
+  // từ cơ bản (không cần gõ/viết) trước khi đụng tới bài đọc dài. Tái
+  // dùng fetchWordIPA()/translateWordToVietnamese() (đã có cho pipeline
+  // xử lý văn bản) để tự tra IPA + nghĩa cho từng từ, và
+  // startShadowRecognition()/wordSimilarity() (đã có cho Shadowing +
+  // Luyện âm khó) để chấm điểm đọc theo — không viết lại logic nhận diện
+  // giọng nói hay so khớp từ nào mới.
+  // ------------------------------------------------------------------
+  // Nhóm từ xếp theo 3 MỨC ĐỘ tăng dần — "level" chỉ dùng để hiển thị
+  // nhãn màu, không dùng để khoá/ẩn nhóm (người học có thể học bất kỳ
+  // thứ tự nào, nhưng app GỢI Ý rõ ràng nên học nhóm "de" trước).
+  const WORD_LEARN_GROUPS = [
+    { id: "chao-hoi", level: "de", titleVi: "Chào hỏi cơ bản", icon: "👋",
+      words: ["hello", "hi", "yes", "no", "please", "sorry", "bye", "thanks"] },
+    { id: "so-dem", level: "de", titleVi: "Số đếm 1-10", icon: "🔢",
+      words: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"] },
+    { id: "mau-sac", level: "de", titleVi: "Màu sắc", icon: "🎨",
+      words: ["red", "blue", "green", "yellow", "black", "white", "pink", "orange", "purple", "brown"] },
+    { id: "gia-dinh", level: "de", titleVi: "Gia đình", icon: "👪",
+      words: ["mom", "dad", "brother", "sister", "family", "baby", "grandma", "grandpa"] },
+    { id: "do-vat", level: "tb", titleVi: "Đồ vật trong nhà", icon: "🏠",
+      words: ["table", "chair", "door", "window", "bed", "phone", "book", "pen"] },
+    { id: "thuc-an", level: "tb", titleVi: "Thức ăn & đồ uống", icon: "🍽️",
+      words: ["rice", "bread", "water", "milk", "apple", "banana", "coffee", "tea"] },
+    { id: "dong-tu", level: "tb", titleVi: "Động từ thường gặp", icon: "🏃",
+      words: ["eat", "drink", "sleep", "walk", "run", "read", "write", "listen", "speak", "watch"] },
+    { id: "tinh-tu", level: "tb", titleVi: "Tính từ thường gặp", icon: "✨",
+      words: ["big", "small", "hot", "cold", "happy", "sad", "good", "bad", "fast", "slow"] },
+    { id: "am-th", level: "kho", titleVi: "Âm TH khó (người Việt hay sai)", icon: "👅",
+      words: ["think", "three", "thanks", "mother", "father", "weather", "this", "that"] },
+    { id: "am-cuoi", level: "kho", titleVi: "Âm cuối dễ bị nuốt mất", icon: "🔚",
+      words: ["world", "work", "worked", "talked", "friends", "months", "asked", "helped"] },
+    { id: "tu-dai", level: "kho", titleVi: "Từ nhiều âm tiết, dễ sai trọng âm", icon: "📏",
+      words: ["important", "information", "understand", "beautiful", "interesting", "difficult", "comfortable", "necessary"] },
+  ];
+  const WORD_LEARN_LEVEL_LABEL = { de: "🟢 Mới bắt đầu", tb: "🟡 Cơ bản", kho: "🔴 Nâng cao" };
+
+  function renderWordLearnGroupList() {
+    // Gom nhóm theo mức độ, mỗi mức có tiêu đề riêng để người học thấy rõ
+    // thứ tự nên học (dễ -> khó), không phải 1 danh sách phẳng rối mắt.
+    const byLevel = { de: [], tb: [], kho: [] };
+    WORD_LEARN_GROUPS.forEach(g => byLevel[g.level].push(g));
+    wordLearnGroupList.innerHTML = ["de", "tb", "kho"].map(level => `
+      <div>
+        <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-1.5">${WORD_LEARN_LEVEL_LABEL[level]}</p>
+        <div class="space-y-2">
+          ${byLevel[level].map(g => `
+            <button type="button" class="word-learn-group-btn w-full text-left px-4 py-3 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2.5" data-group-id="${g.id}">
+              <span class="text-lg flex-none">${g.icon}</span>
+              <span class="flex-1">${g.titleVi}</span>
+              <span class="text-xs font-normal text-slate-400 dark:text-slate-500 flex-none">${g.words.length} từ</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+    [...wordLearnGroupList.querySelectorAll(".word-learn-group-btn")].forEach(btn => {
+      btn.addEventListener("click", () => startWordLearnGroup(btn.dataset.groupId));
+    });
+  }
+
+  let wordLearnPracticeWords = []; // mảng từ (string) của nhóm đang học
+  let wordLearnIndex = 0;
+  let wordLearnRecognitionHandle = null;
+
+  function startWordLearnGroup(groupId) {
+    const group = WORD_LEARN_GROUPS.find(g => g.id === groupId);
+    if (!group) return;
+    wordLearnPracticeWords = group.words;
+    wordLearnIndex = 0;
+    wordLearnGroupView.classList.add("hidden");
+    wordLearnPracticeView.classList.remove("hidden");
+    renderWordLearnCurrent();
+  }
+
+  async function renderWordLearnCurrent() {
+    const word = wordLearnPracticeWords[wordLearnIndex];
+    if (!word) return;
+    wordLearnProgress.textContent = `${wordLearnIndex + 1}/${wordLearnPracticeWords.length}`;
+    wordLearnTargetWord.textContent = word;
+    wordLearnTargetIpa.textContent = "...";
+    wordLearnTargetVi.textContent = "";
+    wordLearnResultBox.classList.add("hidden");
+    wordLearnNextBtn.classList.add("hidden");
+    wordLearnRecordBtn.disabled = false;
+    wordLearnRecordLabel.textContent = "Đọc theo & chấm";
+    // Nghe mẫu NGAY khi hiện từ mới — người mới hoàn toàn chưa biết chữ
+    // này đọc sao, cần nghe trước khi tự mò đọc theo cách viết.
+    speakWordLearnWord(word);
+    const [ipa, vi] = await Promise.all([fetchWordIPA(word), translateWordToVietnamese(word)]);
+    // Phòng hờ bấm "Từ tiếp theo" rất nhanh trong lúc tra từ CŨ còn dở.
+    if (wordLearnPracticeWords[wordLearnIndex] !== word) return;
+    wordLearnTargetIpa.textContent = ipa || "";
+    wordLearnTargetVi.textContent = vi ? "Nghĩa: " + vi : "";
+  }
+
+  function speakWordLearnWord(word) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = "en-US";
+    u.rate = readNumberInput(rateInput, 1.0, 0.3, 2.5);
+    const voice = getPreferredVoice();
+    if (voice) u.voice = voice;
+    window.speechSynthesis.speak(u);
+  }
+
+  async function recordAndScoreWordLearn() {
+    const word = wordLearnPracticeWords[wordLearnIndex];
+    if (!word) return;
+    if (!SpeechRecognitionCtor) {
+      wordLearnResultBox.classList.remove("hidden");
+      wordLearnResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300";
+      wordLearnResultBox.textContent = "Trình duyệt này không hỗ trợ nhận diện giọng nói — hãy dùng Chrome hoặc Edge để luyện phần này.";
+      return;
+    }
+    wordLearnRecordBtn.disabled = true;
+    wordLearnRecordLabel.textContent = "Đang nghe...";
+    wordLearnRecognitionHandle = startShadowRecognition();
+    if (!wordLearnRecognitionHandle) {
+      wordLearnRecordBtn.disabled = false;
+      wordLearnRecordLabel.textContent = "Đọc theo & chấm";
+      return;
+    }
+    await new Promise(r => setTimeout(r, 2200));
+    const transcript = await wordLearnRecognitionHandle.finish();
+    wordLearnRecordBtn.disabled = false;
+    wordLearnRecordLabel.textContent = "Đọc lại";
+    const said = (transcript || "").toLowerCase().trim().split(/\s+/)[0] || "";
+    wordLearnResultBox.classList.remove("hidden");
+    wordLearnNextBtn.classList.remove("hidden");
+    if (!said) {
+      wordLearnResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-slate-100 dark:bg-slate-700/40 text-slate-600 dark:text-slate-300";
+      wordLearnResultBox.textContent = "Chưa nhận ra giọng nói — thử đọc to và rõ hơn, gần micro hơn.";
+      return;
+    }
+    const sim = wordSimilarity(said, word);
+    if (sim >= 0.75) {
+      wordLearnResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+      wordLearnResultBox.textContent = `Đúng rồi! App nghe ra "${said}". 👍`;
+    } else {
+      wordLearnResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300";
+      wordLearnResultBox.textContent = `App nghe ra "${said}" — chưa khớp với "${word}". Bấm "Nghe mẫu" nghe lại rồi thử đọc chậm, rõ từng âm hơn.`;
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // MẸO HỌC TIẾNG ANH — ngắn gọn, thực tế, dành cho người Việt mới học.
+  // Soạn tay cố định (không lấy từ nguồn ngoài), ưu tiên mẹo liên quan
+  // trực tiếp tới đặc điểm tiếng Việt hay gây nhầm lẫn khi nói/nghe Anh.
+  // ------------------------------------------------------------------
+  const WORD_LEARN_TIPS = [
+    { icon: "🔚", title: "Âm cuối đừng nuốt mất",
+      body: "Tiếng Việt không có âm cuối là phụ âm bật hơi (-s, -ed, -t, -d) nên rất dễ bỏ qua khi nói tiếng Anh. Tập đọc CHẬM, cố ý bật rõ âm cuối dù chỉ là 1 tiếng gió nhẹ — vd \"worked\" phải nghe ra được tiếng \"t\" cuối, không chỉ đọc \"work\"." },
+    { icon: "👅", title: "Âm TH không phải T hay PH",
+      body: "Đặt đầu lưỡi thò nhẹ ra giữa 2 hàm răng, thổi hơi ra chứ không chạm mạnh vào răng. Khác hẳn âm \"T\" (lưỡi chạm vòm miệng) hay âm \"PH/F\" (cắn môi dưới) — đây là lỗi rất phổ biến khi người Việt mới học." },
+    { icon: "👂", title: "Nghe trước, nói sau",
+      body: "Trước khi tự đọc 1 từ mới, hãy bấm Nghe mẫu nghe ít nhất 2-3 lần để tai quen với âm thanh THẬT, tránh đọc theo cách đánh vần kiểu tiếng Việt (vd đọc \"w\" trong \"two\" dù chữ đó không phát âm)." },
+    { icon: "🎯", title: "Trọng âm quan trọng hơn bạn nghĩ",
+      body: "Từ tiếng Anh nhiều âm tiết luôn nhấn mạnh 1 âm (vd im-POR-tant, chứ không phải IM-por-tant). Đọc sai trọng âm dù phát âm đúng từng chữ cái vẫn khiến người bản xứ khó hiểu, thậm chí hiểu nhầm thành từ khác." },
+    { icon: "🎙️", title: "Ghi âm chính mình rồi nghe lại",
+      body: "Nhiều người ngại nghe giọng mình, nhưng đây là cách nhanh nhất để tự nhận ra lỗi sai mà không cần ai chỉ ra giúp. App này đã có sẵn tính năng ghi âm & chấm điểm — dùng thường xuyên để tự sửa dần." },
+    { icon: "🔗", title: "Nối âm giữa các từ (linking)",
+      body: "Người bản xứ nói dính liền các từ cạnh nhau, vd \"turn it off\" nghe như 1 cụm liền chứ không tách rời từng từ. Đây là lý do nghe tiếng Anh tự nhiên khó dù đọc từng từ riêng lẻ lại hiểu — nghe nhiều bài mẫu trong app để quen dần." },
+    { icon: "📦", title: "Học từ theo cụm, không học từ lẻ",
+      body: "Thay vì chỉ học \"make\", nên học cả cụm \"make a decision\", \"make sense\" để nhớ lâu hơn và dùng đúng ngữ cảnh — 1 từ tiếng Anh thường mang nghĩa khác nhau tuỳ cụm đi kèm." },
+    { icon: "📅", title: "Đều đặn mỗi ngày tốt hơn học dồn",
+      body: "10-15 phút mỗi ngày hiệu quả hơn hẳn 2 tiếng dồn 1 lần/tuần rồi nghỉ dài — não bộ ghi nhớ ngôn ngữ tốt nhất khi được lặp lại đều đặn, học dồn rồi nghỉ rất dễ quên nhanh những gì vừa học." },
+    { icon: "💪", title: "Đừng sợ phát âm sai",
+      body: "Sai khi mới học là chuyện bình thường, không ai giỏi ngay từ đầu. Quan trọng là nói nhiều — càng luyện miệng và tai càng quen nhanh, còn im lặng vì sợ sai thì mãi không tiến bộ được." },
+  ];
+
+  function renderWordLearnTips() {
+    wordLearnTipsPanel.innerHTML = WORD_LEARN_TIPS.map((tip, i) => `
+      <details class="help-guide-item" ${i === 0 ? "open" : ""}>
+        <summary>${tip.icon} ${tip.title}</summary>
+        <div class="help-guide-item-body"><p>${tip.body}</p></div>
+      </details>
+    `).join("");
+  }
+
+  function setWordLearnTab(tab) {
+    const isWords = tab === "words";
+    wordLearnTabWordsBtn.classList.toggle("active", isWords);
+    wordLearnTabTipsBtn.classList.toggle("active", !isWords);
+    // Tab "Học từ" có 2 màn con (chọn nhóm / đang luyện) — chỉ hiện ĐÚNG
+    // màn con đang dở dang, không phải lúc nào cũng quay về màn chọn nhóm.
+    const showPractice = !wordLearnPracticeView.classList.contains("hidden") && wordLearnPracticeWords.length > 0;
+    wordLearnGroupView.classList.toggle("hidden", !isWords || showPractice);
+    wordLearnPracticeView.classList.toggle("hidden", !isWords || !showPractice);
+    wordLearnTipsPanel.classList.toggle("hidden", isWords);
+  }
+
+  wordLearnBtn.addEventListener("click", () => {
+    wordLearnOverlay.classList.remove("hidden");
+    renderWordLearnGroupList();
+    renderWordLearnTips();
+  });
+  wordLearnCloseBtn.addEventListener("click", () => {
+    wordLearnOverlay.classList.add("hidden");
+    window.speechSynthesis.cancel();
+  });
+  wordLearnOverlay.addEventListener("click", (e) => { if (e.target === wordLearnOverlay) { wordLearnOverlay.classList.add("hidden"); window.speechSynthesis.cancel(); } });
+  wordLearnTabWordsBtn.addEventListener("click", () => setWordLearnTab("words"));
+  wordLearnTabTipsBtn.addEventListener("click", () => setWordLearnTab("tips"));
+  wordLearnBackBtn.addEventListener("click", () => {
+    window.speechSynthesis.cancel();
+    wordLearnPracticeView.classList.add("hidden");
+    wordLearnGroupView.classList.remove("hidden");
+    wordLearnPracticeWords = [];
+  });
+  wordLearnListenBtn.addEventListener("click", () => speakWordLearnWord(wordLearnPracticeWords[wordLearnIndex]));
+  wordLearnRecordBtn.addEventListener("click", recordAndScoreWordLearn);
+  wordLearnNextBtn.addEventListener("click", () => {
+    if (wordLearnIndex < wordLearnPracticeWords.length - 1) {
+      wordLearnIndex++;
+      renderWordLearnCurrent();
+    } else {
+      // Học hết nhóm -> quay về danh sách nhóm để chọn nhóm tiếp theo,
+      // không để màn hình "treo" không biết làm gì tiếp theo.
+      wordLearnPracticeView.classList.add("hidden");
+      wordLearnGroupView.classList.remove("hidden");
+      wordLearnPracticeWords = [];
+    }
+  });
 
   // Tiến độ Lộ trình học — mỗi giai đoạn có 1 checkbox "Đã hoàn thành",
   // lưu danh sách giai đoạn đã tick vào localStorage (độc lập với
