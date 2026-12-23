@@ -7837,6 +7837,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       words: ["what", "where", "when", "who", "why", "how", "which", "whose"] },
     { id: "dong-tu-khuyet-thieu", level: "tb", titleVi: "Động từ khuyết thiếu (can/should/must...)", icon: "🔑",
       words: ["can", "could", "should", "must", "may", "might", "will", "would"] },
+    { id: "lien-tu", level: "tb", titleVi: "Liên từ nối câu (and/but/because...)", icon: "🔗",
+      words: ["and", "but", "or", "because", "so", "although", "if", "when"] },
   ];
   const WORD_LEARN_LEVEL_LABEL = { de: "🟢 Mới bắt đầu", tb: "🟡 Cơ bản", kho: "🔴 Nâng cao" };
 
@@ -8043,6 +8045,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       body: "Đứng ĐẦU câu hỏi, sau đó mới đến do/does/did/is/are (giống câu hỏi Yes/No nhưng thêm từ hỏi lên trước): What is your name? (hỏi CÁI GÌ) — Where do you live? (hỏi Ở ĐÂU) — When does it start? (hỏi KHI NÀO) — Who is she? (hỏi AI) — Why are you late? (hỏi TẠI SAO) — How do you feel? (hỏi NHƯ THẾ NÀO). Riêng \"which\" (cái nào, trong 1 số lựa chọn có sẵn) và \"whose\" (của ai) thường đứng trước danh từ: Which book do you want? Whose bag is this?" },
     { icon: "🔑", title: "Ngữ pháp: động từ khuyết thiếu can/could/should/must...",
       body: "Đứng TRƯỚC động từ chính, động từ chính LUÔN ở dạng NGUYÊN MẪU (không thêm s/ed/ing) dù chủ ngữ là gì — \"She can swim.\" (không phải \"cans\" hay \"to swim\"). Ý nghĩa: CAN = có khả năng/được phép (can swim = biết bơi); COULD = có thể (lịch sự hơn can, hoặc khả năng trong quá khứ); SHOULD = nên (lời khuyên); MUST = phải (bắt buộc, cần thiết); MAY/MIGHT = có thể (khả năng không chắc chắn); WILL = sẽ (tương lai); WOULD = sẽ (lịch sự hơn will, hoặc trong câu giả định)." },
+    { icon: "🔗", title: "Ngữ pháp: liên từ nối câu and/but/because/so...",
+      body: "AND (và) nối 2 ý giống chiều: \"I like tea and coffee.\" BUT (nhưng) nối 2 ý TRÁI NGƯỢC: \"It's small but comfortable.\" OR (hoặc) đưa ra lựa chọn: \"Tea or coffee?\" BECAUSE (vì) giải thích LÝ DO, đứng trước mệnh đề nguyên nhân: \"I'm tired because I worked all day.\" SO (nên/vì vậy) nối KẾT QUẢ, ngược hướng với because: \"I worked all day, so I'm tired.\" (vẫn 2 ý đó nhưng đổi thứ tự nguyên nhân-kết quả). ALTHOUGH (mặc dù) giống \"but\" nhưng đứng ĐẦU mệnh đề: \"Although it rained, we went out.\"" },
   ];
 
   function renderWordLearnTips() {
@@ -8446,6 +8450,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       { phase: "C", title: "Học từ: Danh từ số nhiều", desc: "Luyện nói các danh từ số nhiều (books, cities, children...) — gồm cả quy tắc và bất quy tắc.", action: { type: "word", id: "danh-tu-so-nhieu" } },
       { phase: "C", title: "Học từ: Giới từ chỉ nơi chốn (in/on/at)", desc: "Luyện nói các cụm giới từ chỉ nơi chốn hay dùng trong câu.", action: { type: "word", id: "gioi-tu" } },
       { phase: "C", title: "Học từ: Động từ khuyết thiếu (can/should/must...)", desc: "Luyện nói can/could/should/must... — rất hay dùng để xin phép, khuyên, diễn tả khả năng.", action: { type: "word", id: "dong-tu-khuyet-thieu" } },
+      { phase: "C", title: "Học từ: Liên từ nối câu (and/but/because...)", desc: "Luyện nói các liên từ cơ bản — cần để ghép 2 câu đơn thành câu dài, tự nhiên hơn.", action: { type: "word", id: "lien-tu" } },
       { phase: "D", title: "Học từ: Từ nhiều âm tiết", desc: "Luyện các từ dài, dễ sai trọng âm.", action: { type: "word", id: "tu-dai" } },
       { phase: "D", title: "Đọc 1 bài mẫu mức Khó", desc: "Thử sức với 1 bài mẫu mức Khó thuộc chủ đề bạn thích.", action: { type: "sample", level: "kho", genreIdx: 0 } },
       { phase: "D", title: "Học từ: Âm cuối dễ nuốt", desc: "Luyện giữ rõ âm cuối (-s, -ed) hay bị bỏ qua.", action: { type: "word", id: "am-cuoi" } },
