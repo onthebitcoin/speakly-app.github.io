@@ -1247,7 +1247,8 @@
           <span id="accountAvatarInitial">?</span>
         </button>
         <div id="accountMenu" class="hidden absolute right-0 top-full mt-2 w-60 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-3 z-30">
-          <p id="accountEmailText" class="text-xs text-slate-500 dark:text-slate-400 px-1 mb-2 truncate"></p>
+          <p id="accountEmailText" class="text-xs text-slate-500 dark:text-slate-400 px-1 mb-1 truncate"></p>
+          <div id="accountProgressSummary" class="hidden text-xs text-slate-500 dark:text-slate-400 px-1 mb-2 space-y-0.5"></div>
           <button id="accountSyncBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-2 py-2 rounded-lg transition disabled:opacity-60 disabled:cursor-not-allowed">
             <span id="accountSyncIconWrap" class="inline-flex flex-none"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
             <span id="accountSyncLabel">Đồng bộ tiến độ ngay</span>
@@ -2440,6 +2441,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const accountAvatarImg     = document.getElementById("accountAvatarImg");
   const accountAvatarInitial = document.getElementById("accountAvatarInitial");
   const accountEmailText     = document.getElementById("accountEmailText");
+  const accountProgressSummary = document.getElementById("accountProgressSummary");
   const accountSyncBtn       = document.getElementById("accountSyncBtn");
   const accountSignOutBtn    = document.getElementById("accountSignOutBtn");
   const statusEl            = document.getElementById("status");
@@ -6640,14 +6642,31 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let minimalPairsCurrentGroupId = null; // group đang xem hướng dẫn/đang luyện dở — để nút "Bắt đầu luyện" biết nên RESUME hay làm MỚI
 
   function renderMinimalPairsGroupList() {
+    const doneSet = loadMinimalPairsDoneSet();
     minimalPairsGroupList.innerHTML = MINIMAL_PAIR_GROUPS.map(g => `
-      <button type="button" class="minimal-pairs-group-btn w-full text-left px-4 py-3 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-sm font-medium text-slate-700 dark:text-slate-200" data-group-id="${g.id}">
-        ${g.label}
+      <button type="button" class="minimal-pairs-group-btn w-full text-left px-4 py-3 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2" data-group-id="${g.id}">
+        <span class="flex-1">${g.label}</span>
+        ${doneSet.has(g.id) ? '<span class="flex-none text-emerald-500 text-xs font-bold" title="Đã luyện qua 1 lượt">✓ Đã luyện</span>' : ""}
       </button>
     `).join("");
     minimalPairsGroupList.querySelectorAll(".minimal-pairs-group-btn").forEach(btn => {
       btn.addEventListener("click", () => showMinimalPairsGuide(btn.dataset.groupId));
     });
+  }
+
+  // Tiến độ Luyện âm khó — đánh dấu 1 cặp âm là "đã luyện" sau khi người
+  // dùng đi hết 1 lượt trọn vẹn (cả 2 chiều mỗi cặp), lưu localStorage
+  // để quay lại app vẫn thấy đã luyện cặp nào rồi (và để đồng bộ lên tài
+  // khoản nếu đã đăng nhập — xem collectLocalProgressSnapshot).
+  const MINIMAL_PAIRS_PROGRESS_KEY = "reading-trainer-minimal-pairs-progress-v1";
+  function loadMinimalPairsDoneSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(MINIMAL_PAIRS_PROGRESS_KEY)) || []); } catch (e) { return new Set(); }
+  }
+  function markMinimalPairsGroupDone(groupId) {
+    const set = loadMinimalPairsDoneSet();
+    if (set.has(groupId)) return;
+    set.add(groupId);
+    try { localStorage.setItem(MINIMAL_PAIRS_PROGRESS_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
   }
 
   // BƯỚC 2 — Hướng dẫn phát âm BÀI BẢN cho cặp âm vừa chọn: giải thích rõ
@@ -6849,6 +6868,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // thứ tự nên học (dễ -> khó), không phải 1 danh sách phẳng rối mắt.
     const byLevel = { de: [], tb: [], kho: [] };
     WORD_LEARN_GROUPS.forEach(g => byLevel[g.level].push(g));
+    const doneSet = loadWordLearnDoneSet();
     wordLearnGroupList.innerHTML = ["de", "tb", "kho"].map(level => `
       <div>
         <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-1.5">${WORD_LEARN_LEVEL_LABEL[level]}</p>
@@ -6857,6 +6877,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
             <button type="button" class="word-learn-group-btn w-full text-left px-4 py-3 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2.5" data-group-id="${g.id}">
               <span class="text-lg flex-none">${g.icon}</span>
               <span class="flex-1">${g.titleVi}</span>
+              ${doneSet.has(g.id) ? '<span class="flex-none text-emerald-500 text-xs font-bold" title="Đã học hết nhóm này">✓</span>' : ""}
               <span class="text-xs font-normal text-slate-400 dark:text-slate-500 flex-none">${g.words.length} từ</span>
             </button>
           `).join("")}
@@ -6868,14 +6889,30 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     });
   }
 
+  // Tiến độ Học từ — đánh dấu 1 nhóm từ là "đã học" sau khi người dùng đi
+  // hết toàn bộ danh sách từ trong nhóm 1 lượt, lưu localStorage (và
+  // đồng bộ lên tài khoản nếu đã đăng nhập — xem collectLocalProgressSnapshot).
+  const WORD_LEARN_PROGRESS_KEY = "reading-trainer-word-learn-progress-v1";
+  function loadWordLearnDoneSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(WORD_LEARN_PROGRESS_KEY)) || []); } catch (e) { return new Set(); }
+  }
+  function markWordLearnGroupDone(groupId) {
+    const set = loadWordLearnDoneSet();
+    if (set.has(groupId)) return;
+    set.add(groupId);
+    try { localStorage.setItem(WORD_LEARN_PROGRESS_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+  }
+
   let wordLearnPracticeWords = []; // mảng từ (string) của nhóm đang học
   let wordLearnIndex = 0;
   let wordLearnRecognitionHandle = null;
+  let wordLearnCurrentGroupId = null;
 
   function startWordLearnGroup(groupId) {
     const group = WORD_LEARN_GROUPS.find(g => g.id === groupId);
     if (!group) return;
     wordLearnPracticeWords = group.words;
+    wordLearnCurrentGroupId = groupId;
     wordLearnIndex = 0;
     wordLearnGroupView.classList.add("hidden");
     wordLearnPracticeView.classList.remove("hidden");
@@ -7025,11 +7062,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       wordLearnIndex++;
       renderWordLearnCurrent();
     } else {
-      // Học hết nhóm -> quay về danh sách nhóm để chọn nhóm tiếp theo,
-      // không để màn hình "treo" không biết làm gì tiếp theo.
+      // Học hết nhóm -> đánh dấu đã học xong + quay về danh sách nhóm để
+      // chọn nhóm tiếp theo, không để màn hình "treo" không biết làm gì.
+      if (wordLearnCurrentGroupId) markWordLearnGroupDone(wordLearnCurrentGroupId);
       wordLearnPracticeView.classList.add("hidden");
       wordLearnGroupView.classList.remove("hidden");
       wordLearnPracticeWords = [];
+      renderWordLearnGroupList();
     }
   });
 
@@ -7313,7 +7352,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   });
   minimalPairsRecordBtn.addEventListener("click", recordAndScoreMinimalPair);
   minimalPairsNextBtn.addEventListener("click", () => {
+    const wasLast = minimalPairsIndex === minimalPairsPracticeList.length - 1;
     minimalPairsIndex = (minimalPairsIndex + 1) % minimalPairsPracticeList.length;
+    if (wasLast && minimalPairsCurrentGroupId) {
+      markMinimalPairsGroupDone(minimalPairsCurrentGroupId);
+      renderMinimalPairsGroupList();
+    }
     renderMinimalPairsCurrent();
   });
 
@@ -7909,6 +7953,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       main: read(STORAGE_KEY),
       roadmap: read(typeof ROADMAP_PROGRESS_KEY !== "undefined" ? ROADMAP_PROGRESS_KEY : "reading-trainer-roadmap-progress-v1"),
       learningPath: read(typeof LEARNING_PATH_KEY !== "undefined" ? LEARNING_PATH_KEY : "reading-trainer-learning-path-v1"),
+      wordLearn: read(typeof WORD_LEARN_PROGRESS_KEY !== "undefined" ? WORD_LEARN_PROGRESS_KEY : "reading-trainer-word-learn-progress-v1"),
+      minimalPairs: read(typeof MINIMAL_PAIRS_PROGRESS_KEY !== "undefined" ? MINIMAL_PAIRS_PROGRESS_KEY : "reading-trainer-minimal-pairs-progress-v1"),
     };
   }
 
@@ -7918,6 +7964,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     write(STORAGE_KEY, snapshot.main);
     write(typeof ROADMAP_PROGRESS_KEY !== "undefined" ? ROADMAP_PROGRESS_KEY : "reading-trainer-roadmap-progress-v1", snapshot.roadmap);
     write(typeof LEARNING_PATH_KEY !== "undefined" ? LEARNING_PATH_KEY : "reading-trainer-learning-path-v1", snapshot.learningPath);
+    write(typeof WORD_LEARN_PROGRESS_KEY !== "undefined" ? WORD_LEARN_PROGRESS_KEY : "reading-trainer-word-learn-progress-v1", snapshot.wordLearn);
+    write(typeof MINIMAL_PAIRS_PROGRESS_KEY !== "undefined" ? MINIMAL_PAIRS_PROGRESS_KEY : "reading-trainer-minimal-pairs-progress-v1", snapshot.minimalPairs);
   }
 
   async function pushLocalDataToRemote() {
@@ -7969,11 +8017,44 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         accountAvatarInitial.classList.remove("hidden");
         accountAvatarInitial.textContent = name.trim().charAt(0).toUpperCase() || "?";
       }
+      renderAccountProgressSummary();
     } else {
       authOpenBtn.classList.remove("hidden");
       accountMenuWrap.classList.add("hidden");
       accountMenu.classList.add("hidden");
     }
+  }
+
+  // Tóm tắt tiến độ học hiện lên ngay trong menu tài khoản — mục đích
+  // chính của việc lưu dữ liệu khi đăng nhập: để NGƯỜI DÙNG thấy ngay họ
+  // đang ở đâu trong hành trình học, không cần mở từng tính năng ra đếm
+  // tay. Đọc trực tiếp từ các khoá localStorage hiện có (đã đồng bộ qua
+  // Supabase nếu đăng nhập), không cần gọi thêm API nào.
+  function renderAccountProgressSummary() {
+    if (!accountProgressSummary) return;
+    const lines = [];
+    try {
+      const lp = loadLearningPath();
+      if (lp && lp.level && lp.genres && lp.genres.length) {
+        const totalDays = buildLearningPathDays(lp.level, lp.genres).length;
+        const doneDays = (lp.doneDays || []).length;
+        lines.push(`📅 Lộ trình học: đã xong ${doneDays}/${totalDays} ngày`);
+      }
+    } catch (e) { /* ignore */ }
+    try {
+      const wlDone = loadWordLearnDoneSet().size;
+      lines.push(`📚 Học từ: ${wlDone}/${WORD_LEARN_GROUPS.length} nhóm`);
+    } catch (e) { /* ignore */ }
+    try {
+      const mpDone = loadMinimalPairsDoneSet().size;
+      lines.push(`🎯 Luyện âm khó: ${mpDone}/${MINIMAL_PAIR_GROUPS.length} cặp`);
+    } catch (e) { /* ignore */ }
+    if (!lines.length) {
+      accountProgressSummary.classList.add("hidden");
+      return;
+    }
+    accountProgressSummary.innerHTML = lines.map(l => `<p>${l}</p>`).join("");
+    accountProgressSummary.classList.remove("hidden");
   }
 
   function showAuthError(message) {
@@ -8119,6 +8200,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
     accountMenuBtn.addEventListener("click", (e) => {
       e.stopPropagation();
+      renderAccountProgressSummary();
       accountMenu.classList.toggle("hidden");
     });
     document.addEventListener("click", (e) => {
