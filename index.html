@@ -1295,6 +1295,18 @@
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="headphones" class="w-[18px] h-[18px]"></i>
       </button>
+      <!-- TRÒ CHƠI PHẢN XẠ NHANH (reaction game) — khác hẳn các tính năng
+           luyện tập có hệ thống khác (đều ĐỌC/NGHE nghiêm túc theo thứ tự),
+           đây là 1 trò chơi NHẸ NHÀNG, có giới hạn thời gian từng câu, tạo
+           cảm giác "chơi" thay vì "học" — giúp đổi không khí, ôn lại từ
+           vựng đã học theo kiểu phản xạ nhanh (nhìn từ -> chọn nghĩa đúng
+           trong vài giây) thay vì đọc chậm rãi như các tính năng khác.
+           Dùng lại CHÍNH kho từ vựng đã có (WORD_LEARN_GROUPS), không cần
+           soạn nội dung riêng. Xem #reactionGameOverlay. -->
+      <button id="reactionGameBtn" aria-label="Trò chơi phản xạ nhanh — đoán nghĩa từ" data-tip="Trò chơi" data-tip-below
+        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        <i data-lucide="zap" class="w-[18px] h-[18px]"></i>
+      </button>
       <!-- CÂU CẦN LUYỆN THÊM — danh sách câu người dùng tự lưu lại lúc
            đang Shadowing (nút "Lưu câu khó" trong khung kết quả mỗi câu,
            xem renderShadowResultPanel). Theo đúng khuyến nghị thực tế khi
@@ -2115,6 +2127,51 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <button id="quizNextBtn" disabled class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm px-5 py-2.5 rounded-xl transition active:scale-95">
         Câu tiếp theo <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     TRÒ CHƠI PHẢN XẠ NHANH — xem comment HTML tại #reactionGameBtn.
+     Nhìn 1 từ tiếng Anh, chọn ĐÚNG nghĩa tiếng Việt trong số 4 lựa chọn,
+     TRƯỚC KHI hết giờ (thanh đếm ngược co lại dần). Dùng lại kho từ
+     WORD_LEARN_GROUPS sẵn có — xem startReactionGame()/REACTION_GAME_POOL. -->
+<div id="reactionGameOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-md flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
+      <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> Trò chơi phản xạ nhanh
+      </h3>
+      <button id="reactionGameCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="px-5 py-5">
+      <!-- MÀN GIỚI THIỆU trước khi chơi -->
+      <div id="reactionGameIntroView" class="text-center space-y-3">
+        <div class="text-4xl">⚡</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Nhìn 1 từ tiếng Anh đã học, chọn ĐÚNG nghĩa tiếng Việt trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!</p>
+        <button id="reactionGameStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95">Bắt đầu chơi</button>
+      </div>
+      <!-- MÀN CHƠI -->
+      <div id="reactionGamePlayView" class="hidden space-y-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="reactionGameProgressText">Câu 1/10</span>
+          <span id="reactionGameScoreText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">Điểm: 0</span>
+        </div>
+        <div class="h-1.5 bg-[var(--bg-subtle)] rounded-full overflow-hidden">
+          <div id="reactionGameTimerBar" class="h-full bg-amber-500 rounded-full" style="width:100%"></div>
+        </div>
+        <p id="reactionGameWord" class="text-3xl font-bold text-center text-slate-800 dark:text-slate-100 py-3"></p>
+        <div id="reactionGameOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+      <!-- MÀN KẾT QUẢ -->
+      <div id="reactionGameResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl" id="reactionGameResultEmoji"></div>
+        <p id="reactionGameResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="reactionGameResultMsg" class="text-sm text-slate-500 dark:text-slate-400"></p>
+        <button id="reactionGameRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2">Chơi lại</button>
+      </div>
     </div>
   </div>
 </div>
@@ -9501,6 +9558,152 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     else showQuizResult();
   });
   quizRetryBtn.addEventListener("click", startQuiz);
+
+  // ================================================================
+  // TRÒ CHƠI PHẢN XẠ NHANH — xem comment HTML tại #reactionGameBtn.
+  // Dùng lại chính kho từ WORD_LEARN_GROUPS: flatten tất cả TỪ ĐƠN (bỏ
+  // cụm nhiều từ để nghĩa luôn ngắn gọn, phù hợp làm đáp án trắc
+  // nghiệm), loại trùng, rồi mỗi lượt chơi random 10 từ + nghĩa (tái
+  // dùng translateWordToVietnamese() đã có — không cần dữ liệu riêng).
+  // ================================================================
+  const REACTION_GAME_ROUNDS = 10;
+  const REACTION_GAME_TIME_MS = 7000;
+  const REACTION_GAME_POOL = [...new Set(
+    WORD_LEARN_GROUPS.flatMap((g) => g.words).filter((w) => !w.includes(" "))
+  )];
+  const reactionGameBtn = document.getElementById("reactionGameBtn");
+  const reactionGameOverlay = document.getElementById("reactionGameOverlay");
+  const reactionGameCloseBtn = document.getElementById("reactionGameCloseBtn");
+  const reactionGameIntroView = document.getElementById("reactionGameIntroView");
+  const reactionGamePlayView = document.getElementById("reactionGamePlayView");
+  const reactionGameResultView = document.getElementById("reactionGameResultView");
+  const reactionGameStartBtn = document.getElementById("reactionGameStartBtn");
+  const reactionGameRetryBtn = document.getElementById("reactionGameRetryBtn");
+  const reactionGameProgressText = document.getElementById("reactionGameProgressText");
+  const reactionGameScoreText = document.getElementById("reactionGameScoreText");
+  const reactionGameTimerBar = document.getElementById("reactionGameTimerBar");
+  const reactionGameWordEl = document.getElementById("reactionGameWord");
+  const reactionGameOptionsEl = document.getElementById("reactionGameOptions");
+  const reactionGameResultEmoji = document.getElementById("reactionGameResultEmoji");
+  const reactionGameResultScore = document.getElementById("reactionGameResultScore");
+  const reactionGameResultMsg = document.getElementById("reactionGameResultMsg");
+  let reactionGameWords = [];
+  let reactionGameRoundIndex = 0;
+  let reactionGameScore = 0;
+  let reactionGameAnswered = false;
+  let reactionGameTimerId = null;
+  let reactionGameTimerStart = 0;
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function openReactionGame() {
+    reactionGameOverlay.classList.remove("hidden");
+    reactionGameIntroView.classList.remove("hidden");
+    reactionGamePlayView.classList.add("hidden");
+    reactionGameResultView.classList.add("hidden");
+  }
+  function closeReactionGame() {
+    reactionGameOverlay.classList.add("hidden");
+    clearTimeout(reactionGameTimerId);
+  }
+
+  async function startReactionGame() {
+    if (REACTION_GAME_POOL.length < 4) return; // phòng hờ pool quá nhỏ (không thể xảy ra thực tế)
+    reactionGameWords = shuffleArray(REACTION_GAME_POOL).slice(0, REACTION_GAME_ROUNDS);
+    reactionGameRoundIndex = 0;
+    reactionGameScore = 0;
+    reactionGameIntroView.classList.add("hidden");
+    reactionGameResultView.classList.add("hidden");
+    reactionGamePlayView.classList.remove("hidden");
+    await showReactionRound();
+  }
+
+  async function showReactionRound() {
+    clearTimeout(reactionGameTimerId);
+    reactionGameAnswered = false;
+    const word = reactionGameWords[reactionGameRoundIndex];
+    // 3 từ nhiễu NGẪU NHIÊN khác từ đúng, không trùng nhau.
+    const distractorPool = shuffleArray(REACTION_GAME_POOL.filter((w) => w !== word));
+    const distractors = distractorPool.slice(0, 3);
+    const allWords = shuffleArray([word, ...distractors]);
+    reactionGameWordEl.textContent = word;
+    reactionGameProgressText.textContent = `Câu ${reactionGameRoundIndex + 1}/${reactionGameWords.length}`;
+    reactionGameScoreText.textContent = `Điểm: ${reactionGameScore}`;
+    reactionGameOptionsEl.innerHTML = `<p class="col-span-2 text-center text-xs text-slate-400 py-3">Đang tải...</p>`;
+    // Tra nghĩa SONG SONG cho cả 4 từ (nhanh hơn tra tuần tự từng từ).
+    const meanings = await Promise.all(allWords.map((w) => translateWordToVietnamese(w)));
+    reactionGameOptionsEl.innerHTML = allWords.map((w, i) => `
+      <button type="button" class="reaction-option-btn text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-sm font-medium text-slate-700 dark:text-slate-200 transition" data-word="${escapeHtml(w)}">
+        ${escapeHtml(meanings[i] || w)}
+      </button>
+    `).join("");
+    runReactionTimer();
+  }
+
+  function runReactionTimer() {
+    reactionGameTimerStart = Date.now();
+    reactionGameTimerBar.style.transition = "none";
+    reactionGameTimerBar.style.width = "100%";
+    // Buộc reflow rồi mới bật transition, để thanh thời gian CO LẠI mượt
+    // từ 100% về 0% đúng theo thời lượng thật, không nhảy cóc.
+    void reactionGameTimerBar.offsetWidth;
+    reactionGameTimerBar.style.transition = `width ${REACTION_GAME_TIME_MS}ms linear`;
+    reactionGameTimerBar.style.width = "0%";
+    reactionGameTimerId = setTimeout(() => {
+      if (!reactionGameAnswered) handleReactionAnswer(null); // hết giờ = coi như trả lời sai
+    }, REACTION_GAME_TIME_MS);
+  }
+
+  function handleReactionAnswer(chosenWord) {
+    if (reactionGameAnswered) return;
+    reactionGameAnswered = true;
+    clearTimeout(reactionGameTimerId);
+    reactionGameTimerBar.style.transition = "none"; // đóng băng thanh thời gian tại đúng chỗ vừa dừng
+    const correctWord = reactionGameWords[reactionGameRoundIndex];
+    const correct = chosenWord === correctWord;
+    if (correct) reactionGameScore++;
+    [...reactionGameOptionsEl.children].forEach((btn) => {
+      if (btn.dataset.word === correctWord) btn.classList.add("quiz-option-correct");
+      else if (btn.dataset.word === chosenWord) btn.classList.add("quiz-option-wrong");
+    });
+    reactionGameScoreText.textContent = `Điểm: ${reactionGameScore}`;
+    setTimeout(() => {
+      reactionGameRoundIndex++;
+      if (reactionGameRoundIndex >= reactionGameWords.length) showReactionResult();
+      else showReactionRound();
+    }, 700);
+  }
+
+  function showReactionResult() {
+    reactionGamePlayView.classList.add("hidden");
+    reactionGameResultView.classList.remove("hidden");
+    const total = reactionGameWords.length;
+    const pct = Math.round((reactionGameScore / total) * 100);
+    reactionGameResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "⚡" : pct >= 40 ? "🙂" : "💪";
+    reactionGameResultScore.textContent = `${reactionGameScore}/${total} điểm`;
+    reactionGameResultMsg.textContent = pct === 100
+      ? "Phản xạ cực nhanh! Bạn nhớ từ rất tốt."
+      : pct >= 70 ? "Khá tốt! Luyện thêm vài lượt nữa cho nhanh tay hơn."
+      : pct >= 40 ? "Tạm ổn — chơi thêm vài lượt để nhớ từ chắc hơn."
+      : "Đừng nản — chơi lại vài lần, bạn sẽ nhớ từ nhanh hơn thấy rõ.";
+  }
+
+  reactionGameBtn.addEventListener("click", openReactionGame);
+  reactionGameCloseBtn.addEventListener("click", closeReactionGame);
+  reactionGameOverlay.addEventListener("click", (e) => { if (e.target === reactionGameOverlay) closeReactionGame(); });
+  reactionGameStartBtn.addEventListener("click", startReactionGame);
+  reactionGameRetryBtn.addEventListener("click", startReactionGame);
+  reactionGameOptionsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".reaction-option-btn");
+    if (btn) handleReactionAnswer(btn.dataset.word);
+  });
 
   // Tooltip data-tip bật khi RÊ CHUỘT (:hover) — trên di động không có
   // hover, nên icon-only (Nghe/Lặp/Ghi âm/Shadowing...) không ai biết
