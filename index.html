@@ -380,34 +380,19 @@
      TRỌNG: Đọc toàn bộ/Lặp lại/Dừng ngay/Mở rộng-Thu nhỏ/Thoát, để người
      dùng luôn dễ dàng điều khiển việc đọc mà không bị phân tâm bởi các
      tuỳ chọn phụ xung quanh. */
-  #focusHeaderLabel, #resultsToolbar #toggleEnBtn, #resultsToolbar #toggleIpaBtn,
-  #resultsToolbar #toggleViBtn, #resultsToolbar #copyAllBtnDesktop,
-  #resultsToolbar #downloadBtnDesktop, #resultsToolbar #printBtnDesktop,
-  #resultsToolbar #moreActionsBtn, #resultsToolbar #resultsCount {
+  #focusHeaderLabel, #resultsToolbar #moreActionsBtn {
     transition: opacity .4s ease;
   }
   body.focus-active.is-reading #focusHeaderLabel,
-  body.focus-active.is-reading #resultsToolbar #toggleEnBtn,
-  body.focus-active.is-reading #resultsToolbar #toggleIpaBtn,
-  body.focus-active.is-reading #resultsToolbar #toggleViBtn,
-  body.focus-active.is-reading #resultsToolbar #copyAllBtnDesktop,
-  body.focus-active.is-reading #resultsToolbar #downloadBtnDesktop,
-  body.focus-active.is-reading #resultsToolbar #printBtnDesktop,
-  body.focus-active.is-reading #resultsToolbar #moreActionsBtn,
-  body.focus-active.is-reading #resultsToolbar #resultsCount {
+  body.focus-active.is-reading #resultsToolbar #moreActionsBtn {
     opacity: .3;
   }
 
-  /* Trong chế độ Tập trung: BỎ HẲN (không chỉ mờ) thống kê "N câu · N từ"
-     và Copy/Tải .txt/In — không cần thiết khi đang đọc toàn màn hình, chỉ
-     làm rối thanh công cụ. Luôn ẩn (display:none) ngay khi vào chế độ này,
-     không đợi lúc đang đọc mới mờ như rule phía trên. Áp dụng cả bản
-     desktop (icon riêng) và các dòng tương ứng trong popover "Thêm" (mobile). */
-  body.focus-active #resultsToolbar #resultsCount,
-  body.focus-active #resultsToolbar #copyAllBtnDesktop,
-  body.focus-active #resultsToolbar #downloadBtnDesktop,
-  body.focus-active #resultsToolbar #printBtnDesktop,
-  body.focus-active #resultsToolbar #resultsSettingsBtnDesktop,
+  /* Trong chế độ Tập trung: BỎ HẲN (không chỉ mờ) Copy/Tải .txt/In và
+     "Tốc độ & giọng đọc" bên trong popover "Thêm" — không cần thiết khi
+     đang đọc toàn màn hình (đã có popover cài đặt riêng #focusSettingsBtn
+     cho tốc độ/giọng), chỉ làm rối menu. Luôn ẩn (display:none) ngay khi
+     vào chế độ này, không đợi lúc đang đọc mới mờ như rule phía trên. */
   body.focus-active #moreActionsMenu #copyAllBtn,
   body.focus-active #moreActionsMenu #downloadBtn,
   body.focus-active #moreActionsMenu #printBtn,
@@ -1257,62 +1242,32 @@
     <button id="stopAllBtn" class="inline-flex items-center gap-2 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
       <i data-lucide="square" class="w-[18px] h-[18px]"></i> <span class="toolbar-btn-label"><span class="sm:hidden">Dừng</span><span class="hidden sm:inline">Dừng ngay</span></span>
     </button>
-    <div class="w-px h-7 bg-slate-200 dark:bg-slate-700 mx-1 toolbar-divider hidden sm:block"></div>
-    <!-- Ẩn/hiện riêng dòng Anh gốc, IPA và nghĩa — để tập trung đọc thuần
-         1 trong 3 phần khi cần (vd ẩn Anh để tự nhớ lại, luyện phản xạ đọc
-         hiểu không phụ thuộc bản dịch...), bật lại bất cứ lúc nào mà không
-         cần xử lý lại văn bản. Hiện ĐẦY ĐỦ nhãn chữ trên desktop (≥640px);
-         trên mobile gom vào popover "Thêm" (hàng này chật, ưu tiên 4 nút
-         đọc/lặp/dừng/mở rộng). -->
-    <button id="toggleEnBtn" aria-label="Ẩn/hiện dòng tiếng Anh gốc" data-tip="Ẩn/hiện Anh" class="toggle-view-btn hidden sm:inline-flex items-center gap-1.5 font-medium text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
-      <span class="toggle-view-icon"><i data-lucide="eye" class="w-4 h-4"></i></span> <span class="toolbar-btn-label">Anh</span>
-    </button>
-    <button id="toggleIpaBtn" aria-label="Ẩn/hiện dòng phiên âm IPA" data-tip="Ẩn/hiện IPA" class="toggle-view-btn hidden sm:inline-flex items-center gap-1.5 font-medium text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
-      <span class="toggle-view-icon"><i data-lucide="eye" class="w-4 h-4"></i></span> <span class="toolbar-btn-label">IPA</span>
-    </button>
-    <button id="toggleViBtn" aria-label="Ẩn/hiện dòng nghĩa tiếng Việt" data-tip="Ẩn/hiện Nghĩa" class="toggle-view-btn hidden sm:inline-flex items-center gap-1.5 font-medium text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
-      <span class="toggle-view-icon"><i data-lucide="eye" class="w-4 h-4"></i></span> <span class="toolbar-btn-label">Nghĩa</span>
-    </button>
-    <!-- Dịch CẢ CÂU theo ngữ cảnh — mặc định TẮT (khác 3 nút Anh/IPA/Nghĩa
-         ở trên vốn mặc định BẬT), vì nghĩa từng-từ bên dưới mỗi từ đã đủ
-         dùng hầu hết thời gian; chỉ cần bật thêm dòng này khi câu dịch
-         từng-từ bị tối nghĩa/sai do thiếu ngữ cảnh. Bấm để BẬT mới gọi API
-         dịch nguyên câu (xem #toggleSentenceViBtn trong script). -->
-    <button id="toggleSentenceViBtn" aria-label="Bật/tắt dịch nghĩa cả câu theo ngữ cảnh" data-tip="Dịch cả câu (theo ngữ cảnh, không phải ghép từng từ)" class="toggle-view-btn hidden sm:inline-flex items-center gap-1.5 font-medium text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
-      <span class="toggle-view-icon"><i data-lucide="message-square" class="w-4 h-4"></i></span> <span class="toolbar-btn-label">Dịch câu</span>
-    </button>
-    <span id="resultsCount" class="hidden sm:inline text-xs font-medium text-slate-400 dark:text-slate-500 px-1"></span>
-
-    <div class="w-px h-7 bg-slate-200 dark:bg-slate-700 mx-1 toolbar-divider hidden sm:block"></div>
-    <!-- Copy/Tải .txt/In — trên desktop hiện TRỰC TIẾP như icon riêng (đủ
-         chỗ, không cần ẩn), trên mobile vẫn gom vào popover "Thêm" (cùng
-         chức năng, id khác — xem #moreActionsMenu bên dưới). -->
-    <button id="copyAllBtnDesktop" aria-label="Copy toàn bộ văn bản" data-tip="Copy" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-700 dark:hover:text-slate-200 transition">
-      <i data-lucide="copy" class="w-4 h-4"></i>
-    </button>
-    <button id="downloadBtnDesktop" aria-label="Tải về dạng .txt" data-tip="Tải .txt" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-700 dark:hover:text-slate-200 transition">
-      <i data-lucide="download" class="w-4 h-4"></i>
-    </button>
-    <button id="printBtnDesktop" aria-label="In văn bản" data-tip="In" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-700 dark:hover:text-slate-200 transition">
-      <i data-lucide="printer" class="w-4 h-4"></i>
-    </button>
-    <!-- LUYỆN SHADOWING — tính năng phụ, ít dùng hơn Đọc/Lặp/Dừng nên
-         KHÔNG đặt ở hàng nút chính (menu chính), chỉ 1 icon nhỏ gọn ở đây
-         (desktop) + 1 dòng trong popover "Thêm" (mobile) mở ra 1 modal cài
-         đặt riêng #shadowingSettingsOverlay. Dấu chấm xanh nhỏ báo đang
-         BẬT, không cần mở modal mới biết. -->
-    <button id="shadowingSettingsBtnDesktop" aria-label="Cài đặt Luyện Shadowing" data-tip="Shadowing" class="hidden sm:inline-flex relative items-center justify-center w-9 h-9 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-700 dark:hover:text-slate-200 transition">
-      <i data-lucide="repeat-2" class="w-4 h-4"></i>
-      <span class="shadowing-on-dot hidden absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[var(--accent-500)]"></span>
-    </button>
-
-    <!-- CÀI ĐẶT NHANH "Tốc độ & giọng đọc" Ở CHẾ ĐỘ THƯỜNG — xem giải
-         thích chi tiết tại #resultsSettingsOverlay. Cùng icon/kiểu nút với
-         Shadowing phía trên, đặt cạnh nhau cho đồng bộ hàng icon phụ. -->
-    <button id="resultsSettingsBtnDesktop" aria-label="Tốc độ & giọng đọc" data-tip="Tốc độ & giọng đọc" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-700 dark:hover:text-slate-200 transition">
-      <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-    </button>
-
+    <!-- GỌN LẠI THEO PHẢN HỒI "menu quá nhiều": trước đây 9 nút phụ (Anh/
+         IPA/Nghĩa/Dịch câu/Copy/Tải/In/Shadowing/Tốc độ) hiện RIÊNG từng
+         icon trên desktop, dễ rối mắt. Giờ dùng CHUNG popover "Thêm" (⋯)
+         cho CẢ desktop lẫn mobile — chỉ còn Đọc/Lặp/Dừng + Tập trung hiện
+         thẳng trên thanh chính, mọi thứ phụ gom vào 1 nút duy nhất. Bỏ
+         luôn số đếm "N câu · N từ" (resultsCount) theo yêu cầu, không
+         cần thiết và chiếm chỗ.
+         QUAN TRỌNG: vẫn GIỮ các phần tử bên dưới trong DOM (chỉ ẩn vĩnh
+         viễn bằng "hidden" thuần, không còn override theo breakpoint) vì
+         nhiều hàm JS (setShowEn/setShowIpa/setShowVi...) truy cập trực
+         tiếp thuộc tính của chúng (.classList, .title, .textContent...)
+         KHÔNG kiểm tra null — xoá hẳn khỏi DOM sẽ làm getElementById trả
+         về null và làm sập các hàm đó. Bản "Thêm" dùng để NGƯỜI DÙNG bấm
+         (toggleEnMenuBtn...) vẫn là các nút HIỂN THỊ thật trong popover. -->
+    <div class="hidden">
+      <button id="toggleEnBtn"><span class="toggle-view-icon"><i data-lucide="eye" class="w-4 h-4"></i></span></button>
+      <button id="toggleIpaBtn"><span class="toggle-view-icon"><i data-lucide="eye" class="w-4 h-4"></i></span></button>
+      <button id="toggleViBtn"><span class="toggle-view-icon"><i data-lucide="eye" class="w-4 h-4"></i></span></button>
+      <button id="toggleSentenceViBtn"><span class="toggle-view-icon"><i data-lucide="message-square" class="w-4 h-4"></i></span></button>
+      <span id="resultsCount"></span>
+      <button id="copyAllBtnDesktop"></button>
+      <button id="downloadBtnDesktop"></button>
+      <button id="printBtnDesktop"></button>
+      <button id="shadowingSettingsBtnDesktop"><span class="shadowing-on-dot hidden"></span></button>
+      <button id="resultsSettingsBtnDesktop"></button>
+    </div>
     <div class="flex-1 min-w-[8px]"></div>
 
     <!-- Toàn màn hình tập trung đọc: ẩn hết sidebar/footer, phóng to nội
@@ -1325,17 +1280,20 @@
       <span id="focusModeLabel" class="toolbar-btn-label"><span id="focusModeLabelMobile" class="sm:hidden">Tập</span><span id="focusModeLabelDesktop" class="hidden sm:inline">Tập trung</span></span>
     </button>
 
-    <!-- MOBILE ONLY: gom ẩn/hiện Anh-IPA-Nghĩa + Copy/Tải/In (đã có bản
-         riêng trên desktop ở trên) vào 1 popover duy nhất, vì thanh đáy
-         mobile chỉ còn chỗ cho 4 nút thiết yếu. -->
-    <div class="relative sm:hidden">
-      <button id="moreActionsBtn" aria-label="Thêm thao tác: ẩn/hiện, copy, tải, in" data-tip="Thêm" class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:bg-[var(--bg-subtle)] font-medium text-sm px-2.5 py-2.5 rounded-xl transition active:scale-95">
+    <!-- Popover "Thêm" — DÙNG CHUNG cho mọi kích thước màn hình (trước đây
+         chỉ mobile mới gom vào đây, desktop hiện riêng từng icon rời rạc
+         gây rối). Gồm: ẩn/hiện Anh-IPA-Nghĩa-Dịch câu, Copy/Tải/In, Luyện
+         Shadowing, Tốc độ & giọng đọc — vẫn các nút/ID gốc, chỉ đổi NƠI
+         hiển thị, không đổi hành vi hay JS wiring nào. -->
+    <div class="relative">
+      <button id="moreActionsBtn" aria-label="Thêm thao tác: ẩn/hiện, copy, tải, in, Shadowing, tốc độ" data-tip="Thêm" class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:bg-[var(--bg-subtle)] font-medium text-sm px-2.5 py-2.5 rounded-xl transition active:scale-95">
         <i data-lucide="more-horizontal" class="w-[18px] h-[18px]"></i>
       </button>
       <div id="moreActionsMenu" class="hidden absolute right-0 top-full mt-1.5 w-52 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30">
-        <!-- Bản sao của 3 nút ẩn/hiện Anh/IPA/Nghĩa — chỉ dùng trên mobile
-             (desktop đã có nút riêng ở trên). Text tự cập nhật theo trạng
-             thái hiện tại qua syncMenuToggleLabels(). -->
+        <!-- Ẩn/hiện riêng dòng Anh gốc, IPA và nghĩa — để tập trung đọc thuần
+             1 trong 3 phần khi cần (vd ẩn Anh để tự nhớ lại, luyện phản xạ đọc
+             hiểu không phụ thuộc bản dịch...), bật lại bất cứ lúc nào mà không
+             cần xử lý lại văn bản. -->
         <button id="toggleEnMenuBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
           <span class="menu-toggle-icon"><i data-lucide="eye" class="w-4 h-4"></i></span> <span class="menu-toggle-label">Ẩn tiếng Anh</span>
         </button>
@@ -1345,6 +1303,10 @@
         <button id="toggleViMenuBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
           <span class="menu-toggle-icon"><i data-lucide="eye" class="w-4 h-4"></i></span> <span class="menu-toggle-label">Ẩn nghĩa Việt</span>
         </button>
+        <!-- Dịch CẢ CÂU theo ngữ cảnh — mặc định TẮT (khác 3 nút Anh/IPA/Nghĩa
+             ở trên vốn mặc định BẬT), vì nghĩa từng-từ bên dưới mỗi từ đã đủ
+             dùng hầu hết thời gian; chỉ cần bật thêm dòng này khi câu dịch
+             từng-từ bị tối nghĩa/sai do thiếu ngữ cảnh. -->
         <button id="toggleSentenceViMenuBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
           <span class="menu-toggle-icon"><i data-lucide="message-square" class="w-4 h-4"></i></span> <span class="menu-toggle-label">Hiện dịch cả câu</span>
         </button>
@@ -1359,6 +1321,9 @@
           <i data-lucide="printer" class="w-4 h-4"></i> In
         </button>
         <div class="h-px bg-slate-200 dark:bg-slate-700 my-1"></div>
+        <!-- LUYỆN SHADOWING — tính năng phụ, ít dùng hơn Đọc/Lặp/Dừng, gom
+             vào đây thay vì icon riêng ngoài thanh chính. Dấu chấm xanh nhỏ
+             báo đang BẬT, không cần mở modal mới biết. -->
         <button id="shadowingSettingsBtnMobile" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition relative">
           <i data-lucide="repeat-2" class="w-4 h-4"></i> Luyện Shadowing
           <span class="shadowing-on-dot hidden absolute right-3 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[var(--accent-500)]"></span>
