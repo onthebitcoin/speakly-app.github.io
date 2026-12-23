@@ -102,3 +102,22 @@ code thêm.
 2. Thử trên 2 trình duyệt/máy khác nhau, đăng nhập cùng 1 tài khoản →
    dùng vài tính năng (tick Lộ trình học...) ở máy 1 → đăng nhập ở máy 2
    → tiến độ phải hiện đúng như máy 1 (đồng bộ qua Supabase).
+
+## Cách hoạt động của việc đồng bộ (để hiểu khi debug)
+
+- **Tự động**: mỗi khi người dùng tick xong 1 việc (học xong 1 nhóm từ,
+  luyện xong 1 cặp âm, tick xong 1 ngày Lộ trình...) VÀ đang đăng nhập,
+  app tự đẩy lên Supabase sau ~1.5 giây (không cần bấm gì thêm). Nút
+  "Đồng bộ tiến độ ngay" trong menu tài khoản chỉ là dự phòng khi muốn
+  đồng bộ ngay lập tức hoặc kiểm tra kết nối.
+- **Khi đăng nhập lần đầu trên 1 máy**: app GỘP (không ghi đè) dữ liệu
+  đang có trên máy đó với dữ liệu đã lưu trên server — nếu người dùng
+  lỡ học thử vài thứ ở chế độ khách trước khi đăng nhập, tiến độ đó vẫn
+  được giữ lại cùng với tiến độ đã đồng bộ từ máy khác.
+- **Dữ liệu lưu** (xem `supabase_schema.sql`, bảng `user_data`, cột
+  `data` kiểu JSONB): gộp 5 phần — trạng thái chính (văn bản đang đọc,
+  cài đặt giọng/tốc độ, hiện/ẩn Anh-IPA-Nghĩa), tiến độ Lộ trình 6 giai
+  đoạn, tiến độ Lộ trình theo ngày (trình độ + chủ đề + ngày đã xong),
+  tiến độ Học từ cơ bản (nhóm đã học), tiến độ Luyện âm khó (cặp đã
+  luyện). Đây chính là thông tin hiện lên trong menu tài khoản khi đăng
+  nhập ("Lộ trình: X/Y ngày", "Học từ: X/11 nhóm", "Luyện âm: X/15 cặp").
