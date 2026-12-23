@@ -6446,6 +6446,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     resultsCountEl.textContent = `${units.length} câu · ${totalWords} từ`;
     collapseInputCard(); // thu gọn khung nhập, đưa phần văn bản/IPA/nghĩa lên làm trọng tâm
     saveState();
+    maybeShowPostProcessTour(); // lần ĐẦU TIÊN xử lý xong -> chỉ luôn chỗ Nghe/Luyện nói (xem #tourOverlay)
   }
 
   // ----------------------------------------------------------------------
@@ -9048,8 +9049,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // đèn (spotlight) quanh ĐÚNG nút thật trên trang bằng box-shadow
   // 9999px (kỹ thuật phổ biến: 1 khung trong suốt viền bo tròn, bóng
   // đổ cực lớn phủ kín màn hình xung quanh nó = mọi chỗ khác bị tối).
+  // DÙNG CHUNG 1 bộ máy (positionTourStep/nextTourStep/...) cho NHIỀU
+  // bộ bước khác nhau — biến "let" (không phải const) để gán lại bộ
+  // bước đang chạy tuỳ lúc (TOUR_STEPS_INTRO trước khi có bài, rồi
+  // TOUR_STEPS_AFTER_PROCESS lần ĐẦU TIÊN xử lý xong văn bản — xem
+  // dưới cùng).
   // ================================================================
-  const TOUR_STEPS = [
+  const TOUR_STEPS_INTRO = [
     { selector: "#samplePickerBtn", title: "Bước 1: Chọn bài mẫu có sẵn",
       text: "Chưa biết viết gì? Bấm vào đây để chọn 1 bài mẫu (hoặc từng câu) có sẵn — không cần tự gõ tiếng Anh." },
     { selector: "#inputText", title: "Bước 2: Văn bản của bạn",
@@ -9059,6 +9065,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     { selector: "#wordLearnBtn", title: "Bước 4: Hoặc học từ vựng ngay",
       text: "Không có bài đọc cũng học được: bấm icon này để luyện từ vựng/cụm câu có sẵn — nghe mẫu, đọc theo, app tự chấm điểm." },
   ];
+  // Bộ bước THỨ 2 — chỉ hiện NGAY SAU LẦN ĐẦU xử lý văn bản thành công
+  // (xem POST_PROCESS_TOUR_SEEN_KEY cuối file): lúc này bài đọc đã hiện
+  // ra, cần chỉ rõ "nghe ở đâu" + "luyện nói ở đâu" — đúng mảnh còn
+  // thiếu của tour giới thiệu ban đầu (tour đó dừng lại TRƯỚC khi có
+  // bài, chưa kịp chỉ cách dùng nút Nghe/Luyện Shadowing thật).
+  const TOUR_STEPS_AFTER_PROCESS = [
+    { selector: "#playAllBtn", title: "Bước 1: Bắt đầu NGHE",
+      text: "Bấm đây để app đọc to toàn bộ bài, tự chuyển từng câu — từ đang đọc sẽ tự sáng lên để bạn dễ dõi theo." },
+    { selector: ".sentence-shadow-btn", title: "Bước 2: Luyện NÓI theo từng câu",
+      text: "Bấm icon loa nhỏ cạnh BẤT KỲ câu nào để tự đọc theo đúng câu đó — app ghi âm giọng bạn và chấm điểm luôn, không cần lo sai vì chỉ có mình bạn nghe." },
+  ];
+  let TOUR_STEPS = TOUR_STEPS_INTRO;
   const tourOverlay = document.getElementById("tourOverlay");
   const tourSpotlight = document.getElementById("tourSpotlight");
   const tourCard = document.getElementById("tourCard");
@@ -9118,7 +9136,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (tourStepIndex >= TOUR_STEPS.length) { endGuidedTour(); return; }
     positionTourStep();
   }
-  function startGuidedTour() {
+  function startGuidedTour(steps) {
+    TOUR_STEPS = steps || TOUR_STEPS_INTRO;
     tourStepIndex = 0;
     tourOverlay.classList.remove("hidden");
     positionTourStep();
@@ -9132,8 +9151,28 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // lại trước (tránh 2 lớp overlay chồng nhau che mất tour).
   document.getElementById("replayTourBtn")?.addEventListener("click", () => {
     helpGuideOverlay.classList.add("hidden");
-    startGuidedTour();
+    startGuidedTour(TOUR_STEPS_INTRO);
   });
+
+  // Tour thứ 2 — tự chạy ĐÚNG 1 LẦN duy nhất, ngay sau lần ĐẦU TIÊN xử
+  // lý văn bản thành công (bất kể đến từ bài mẫu, dán link, tự gõ hay
+  // "Luyện Shadowing lại" từ Câu cần luyện thêm) — đúng mảnh còn thiếu
+  // mà tour giới thiệu ban đầu CHƯA chỉ tới (lúc đó chưa có bài để chỉ
+  // nút Nghe/Luyện nói thật). Không chạy nếu tour kia đang mở (tránh
+  // chồng 2 overlay), không chạy nếu không tìm thấy nút để chỉ (bài quá
+  // ngắn/lỗi hiếm).
+  const POST_PROCESS_TOUR_SEEN_KEY = "reading-trainer-post-process-tour-seen-v1";
+  function maybeShowPostProcessTour() {
+    let seen = false;
+    try { seen = localStorage.getItem(POST_PROCESS_TOUR_SEEN_KEY) === "1"; } catch (e) { /* ignore */ }
+    if (seen) return;
+    if (!tourOverlay.classList.contains("hidden")) return; // tour giới thiệu đang mở, đừng chồng lên
+    if (!document.querySelector("#playAllBtn") || !document.querySelector(".sentence-shadow-btn")) return;
+    try { localStorage.setItem(POST_PROCESS_TOUR_SEEN_KEY, "1"); } catch (e) { /* ignore */ }
+    // Chờ DOM/scroll ổn định sau khi vừa xử lý xong (collapseInputCard()
+    // vừa chạy animation thu gọn khung nhập ngay trước đó).
+    setTimeout(() => startGuidedTour(TOUR_STEPS_AFTER_PROCESS), 450);
+  }
 
   // Tooltip data-tip bật khi RÊ CHUỘT (:hover) — trên di động không có
   // hover, nên icon-only (Nghe/Lặp/Ghi âm/Shadowing...) không ai biết
