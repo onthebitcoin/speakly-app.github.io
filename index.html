@@ -2320,6 +2320,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const SUPABASE_URL = "";      // vd: "https://abcdefgh.supabase.co"
   const SUPABASE_ANON_KEY = ""; // vd: "eyJhbGciOiJIUzI1NiIs..."
 
+  // Tự động đồng bộ tiến độ lên Supabase mỗi khi có thay đổi (học xong 1
+  // nhóm từ, tick xong 1 ngày Lộ trình...) NẾU đang đăng nhập — không bắt
+  // người dùng phải nhớ bấm "Đồng bộ tiến độ ngay" mỗi lần, đó chỉ là nút
+  // dự phòng khi muốn đồng bộ ngay lập tức. Gộp nhiều thay đổi liên tiếp
+  // trong 1.5s thành 1 lần gọi server (debounce), tránh gọi server dồn
+  // dập khi người dùng tick nhiều việc liên tục. Im lặng nếu chưa đăng
+  // nhập hoặc chưa cấu hình Supabase — không báo lỗi gây khó chịu.
+  let autoSyncDebounceTimer = null;
+  function scheduleAutoSync() {
+    if (typeof currentUser === "undefined" || !currentUser || typeof pushLocalDataToRemote !== "function") return;
+    clearTimeout(autoSyncDebounceTimer);
+    autoSyncDebounceTimer = setTimeout(() => {
+      pushLocalDataToRemote().catch((e) => console.error("Tự động đồng bộ lỗi:", e));
+    }, 1500);
+  }
+
   // ----------------------------------------------------------------------
   // 1. DOM refs
   // ----------------------------------------------------------------------
@@ -6667,6 +6683,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (set.has(groupId)) return;
     set.add(groupId);
     try { localStorage.setItem(MINIMAL_PAIRS_PROGRESS_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+    scheduleAutoSync();
   }
 
   // BƯỚC 2 — Hướng dẫn phát âm BÀI BẢN cho cặp âm vừa chọn: giải thích rõ
@@ -6901,6 +6918,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (set.has(groupId)) return;
     set.add(groupId);
     try { localStorage.setItem(WORD_LEARN_PROGRESS_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+    scheduleAutoSync();
   }
 
   let wordLearnPracticeWords = []; // mảng từ (string) của nhóm đang học
@@ -7087,6 +7105,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
   function saveRoadmapDoneSet(set) {
     try { localStorage.setItem(ROADMAP_PROGRESS_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+    scheduleAutoSync();
   }
   function renderRoadmapProgress() {
     const done = loadRoadmapDoneSet();
@@ -7186,6 +7205,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
   function saveLearningPath(state) {
     try { localStorage.setItem(LEARNING_PATH_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+    scheduleAutoSync();
   }
 
   function renderLearningPathSetup() {
@@ -7968,6 +7988,36 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     write(typeof MINIMAL_PAIRS_PROGRESS_KEY !== "undefined" ? MINIMAL_PAIRS_PROGRESS_KEY : "reading-trainer-minimal-pairs-progress-v1", snapshot.minimalPairs);
   }
 
+  // Gộp dữ liệu LOCAL (máy đang dùng, có thể đã học 1 ít ở chế độ khách
+  // TRƯỚC khi đăng nhập trên chính máy này) với dữ liệu REMOTE (đã đồng
+  // bộ từ máy khác) — KHÔNG ghi đè mất trắng 1 bên như trước. Các danh
+  // sách "đã hoàn thành" (giai đoạn Lộ trình, nhóm Học từ, cặp Luyện âm,
+  // ngày trong Lộ trình theo ngày) GỘP (union) — 1 bên đã tick thì giữ
+  // nguyên, không bao giờ bị "tick lại từ đầu" oan uổng. Cài đặt chung
+  // (giọng đọc, tốc độ...) và lựa chọn Lộ trình (trình độ/chủ đề) thì lấy
+  // theo REMOTE vì đây la giá trị đơn, không gộp được — trừ nội dung văn
+  // bản ĐANG gõ dở trên máy này thì vẫn giữ, tránh mất chữ đang viết.
+  function unionArrays(a, b) {
+    return [...new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])])];
+  }
+  function mergeSyncSnapshots(local, remote) {
+    const merged = {
+      main: remote.main || local.main || null,
+      roadmap: unionArrays(local.roadmap, remote.roadmap),
+      wordLearn: unionArrays(local.wordLearn, remote.wordLearn),
+      minimalPairs: unionArrays(local.minimalPairs, remote.minimalPairs),
+      learningPath: remote.learningPath || local.learningPath || null,
+    };
+    if (merged.main && local.main && local.main.text && local.main.text.trim() && local.main.text !== merged.main.text) {
+      merged.main = { ...merged.main, text: local.main.text };
+    }
+    if (merged.learningPath && local.learningPath && remote.learningPath
+        && local.learningPath.level === remote.learningPath.level) {
+      merged.learningPath = { ...merged.learningPath, doneDays: unionArrays(local.learningPath.doneDays, remote.learningPath.doneDays) };
+    }
+    return merged;
+  }
+
   async function pushLocalDataToRemote() {
     if (!supabaseClient || !currentUser) throw new Error("Chưa đăng nhập.");
     const snapshot = collectLocalProgressSnapshot();
@@ -7979,22 +8029,28 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (error) throw error;
   }
 
-  // Lần đầu đăng nhập trên 1 thiết bị: nếu server CHƯA có dữ liệu của user
-  // này -> đẩy dữ liệu local (đang có sẵn từ lúc dùng app ở chế độ khách)
-  // lên làm bản gốc đầu tiên. Nếu server ĐÃ có -> tải về áp dụng (ghi đè
-  // local) rồi tải lại trang để mọi phần UI đọc đúng state mới — đơn
-  // giản và chắc chắn hơn tự gọi lại từng hàm khởi tạo rải rác khắp app.
+  // Lần đầu đăng nhập trên 1 thiết bị: GỘP dữ liệu local (nếu có học/luyện
+  // gì đó ở chế độ khách trước khi đăng nhập trên chính máy này) với dữ
+  // liệu remote (đồng bộ từ máy khác, nếu có) bằng mergeSyncSnapshots —
+  // không bao giờ ghi đè mất tiến độ đã có ở bên nào. Gộp xong thì đẩy
+  // bản gộp lên remote làm chuẩn, áp dụng vào local rồi tải lại trang để
+  // mọi phần UI đọc đúng state mới — đơn giản và chắc chắn hơn tự gọi
+  // lại từng hàm khởi tạo rải rác khắp app.
   async function syncAfterSignIn() {
     if (!supabaseClient || !currentUser) return;
     try {
       const { data, error } = await supabaseClient.from("user_data").select("data").eq("user_id", currentUser.id).maybeSingle();
       if (error) throw error;
-      if (data && data.data) {
-        applyRemoteSnapshotToLocal(data.data);
-        location.reload();
-      } else {
-        await pushLocalDataToRemote();
-      }
+      const localSnapshot = collectLocalProgressSnapshot();
+      const remoteSnapshot = (data && data.data) || {};
+      const merged = mergeSyncSnapshots(localSnapshot, remoteSnapshot);
+      applyRemoteSnapshotToLocal(merged);
+      await supabaseClient.from("user_data").upsert({
+        user_id: currentUser.id,
+        data: merged,
+        updated_at: new Date().toISOString(),
+      });
+      location.reload();
     } catch (e) {
       console.error("Lỗi đồng bộ dữ liệu:", e);
     }
