@@ -1246,11 +1246,13 @@
           <img id="accountAvatarImg" class="hidden w-full h-full object-cover" alt="">
           <span id="accountAvatarInitial">?</span>
         </button>
-        <div id="accountMenu" class="hidden absolute right-0 top-full mt-2 w-56 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-3 z-30">
+        <div id="accountMenu" class="hidden absolute right-0 top-full mt-2 w-60 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-3 z-30">
           <p id="accountEmailText" class="text-xs text-slate-500 dark:text-slate-400 px-1 mb-2 truncate"></p>
-          <button id="accountSyncBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-2 py-2 rounded-lg transition">
-            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Đồng bộ tiến độ ngay
+          <button id="accountSyncBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-2 py-2 rounded-lg transition disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="accountSyncIconWrap" class="inline-flex flex-none"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
+            <span id="accountSyncLabel">Đồng bộ tiến độ ngay</span>
           </button>
+          <p id="accountSyncFeedback" class="hidden text-xs px-2 pb-1 leading-snug"></p>
           <button id="accountSignOutBtn" class="w-full flex items-center gap-2 text-left text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 px-2 py-2 rounded-lg transition">
             <i data-lucide="log-out" class="w-4 h-4"></i> Đăng xuất
           </button>
@@ -1849,12 +1851,17 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <input id="authPasswordInput" type="password" autocomplete="current-password" placeholder="Mật khẩu (ít nhất 6 ký tự)"
         class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]/60 transition">
       <div id="authErrorBox" class="hidden rounded-xl p-2.5 text-xs leading-relaxed bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400"></div>
-      <button id="authSubmitBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+      <button id="authSubmitBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed">
         <span id="authSubmitLabel">Đăng nhập</span>
       </button>
-      <button id="authSwitchModeBtn" type="button" class="w-full text-center text-xs font-medium text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline">
-        Chưa có tài khoản? Đăng ký ngay
-      </button>
+      <div class="flex items-center justify-between gap-2">
+        <button id="authSwitchModeBtn" type="button" class="text-left text-xs font-medium text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline">
+          Chưa có tài khoản? Đăng ký ngay
+        </button>
+        <button id="authForgotPasswordBtn" type="button" class="text-right text-xs font-medium text-slate-400 dark:text-slate-500 hover:underline hover:text-slate-500 dark:hover:text-slate-400">
+          Quên mật khẩu?
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -2423,8 +2430,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const authSubmitBtn      = document.getElementById("authSubmitBtn");
   const authSubmitLabel    = document.getElementById("authSubmitLabel");
   const authSwitchModeBtn  = document.getElementById("authSwitchModeBtn");
+  const authForgotPasswordBtn = document.getElementById("authForgotPasswordBtn");
   const accountMenuWrap    = document.getElementById("accountMenuWrap");
   const accountMenuBtn     = document.getElementById("accountMenuBtn");
+  const accountSyncIconWrap  = document.getElementById("accountSyncIconWrap");
+  const accountSyncLabel     = document.getElementById("accountSyncLabel");
+  const accountSyncFeedback  = document.getElementById("accountSyncFeedback");
   const accountMenu        = document.getElementById("accountMenu");
   const accountAvatarImg     = document.getElementById("accountAvatarImg");
   const accountAvatarInitial = document.getElementById("accountAvatarInitial");
@@ -7910,13 +7921,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
 
   async function pushLocalDataToRemote() {
-    if (!supabaseClient || !currentUser) return;
+    if (!supabaseClient || !currentUser) throw new Error("Chưa đăng nhập.");
     const snapshot = collectLocalProgressSnapshot();
-    await supabaseClient.from("user_data").upsert({
+    const { error } = await supabaseClient.from("user_data").upsert({
       user_id: currentUser.id,
       data: snapshot,
       updated_at: new Date().toISOString(),
     });
+    if (error) throw error;
   }
 
   // Lần đầu đăng nhập trên 1 thiết bị: nếu server CHƯA có dữ liệu của user
@@ -7966,7 +7978,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
   function showAuthError(message) {
     authErrorBox.textContent = message;
-    authErrorBox.classList.remove("hidden");
+    authErrorBox.classList.remove("hidden", "bg-emerald-50", "dark:bg-emerald-500/10", "text-emerald-600", "dark:text-emerald-400");
+    authErrorBox.classList.add("bg-rose-50", "dark:bg-rose-500/10", "text-rose-600", "dark:text-rose-400");
+  }
+  // Thông báo "thành công/thông tin" dùng màu xanh lá thay vì đỏ, để
+  // không gây hiểu lầm là lỗi (vd "Đăng ký thành công, kiểm tra email").
+  function showAuthInfo(message) {
+    authErrorBox.textContent = message;
+    authErrorBox.classList.remove("hidden", "bg-rose-50", "dark:bg-rose-500/10", "text-rose-600", "dark:text-rose-400");
+    authErrorBox.classList.add("bg-emerald-50", "dark:bg-emerald-500/10", "text-emerald-600", "dark:text-emerald-400");
   }
   function clearAuthError() {
     authErrorBox.classList.add("hidden");
@@ -7979,7 +7999,50 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     authModalTitle.textContent = isSignup ? "Đăng ký" : "Đăng nhập";
     authSubmitLabel.textContent = isSignup ? "Đăng ký" : "Đăng nhập";
     authSwitchModeBtn.textContent = isSignup ? "Đã có tài khoản? Đăng nhập" : "Chưa có tài khoản? Đăng ký ngay";
+    authForgotPasswordBtn.classList.toggle("hidden", isSignup);
     clearAuthError();
+  }
+
+  async function submitAuthForm() {
+    clearAuthError();
+    const email = authEmailInput.value.trim();
+    const password = authPasswordInput.value;
+    if (!email || !password) { showAuthError("Nhập đủ email và mật khẩu."); return; }
+    if (password.length < 6) { showAuthError("Mật khẩu cần ít nhất 6 ký tự."); return; }
+    authSubmitBtn.disabled = true;
+    authSubmitLabel.textContent = "Đang xử lý...";
+    try {
+      const { error } = authMode === "signup"
+        ? await supabaseClient.auth.signUp({ email, password })
+        : await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      if (authMode === "signup") {
+        authPasswordInput.value = "";
+        showAuthInfo("Đăng ký thành công! Nếu project yêu cầu xác nhận email, hãy kiểm tra hộp thư rồi quay lại đăng nhập.");
+      }
+      // Đăng nhập thành công thì onAuthStateChange (SIGNED_IN) tự đóng
+      // modal + đồng bộ dữ liệu, không cần xử lý thêm ở đây.
+    } catch (e) {
+      showAuthError(translateAuthErrorMessage(e.message));
+    } finally {
+      authSubmitBtn.disabled = false;
+      authSubmitLabel.textContent = authMode === "signup" ? "Đăng ký" : "Đăng nhập";
+    }
+  }
+
+  // Dịch vài thông báo lỗi tiếng Anh phổ biến của Supabase sang tiếng
+  // Việt dễ hiểu hơn cho người không biết tiếng Anh — giữ nguyên thông
+  // báo gốc nếu không khớp mẫu nào (còn hơn không hiện gì).
+  function translateAuthErrorMessage(msg) {
+    if (!msg) return "Có lỗi xảy ra, thử lại.";
+    const m = msg.toLowerCase();
+    if (m.includes("invalid login credentials")) return "Sai email hoặc mật khẩu.";
+    if (m.includes("user already registered") || m.includes("already registered")) return "Email này đã có tài khoản — thử đăng nhập thay vì đăng ký.";
+    if (m.includes("email not confirmed")) return "Email chưa được xác nhận — kiểm tra hộp thư để xác nhận trước.";
+    if (m.includes("password should be at least")) return "Mật khẩu cần ít nhất 6 ký tự.";
+    if (m.includes("rate limit")) return "Thao tác quá nhanh, chờ một chút rồi thử lại.";
+    if (m.includes("failed to fetch") || m.includes("networkerror")) return "Không kết nối được tới máy chủ — kiểm tra mạng rồi thử lại.";
+    return msg;
   }
 
   function initAuth() {
@@ -7994,7 +8057,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
     supabaseClient.auth.getSession().then(({ data }) => {
       setAccountUIFromUser(data.session ? data.session.user : null);
-    });
+    }).catch((e) => console.error("Lỗi lấy phiên đăng nhập:", e));
     supabaseClient.auth.onAuthStateChange((event, session) => {
       setAccountUIFromUser(session ? session.user : null);
       if (event === "SIGNED_IN") {
@@ -8007,39 +8070,52 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       setAuthMode("signin");
       authEmailInput.value = "";
       authPasswordInput.value = "";
+      clearAuthError();
       authOverlay.classList.remove("hidden");
+      setTimeout(() => authEmailInput.focus(), 50);
     });
     authCloseBtn.addEventListener("click", () => authOverlay.classList.add("hidden"));
     authOverlay.addEventListener("click", (e) => { if (e.target === authOverlay) authOverlay.classList.add("hidden"); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !authOverlay.classList.contains("hidden")) authOverlay.classList.add("hidden");
+    });
     authSwitchModeBtn.addEventListener("click", () => setAuthMode(authMode === "signin" ? "signup" : "signin"));
 
-    authGoogleBtn.addEventListener("click", () => {
-      supabaseClient.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.href } });
-    });
-    authFacebookBtn.addEventListener("click", () => {
-      supabaseClient.auth.signInWithOAuth({ provider: "facebook", options: { redirectTo: window.location.href } });
+    // Enter trong ô email/mật khẩu = bấm nút Đăng nhập/Đăng ký luôn, đỡ
+    // phải bấm chuột — nhất quán với các ô nhập liệu khác trong app.
+    [authEmailInput, authPasswordInput].forEach((input) => {
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); submitAuthForm(); }
+      });
     });
 
-    authSubmitBtn.addEventListener("click", async () => {
+    authForgotPasswordBtn.addEventListener("click", async () => {
       clearAuthError();
       const email = authEmailInput.value.trim();
-      const password = authPasswordInput.value;
-      if (!email || !password) { showAuthError("Nhập đủ email và mật khẩu."); return; }
-      authSubmitBtn.disabled = true;
+      if (!email) { showAuthError("Nhập email trước, rồi bấm lại \"Quên mật khẩu?\"."); return; }
+      authForgotPasswordBtn.disabled = true;
       try {
-        const { error } = authMode === "signup"
-          ? await supabaseClient.auth.signUp({ email, password })
-          : await supabaseClient.auth.signInWithPassword({ email, password });
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
         if (error) throw error;
-        if (authMode === "signup") {
-          showAuthError("Đăng ký thành công! Kiểm tra email để xác nhận (nếu project yêu cầu), rồi đăng nhập lại.");
-        }
+        showAuthInfo("Đã gửi email đặt lại mật khẩu (nếu email này có tài khoản) — kiểm tra hộp thư.");
       } catch (e) {
-        showAuthError(e.message || "Có lỗi xảy ra, thử lại.");
+        showAuthError(translateAuthErrorMessage(e.message));
       } finally {
-        authSubmitBtn.disabled = false;
+        authForgotPasswordBtn.disabled = false;
       }
     });
+
+    function startOAuth(provider, btn) {
+      btn.disabled = true;
+      clearAuthError();
+      supabaseClient.auth.signInWithOAuth({ provider, options: { redirectTo: window.location.href } })
+        .catch((e) => { showAuthError(translateAuthErrorMessage(e.message)); })
+        .finally(() => { btn.disabled = false; });
+    }
+    authGoogleBtn.addEventListener("click", () => startOAuth("google", authGoogleBtn));
+    authFacebookBtn.addEventListener("click", () => startOAuth("facebook", authFacebookBtn));
+
+    authSubmitBtn.addEventListener("click", submitAuthForm);
 
     accountMenuBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -8051,8 +8127,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       }
     });
     accountSyncBtn.addEventListener("click", async () => {
-      accountMenu.classList.add("hidden");
-      await pushLocalDataToRemote();
+      accountSyncBtn.disabled = true;
+      accountSyncIconWrap.classList.add("animate-spin");
+      accountSyncLabel.textContent = "Đang đồng bộ...";
+      accountSyncFeedback.classList.add("hidden");
+      try {
+        await pushLocalDataToRemote();
+        accountSyncFeedback.textContent = "Đã đồng bộ xong ✓";
+        accountSyncFeedback.className = "text-xs px-2 pb-1 leading-snug text-emerald-600 dark:text-emerald-400";
+      } catch (e) {
+        console.error("Lỗi đồng bộ:", e);
+        accountSyncFeedback.textContent = "Đồng bộ lỗi, kiểm tra mạng rồi thử lại.";
+        accountSyncFeedback.className = "text-xs px-2 pb-1 leading-snug text-rose-600 dark:text-rose-400";
+      } finally {
+        accountSyncIconWrap.classList.remove("animate-spin");
+        accountSyncLabel.textContent = "Đồng bộ tiến độ ngay";
+        accountSyncBtn.disabled = false;
+        setTimeout(() => accountSyncFeedback.classList.add("hidden"), 3500);
+      }
     });
     accountSignOutBtn.addEventListener("click", async () => {
       accountMenu.classList.add("hidden");
