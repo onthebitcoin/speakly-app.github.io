@@ -3388,6 +3388,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     "would've": "lẽ ra sẽ (= would have)", "must've": "chắc hẳn đã (= must have)",
     "gonna": "sẽ (khẩu ngữ, = going to)", "wanna": "muốn (khẩu ngữ, = want to)",
     "gotta": "phải (khẩu ngữ, = got to)", "o'clock": "giờ (chỉ giờ đúng)", "ma'am": "thưa bà",
+    "'twas": "đó là (cổ/văn chương, = it was)",
     "i": "tôi (= I)",
     "a": "một (mạo từ bất định)",
     "e.g.": "ví dụ (= for example)", "i.e.": "nghĩa là / tức là (= that is)",
@@ -6572,7 +6573,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     updateSamplePickerCount();
   });
   samplePickerInsertBtn.addEventListener("click", () => {
-    if (samplePickerSelections.size === 0) return;
+    if (samplePickerSelections.size === 0) {
+      // BUG đã phát hiện khi tự kiểm tra: bấm "Chèn vào ô nhập" lúc CHƯA
+      // tick câu/bài nào trước đó im lặng không phản ứng gì (return thẳng),
+      // giống hệt lỗi "Xử lý văn bản" lúc ô nhập trống đã sửa trước đây -
+      // dễ khiến người mới tưởng nút bị hỏng. Nhắc rõ + nháy đỏ dòng đếm
+      // "Đã chọn: 0 câu" để chỉ đúng chỗ cần tick trước.
+      if (samplePickerCount) {
+        samplePickerCount.classList.add("text-rose-600", "dark:text-rose-400", "font-extrabold");
+        samplePickerCount.textContent = "Hãy tick ít nhất 1 câu (hoặc \"Chọn cả bài mẫu này\") trước đã nhé";
+        setTimeout(() => {
+          samplePickerCount.classList.remove("text-rose-600", "dark:text-rose-400", "font-extrabold");
+          updateSamplePickerCount();
+        }, 2200);
+      }
+      return;
+    }
     // Nhóm các câu đã chọn theo ĐÚNG bài mẫu (sampleIdx), xử lý TỪNG bài
     // riêng rồi mới ghép lại — để phân biệt 2 trường hợp:
     //  1) Chọn TRỌN VẸN cả bài (qua "Chọn cả bài mẫu này") -> dùng LUÔN
