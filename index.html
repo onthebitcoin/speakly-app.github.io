@@ -1736,6 +1736,31 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div id="minimalPairsGroupList" class="space-y-2"></div>
     </div>
 
+    <!-- BƯỚC 1b (CHỈ RIÊNG Bảng chữ cái) — CHỌN TRƯỚC những chữ muốn luyện,
+         thay vì bắt buộc đi hết cả 26 chữ theo thứ tự mỗi lần — phản hồi
+         thực tế: "đôi khi họ muốn học vài từ thôi", không phải lúc nào
+         cũng muốn ôn lại từ đầu. Mặc định chọn SẴN TẤT CẢ (giữ hành vi cũ
+         cho người muốn học hết), người dùng tự bỏ bớt nếu chỉ muốn luyện
+         vài chữ. Lưu lựa chọn gần nhất vào localStorage để lần sau mở lại
+         không phải chọn lại từ đầu nếu không đổi ý. -->
+    <div id="minimalPairsAlphabetPickerView" class="hidden flex-col px-5 py-4 flex-1 min-h-0">
+      <button id="alphabetPickerBackBtn" class="flex-none text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1 mb-3">
+        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Chọn cặp âm khác
+      </button>
+      <p class="flex-none text-xs text-slate-500 dark:text-slate-400 mb-3">Chọn chữ cái muốn luyện — có thể chọn vài chữ thôi, không cần học hết 26 chữ cùng lúc.</p>
+      <div class="flex-none flex items-center gap-3 mb-3">
+        <button id="alphabetPickerSelectAllBtn" type="button" class="text-xs font-semibold text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline">Chọn tất cả</button>
+        <button id="alphabetPickerClearBtn" type="button" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:underline">Bỏ chọn hết</button>
+      </div>
+      <div id="alphabetPickerGrid" class="flex-1 overflow-y-auto grid grid-cols-6 sm:grid-cols-7 gap-2 content-start pb-2"></div>
+      <div class="flex-none flex items-center justify-between gap-2 pt-3 mt-2 border-t border-slate-100 dark:border-slate-800">
+        <span id="alphabetPickerCount" class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">Đã chọn: 26 chữ</span>
+        <button id="alphabetPickerStartBtn" class="inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 flex-none">
+          <i data-lucide="play" class="w-4 h-4"></i> Bắt đầu luyện
+        </button>
+      </div>
+    </div>
+
     <!-- BƯỚC 2 (MỚI): HƯỚNG DẪN PHÁT ÂM — giải thích BÀI BẢN cách tạo ra
          từng âm (vị trí lưỡi/môi, có rung dây thanh hay không, mẹo phân
          biệt nhanh) TRƯỚC khi luyện, để người học hiểu RÕ GỐC RỄ khác
@@ -2436,6 +2461,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const minimalPairsCloseBtn     = document.getElementById("minimalPairsCloseBtn");
   const minimalPairsGroupView    = document.getElementById("minimalPairsGroupView");
   const minimalPairsGroupList    = document.getElementById("minimalPairsGroupList");
+  const minimalPairsAlphabetPickerView = document.getElementById("minimalPairsAlphabetPickerView");
+  const alphabetPickerBackBtn      = document.getElementById("alphabetPickerBackBtn");
+  const alphabetPickerGrid         = document.getElementById("alphabetPickerGrid");
+  const alphabetPickerSelectAllBtn = document.getElementById("alphabetPickerSelectAllBtn");
+  const alphabetPickerClearBtn     = document.getElementById("alphabetPickerClearBtn");
+  const alphabetPickerCount        = document.getElementById("alphabetPickerCount");
+  const alphabetPickerStartBtn     = document.getElementById("alphabetPickerStartBtn");
   const minimalPairsPracticeView = document.getElementById("minimalPairsPracticeView");
   const minimalPairsBackBtn      = document.getElementById("minimalPairsBackBtn");
   const minimalPairsProgress     = document.getElementById("minimalPairsProgress");
@@ -4620,15 +4652,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // recordAndScoreMinimalPair bên dưới).
   // ----------------------------------------------------------------------
   const ALPHABET_LETTERS = [
-    { letter: "A", ipa: "/eɪ/" }, { letter: "B", ipa: "/biː/" }, { letter: "C", ipa: "/siː/" },
-    { letter: "D", ipa: "/diː/" }, { letter: "E", ipa: "/iː/" }, { letter: "F", ipa: "/ɛf/" },
-    { letter: "G", ipa: "/dʒiː/" }, { letter: "H", ipa: "/eɪtʃ/" }, { letter: "I", ipa: "/aɪ/" },
-    { letter: "J", ipa: "/dʒeɪ/" }, { letter: "K", ipa: "/keɪ/" }, { letter: "L", ipa: "/ɛl/" },
-    { letter: "M", ipa: "/ɛm/" }, { letter: "N", ipa: "/ɛn/" }, { letter: "O", ipa: "/oʊ/" },
-    { letter: "P", ipa: "/piː/" }, { letter: "Q", ipa: "/kjuː/" }, { letter: "R", ipa: "/ɑr/" },
-    { letter: "S", ipa: "/ɛs/" }, { letter: "T", ipa: "/tiː/" }, { letter: "U", ipa: "/juː/" },
-    { letter: "V", ipa: "/viː/" }, { letter: "W", ipa: "/ˈdʌbəl.juː/" }, { letter: "X", ipa: "/ɛks/" },
-    { letter: "Y", ipa: "/waɪ/" }, { letter: "Z", ipa: "/ziː/" },
+    { letter: "A", ipa: "/eɪ/", spoken: "ay" }, { letter: "B", ipa: "/biː/", spoken: "bee" }, { letter: "C", ipa: "/siː/", spoken: "see" },
+    { letter: "D", ipa: "/diː/", spoken: "dee" }, { letter: "E", ipa: "/iː/", spoken: "ee" }, { letter: "F", ipa: "/ɛf/", spoken: "eff" },
+    { letter: "G", ipa: "/dʒiː/", spoken: "jee" }, { letter: "H", ipa: "/eɪtʃ/", spoken: "aitch" }, { letter: "I", ipa: "/aɪ/", spoken: "eye" },
+    { letter: "J", ipa: "/dʒeɪ/", spoken: "jay" }, { letter: "K", ipa: "/keɪ/", spoken: "kay" }, { letter: "L", ipa: "/ɛl/", spoken: "el" },
+    { letter: "M", ipa: "/ɛm/", spoken: "em" }, { letter: "N", ipa: "/ɛn/", spoken: "en" }, { letter: "O", ipa: "/oʊ/", spoken: "oh" },
+    { letter: "P", ipa: "/piː/", spoken: "pee" }, { letter: "Q", ipa: "/kjuː/", spoken: "cue" }, { letter: "R", ipa: "/ɑr/", spoken: "ar" },
+    { letter: "S", ipa: "/ɛs/", spoken: "ess" }, { letter: "T", ipa: "/tiː/", spoken: "tee" }, { letter: "U", ipa: "/juː/", spoken: "you" },
+    { letter: "V", ipa: "/viː/", spoken: "vee" }, { letter: "W", ipa: "/ˈdʌbəl.juː/", spoken: "double you" }, { letter: "X", ipa: "/ɛks/", spoken: "ex" },
+    { letter: "Y", ipa: "/waɪ/", spoken: "why" }, { letter: "Z", ipa: "/ziː/", spoken: "zee" },
   ];
 
   const MINIMAL_PAIR_GROUPS = [
@@ -6848,13 +6880,102 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     minimalPairsGroupList.querySelectorAll(".minimal-pairs-group-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const group = MINIMAL_PAIR_GROUPS.find(g => g.id === btn.dataset.groupId);
-        // Bảng chữ cái không có "hướng dẫn phát âm 2 âm dễ nhầm" (không áp
-        // dụng cho 1 chữ cái đơn lẻ) -> vào luyện NGAY, khỏi qua màn hướng dẫn.
-        if (group && group.type === "alphabet") startMinimalPairsGroup(btn.dataset.groupId);
+        // Bảng chữ cái: cho chọn TRƯỚC những chữ muốn luyện (xem
+        // showAlphabetPicker()) thay vì vào thẳng luyện cả 26 chữ mỗi lần
+        // — "đôi khi họ muốn học vài từ thôi". Các cặp âm khác vẫn giữ
+        // nguyên luồng cũ (xem hướng dẫn phát âm trước).
+        if (group && group.type === "alphabet") showAlphabetPicker(btn.dataset.groupId);
         else showMinimalPairsGuide(btn.dataset.groupId);
       });
     });
   }
+
+  // ------------------------------------------------------------------
+  // MÀN CHỌN CHỮ CÁI MUỐN LUYỆN (riêng cho Bảng chữ cái A-Z) — phản hồi
+  // thực tế: không phải lúc nào cũng muốn ôn lại cả 26 chữ, có lúc chỉ
+  // muốn luyện vài chữ hay sai. Nhớ lựa chọn gần nhất vào localStorage để
+  // mở lại không phải chọn lại nếu không đổi ý; mặc định CHỌN SẴN TẤT CẢ
+  // cho lần đầu tiên (giữ đúng hành vi cũ — học hết — cho người mới).
+  // ------------------------------------------------------------------
+  const ALPHABET_PICKER_SELECTION_KEY = "reading-trainer-alphabet-picker-selection-v1";
+  function loadAlphabetPickerSelection() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ALPHABET_PICKER_SELECTION_KEY));
+      if (Array.isArray(saved) && saved.length) return new Set(saved);
+    } catch (e) { /* ignore */ }
+    return new Set(ALPHABET_LETTERS.map(l => l.letter)); // mặc định: chọn hết
+  }
+  function saveAlphabetPickerSelection(set) {
+    try { localStorage.setItem(ALPHABET_PICKER_SELECTION_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+  }
+  let alphabetPickerSelection = new Set();
+  function updateAlphabetPickerCount() {
+    const n = alphabetPickerSelection.size;
+    alphabetPickerCount.textContent = `Đã chọn: ${n} chữ`;
+    alphabetPickerStartBtn.disabled = n === 0;
+    alphabetPickerStartBtn.classList.toggle("opacity-50", n === 0);
+    alphabetPickerStartBtn.classList.toggle("cursor-not-allowed", n === 0);
+  }
+  function renderAlphabetPickerGrid() {
+    alphabetPickerGrid.innerHTML = ALPHABET_LETTERS.map(({ letter }) => `
+      <button type="button" class="alphabet-picker-letter-btn aspect-square rounded-xl text-sm font-bold ring-1 ring-slate-200 dark:ring-slate-700 bg-[var(--bg-subtle)] text-slate-700 dark:text-slate-200 transition" data-letter="${letter}">${letter}</button>
+    `).join("");
+    alphabetPickerGrid.querySelectorAll(".alphabet-picker-letter-btn").forEach(btn => {
+      updateAlphabetPickerLetterBtnUI(btn, alphabetPickerSelection.has(btn.dataset.letter));
+      btn.addEventListener("click", () => {
+        const letter = btn.dataset.letter;
+        if (alphabetPickerSelection.has(letter)) alphabetPickerSelection.delete(letter);
+        else alphabetPickerSelection.add(letter);
+        updateAlphabetPickerLetterBtnUI(btn, alphabetPickerSelection.has(letter));
+        updateAlphabetPickerCount();
+      });
+    });
+    updateAlphabetPickerCount();
+  }
+  function updateAlphabetPickerLetterBtnUI(btn, selected) {
+    btn.classList.toggle("bg-[var(--accent-600)]", selected);
+    btn.classList.toggle("text-white", selected);
+    btn.classList.toggle("ring-[var(--accent-600)]", selected);
+    btn.classList.toggle("bg-[var(--bg-subtle)]", !selected);
+    btn.classList.toggle("text-slate-700", !selected);
+    btn.classList.toggle("dark:text-slate-200", !selected);
+  }
+  function showAlphabetPicker(groupId) {
+    alphabetPickerSelection = loadAlphabetPickerSelection();
+    renderAlphabetPickerGrid();
+    minimalPairsGroupView.classList.add("hidden");
+    minimalPairsGuideView.classList.add("hidden");
+    minimalPairsPracticeView.classList.add("hidden");
+    minimalPairsAlphabetPickerView.classList.remove("hidden");
+    minimalPairsAlphabetPickerView.classList.add("flex");
+    if (window.lucide) lucide.createIcons({ root: minimalPairsAlphabetPickerView });
+    alphabetPickerStartBtn.dataset.groupId = groupId;
+  }
+  alphabetPickerBackBtn.addEventListener("click", () => {
+    minimalPairsAlphabetPickerView.classList.add("hidden");
+    minimalPairsAlphabetPickerView.classList.remove("flex");
+    minimalPairsGroupView.classList.remove("hidden");
+  });
+  alphabetPickerSelectAllBtn.addEventListener("click", () => {
+    alphabetPickerSelection = new Set(ALPHABET_LETTERS.map(l => l.letter));
+    alphabetPickerGrid.querySelectorAll(".alphabet-picker-letter-btn").forEach(btn => updateAlphabetPickerLetterBtnUI(btn, true));
+    updateAlphabetPickerCount();
+  });
+  alphabetPickerClearBtn.addEventListener("click", () => {
+    alphabetPickerSelection.clear();
+    alphabetPickerGrid.querySelectorAll(".alphabet-picker-letter-btn").forEach(btn => updateAlphabetPickerLetterBtnUI(btn, false));
+    updateAlphabetPickerCount();
+  });
+  alphabetPickerStartBtn.addEventListener("click", () => {
+    if (alphabetPickerSelection.size === 0) return; // nút đã disabled, an toàn kép
+    saveAlphabetPickerSelection(alphabetPickerSelection);
+    // Giữ nguyên THỨ TỰ A-Z chuẩn (không phải thứ tự bấm chọn) — xem
+    // giải thích tại nơi dùng "letters" trong startMinimalPairsGroup().
+    const orderedLetters = ALPHABET_LETTERS.map(l => l.letter).filter(l => alphabetPickerSelection.has(l));
+    minimalPairsAlphabetPickerView.classList.add("hidden");
+    minimalPairsAlphabetPickerView.classList.remove("flex");
+    startMinimalPairsGroup(alphabetPickerStartBtn.dataset.groupId, orderedLetters);
+  });
 
   // Tiến độ Luyện âm khó — đánh dấu 1 cặp âm là "đã luyện" sau khi người
   // dùng đi hết 1 lượt trọn vẹn (cả 2 chiều mỗi cặp), lưu localStorage
@@ -6919,14 +7040,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     minimalPairsGuideView.classList.remove("hidden");
   }
 
-  function startMinimalPairsGroup(groupId) {
+  function startMinimalPairsGroup(groupId, letters) {
     const group = MINIMAL_PAIR_GROUPS.find(g => g.id === groupId);
     if (!group) return;
     // Nếu đang XEM LẠI hướng dẫn của group ĐANG LUYỆN DỞ -> chỉ quay lại
     // màn luyện, GIỮ NGUYÊN tiến độ (không dựng lại danh sách/reset về từ 1).
-    if (minimalPairsCurrentGroupId === groupId && minimalPairsPracticeList.length > 0) {
+    // CHỈ áp dụng khi KHÔNG truyền "letters" mới (tức không phải vừa chọn
+    // lại tập chữ cái khác qua màn chọn chữ cái — nếu có, phải dựng MỚI
+    // theo đúng lựa chọn mới, không được âm thầm giữ danh sách cũ).
+    if (!letters && minimalPairsCurrentGroupId === groupId && minimalPairsPracticeList.length > 0) {
       minimalPairsGroupView.classList.add("hidden");
       minimalPairsGuideView.classList.add("hidden");
+      minimalPairsAlphabetPickerView.classList.add("hidden");
+      minimalPairsAlphabetPickerView.classList.remove("flex");
       minimalPairsPracticeView.classList.remove("hidden");
       return;
     }
@@ -6938,8 +7064,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // Bảng chữ cái: mỗi chữ luyện ĐỘC LẬP (không có "từ dễ nhầm" đi kèm),
       // confusable=null -> recordAndScoreMinimalPair() tự biết bỏ qua
       // bước so sánh với từ dễ nhầm, chỉ chấm đúng/chưa đúng như Học từ.
-      ALPHABET_LETTERS.forEach(({ letter, ipa }) => {
-        minimalPairsPracticeList.push({ target: letter, confusable: null, ipaHint: ipa });
+      // Nếu có "letters" (chọn riêng từ màn chọn chữ cái) -> CHỈ luyện
+      // đúng những chữ đó, giữ nguyên thứ tự A-Z gốc (không phải thứ tự
+      // bấm chọn, để luyện vẫn theo mạch quen thuộc dễ nhớ).
+      const letterSet = letters ? new Set(letters) : null;
+      ALPHABET_LETTERS.forEach(({ letter, ipa, spoken }) => {
+        if (letterSet && !letterSet.has(letter)) return;
+        // spokenTarget: cách đọc tên chữ cái viết ra CHỮ THƯỜNG (vd "A" ->
+        // "ay") — dùng để CHẤM ĐIỂM đúng cách, vì khi người học ĐỌC TÊN
+        // chữ cái ra, công cụ nhận diện giọng nói luôn phiên âm lại thành
+        // 1 TỪ tiếng Anh bình thường (vd nói "A" -> nhận ra "ay" hoặc "eh",
+        // KHÔNG BAO GIỜ nhận ra đúng 1 ký tự rời "A") — so sánh với ký tự
+        // rời như trước sẽ luôn trật, dù đọc đúng 100%. Cũng dùng để ĐỌC
+        // MẪU (TTS) cho đúng vì đọc thẳng ký tự rời "W"/"Y" cho ra âm rất
+        // khác tên gọi thật của chữ đó tuỳ giọng đọc máy (lỗi thực tế đã
+        // phát hiện: nhiều giọng đọc sai hẳn tên chữ cái khi đọc ký tự rời).
+        minimalPairsPracticeList.push({ target: letter, confusable: null, ipaHint: ipa, spokenTarget: spoken });
       });
     } else {
       group.pairs.forEach(([a, b]) => {
@@ -7025,7 +7165,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       minimalPairsResultBox.textContent = "Chưa nhận ra giọng nói — thử đọc to và rõ hơn, gần micro hơn.";
       return;
     }
-    const simTarget = wordSimilarity(said, cur.target);
+    const simTarget = wordSimilarity(said, cur.spokenTarget || cur.target);
     // Bảng chữ cái: không có từ dễ nhầm đi kèm (confusable=null) -> chấm
     // kiểu đơn giản đúng/chưa đúng như Học từ, bỏ qua bước so 2 từ.
     if (!cur.confusable) {
@@ -7539,7 +7679,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     } else if (action.type === "minimalpairs") {
       minimalPairsOverlay.classList.remove("hidden");
       if (!minimalPairsGroupList.children.length) renderMinimalPairsGroupList();
-      showMinimalPairsGuide(action.id);
+      // Bảng chữ cái: đưa vào màn CHỌN CHỮ CÁI trước (giống luồng bấm trực
+      // tiếp từ danh sách), không thẳng vào màn hướng dẫn cũ — đồng bộ
+      // hành vi với mọi lối vào khác của tính năng này.
+      const mpGroup = MINIMAL_PAIR_GROUPS.find(g => g.id === action.id);
+      if (mpGroup && mpGroup.type === "alphabet") showAlphabetPicker(action.id);
+      else showMinimalPairsGuide(action.id);
     } else if (action.type === "tips") {
       wordLearnOverlay.classList.remove("hidden");
       wordLearnTabTipsBtn.classList.add("active");
@@ -7585,6 +7730,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     minimalPairsGroupView.classList.remove("hidden");
     minimalPairsGuideView.classList.add("hidden");
     minimalPairsPracticeView.classList.add("hidden");
+    minimalPairsAlphabetPickerView.classList.add("hidden");
+    minimalPairsAlphabetPickerView.classList.remove("flex");
     if (!minimalPairsGroupList.children.length) renderMinimalPairsGroupList();
   });
   minimalPairsCloseBtn.addEventListener("click", () => { minimalPairsOverlay.classList.add("hidden"); window.speechSynthesis.cancel(); });
@@ -7602,7 +7749,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   });
   minimalPairsListenBtn.addEventListener("click", () => {
     const cur = minimalPairsPracticeList[minimalPairsIndex];
-    if (cur) speakMinimalPairsWord(cur.target);
+    // Dùng spokenTarget (cách viết thường, đọc được đúng) cho Bảng chữ cái
+    // nếu có — xem giải thích đầy đủ tại nơi tạo minimalPairsPracticeList.
+    if (cur) speakMinimalPairsWord(cur.spokenTarget || cur.target);
   });
   minimalPairsRecordBtn.addEventListener("click", recordAndScoreMinimalPair);
   minimalPairsNextBtn.addEventListener("click", () => {
