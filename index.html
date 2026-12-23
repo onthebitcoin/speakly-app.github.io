@@ -1921,10 +1921,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
          không để màn trống khó hiểu. -->
     <div id="dictationEmptyState" class="hidden px-5 py-8 text-center space-y-3">
       <i data-lucide="file-text" class="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto"></i>
-      <p class="text-sm text-slate-500 dark:text-slate-400">Hãy dán văn bản và bấm "Xử lý văn bản" trước đã nhé — tính năng này dùng chính đoạn bạn đang đọc để luyện nghe.</p>
-      <button id="dictationGoProcessBtn" class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
-        Đến khung nhập văn bản
-      </button>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Tính năng này dùng chính đoạn văn bản bạn đang đọc trong app để luyện nghe — hãy chọn 1 bài mẫu có sẵn hoặc tự dán văn bản của bạn trước đã nhé.</p>
+      <div class="flex flex-col gap-2 items-center">
+        <button id="dictationGoProcessBtn" class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+          Chọn 1 bài mẫu có sẵn
+        </button>
+        <button id="dictationGoInputBtn" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline">
+          Hoặc tự dán văn bản của bạn
+        </button>
+      </div>
     </div>
 
     <div id="dictationPracticeView" class="hidden px-5 py-4 space-y-4 overflow-y-auto flex-1">
@@ -2602,6 +2607,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const dictationCloseBtn      = document.getElementById("dictationCloseBtn");
   const dictationEmptyState    = document.getElementById("dictationEmptyState");
   const dictationGoProcessBtn  = document.getElementById("dictationGoProcessBtn");
+  const dictationGoInputBtn    = document.getElementById("dictationGoInputBtn");
   const dictationPracticeView  = document.getElementById("dictationPracticeView");
   const dictationProgress      = document.getElementById("dictationProgress");
   const dictationListenBtn     = document.getElementById("dictationListenBtn");
@@ -7695,6 +7701,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       return;
     }
     const { percent, items } = buildDictationDiff(item.sentence, typed);
+    recordActivityToday(); // tính vào chuỗi ngày học liên tục (streak) ở menu tài khoản
     const tone = percent >= SCORE_GOOD_THRESHOLD ? "good" : percent >= SCORE_OK_THRESHOLD ? "ok" : "bad";
     const toneClass = tone === "good" ? "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
       : tone === "ok" ? "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300"
@@ -7732,6 +7739,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     }
   });
   dictationGoProcessBtn.addEventListener("click", () => {
+    dictationOverlay.classList.add("hidden");
+    openSamplePicker();
+  });
+  dictationGoInputBtn.addEventListener("click", () => {
     dictationOverlay.classList.add("hidden");
     inputText.focus();
   });
