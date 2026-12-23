@@ -497,6 +497,24 @@
   .dark .sentence-shadow-btn { color: #64748b; background: rgba(148,163,184,.12); }
   .dark .sentence-shadow-btn:hover { background: rgba(124,58,237,.25); color: #c4b5fd; }
 
+  /* Nút "Luyện nghe câu này" (icon tai nghe) — DÙNG RIÊNG class này (không
+     dùng chung .sentence-shadow-btn) dù hình dáng/kích thước giống hệt:
+     lý do là .sentence-shadow-btn còn bị nhắm bởi luật
+     .sentence-block.active-playing .sentence-shadow-btn (tô tím đậm khi
+     ĐANG Shadowing câu đó) — nếu dùng chung class, icon tai nghe sẽ TỰ
+     ĐỘNG tô tím/pulse theo trạng thái Shadowing dù không liên quan gì,
+     gây hiểu lầm là 2 nút cùng 1 chức năng. Tách riêng để không bị dính
+     hiệu ứng không mong muốn này. */
+  .sentence-dictation-quick-btn {
+    flex: none; width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #94a3b8; background: #f1f5f9;
+    transition: background .15s, color .15s;
+  }
+  .sentence-dictation-quick-btn:hover { background: #ede9fe; color: #6d28d9; }
+  .dark .sentence-dictation-quick-btn { color: #64748b; background: rgba(148,163,184,.12); }
+  .dark .sentence-dictation-quick-btn:hover { background: rgba(124,58,237,.25); color: #c4b5fd; }
+
   /* Thẻ đếm ngược "Chuẩn bị" / "Đến lượt bạn" (Shadowing) — hiện NGAY DƯỚI
      câu đang active, luôn trong tầm mắt kể cả khi câu nằm giữa/cuối trang
      dài. Thiết kế RÕ RÀNG hơn bản pill nhỏ cũ: thẻ RỘNG HẾT CHIỀU NGANG
@@ -5888,7 +5906,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // bài dài: muốn luyện nghe đúng 1 câu khó thay vì bấm "Câu tiếp"
       // nhiều lần từ đầu mới tới được câu đó.
       const dictationQuickBtn = document.createElement("button");
-      dictationQuickBtn.className = "sentence-shadow-btn";
+      dictationQuickBtn.className = "sentence-dictation-quick-btn";
       dictationQuickBtn.setAttribute("aria-label", "Luyện nghe chép chính tả riêng câu này");
       dictationQuickBtn.setAttribute("data-tip", "Luyện nghe");
       dictationQuickBtn.innerHTML = `<i data-lucide="headphones" class="w-3 h-3"></i>`;
