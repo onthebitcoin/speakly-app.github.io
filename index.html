@@ -8061,6 +8061,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // mục đích là luyện tập trung đúng 1 câu đang khó, không lẫn với
       // bài đang đọc dở) rồi xử lý + tự bật Shadowing luôn, không bắt
       // người dùng phải tự copy/paste/bấm "Xử lý văn bản" thủ công.
+      // CHỈ hỏi xác nhận khi THỰC SỰ có nội dung khác sẽ bị THAY MẤT
+      // (ô nhập đang trống, hoặc đã đúng sẵn câu này rồi thì khỏi hỏi
+      // làm phiền) — cùng kiểu xác nhận với nút "Xoá hết" đã có.
+      const current = inputText.value.trim();
+      if (current && current !== text.trim() && !confirm("Luyện lại câu này sẽ THAY HẾT nội dung đang có trong khung nhập chính bằng câu đã lưu. Tiếp tục?")) {
+        return;
+      }
       savedSentencesOverlay.classList.add("hidden");
       inputText.value = text;
       await processText();
