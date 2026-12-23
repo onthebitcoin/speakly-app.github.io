@@ -2779,6 +2779,17 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   function setShadowingMode(active) {
     shadowingModeActive = active;
     document.body.classList.toggle("shadowing-active", active); // dùng để chỉ pulse nút Shadowing của câu KHI thực sự đang Shadowing, không lẫn với đọc/lặp thường
+    // BUG đã phát hiện khi tự kiểm tra: chấm điểm/tô màu đúng-sai + khung
+    // thông báo kết quả ("X% khớp", gợi ý sửa từng từ...) của 1 lượt
+    // Shadowing TRƯỚC ĐÓ không hề được dọn khi NGƯỜI DÙNG dừng lại rồi đọc
+    // tiếp (đọc thường hoặc Shadowing lại) — cứ nằm lì trên câu cũ tới khi
+    // CHÍNH câu đó được Shadowing lại lần nữa mới bị ghi đè. Logic hợp lý
+    // nhất: dọn sạch NGAY KHI THOÁT KHỎI chế độ Shadowing (active=false) —
+    // đây là đúng thời điểm "chuyển qua chế độ khác" (đọc thường/dừng hẳn/
+    // chuyển màn hình khác), vì setShadowingMode(false) LUÔN được gọi ở cả
+    // 2 trường hợp: bấm Dừng (stopAll()) và đọc xong tự nhiên (playAllFrom())
+    // — không cần thêm điểm gọi riêng nào khác, không bỏ sót trường hợp nào.
+    if (!active) resetAllShadowFeedback();
     // Dấu chấm xanh nhỏ trên 2 nút mở cài đặt (desktop icon + dòng trong
     // popover "Thêm" mobile) — báo ĐANG CHẠY Shadowing mà không cần mở
     // modal ra xem.
@@ -2790,6 +2801,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // nút "Tốc độ" duy nhất hiện trong Tập trung lúc Shadowing không điều
     // khiển được gì cả (xem giải thích ở khai báo syncShadowingSpeedGroupInFocus()).
     syncShadowingSpeedGroupInFocus();
+  }
+
+  // Dọn sạch MỌI dấu vết chấm điểm Shadowing còn sót trên toàn bộ văn bản
+  // (tô màu đúng/sai từng từ + khung "X% khớp"/gợi ý sửa) — gọi đúng 1 lần
+  // khi thoát khỏi chế độ Shadowing (xem setShadowingMode ở trên), không
+  // phải gọi rải rác ở nhiều nơi khác nhau dễ bỏ sót.
+  function resetAllShadowFeedback() {
+    currentItems.forEach(item => {
+      clearShadowWordHighlights(item);
+      if (item.recordPanelEl) {
+        item.recordPanelEl.classList.add("hidden");
+        item.recordPanelEl.innerHTML = "";
+      }
+    });
   }
 
   function setShadowingSpeedMultiplier(speed) {
