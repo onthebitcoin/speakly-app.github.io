@@ -5374,7 +5374,17 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // tra nhầm IPA/nghĩa theo PHẦN THỪA (lỗi thực tế phát hiện khi rà soát:
     // "résumé" vỡ thành "ré" + "sumé", tra ra IPA/nghĩa của "r" và "sum").
     const LETTER_CLASS = "A-Za-z\\u00C0-\\u024F";
-    const tokenRegex = new RegExp(`[${LETTER_CLASS}]+(?:\\.[${LETTER_CLASS}]+)+\\.?|[0-9]+(?:[.,:/][0-9]+)*(?:st|nd|rd|th)?|[${LETTER_CLASS}']+|[^${LETTER_CLASS}0-9']+`, "gi");
+    // Từ ghép có gạch nối DÍNH LIỀN (vd "over-prepare", "well-known",
+    // "twenty-one") phải bắt làm 1 TOKEN DUY NHẤT — đặt TRƯỚC nhánh chữ
+    // cái đơn [LETTER_CLASS']+ (alternation JS ưu tiên nhánh đứng trước,
+    // không phải nhánh dài nhất). Nếu không, "over-prepare" vỡ thành
+    // "over" + "-" + "prepare" rồi tra nghĩa/IPA RIÊNG từng nửa — lỗi
+    // thực tế phát hiện: "over-" tự tra ra nghĩa "trên" (của giới từ
+    // "over" đứng 1 mình), sai hẳn với "over-" là tiền tố trong từ ghép.
+    // CHỈ áp dụng khi gạch nối nằm GIỮA 2 chữ cái không có khoảng trắng —
+    // không ảnh hưởng gạch ngang có khoảng trắng bao quanh (dấu câu tách
+    // mệnh đề, đã xử lý riêng ở splitLongSentence).
+    const tokenRegex = new RegExp(`[${LETTER_CLASS}]+(?:\\.[${LETTER_CLASS}]+)+\\.?|[0-9]+(?:[.,:/][0-9]+)*(?:st|nd|rd|th)?|[${LETTER_CLASS}']+(?:-[${LETTER_CLASS}']+)+|[${LETTER_CLASS}']+|[^${LETTER_CLASS}0-9']+`, "gi");
     let match;
     // Thu thập TOÀN BỘ token trước (mảng), để có thể "nhìn trước" token kế
     // tiếp — cần thiết cho ký hiệu tiền tệ (vd "$" trong "$3.14") phải gắn
@@ -5739,6 +5749,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   //     IPA + dịch THEO TỪNG TỪ, cập nhật dần vào từng cell.
   // ----------------------------------------------------------------------
   async function processText() {
+    // Bấm "Xử lý văn bản" khi ô nhập còn trống -> trước đây không làm gì
+    // cả, không có thông báo gì, người mới dùng sẽ không hiểu vì sao bấm
+    // không có phản ứng. Báo rõ ràng + đưa con trỏ về ô nhập để gõ luôn.
+    if (!inputText.value.trim()) {
+      statusEl.textContent = "Hãy dán hoặc gõ đoạn văn tiếng Anh vào ô phía trên trước đã nhé.";
+      inputText.focus();
+      return;
+    }
     clearNeedsReprocess();
     // Thử lại mạng từ đầu mỗi lần bấm "Xử lý văn bản" mới — nếu lần trước
     // mạng tới IPA/dịch bị chặn nhưng lần này đã có mạng lại, vẫn nên thử.
