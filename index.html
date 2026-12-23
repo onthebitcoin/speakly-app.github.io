@@ -942,6 +942,17 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  /* Chuỗi ngày học đạt mốc (3/7/14/30...) — phóng to+rung nhẹ 1 lần duy
+     nhất để tạo cảm giác "ăn mừng", rồi tự tắt animation (xem class
+     .streak-milestone-pulse gắn/gỡ trong updateStudyStreak()). */
+  @keyframes streakMilestoneBounce {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.35) rotate(-8deg); }
+    55%  { transform: scale(1.1) rotate(6deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .streak-milestone-pulse { animation: streakMilestoneBounce .6s ease-in-out 2; }
+
   /* Thanh trượt (range) tuỳ biến cho gọn và đồng bộ theme */
   input[type="range"] {
     -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px;
@@ -5575,15 +5586,29 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     try { data = JSON.parse(localStorage.getItem(STUDY_STREAK_KEY) || "null"); } catch (e) { data = null; }
     if (data && data.lastDate === today) return; // đã tính hôm nay rồi, không tính lần xử lý thứ 2 trong ngày
     let streak = 1;
+    let celebrated = (data && Array.isArray(data.celebrated)) ? data.celebrated : [];
     if (data && data.lastDate) {
       const prev = new Date(data.lastDate + "T00:00:00");
       const cur = new Date(today + "T00:00:00");
       const diffDays = Math.round((cur - prev) / 86400000);
       if (diffDays === 1) streak = (data.streak || 0) + 1; // đúng NGÀY LIỀN KỀ hôm qua -> nối chuỗi
-      // else: cách hơn 1 ngày (bỏ lỡ) -> reset về 1, bắt đầu chuỗi mới
+      else celebrated = []; // bắt đầu chuỗi mới (bị ngắt quãng) -> reset luôn danh sách mốc đã ăn mừng
     }
-    try { localStorage.setItem(STUDY_STREAK_KEY, JSON.stringify({ lastDate: today, streak })); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(STUDY_STREAK_KEY, JSON.stringify({ lastDate: today, streak, celebrated })); } catch (e) { /* ignore */ }
     renderStudyStreak();
+    // Mốc đáng ăn mừng (quen thuộc với các app luyện tập hằng ngày khác) —
+    // chỉ rung/phóng to iCON ĐÚNG 1 LẦN cho mỗi mốc, không lặp lại nếu mở
+    // app nhiều lần trong ngày đã đạt mốc đó.
+    const MILESTONES = [3, 7, 14, 30, 60, 100, 365];
+    if (MILESTONES.includes(streak) && !celebrated.includes(streak)) {
+      celebrated.push(streak);
+      try { localStorage.setItem(STUDY_STREAK_KEY, JSON.stringify({ lastDate: today, streak, celebrated })); } catch (e) { /* ignore */ }
+      const badge = document.getElementById("studyStreakBadge");
+      if (badge) {
+        badge.classList.add("streak-milestone-pulse");
+        setTimeout(() => badge.classList.remove("streak-milestone-pulse"), 1300);
+      }
+    }
   }
   // Cập nhật số hiện trên icon header — gọi NGAY TRONG toggleSavedSentence()
   // (1 chỗ duy nhất) thay vì rải rác gọi riêng ở từng nơi dùng hàm này,
