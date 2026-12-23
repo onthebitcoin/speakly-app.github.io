@@ -7820,6 +7820,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     { id: "khan-cap", level: "tb", titleVi: "Tình huống khẩn cấp", icon: "🚨",
       words: ["call an ambulance please", "i need a doctor", "i lost my passport",
         "can you call the police", "i feel sick", "where is the nearest hospital"] },
+    { id: "dong-tu-ing", level: "tb", titleVi: "Động từ thêm -ing (đang làm gì)", icon: "🏃‍♂️",
+      words: ["working", "running", "writing", "studying", "swimming", "making", "coming", "sitting", "stopping", "playing"] },
+    { id: "dong-tu-ed", level: "tb", titleVi: "Động từ thêm -ed (đã làm rồi)", icon: "⏮️",
+      words: ["worked", "played", "studied", "stopped", "liked", "wanted", "watched", "helped"] },
+    { id: "tinh-tu-so-sanh", level: "tb", titleVi: "Tính từ so sánh hơn & nhất", icon: "📈",
+      words: ["bigger", "biggest", "faster", "fastest", "happier", "happiest", "more beautiful", "most beautiful"] },
+    { id: "danh-tu-so-nhieu", level: "tb", titleVi: "Danh từ số nhiều", icon: "🔢",
+      words: ["books", "boxes", "watches", "cities", "men", "women", "children", "feet"] },
   ];
   const WORD_LEARN_LEVEL_LABEL = { de: "🟢 Mới bắt đầu", tb: "🟡 Cơ bản", kho: "🔴 Nâng cao" };
 
@@ -8000,6 +8008,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       body: "Sai khi mới học là chuyện bình thường, không ai giỏi ngay từ đầu. Quan trọng là nói nhiều — càng luyện miệng và tai càng quen nhanh, còn im lặng vì sợ sai thì mãi không tiến bộ được." },
     { icon: "🎧", title: "Đọc hiểu được ≠ nghe hiểu được",
       body: "Rất nhiều người đọc 1 câu hiểu ngay nhưng NGHE câu đó phát ra lại không bắt kịp — vì khi đọc, mắt có thời gian soi từng chữ, còn khi nghe thì âm thanh trôi qua rất nhanh, các từ còn bị nối/nuốt âm. Đây là lý do cần luyện NGHE THUẦN TUÝ (không nhìn chữ), không chỉ đọc theo — dùng tính năng \"Luyện nghe chép chính tả\" (icon tai nghe) để luyện đúng kỹ năng này." },
+    { icon: "🏃‍♂️", title: "Ngữ pháp: động từ thêm -ing (đang làm gì)",
+      body: "Dùng khi diễn tả hành động ĐANG xảy ra (am/is/are + V-ing). 3 quy tắc viết: (1) Đa số động từ chỉ thêm thẳng -ing: play → playing, read → reading. (2) Động từ tận cùng bằng \"e\" câm thì BỎ \"e\" rồi mới thêm -ing: make → making, write → writing (không phải makeing). (3) Động từ ngắn có dạng phụ âm-nguyên âm-phụ âm thì GẤP ĐÔI phụ âm cuối rồi mới thêm -ing: run → running, sit → sitting, stop → stopping. Luyện nói các từ này trong nhóm \"Động từ thêm -ing\" ở Học từ." },
+    { icon: "⏮️", title: "Ngữ pháp: động từ thêm -ed (đã làm rồi)",
+      body: "Dùng cho THÌ QUÁ KHỨ của động từ CÓ QUY TẮC (regular verbs). 3 quy tắc viết: (1) Đa số thêm thẳng -ed: work → worked, play → played. (2) Động từ tận cùng \"e\" chỉ thêm \"d\": like → liked, hope → hoped. (3) Động từ tận cùng phụ âm + \"y\" thì đổi \"y\" thành \"i\" rồi thêm -ed: study → studied, cry → cried. LƯU Ý QUAN TRỌNG: rất nhiều động từ thông dụng là BẤT QUY TẮC (irregular), không theo 3 quy tắc trên mà phải học thuộc riêng từng từ — vd go → went (không phải goed), eat → ate, have → had, see → saw." },
+    { icon: "📈", title: "Ngữ pháp: tính từ so sánh hơn & so sánh nhất",
+      body: "So sánh HƠN (giữa 2 đối tượng) và so sánh NHẤT (trong 1 nhóm từ 3 trở lên). Tính từ NGẮN (1 âm tiết, hoặc 2 âm tiết tận cùng -y): thêm -er/-est — fast → faster → fastest; happy → happier → happiest (đổi y thành i trước khi thêm). Tính từ DÀI (từ 2 âm tiết trở lên, không tận cùng -y): dùng more/most ĐỨNG TRƯỚC, không đổi gì ở tính từ — beautiful → more beautiful → most beautiful, chứ không phải \"beautifuler\". Một số tính từ bất quy tắc phải nhớ riêng: good → better → best; bad → worse → worst." },
+    { icon: "🔢", title: "Ngữ pháp: danh từ số nhiều",
+      body: "Đa số danh từ thêm -s để chỉ số nhiều: book → books, cat → cats. Danh từ tận cùng bằng s/sh/ch/x/z thì thêm -es: box → boxes, watch → watches, bus → buses. Danh từ tận cùng phụ âm + y thì đổi y thành i rồi thêm -es: city → cities, baby → babies (nhưng nếu trước \"y\" là NGUYÊN ÂM thì chỉ thêm -s bình thường: boy → boys, day → days). Một số danh từ số nhiều BẤT QUY TẮC phải học thuộc riêng, không theo quy tắc nào: man → men, woman → women, child → children, foot → feet, tooth → teeth." },
   ];
 
   function renderWordLearnTips() {
