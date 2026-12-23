@@ -4524,7 +4524,30 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // từ từ điển), vì cần CHỌN ĐÚNG từ đơn giản, quen thuộc, có nghĩa rõ
   // ràng — không phải mọi từ có âm đó đều phù hợp để luyện.
   // ----------------------------------------------------------------------
+  // ----------------------------------------------------------------------
+  // BẢNG CHỮ CÁI A-Z — quy trình học chuẩn cho người HOÀN TOÀN MỚI bắt
+  // đầu là học TÊN GỌI từng chữ cái (phát âm "A"/"B"/"C"...) TRƯỚC KHI
+  // học từ/câu, vì mọi hướng dẫn đọc từ đều giả định người học đã biết
+  // đọc tên chữ cái. Gộp vào "Luyện âm khó" (không tách tính năng riêng)
+  // vì dùng chung HOÀN TOÀN cơ chế nghe mẫu + ghi âm + chấm điểm đã có,
+  // chỉ khác ở chỗ KHÔNG so sánh với 1 âm dễ nhầm khác (xem các nhánh
+  // "type === alphabet" trong startMinimalPairsGroup/renderMinimalPairsCurrent/
+  // recordAndScoreMinimalPair bên dưới).
+  // ----------------------------------------------------------------------
+  const ALPHABET_LETTERS = [
+    { letter: "A", ipa: "/eɪ/" }, { letter: "B", ipa: "/biː/" }, { letter: "C", ipa: "/siː/" },
+    { letter: "D", ipa: "/diː/" }, { letter: "E", ipa: "/iː/" }, { letter: "F", ipa: "/ɛf/" },
+    { letter: "G", ipa: "/dʒiː/" }, { letter: "H", ipa: "/eɪtʃ/" }, { letter: "I", ipa: "/aɪ/" },
+    { letter: "J", ipa: "/dʒeɪ/" }, { letter: "K", ipa: "/keɪ/" }, { letter: "L", ipa: "/ɛl/" },
+    { letter: "M", ipa: "/ɛm/" }, { letter: "N", ipa: "/ɛn/" }, { letter: "O", ipa: "/oʊ/" },
+    { letter: "P", ipa: "/piː/" }, { letter: "Q", ipa: "/kjuː/" }, { letter: "R", ipa: "/ɑr/" },
+    { letter: "S", ipa: "/ɛs/" }, { letter: "T", ipa: "/tiː/" }, { letter: "U", ipa: "/juː/" },
+    { letter: "V", ipa: "/viː/" }, { letter: "W", ipa: "/ˈdʌbəl.juː/" }, { letter: "X", ipa: "/ɛks/" },
+    { letter: "Y", ipa: "/waɪ/" }, { letter: "Z", ipa: "/ziː/" },
+  ];
+
   const MINIMAL_PAIR_GROUPS = [
+    { id: "alphabet", type: "alphabet", label: "🔤 Bảng chữ cái A-Z (học trước tiên nếu mới bắt đầu)" },
     { id: "th-s", label: "TH (θ) ↔ S — \"think\" hay bị đọc thành \"sink\"",
       pairs: [["think", "sink"], ["thing", "sing"], ["thin", "sin"], ["path", "pass"], ["mouth", "mouse"]],
       guide: {
@@ -6691,7 +6714,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       </button>
     `).join("");
     minimalPairsGroupList.querySelectorAll(".minimal-pairs-group-btn").forEach(btn => {
-      btn.addEventListener("click", () => showMinimalPairsGuide(btn.dataset.groupId));
+      btn.addEventListener("click", () => {
+        const group = MINIMAL_PAIR_GROUPS.find(g => g.id === btn.dataset.groupId);
+        // Bảng chữ cái không có "hướng dẫn phát âm 2 âm dễ nhầm" (không áp
+        // dụng cho 1 chữ cái đơn lẻ) -> vào luyện NGAY, khỏi qua màn hướng dẫn.
+        if (group && group.type === "alphabet") startMinimalPairsGroup(btn.dataset.groupId);
+        else showMinimalPairsGuide(btn.dataset.groupId);
+      });
     });
   }
 
@@ -6720,7 +6749,17 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const group = MINIMAL_PAIR_GROUPS.find(g => g.id === groupId);
     if (!group) return;
     minimalPairsGuideTitle.textContent = group.label;
-    minimalPairsGuideBody.innerHTML = `
+    // Bảng chữ cái: không có cặp âm để so sánh, chỉ cần 1 ghi chú ngắn
+    // thay vì khung "âm A / âm B" (không áp dụng được cho 26 chữ riêng lẻ).
+    if (group.type === "alphabet") {
+      minimalPairsGuideBody.innerHTML = `
+        <div class="bg-[var(--accent-50)] dark:bg-[var(--accent-500)]/10 rounded-xl px-3 py-2.5 flex items-start gap-2">
+          <i data-lucide="lightbulb" class="w-4 h-4 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex-none mt-0.5"></i>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Nghe kỹ TÊN GỌI từng chữ cái (không phải âm trong từ, ví dụ chữ "W" đọc là "đắp-bồ-liu" chứ không phải "guờ"), rồi đọc theo và ghi âm để app chấm. Đây là bước ĐẦU TIÊN nên học trước khi học từ/câu, vì các bước sau đều giả định bạn đã quen tên gọi 26 chữ cái.</p>
+        </div>
+      `;
+    } else {
+      minimalPairsGuideBody.innerHTML = `
       <div class="rounded-xl ring-1 ring-slate-200 dark:ring-slate-700 p-3">
         <p class="text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] mb-1">${group.guide.a.sound}</p>
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${group.guide.a.desc}</p>
@@ -6734,6 +6773,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><span class="font-bold">Mẹo phân biệt nhanh:</span> ${group.guide.tip}</p>
       </div>
     `;
+    }
     if (window.lucide) lucide.createIcons({ root: minimalPairsGuideBody });
     // Đang luyện dở ĐÚNG group này -> nút chính phải là "Tiếp tục luyện"
     // (quay lại ĐÚNG từ đang dở, không mất tiến độ); group KHÁC hoặc
@@ -6752,6 +6792,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // Nếu đang XEM LẠI hướng dẫn của group ĐANG LUYỆN DỞ -> chỉ quay lại
     // màn luyện, GIỮ NGUYÊN tiến độ (không dựng lại danh sách/reset về từ 1).
     if (minimalPairsCurrentGroupId === groupId && minimalPairsPracticeList.length > 0) {
+      minimalPairsGroupView.classList.add("hidden");
       minimalPairsGuideView.classList.add("hidden");
       minimalPairsPracticeView.classList.remove("hidden");
       return;
@@ -6760,13 +6801,25 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // nhầm với B) rồi luyện B (dễ nhầm với A) — luyện đủ CẢ 2 CHIỀU chứ
     // không chỉ 1 từ, vì người học có thể lẫn theo cả 2 hướng.
     minimalPairsPracticeList = [];
-    group.pairs.forEach(([a, b]) => {
-      minimalPairsPracticeList.push({ target: a, confusable: b });
-      minimalPairsPracticeList.push({ target: b, confusable: a });
-    });
+    if (group.type === "alphabet") {
+      // Bảng chữ cái: mỗi chữ luyện ĐỘC LẬP (không có "từ dễ nhầm" đi kèm),
+      // confusable=null -> recordAndScoreMinimalPair() tự biết bỏ qua
+      // bước so sánh với từ dễ nhầm, chỉ chấm đúng/chưa đúng như Học từ.
+      ALPHABET_LETTERS.forEach(({ letter, ipa }) => {
+        minimalPairsPracticeList.push({ target: letter, confusable: null, ipaHint: ipa });
+      });
+    } else {
+      group.pairs.forEach(([a, b]) => {
+        minimalPairsPracticeList.push({ target: a, confusable: b });
+        minimalPairsPracticeList.push({ target: b, confusable: a });
+      });
+    }
     minimalPairsIndex = 0;
     minimalPairsCurrentGroupId = groupId;
-    minimalPairsQuickTip.textContent = group.guide.tip;
+    minimalPairsQuickTip.textContent = group.type === "alphabet"
+      ? "Đọc TÊN GỌI của chữ cái (vd chữ \"W\" đọc là \"đắp-bồ-liu\"), không phải âm nó tạo ra trong 1 từ."
+      : group.guide.tip;
+    minimalPairsGroupView.classList.add("hidden");
     minimalPairsGuideView.classList.add("hidden");
     minimalPairsPracticeView.classList.remove("hidden");
     renderMinimalPairsCurrent();
@@ -6777,11 +6830,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (!cur) return;
     minimalPairsProgress.textContent = `${minimalPairsIndex + 1}/${minimalPairsPracticeList.length}`;
     minimalPairsTargetWord.textContent = cur.target;
-    minimalPairsTargetIpa.textContent = "...";
     minimalPairsResultBox.classList.add("hidden");
     minimalPairsNextBtn.classList.add("hidden");
     minimalPairsRecordBtn.disabled = false;
     minimalPairsRecordLabel.textContent = "Ghi âm & chấm";
+    // Bảng chữ cái: IPA tên chữ cái đã soạn sẵn (ipaHint) — không tra từ
+    // điển CMU vì đó là IPA của TỪ, không phải TÊN GỌI chữ cái (vd tra
+    // chữ "a" ra IPA của từ "a" - mạo từ - khác hẳn tên gọi chữ cái "A").
+    if (cur.ipaHint) {
+      minimalPairsTargetIpa.textContent = cur.ipaHint;
+      return;
+    }
+    minimalPairsTargetIpa.textContent = "...";
     const ipa = await fetchWordIPA(cur.target);
     // Phòng hờ người dùng bấm "Từ tiếp theo" rất nhanh trong lúc IPA của
     // từ CŨ còn đang tải dở -> không ghi đè nhầm lên từ MỚI đang hiện.
@@ -6833,6 +6893,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       return;
     }
     const simTarget = wordSimilarity(said, cur.target);
+    // Bảng chữ cái: không có từ dễ nhầm đi kèm (confusable=null) -> chấm
+    // kiểu đơn giản đúng/chưa đúng như Học từ, bỏ qua bước so 2 từ.
+    if (!cur.confusable) {
+      if (simTarget >= 0.6) {
+        minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+        minimalPairsResultBox.textContent = `Đúng rồi! App nghe ra "${said}" — khớp với tên chữ "${cur.target}". 👍`;
+      } else {
+        minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300";
+        minimalPairsResultBox.textContent = `App nghe ra "${said}" — chưa khớp với tên chữ "${cur.target}", nghe mẫu rồi thử lại nhé.`;
+      }
+      return;
+    }
     const simConfusable = wordSimilarity(said, cur.confusable);
     if (simTarget >= 0.75 && simTarget >= simConfusable) {
       minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
@@ -7192,6 +7264,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   function buildLearningPathDays(level, genres) {
     const g = (i) => genres[i % genres.length];
     const ALL_DAYS = [
+      { phase: "A", title: "Luyện Bảng chữ cái A-Z", desc: "Học tên gọi 26 chữ cái trước khi học từ/câu — bước nền tảng đầu tiên nếu bạn hoàn toàn mới bắt đầu.", action: { type: "minimalpairs", id: "alphabet" } },
       { phase: "A", title: "Học từ: Chào hỏi cơ bản", desc: "Nghe và đọc theo 8 từ chào hỏi cơ bản, không cần gõ gì.", action: { type: "word", id: "chao-hoi" } },
       { phase: "A", title: "Học từ: Số đếm 1-10", desc: "Nghe và đọc theo các số đếm cơ bản.", action: { type: "word", id: "so-dem" } },
       { phase: "A", title: "Học từ: Màu sắc", desc: "Nghe và đọc theo tên các màu sắc thông dụng.", action: { type: "word", id: "mau-sac" } },
@@ -8128,7 +8201,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     } catch (e) { /* ignore */ }
     try {
       const mpDone = loadMinimalPairsDoneSet().size;
-      lines.push(`🎯 Luyện âm khó: ${mpDone}/${MINIMAL_PAIR_GROUPS.length} cặp`);
+      lines.push(`🎯 Luyện âm khó: ${mpDone}/${MINIMAL_PAIR_GROUPS.length} mục (gồm cả Bảng chữ cái)`);
     } catch (e) { /* ignore */ }
     if (!lines.length) {
       accountProgressSummary.classList.add("hidden");
