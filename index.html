@@ -23,6 +23,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<!-- SUPABASE JS CLIENT — dùng cho Đăng nhập (Google/Facebook/email) +
+     Database lưu tiến độ học đồng bộ nhiều thiết bị. Xem AUTH_SETUP.md
+     để tạo project + điền SUPABASE_URL/SUPABASE_ANON_KEY đầu script dưới.
+     Thư viện này chỉ gọi API công khai của Supabase qua "anon key" (khoá
+     CÔNG KHAI, an toàn để lộ trong JS phía client — bảo mật thật sự nằm ở
+     Row Level Security trên server Supabase, xem schema trong
+     supabase_schema.sql). Không có backend tự viết nào khác. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- ================================================================
      TỪ ĐIỂN IPA OFFLINE (file riêng ipa-data.js, ~125.000 từ tiếng Anh,
@@ -1221,6 +1229,33 @@
         <i data-lucide="moon" class="w-[18px] h-[18px]" id="themeIconMoon"></i>
         <i data-lucide="sun" class="w-[18px] h-[18px] hidden" id="themeIconSun"></i>
       </button>
+      <!-- TÀI KHOẢN — chưa đăng nhập: hiện nút "Đăng nhập" mở modal
+           #authOverlay. Đã đăng nhập: ẩn nút này, hiện #accountMenuWrap
+           (avatar/tên + menu "Đăng xuất") thay vào — toggleAuthUI() xử lý
+           chuyển đổi 2 trạng thái này mỗi khi Supabase báo đổi phiên đăng
+           nhập (xem onAuthStateChange trong script). Đăng nhập CHỈ để
+           đồng bộ tiến độ học giữa nhiều thiết bị — không đăng nhập vẫn
+           dùng được toàn bộ app bình thường như trước (lưu localStorage). -->
+      <button id="authOpenBtn" aria-label="Đăng nhập / Đăng ký" data-tip="Đăng nhập" data-tip-below
+        class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-sm font-semibold text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] transition">
+        <i data-lucide="log-in" class="w-4 h-4"></i> <span class="hidden sm:inline">Đăng nhập</span>
+      </button>
+      <div id="accountMenuWrap" class="relative hidden">
+        <button id="accountMenuBtn" aria-label="Tài khoản" data-tip="Tài khoản" data-tip-below
+          class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] transition overflow-hidden">
+          <img id="accountAvatarImg" class="hidden w-full h-full object-cover" alt="">
+          <span id="accountAvatarInitial">?</span>
+        </button>
+        <div id="accountMenu" class="hidden absolute right-0 top-full mt-2 w-56 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-3 z-30">
+          <p id="accountEmailText" class="text-xs text-slate-500 dark:text-slate-400 px-1 mb-2 truncate"></p>
+          <button id="accountSyncBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-2 py-2 rounded-lg transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Đồng bộ tiến độ ngay
+          </button>
+          <button id="accountSignOutBtn" class="w-full flex items-center gap-2 text-left text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 px-2 py-2 rounded-lg transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i> Đăng xuất
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1777,6 +1812,53 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
          tiến bộ thật sự, không chỉ liệt kê tính năng rồi để người dùng
          tự mò thứ tự dùng hợp lý. Đây là nơi người MỚI vào app nên xem
          đầu tiên (nút đặt ngay đầu hàng icon header). -->
+<!-- ================================================================
+     ĐĂNG NHẬP / ĐĂNG KÝ — dùng Supabase Auth (xem SUPABASE_URL/
+     SUPABASE_ANON_KEY khai báo đầu script + tài liệu AUTH_SETUP.md).
+     2 cách: (1) OAuth 1-chạm qua Google/Facebook, (2) email+mật khẩu tự
+     đăng ký. Đăng nhập KHÔNG bắt buộc để dùng app — chỉ để đồng bộ tiến
+     độ học (Lộ trình, Luyện âm khó đã học...) giữa nhiều thiết bị; không
+     đăng nhập thì mọi thứ vẫn lưu localStorage như trước giờ. -->
+<div id="authOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-sm">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+      <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i data-lucide="log-in" class="w-4 h-4 text-[var(--accent-500)]"></i> <span id="authModalTitle">Đăng nhập</span>
+      </h3>
+      <button id="authCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="px-5 py-4 space-y-3">
+      <p class="text-xs text-slate-500 dark:text-slate-400">Đăng nhập để lưu tiến độ học và đồng bộ giữa các thiết bị. Không đăng nhập vẫn dùng được app bình thường.</p>
+      <button id="authGoogleBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm px-4 py-2.5 rounded-xl ring-1 ring-slate-300 transition active:scale-95">
+        <svg class="w-4 h-4" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.7 6 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3.1 0 5.8 1.1 8 3l5.7-5.7C34.7 6 29.6 4 24 4c-7.6 0-14.1 4.3-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.5-1.9 14.3-5.1l-6.6-5.6C29.6 35 26.9 36 24 36c-5.3 0-9.7-3.1-11.3-7.8l-6.6 5.1C9.8 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.7l6.6 5.6C40.5 36.4 44 30.9 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
+        Đăng nhập với Google
+      </button>
+      <button id="authFacebookBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-[#1877F2] hover:bg-[#166FE0] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+        Đăng nhập với Facebook
+      </button>
+      <div class="flex items-center gap-2 py-1">
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+        <span class="text-xs text-slate-400 dark:text-slate-500">hoặc dùng email</span>
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+      </div>
+      <input id="authEmailInput" type="email" autocomplete="email" placeholder="Email"
+        class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]/60 transition">
+      <input id="authPasswordInput" type="password" autocomplete="current-password" placeholder="Mật khẩu (ít nhất 6 ký tự)"
+        class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]/60 transition">
+      <div id="authErrorBox" class="hidden rounded-xl p-2.5 text-xs leading-relaxed bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400"></div>
+      <button id="authSubmitBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+        <span id="authSubmitLabel">Đăng nhập</span>
+      </button>
+      <button id="authSwitchModeBtn" type="button" class="w-full text-center text-xs font-medium text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline">
+        Chưa có tài khoản? Đăng ký ngay
+      </button>
+    </div>
+  </div>
+</div>
+
 <div id="helpGuideOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
@@ -2204,10 +2286,31 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
 <script>
 /* ======================================================================
-   READFLUENT - toàn bộ logic chạy phía client (không backend)
+   READFLUENT - logic chạy phía client (không backend tự viết).
+   TỪ ĐÂY VỀ TRƯỚC: mọi tính năng (đọc, Shadowing, Luyện âm khó, Học từ,
+   Lộ trình...) KHÔNG cần đăng nhập, lưu localStorage như cũ — không đổi.
+   MỚI: phần ĐĂNG NHẬP/ĐĂNG KÝ + đồng bộ tiến độ qua Supabase (BaaS có sẵn
+   Auth + Database Postgres, KHÔNG cần tự dựng server) — xem khối cấu
+   hình SUPABASE_URL/SUPABASE_ANON_KEY ngay dưới và tài liệu
+   AUTH_SETUP.md để biết cách lấy 2 giá trị này. Chưa điền thì toàn bộ
+   phần đăng nhập tự ẩn, app chạy y hệt trước giờ (xem initAuth()).
    ====================================================================== */
 (function () {
   "use strict";
+
+  // ----------------------------------------------------------------------
+  // 0. CẤU HÌNH SUPABASE (Đăng nhập + Database) — điền 2 giá trị dưới đây
+  // sau khi tạo project tại https://supabase.com (xem AUTH_SETUP.md các
+  // bước chi tiết: tạo project, bật Google/Facebook OAuth, tạo bảng DB).
+  // SUPABASE_ANON_KEY là khoá CÔNG KHAI (anon/public key) — an toàn để
+  // đặt thẳng trong JS phía client, đây là cách Supabase thiết kế sẵn;
+  // TUYỆT ĐỐI không dùng "service_role key" ở đây (khoá đó có toàn quyền,
+  // chỉ dùng phía server). Bảo mật dữ liệu thật sự nằm ở Row Level
+  // Security (RLS) khai báo trong supabase_schema.sql, không phải ở việc
+  // giấu khoá này.
+  // ----------------------------------------------------------------------
+  const SUPABASE_URL = "";      // vd: "https://abcdefgh.supabase.co"
+  const SUPABASE_ANON_KEY = ""; // vd: "eyJhbGciOiJIUzI1NiIs..."
 
   // ----------------------------------------------------------------------
   // 1. DOM refs
@@ -2308,6 +2411,26 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const sentencePauseValue  = document.getElementById("sentencePauseValue");
   const paragraphPauseValue = document.getElementById("paragraphPauseValue");
   const themeToggleBtn      = document.getElementById("themeToggle");
+  const authOpenBtn        = document.getElementById("authOpenBtn");
+  const authOverlay        = document.getElementById("authOverlay");
+  const authCloseBtn       = document.getElementById("authCloseBtn");
+  const authModalTitle     = document.getElementById("authModalTitle");
+  const authGoogleBtn      = document.getElementById("authGoogleBtn");
+  const authFacebookBtn    = document.getElementById("authFacebookBtn");
+  const authEmailInput     = document.getElementById("authEmailInput");
+  const authPasswordInput  = document.getElementById("authPasswordInput");
+  const authErrorBox       = document.getElementById("authErrorBox");
+  const authSubmitBtn      = document.getElementById("authSubmitBtn");
+  const authSubmitLabel    = document.getElementById("authSubmitLabel");
+  const authSwitchModeBtn  = document.getElementById("authSwitchModeBtn");
+  const accountMenuWrap    = document.getElementById("accountMenuWrap");
+  const accountMenuBtn     = document.getElementById("accountMenuBtn");
+  const accountMenu        = document.getElementById("accountMenu");
+  const accountAvatarImg     = document.getElementById("accountAvatarImg");
+  const accountAvatarInitial = document.getElementById("accountAvatarInitial");
+  const accountEmailText     = document.getElementById("accountEmailText");
+  const accountSyncBtn       = document.getElementById("accountSyncBtn");
+  const accountSignOutBtn    = document.getElementById("accountSignOutBtn");
   const statusEl            = document.getElementById("status");
   const warningBanner       = document.getElementById("warningBanner");
   const warningBannerText   = document.getElementById("warningBannerText");
@@ -7753,6 +7876,190 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     clearTimeout(target._tipTouchTimer);
     target._tipTouchTimer = setTimeout(() => target.classList.remove("tip-touch-active"), 1400);
   }, { passive: true });
+
+  // ------------------------------------------------------------------
+  // ĐĂNG NHẬP / ĐĂNG KÝ + ĐỒNG BỘ TIẾN ĐỘ (Supabase) — hoàn toàn TÁCH
+  // RIÊNG khỏi mọi tính năng ở trên: nếu chưa điền SUPABASE_URL/KEY (hoặc
+  // thư viện tải lỗi), initAuth() tự ẩn nút "Đăng nhập" và dừng, app chạy
+  // y hệt trước giờ — không gãy gì nếu chưa cấu hình xong backend.
+  // Dữ liệu đồng bộ: gộp cả 3 khoá localStorage hiện có (trạng thái
+  // chính, tiến độ Lộ trình 6 giai đoạn, Lộ trình theo ngày cá nhân hoá)
+  // thành 1 JSON object, lưu vào 1 dòng/user trong bảng "user_data" (xem
+  // supabase_schema.sql) — đơn giản, không cần chuẩn hoá nhiều bảng vì
+  // đây chỉ là tiến độ học cá nhân, không cần truy vấn phức tạp.
+  // ------------------------------------------------------------------
+  let supabaseClient = null;
+  let authMode = "signin"; // "signin" | "signup"
+  let currentUser = null;
+
+  function collectLocalProgressSnapshot() {
+    const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
+    return {
+      main: read(STORAGE_KEY),
+      roadmap: read(typeof ROADMAP_PROGRESS_KEY !== "undefined" ? ROADMAP_PROGRESS_KEY : "reading-trainer-roadmap-progress-v1"),
+      learningPath: read(typeof LEARNING_PATH_KEY !== "undefined" ? LEARNING_PATH_KEY : "reading-trainer-learning-path-v1"),
+    };
+  }
+
+  function applyRemoteSnapshotToLocal(snapshot) {
+    if (!snapshot) return;
+    const write = (key, value) => { if (value !== undefined && value !== null) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ } } };
+    write(STORAGE_KEY, snapshot.main);
+    write(typeof ROADMAP_PROGRESS_KEY !== "undefined" ? ROADMAP_PROGRESS_KEY : "reading-trainer-roadmap-progress-v1", snapshot.roadmap);
+    write(typeof LEARNING_PATH_KEY !== "undefined" ? LEARNING_PATH_KEY : "reading-trainer-learning-path-v1", snapshot.learningPath);
+  }
+
+  async function pushLocalDataToRemote() {
+    if (!supabaseClient || !currentUser) return;
+    const snapshot = collectLocalProgressSnapshot();
+    await supabaseClient.from("user_data").upsert({
+      user_id: currentUser.id,
+      data: snapshot,
+      updated_at: new Date().toISOString(),
+    });
+  }
+
+  // Lần đầu đăng nhập trên 1 thiết bị: nếu server CHƯA có dữ liệu của user
+  // này -> đẩy dữ liệu local (đang có sẵn từ lúc dùng app ở chế độ khách)
+  // lên làm bản gốc đầu tiên. Nếu server ĐÃ có -> tải về áp dụng (ghi đè
+  // local) rồi tải lại trang để mọi phần UI đọc đúng state mới — đơn
+  // giản và chắc chắn hơn tự gọi lại từng hàm khởi tạo rải rác khắp app.
+  async function syncAfterSignIn() {
+    if (!supabaseClient || !currentUser) return;
+    try {
+      const { data, error } = await supabaseClient.from("user_data").select("data").eq("user_id", currentUser.id).maybeSingle();
+      if (error) throw error;
+      if (data && data.data) {
+        applyRemoteSnapshotToLocal(data.data);
+        location.reload();
+      } else {
+        await pushLocalDataToRemote();
+      }
+    } catch (e) {
+      console.error("Lỗi đồng bộ dữ liệu:", e);
+    }
+  }
+
+  function setAccountUIFromUser(user) {
+    currentUser = user;
+    if (user) {
+      authOpenBtn.classList.add("hidden");
+      accountMenuWrap.classList.remove("hidden");
+      const name = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || user.email || "?";
+      const avatarUrl = user.user_metadata && (user.user_metadata.avatar_url || user.user_metadata.picture);
+      accountEmailText.textContent = user.email || name;
+      if (avatarUrl) {
+        accountAvatarImg.src = avatarUrl;
+        accountAvatarImg.classList.remove("hidden");
+        accountAvatarInitial.classList.add("hidden");
+      } else {
+        accountAvatarImg.classList.add("hidden");
+        accountAvatarInitial.classList.remove("hidden");
+        accountAvatarInitial.textContent = name.trim().charAt(0).toUpperCase() || "?";
+      }
+    } else {
+      authOpenBtn.classList.remove("hidden");
+      accountMenuWrap.classList.add("hidden");
+      accountMenu.classList.add("hidden");
+    }
+  }
+
+  function showAuthError(message) {
+    authErrorBox.textContent = message;
+    authErrorBox.classList.remove("hidden");
+  }
+  function clearAuthError() {
+    authErrorBox.classList.add("hidden");
+    authErrorBox.textContent = "";
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    const isSignup = mode === "signup";
+    authModalTitle.textContent = isSignup ? "Đăng ký" : "Đăng nhập";
+    authSubmitLabel.textContent = isSignup ? "Đăng ký" : "Đăng nhập";
+    authSwitchModeBtn.textContent = isSignup ? "Đã có tài khoản? Đăng nhập" : "Chưa có tài khoản? Đăng ký ngay";
+    clearAuthError();
+  }
+
+  function initAuth() {
+    // Chưa cấu hình (hoặc thư viện @supabase/supabase-js tải lỗi, vd mất
+    // mạng) -> ẩn hẳn nút "Đăng nhập", KHÔNG báo lỗi gì cho người dùng vì
+    // đây là tính năng tuỳ chọn, app vẫn dùng bình thường không cần nó.
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY || typeof window.supabase === "undefined") {
+      authOpenBtn.classList.add("hidden");
+      return;
+    }
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    supabaseClient.auth.getSession().then(({ data }) => {
+      setAccountUIFromUser(data.session ? data.session.user : null);
+    });
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      setAccountUIFromUser(session ? session.user : null);
+      if (event === "SIGNED_IN") {
+        authOverlay.classList.add("hidden");
+        syncAfterSignIn();
+      }
+    });
+
+    authOpenBtn.addEventListener("click", () => {
+      setAuthMode("signin");
+      authEmailInput.value = "";
+      authPasswordInput.value = "";
+      authOverlay.classList.remove("hidden");
+    });
+    authCloseBtn.addEventListener("click", () => authOverlay.classList.add("hidden"));
+    authOverlay.addEventListener("click", (e) => { if (e.target === authOverlay) authOverlay.classList.add("hidden"); });
+    authSwitchModeBtn.addEventListener("click", () => setAuthMode(authMode === "signin" ? "signup" : "signin"));
+
+    authGoogleBtn.addEventListener("click", () => {
+      supabaseClient.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.href } });
+    });
+    authFacebookBtn.addEventListener("click", () => {
+      supabaseClient.auth.signInWithOAuth({ provider: "facebook", options: { redirectTo: window.location.href } });
+    });
+
+    authSubmitBtn.addEventListener("click", async () => {
+      clearAuthError();
+      const email = authEmailInput.value.trim();
+      const password = authPasswordInput.value;
+      if (!email || !password) { showAuthError("Nhập đủ email và mật khẩu."); return; }
+      authSubmitBtn.disabled = true;
+      try {
+        const { error } = authMode === "signup"
+          ? await supabaseClient.auth.signUp({ email, password })
+          : await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        if (authMode === "signup") {
+          showAuthError("Đăng ký thành công! Kiểm tra email để xác nhận (nếu project yêu cầu), rồi đăng nhập lại.");
+        }
+      } catch (e) {
+        showAuthError(e.message || "Có lỗi xảy ra, thử lại.");
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
+    });
+
+    accountMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      accountMenu.classList.toggle("hidden");
+    });
+    document.addEventListener("click", (e) => {
+      if (!accountMenu.classList.contains("hidden") && !accountMenu.contains(e.target) && !accountMenuBtn.contains(e.target)) {
+        accountMenu.classList.add("hidden");
+      }
+    });
+    accountSyncBtn.addEventListener("click", async () => {
+      accountMenu.classList.add("hidden");
+      await pushLocalDataToRemote();
+    });
+    accountSignOutBtn.addEventListener("click", async () => {
+      accountMenu.classList.add("hidden");
+      await supabaseClient.auth.signOut();
+    });
+  }
+  initAuth();
 
 })();
 </script>
