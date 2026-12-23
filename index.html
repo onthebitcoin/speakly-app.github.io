@@ -2448,6 +2448,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
          nên bọc trong vùng CUỘN RIÊNG có chiều cao giới hạn (không để tự do
          phình to), tránh đẩy phần "Chọn cả bài mẫu"/danh sách câu/nút Chèn
          bị trôi ra ngoài khung popup (lỗi thực tế đã gặp khi tăng lên 45 bài). -->
+    <!-- Chú thích màu chấm tròn trước tên bài — không phải ai cũng đoán
+         được xanh/vàng/đỏ = Dễ/Trung bình/Khó ngay từ cái nhìn đầu tiên
+         nếu chưa mở dropdown "Mức độ" ra xem. 1 dòng ngắn gọn giúp hiểu
+         NGAY mà không cần bấm vào đâu cả ("dễ hiểu ngay từ cái nhìn đầu"). -->
+    <div class="flex items-center gap-3 px-5 pb-2 flex-none text-[11px] text-slate-500 dark:text-slate-400">
+      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span> Dễ</span>
+      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Trung bình</span>
+      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span> Khó</span>
+    </div>
     <div id="samplePickerTabs" class="flex flex-wrap content-start gap-1.5 px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex-none max-h-28 sm:max-h-36 overflow-y-auto"></div>
     <!-- Mô tả tiếng Việt ngắn cho bài mẫu ĐANG XEM — để người CHƯA BIẾT
          TIẾNG ANH chọn được bài vừa sức mà không cần đọc hiểu tiêu đề Anh
