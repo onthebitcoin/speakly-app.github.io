@@ -1522,10 +1522,48 @@
     </div>
 
     <div id="inputCardBody">
-    <label for="inputText" class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200 mb-3">
-      <i data-lucide="file-text" class="w-4 h-4 text-[var(--accent-500)]"></i>
-      Dán hoặc gõ đoạn văn tiếng Anh
-    </label>
+    <!-- NHÃN + NÚT HÀNH ĐỘNG CHÍNH gộp CÙNG 1 HÀNG, ngay TRÊN ô nhập —
+         trước đây các nút "Xử lý văn bản/Bài mẫu/Nhập từ link/Xoá hết"
+         nằm TUỐT PHÍA DƯỚI, sau cả khung "Tốc độ/Nghỉ/Giọng đọc", người
+         mới dễ không thấy/không biết bấm gì trước (phải cuộn qua rất
+         nhiều mới gặp). Giờ đưa lên NGAY CẠNH nhãn, phía bên phải — nhìn
+         thấy ngay, dễ hiểu luồng "đọc nhãn → có 4 nút hành động ngay
+         đó → gõ/dán bên dưới → bấm Xử lý văn bản". -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <label for="inputText" class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+        <i data-lucide="file-text" class="w-4 h-4 text-[var(--accent-500)]"></i>
+        Dán hoặc gõ đoạn văn tiếng Anh
+      </label>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="processBtn" class="relative inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm shadow-[var(--accent-600)]/25 transition active:scale-95">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="processBtnLabel">Xử lý văn bản</span>
+        </button>
+        <!-- 1 nút DUY NHẤT cho mọi việc liên quan "bài mẫu" — trước đây có 2
+             chỗ riêng (dropdown nạp nguyên 1 bài + nút popup chọn từng câu)
+             gây rối, dễ nhầm. Giờ gộp lại: bấm vào đây mở popup, trong đó
+             vừa chọn NGUYÊN 1 (hoặc nhiều) bài mẫu qua tick "Chọn cả bài mẫu
+             này", vừa chọn lẻ TỪNG CÂU theo ý, trộn tuỳ ý giữa các bài —
+             xem #samplePickerOverlay. -->
+        <button id="samplePickerBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Chọn bài mẫu hoặc từng câu để chèn vào ô nhập" data-tip="Bài mẫu">
+          <i data-lucide="file-plus-2" class="w-4 h-4"></i> <span class="hidden sm:inline">Bài mẫu</span>
+        </button>
+        <!-- NHẬP TỪ LINK — dán URL 1 bài báo/trang web, app tự lấy phần nội
+             dung chính (bỏ menu/quảng cáo) điền vào ô nhập, đỡ phải copy tay
+             từng đoạn. Dùng dịch vụ đọc nội dung công khai r.jina.ai (miễn
+             phí, không cần tài khoản) — xem hàm importFromUrl(). -->
+        <button id="urlImportBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Nhập bài đọc từ link web" data-tip="Nhập từ link">
+          <i data-lucide="link-2" class="w-4 h-4"></i> <span class="hidden sm:inline">Nhập từ link</span>
+        </button>
+        <button id="clearBtn" class="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95">
+          <i data-lucide="trash-2" class="w-4 h-4"></i> Xoá hết
+        </button>
+      </div>
+    </div>
+    <!-- Gợi ý ngắn gọn thứ tự thao tác — vì nút "Xử lý văn bản" giờ nằm
+         NGAY TRÊN ô nhập (trước khi có chữ gì), không còn tự nhiên theo
+         sau văn bản như trước, nên cần 1 dòng nhắc nhỏ để không ai hiểu
+         lầm phải bấm nút đó trước khi gõ. -->
+    <p class="text-xs text-slate-400 dark:text-slate-500 mb-3">Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.</p>
     <textarea id="inputText" rows="7"
       class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-4 py-3.5 text-[1.05rem] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]/60 focus:border-[var(--accent-400)] transition resize-y"
       placeholder="Ví dụ:
@@ -1585,36 +1623,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     </div>
 
     <!-- ============================================================
-         HÀNG NÚT HÀNH ĐỘNG — gọn nhẹ, 2 tuỳ chọn hiển thị phụ (số câu/khối,
-         cỡ chữ) thu nhỏ lại thành icon-only + popover vì ít dùng hơn, không
-         cần chiếm nhiều diện tích ngang hàng với nút chính "Xử lý văn bản".
+         TUỲ CHỈNH HIỂN THỊ PHỤ — số câu/khối + cỡ chữ (các nút hành động
+         chính Xử lý/Bài mẫu/Nhập link/Xoá đã chuyển lên CẠNH nhãn phía
+         trên, xem khối ngay trên ô nhập). Căn PHẢI vì đây là tuỳ chọn ít
+         dùng, không cần chiếm chú ý.
          ============================================================ -->
-    <div class="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-      <button id="processBtn" class="relative inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm shadow-[var(--accent-600)]/25 transition active:scale-95">
-        <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="processBtnLabel">Xử lý văn bản</span>
-      </button>
-      <!-- 1 nút DUY NHẤT cho mọi việc liên quan "bài mẫu" — trước đây có 2
-           chỗ riêng (dropdown nạp nguyên 1 bài + nút popup chọn từng câu)
-           gây rối, dễ nhầm. Giờ gộp lại: bấm vào đây mở popup, trong đó
-           vừa chọn NGUYÊN 1 (hoặc nhiều) bài mẫu qua tick "Chọn cả bài mẫu
-           này", vừa chọn lẻ TỪNG CÂU theo ý, trộn tuỳ ý giữa các bài —
-           xem #samplePickerOverlay. -->
-      <button id="samplePickerBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Chọn bài mẫu hoặc từng câu để chèn vào ô nhập" data-tip="Bài mẫu">
-        <i data-lucide="file-plus-2" class="w-4 h-4"></i> <span class="hidden sm:inline">Bài mẫu</span>
-      </button>
-      <!-- NHẬP TỪ LINK — dán URL 1 bài báo/trang web, app tự lấy phần nội
-           dung chính (bỏ menu/quảng cáo) điền vào ô nhập, đỡ phải copy tay
-           từng đoạn. Dùng dịch vụ đọc nội dung công khai r.jina.ai (miễn
-           phí, không cần tài khoản) — xem hàm importFromUrl(). -->
-      <button id="urlImportBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Nhập bài đọc từ link web" data-tip="Nhập từ link">
-        <i data-lucide="link-2" class="w-4 h-4"></i> <span class="hidden sm:inline">Nhập từ link</span>
-      </button>
-      <button id="clearBtn" class="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95">
-        <i data-lucide="trash-2" class="w-4 h-4"></i> Xoá hết
-      </button>
-
-      <div class="flex-1"></div>
-
+    <div class="flex flex-wrap items-center justify-end gap-2 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
       <!-- "Số câu/khối" + "Cỡ chữ" — thu nhỏ lại, chỉ icon + segmented control
            ngắn gọn (bỏ nhãn chữ dài), vì đây là tuỳ chọn phụ ít dùng. -->
       <div class="flex items-center gap-1 bg-[var(--bg-subtle)] rounded-lg px-1.5 py-1" aria-label="Số câu gộp mỗi khối hiển thị">
@@ -3102,6 +3116,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What size does the customer think they wear?", options: ["Small", "Medium", "Large", "Extra large"], answer: 1 },
         { q: "How much is the jacket after the discount?", options: ["$50", "$40", "$30", "$20"], answer: 2 },
         { q: "How does the customer pay?", options: ["Cash", "Card", "Check", "Mobile app"], answer: 1 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("At the Airport"),
+      questions: [
+        { q: "How many suitcases does the passenger have?", options: ["None", "One", "Two", "Three"], answer: 1 },
+        { q: "What gate is the flight at?", options: ["Gate 10", "Gate 11", "Gate 12", "Gate 13"], answer: 2 },
+        { q: "What time does boarding start?", options: ["Eight thirty", "Nine o'clock", "Nine thirty", "Ten o'clock"], answer: 2 },
+        { q: "How long before the flight does boarding start?", options: ["15 minutes", "30 minutes", "1 hour", "2 hours"], answer: 2 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("The Ant and the Grasshopper"),
+      questions: [
+        { q: "What did the ant do all summer?", options: ["Played", "Slept", "Worked hard collecting food", "Sang songs"], answer: 2 },
+        { q: "What did the grasshopper do all summer?", options: ["Worked hard", "Sang and played", "Collected food", "Slept all day"], answer: 1 },
+        { q: "What happened to the grasshopper when winter came?", options: ["He had plenty of food", "He had no food and was cold and hungry", "He moved away", "He helped the ant"], answer: 1 },
+        { q: "What is the lesson of the story?", options: ["Always rest", "It is wise to prepare today for tomorrow's needs", "Singing is more important than working", "Winter is not important"], answer: 1 },
       ],
     },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
@@ -9271,8 +9303,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (!document.querySelector("#playAllBtn") || !document.querySelector(".sentence-shadow-btn")) return;
     try { localStorage.setItem(POST_PROCESS_TOUR_SEEN_KEY, "1"); } catch (e) { /* ignore */ }
     // Chờ DOM/scroll ổn định sau khi vừa xử lý xong (collapseInputCard()
-    // vừa chạy animation thu gọn khung nhập ngay trước đó).
-    setTimeout(() => startGuidedTour(TOUR_STEPS_AFTER_PROCESS), 450);
+    // vừa chạy animation thu gọn khung nhập ngay trước đó). Kiểm tra lại
+    // lúc này (không chỉ lúc đầu) phòng trường hợp trong 450ms chờ đó
+    // người dùng đã tự mở modal khác (vd Câu hỏi hiểu bài) — tránh 2 lớp
+    // overlay chồng lên nhau.
+    setTimeout(() => {
+      if (!quizOverlay.classList.contains("hidden")) return;
+      startGuidedTour(TOUR_STEPS_AFTER_PROCESS);
+    }, 450);
   }
 
   // ================================================================
