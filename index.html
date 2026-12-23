@@ -2128,6 +2128,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <div class="overflow-y-auto flex-1 px-5 py-4">
       <!-- TAB 1: CÁCH DÙNG APP -->
       <div id="helpGuideUsagePanel" class="space-y-2">
+        <!-- Xem lại tour chỉ điểm từng bước bất cứ lúc nào, không chỉ
+             lần đầu mở app — hữu ích khi người dùng quên mất bắt đầu
+             từ đâu sau một thời gian không dùng app. -->
+        <button id="replayTourBtn" class="w-full flex items-center justify-center gap-2 bg-[var(--accent-50)] hover:bg-[var(--accent-100)] text-[var(--accent-700)] dark:bg-[var(--bg-subtle)] dark:hover:bg-[var(--bg-subtle-hover)] dark:text-[var(--accent-400)] font-semibold text-sm py-2.5 rounded-xl transition active:scale-95 mb-1">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> Xem lại hướng dẫn từng bước (tour)
+        </button>
         <details class="help-guide-item" open>
           <summary>📋 Nhập bài đọc</summary>
           <div class="help-guide-item-body">
@@ -2362,6 +2368,35 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     </div>
     <div class="px-5 pb-5">
       <button id="onboardingStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm py-2.5 rounded-xl transition active:scale-95">Bắt đầu học ngay</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     TOUR CHỈ ĐIỂM TỪNG BƯỚC (spotlight tour) — thay vì chỉ ĐỌC CHỮ mô tả
+     "bấm Bài mẫu/Xử lý văn bản/nút loa" như modal chào mừng ở trên,
+     tour này soi đèn (dim hết màn hình trừ 1 khung sáng quanh đúng nút
+     thật trên trang) + mũi tên trỏ, kèm thẻ giải thích ngắn + nút Tiếp
+     theo/Bỏ qua. Người mới — kể cả không rành công nghệ — THẤY TẬN MẮT
+     cái nút đang được nhắc tới nằm Ở ĐÂU, không phải tự đoán. Tự chạy
+     1 lần ngay sau khi đóng modal chào mừng; xem lại bất cứ lúc nào qua
+     nút trong Hướng dẫn sử dụng. Xem startGuidedTour()/TOUR_STEPS. -->
+<div id="tourOverlay" class="hidden fixed inset-0 z-[70]">
+  <div id="tourSpotlight" class="absolute rounded-2xl pointer-events-none" style="transition: top .35s, left .35s, width .35s, height .35s; box-shadow: 0 0 0 9999px rgba(0,0,0,.72);"></div>
+  <div id="tourCard" class="absolute bg-[var(--bg-card)] rounded-2xl shadow-2xl ring-1 ring-slate-200 dark:ring-slate-800 p-4 w-[min(300px,calc(100vw-2rem))]" style="transition: top .35s, left .35s;">
+    <div class="flex items-center gap-2 mb-1.5">
+      <span id="tourStepBadge" class="flex-none w-6 h-6 rounded-full bg-[var(--accent-600)] text-white font-bold text-xs flex items-center justify-center">1</span>
+      <h4 id="tourStepTitle" class="font-bold text-sm text-slate-800 dark:text-slate-100"></h4>
+    </div>
+    <p id="tourStepText" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3"></p>
+    <div class="flex items-center justify-between gap-2">
+      <button id="tourSkipBtn" class="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">Bỏ qua</button>
+      <div class="flex items-center gap-2">
+        <span id="tourProgressText" class="text-[11px] text-slate-400"></span>
+        <button id="tourNextBtn" class="inline-flex items-center gap-1 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-xs px-3 py-1.5 rounded-lg transition active:scale-95">
+          Tiếp theo <i data-lucide="arrow-right" class="w-3 h-3"></i>
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -8991,9 +9026,101 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     let seen = false;
     try { seen = localStorage.getItem(ONBOARDING_SEEN_KEY) === "1"; } catch (e) { /* ignore */ }
     if (!seen) onboardingOverlay.classList.remove("hidden");
-    onboardingStartBtn.addEventListener("click", closeOnboarding);
-    onboardingOverlay.addEventListener("click", (e) => { if (e.target === onboardingOverlay) closeOnboarding(); });
+    onboardingStartBtn.addEventListener("click", () => { closeOnboarding(); if (!seen) startGuidedTour(); });
+    onboardingOverlay.addEventListener("click", (e) => { if (e.target === onboardingOverlay) { closeOnboarding(); if (!seen) startGuidedTour(); } });
   }
+
+  // ================================================================
+  // TOUR CHỈ ĐIỂM TỪNG BƯỚC — xem comment HTML tại #tourOverlay. Soi
+  // đèn (spotlight) quanh ĐÚNG nút thật trên trang bằng box-shadow
+  // 9999px (kỹ thuật phổ biến: 1 khung trong suốt viền bo tròn, bóng
+  // đổ cực lớn phủ kín màn hình xung quanh nó = mọi chỗ khác bị tối).
+  // ================================================================
+  const TOUR_STEPS = [
+    { selector: "#samplePickerBtn", title: "Bước 1: Chọn bài mẫu có sẵn",
+      text: "Chưa biết viết gì? Bấm vào đây để chọn 1 bài mẫu (hoặc từng câu) có sẵn — không cần tự gõ tiếng Anh." },
+    { selector: "#inputText", title: "Bước 2: Văn bản của bạn",
+      text: "Nội dung bạn vừa chọn (hoặc tự gõ/dán vào) sẽ hiện ở khung này. Sửa lại thoải mái trước khi xử lý." },
+    { selector: "#processBtn", title: "Bước 3: Xử lý văn bản",
+      text: "Bấm nút này — app tự tách từng từ, hiện phiên âm IPA và nghĩa tiếng Việt, sẵn sàng để nghe và luyện nói theo." },
+    { selector: "#wordLearnBtn", title: "Bước 4: Hoặc học từ vựng ngay",
+      text: "Không có bài đọc cũng học được: bấm icon này để luyện từ vựng/cụm câu có sẵn — nghe mẫu, đọc theo, app tự chấm điểm." },
+  ];
+  const tourOverlay = document.getElementById("tourOverlay");
+  const tourSpotlight = document.getElementById("tourSpotlight");
+  const tourCard = document.getElementById("tourCard");
+  const tourStepBadge = document.getElementById("tourStepBadge");
+  const tourStepTitle = document.getElementById("tourStepTitle");
+  const tourStepText = document.getElementById("tourStepText");
+  const tourProgressText = document.getElementById("tourProgressText");
+  const tourNextBtn = document.getElementById("tourNextBtn");
+  const tourSkipBtn = document.getElementById("tourSkipBtn");
+  let tourStepIndex = 0;
+
+  function positionTourStep() {
+    const step = TOUR_STEPS[tourStepIndex];
+    const el = document.querySelector(step.selector);
+    if (!el) { nextTourStep(); return; } // phần tử không tồn tại (vd responsive ẩn) -> bỏ qua bước này
+    // Cuộn NGAY LẬP TỨC (không dùng behavior:"smooth") rồi mới đo vị trí —
+    // scroll mượt chạy animation vài trăm ms, nếu đo tọa độ giữa chừng lúc
+    // đó sẽ sai hẳn (soi đèn + thẻ giải thích lạc chỗ, có khi rơi ra ngoài
+    // màn hình luôn). Cuộn tức thì xong là tọa độ ổn định ngay.
+    // LƯU Ý: thẻ <html> toàn app có class "scroll-smooth" (Tailwind) ép
+    // MỌI lần cuộn đều mượt dù JS truyền behavior:"auto" — phải tắt tạm
+    // "scroll-behavior" ngay trước khi cuộn rồi bật lại ngay sau, nếu
+    // không đo tọa độ sẽ bắt đúng lúc đang cuộn dở, sai hoàn toàn.
+    const prevScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+    el.scrollIntoView({ block: "center", behavior: "auto" });
+    document.documentElement.style.scrollBehavior = prevScrollBehavior;
+    setTimeout(() => {
+      const r = el.getBoundingClientRect();
+      const pad = 8;
+      tourSpotlight.style.top = (r.top - pad) + "px";
+      tourSpotlight.style.left = (r.left - pad) + "px";
+      tourSpotlight.style.width = (r.width + pad * 2) + "px";
+      tourSpotlight.style.height = (r.height + pad * 2) + "px";
+
+      // Đặt thẻ giải thích NGAY DƯỚI phần tử; nếu không đủ chỗ (gần đáy
+      // màn hình) thì đặt lên TRÊN thay vì tràn ra ngoài khung nhìn.
+      const cardH = tourCard.offsetHeight || 150;
+      const spaceBelow = window.innerHeight - r.bottom;
+      let top = (spaceBelow > cardH + 24) ? r.bottom + 16 : Math.max(12, r.top - cardH - 16);
+      let left = Math.min(Math.max(12, r.left), window.innerWidth - tourCard.offsetWidth - 12);
+      tourCard.style.top = top + "px";
+      tourCard.style.left = left + "px";
+    }, 260);
+
+    tourStepBadge.textContent = String(tourStepIndex + 1);
+    tourStepTitle.textContent = step.title;
+    tourStepText.textContent = step.text;
+    tourProgressText.textContent = `${tourStepIndex + 1}/${TOUR_STEPS.length}`;
+    tourNextBtn.innerHTML = tourStepIndex === TOUR_STEPS.length - 1
+      ? `Xong <i data-lucide="check" class="w-3 h-3"></i>`
+      : `Tiếp theo <i data-lucide="arrow-right" class="w-3 h-3"></i>`;
+    if (window.lucide) lucide.createIcons({ root: tourCard });
+  }
+  function nextTourStep() {
+    tourStepIndex++;
+    if (tourStepIndex >= TOUR_STEPS.length) { endGuidedTour(); return; }
+    positionTourStep();
+  }
+  function startGuidedTour() {
+    tourStepIndex = 0;
+    tourOverlay.classList.remove("hidden");
+    positionTourStep();
+  }
+  function endGuidedTour() {
+    tourOverlay.classList.add("hidden");
+  }
+  tourNextBtn.addEventListener("click", nextTourStep);
+  tourSkipBtn.addEventListener("click", endGuidedTour);
+  // Xem lại tour từ nút trong Hướng dẫn sử dụng — đóng modal Hướng dẫn
+  // lại trước (tránh 2 lớp overlay chồng nhau che mất tour).
+  document.getElementById("replayTourBtn")?.addEventListener("click", () => {
+    helpGuideOverlay.classList.add("hidden");
+    startGuidedTour();
+  });
 
   // Tooltip data-tip bật khi RÊ CHUỘT (:hover) — trên di động không có
   // hover, nên icon-only (Nghe/Lặp/Ghi âm/Shadowing...) không ai biết
