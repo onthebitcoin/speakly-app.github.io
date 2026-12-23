@@ -7725,13 +7725,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       : "bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300";
     dictationResultBox.classList.remove("hidden");
     dictationResultBox.className = "rounded-xl p-3 text-sm leading-relaxed space-y-2 " + toneClass;
+    // Từ SAI/THIẾU bấm được luôn để nghe lại RIÊNG đúng từ đó (không phải
+    // nghe lại cả câu) — giúp người học biết CHÍNH XÁC âm nào mình chưa
+    // bắt được, thay vì phải đoán lại từ đầu câu.
     const wordsHtml = items.map(it =>
-      `<span class="${it.ok ? "font-semibold" : "font-semibold underline decoration-2 decoration-rose-400"}">${escapeHtml(it.word)}</span>`
+      it.ok
+        ? `<span class="font-semibold">${escapeHtml(it.word)}</span>`
+        : `<button type="button" class="dict-word-replay font-semibold underline decoration-2 decoration-rose-400 bg-transparent border-0 p-0 m-0 cursor-pointer" style="color:inherit;font:inherit;" data-word="${escapeHtml(it.word)}">${escapeHtml(it.word)}</button>`
     ).join(" ");
     dictationResultBox.innerHTML =
       `<p class="font-bold">Đúng khoảng ${percent}%</p>` +
       `<p>${wordsHtml}</p>` +
-      `<p class="text-xs opacity-80">Từ gạch chân là từ bạn nghe/gõ chưa đúng — bấm "Xem đáp án" nếu muốn xem nguyên câu.</p>`;
+      `<p class="text-xs opacity-80">Từ gạch chân là từ bạn nghe/gõ chưa đúng — bấm vào từ đó để nghe lại riêng, hoặc bấm "Xem đáp án" nếu muốn xem nguyên câu.</p>`;
   }
 
   function revealDictationAnswer() {
@@ -7786,6 +7791,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   dictationListenSlowBtn.addEventListener("click", () => speakDictationSentence(currentItems[dictationIndex]?.sentence || "", true));
   dictationCheckBtn.addEventListener("click", checkDictationAnswer);
   dictationRevealBtn.addEventListener("click", revealDictationAnswer);
+  // Bấm 1 từ SAI/THIẾU trong kết quả chấm -> nghe lại RIÊNG đúng từ đó
+  // (event delegation vì các nút này được tạo động mỗi lần chấm điểm,
+  // không tồn tại sẵn trong HTML).
+  dictationResultBox.addEventListener("click", (e) => {
+    const btn = e.target.closest(".dict-word-replay");
+    if (btn) speakDictationSentence(btn.dataset.word, false);
+  });
   dictationPrevBtn.addEventListener("click", () => {
     if (dictationIndex > 0) { dictationIndex--; renderDictationCurrent(); }
   });
