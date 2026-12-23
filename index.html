@@ -1578,7 +1578,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
            đang đọc, khá vòng vo. Nút này gộp 2 bước làm 1: thoát Tập
            trung + mở lại ngay khung nhập (xem editContentFromFocusBtn
            handler) để sửa liền, không cần tự đi tìm. -->
-      <button id="editContentFromFocusBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2 rounded-xl transition active:scale-95" aria-label="Thoát Tập trung và sửa nội dung bài đọc" data-tip="Sửa nội dung">
+      <button id="editContentFromFocusBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2 rounded-xl transition active:scale-95" aria-label="Thoát Tập trung và sửa nội dung bài đọc" data-tip="Sửa nội dung" data-tip-below>
         <i data-lucide="pencil-line" class="w-4 h-4"></i> <span class="hidden sm:inline">Sửa nội dung</span>
       </button>
       <!-- Cài đặt NGAY TRONG màn hình Tập trung — tốc độ đọc + giọng đọc
@@ -1595,12 +1595,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
            Shadowing thực tế khiến chỉnh "tốc độ" tưởng không có tác dụng
            gì khi đang Shadowing (xem syncShadowingSpeedGroupInFocus()). -->
       <div class="relative">
-        <button id="focusSettingsBtn" aria-label="Tốc độ đọc & giọng đọc" data-tip="Tốc độ & giọng đọc" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-600 dark:text-slate-300 font-medium text-sm px-3 py-2 rounded-xl transition active:scale-95">
+        <button id="focusSettingsBtn" aria-label="Tốc độ đọc & giọng đọc" data-tip="Tốc độ & giọng đọc" data-tip-below class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-600 dark:text-slate-300 font-medium text-sm px-3 py-2 rounded-xl transition active:scale-95">
           <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
         </button>
         <div id="focusSettingsPanel" class="hidden absolute right-0 top-full mt-1.5 w-72 sm:w-80 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-4 z-30 space-y-4"></div>
       </div>
-      <button id="exitFocusModeBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2 rounded-xl transition active:scale-95" aria-label="Thoát toàn màn hình (hoặc bấm Esc)">
+      <button id="exitFocusModeBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2 rounded-xl transition active:scale-95" aria-label="Thoát toàn màn hình (hoặc bấm Esc)" data-tip="Thoát (Esc)" data-tip-below>
         <i data-lucide="minimize" class="w-4 h-4"></i> Thoát
       </button>
     </div>
