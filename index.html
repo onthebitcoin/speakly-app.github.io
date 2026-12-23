@@ -7557,6 +7557,21 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let wordLearnIndex = 0;
   let wordLearnCurrentGroupId = null;
 
+  // fetchWordIPA() tra IPA theo TỪNG TỪ ĐƠN (từ điển 125k từ chỉ có từ
+  // đơn) — với mục "Cụm giao tiếp" nhiều từ mới thêm, tra thẳng cả cụm
+  // sẽ LUÔN rỗng (không có entry nào khớp y hệt cả cụm). Thay vì bỏ
+  // trống hoàn toàn (không có gì để đọc theo), tra IPA RIÊNG từng từ
+  // trong cụm rồi ghép lại — vẫn hữu ích dù không hoàn toàn chính xác
+  // 100% (bỏ qua biến âm nối liền giữa các từ, nhưng còn hơn không có
+  // gì). Từ đơn (đa số nhóm cũ) giữ nguyên hành vi cũ, không đổi.
+  async function fetchPhraseIPA(phrase) {
+    const words = phrase.split(/\s+/).filter(Boolean);
+    if (words.length <= 1) return fetchWordIPA(phrase);
+    const parts = await Promise.all(words.map(w => fetchWordIPA(w.replace(/[^a-z']/gi, ""))));
+    const joined = parts.filter(Boolean).join(" ");
+    return joined || "";
+  }
+
   function startWordLearnGroup(groupId) {
     const group = WORD_LEARN_GROUPS.find(g => g.id === groupId);
     if (!group) return;
@@ -7584,7 +7599,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // Nghe mẫu NGAY khi hiện từ mới — người mới hoàn toàn chưa biết chữ
     // này đọc sao, cần nghe trước khi tự mò đọc theo cách viết.
     speakWordLearnWord(word);
-    const [ipa, vi] = await Promise.all([fetchWordIPA(word), translateWordToVietnamese(word)]);
+    const [ipa, vi] = await Promise.all([fetchPhraseIPA(word), translateWordToVietnamese(word)]);
     // Phòng hờ bấm "Từ tiếp theo" rất nhanh trong lúc tra từ CŨ còn dở.
     if (wordLearnPracticeWords[wordLearnIndex] !== word) return;
     wordLearnTargetIpa.textContent = ipa || "";
