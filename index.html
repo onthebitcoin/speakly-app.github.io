@@ -3136,6 +3136,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What is the lesson of the story?", options: ["Always rest", "It is wise to prepare today for tomorrow's needs", "Singing is more important than working", "Winter is not important"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("My Family"),
+      questions: [
+        { q: "How many people are in the family?", options: ["Three", "Four", "Five", "Six"], answer: 1 },
+        { q: "What is the father's job?", options: ["Nurse", "Teacher", "Doctor", "Driver"], answer: 1 },
+        { q: "What is the mother's job?", options: ["Teacher", "Nurse", "Chef", "Engineer"], answer: 1 },
+        { q: "How old is the brother?", options: ["Eight", "Nine", "Ten", "Eleven"], answer: 2 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("Booking a Hotel Room"),
+      questions: [
+        { q: "How many nights does the guest want to stay?", options: ["One", "Two", "Three", "Four"], answer: 1 },
+        { q: "What type of room does the guest choose?", options: ["Single", "Double", "Suite", "Twin"], answer: 1 },
+        { q: "What time does breakfast end?", options: ["Nine", "Ten", "Eleven", "Noon"], answer: 1 },
+        { q: "What is the total price for the stay?", options: ["$50", "$100", "$150", "$200"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
