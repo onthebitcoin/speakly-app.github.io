@@ -5882,6 +5882,21 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         playAllFrom(i, i + 1);
       });
 
+      // Nút "Luyện nghe câu này" — mở thẳng Luyện nghe chép chính tả TẠI
+      // ĐÚNG câu này (openDictationAt định nghĩa ở phần JS của Luyện nghe,
+      // phía dưới — hoisted nên gọi được từ đây dù khai báo sau). Tiện cho
+      // bài dài: muốn luyện nghe đúng 1 câu khó thay vì bấm "Câu tiếp"
+      // nhiều lần từ đầu mới tới được câu đó.
+      const dictationQuickBtn = document.createElement("button");
+      dictationQuickBtn.className = "sentence-shadow-btn";
+      dictationQuickBtn.setAttribute("aria-label", "Luyện nghe chép chính tả riêng câu này");
+      dictationQuickBtn.setAttribute("data-tip", "Luyện nghe");
+      dictationQuickBtn.innerHTML = `<i data-lucide="headphones" class="w-3 h-3"></i>`;
+      dictationQuickBtn.addEventListener("click", () => {
+        stopAll();
+        openDictationAt(i);
+      });
+
       const { row, wordCells, numberCells } = buildWordCellsForSentence(item);
       // Gộp cả 2 loại ô theo đúng vị trí xuất hiện trong câu (để copy/export
       // và các danh sách phụ thuộc thứ tự hiển thị đúng như văn bản gốc).
@@ -5945,6 +5960,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       controlsRow2.appendChild(enToggleBtn);
       controlsRow2.appendChild(ipaToggleBtn);
       controlsRow2.appendChild(viToggleBtn);
+      controlsRow2.appendChild(dictationQuickBtn);
       controlsCol.appendChild(controlsRow1);
       controlsCol.appendChild(controlsRow2);
 
@@ -7739,6 +7755,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       renderDictationCurrent();
     }
   });
+
+  // Mở thẳng Luyện nghe TẠI ĐÚNG 1 câu cụ thể — dùng cho nút tai nghe nhỏ
+  // gắn sẵn bên cạnh mỗi câu trong bài đọc chính (xem buildTextArea()),
+  // tiện cho bài dài: khỏi phải mở Luyện nghe rồi bấm "Câu tiếp" nhiều
+  // lần mới tới đúng câu đang muốn luyện nghe.
+  function openDictationAt(index) {
+    if (!currentItems[index]) return;
+    window.speechSynthesis.cancel();
+    dictationOverlay.classList.remove("hidden");
+    dictationEmptyState.classList.add("hidden");
+    dictationPracticeView.classList.remove("hidden");
+    dictationIndex = index;
+    renderDictationCurrent();
+  }
   dictationGoProcessBtn.addEventListener("click", () => {
     dictationOverlay.classList.add("hidden");
     openSamplePicker();
