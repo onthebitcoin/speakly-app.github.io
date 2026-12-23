@@ -524,6 +524,20 @@
   .dark .shadow-turn-ring-inner { background: #241b3d; color: #c4b5fd; }
   .dark .badge-prep .shadow-turn-ring-inner { background: #2e2109; color: #fcd34d; }
   .shadow-turn-text { flex: 1; min-width: 0; }
+  /* TỪ ĐANG ĐẾN LƯỢT ĐỌC — phóng to RÕ RÀNG (không phải mức 4.5% của
+     .word-cell.speaking dùng chung cho lúc nghe mẫu bình thường, quá nhỏ
+     để liếc nhanh trong lúc đang tự đọc) ngay trong thẻ "Đến lượt bạn",
+     giúp biết NGAY đang ở từ nào mà không cần nhìn chữ nhỏ trong cả câu.
+     Đổi từ -> phát hiệu ứng "pop" ngắn (shadowBigWordPop) để mắt tự nhận
+     ra có thay đổi, không cần nhìn chăm chăm mới biết đã sang từ mới. */
+  .shadow-turn-current-word {
+    font-weight: 800; font-size: 1.3rem; color: #6d28d9; line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    animation: shadowBigWordPop .22s ease-out;
+  }
+  .dark .shadow-turn-current-word { color: #c4b5fd; }
+  @keyframes shadowBigWordPop { from { transform: scale(0.82); opacity: .5; } to { transform: scale(1); opacity: 1; } }
+  @media (max-width: 640px) { .shadow-turn-current-word { font-size: 1.1rem; } }
   .shadow-turn-title { font-weight: 800; font-size: .88rem; color: #6d28d9; line-height: 1.3; }
   .badge-prep .shadow-turn-title { color: #b45309; }
   .dark .shadow-turn-title { color: #c4b5fd; }
@@ -4266,21 +4280,26 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // Dựng khung thẻ 1 LẦN DUY NHẤT (xem giải thích ở prepareForSentence()
       // phía trên) — màu TÍM (mặc định, không phải badge-prep) báo đây là
       // "ĐẾN LƯỢT BẠN" — khác hẳn màu hổ phách lúc còn đang "Chuẩn bị".
-      let ringEl = null, numEl = null, subEl = null;
+      let ringEl = null, numEl = null, subEl = null, bigWordEl = null;
       if (badge) {
         badge.classList.remove("badge-prep");
         badge.innerHTML = `<div class="shadow-turn-ring" style="--p:100"><div class="shadow-turn-ring-inner"></div></div>
-          <div class="shadow-turn-text"><div class="shadow-turn-title">🎤 Đến lượt bạn!</div><div class="shadow-turn-sub"></div></div>
+          <div class="shadow-turn-text">
+            <div class="shadow-turn-title">🎤 Đến lượt bạn! <span class="shadow-turn-current-word"></span></div>
+            <div class="shadow-turn-sub"></div>
+          </div>
           <button type="button" class="shadow-turn-badge-stop" aria-label="Dừng đọc">Dừng</button>`;
         ringEl = badge.querySelector(".shadow-turn-ring");
         numEl = badge.querySelector(".shadow-turn-ring-inner");
         subEl = badge.querySelector(".shadow-turn-sub");
+        bigWordEl = badge.querySelector(".shadow-turn-current-word");
         const stopBtn = badge.querySelector(".shadow-turn-badge-stop");
         if (stopBtn) stopBtn.addEventListener("click", (e) => { e.stopPropagation(); stopAll(); });
       }
       const startTime = Date.now();
       let timer = null;
       let done = false;
+      let lastWordIdx = -1;
       const finish = () => {
         if (done) return;
         done = true;
@@ -4312,6 +4331,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           const progress = Math.min(1, elapsed / durationMs);
           const idx = Math.min(words.length - 1, Math.floor(progress * words.length));
           words.forEach((w, wi) => w.classList.toggle("speaking", wi === idx));
+          // Chỉ cập nhật + phát lại hiệu ứng "pop" khi THỰC SỰ sang từ mới
+          // (không phải mỗi tick 150ms) — tránh giật/nhấp nháy liên tục.
+          if (bigWordEl && idx !== lastWordIdx) {
+            lastWordIdx = idx;
+            const wordText = words[idx].querySelector(".word-en")?.textContent || words[idx].textContent || "";
+            bigWordEl.textContent = wordText;
+            bigWordEl.style.animation = "none";
+            void bigWordEl.offsetWidth; // ép trình duyệt tính lại style để animation chạy lại từ đầu
+            bigWordEl.style.animation = "";
+          }
         }
         if (elapsed >= durationMs) { finish(); return; }
         timer = setTimeout(tick, 150);
@@ -7772,6 +7801,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // bản, không hiện sẵn) — người mới dễ không biết sửa ở đâu.
   if (editContentFromFocusBtn) {
     editContentFromFocusBtn.addEventListener("click", () => {
+      // Trước đây bấm "Sửa nội dung" chỉ thoát Tập trung + mở khung nhập,
+      // KHÔNG dừng audio đang đọc — câu vẫn tiếp tục phát trong lúc người
+      // dùng đã chuyển sang sửa văn bản, gây khó chịu/rối (vừa nghe vừa
+      // gõ). Dừng hẳn (TTS + Shadowing đang chờ) trước khi thoát.
+      stopAll();
       exitFocusMode();
       expandInputCard();
       inputCard.scrollIntoView({ behavior: "smooth", block: "start" });
