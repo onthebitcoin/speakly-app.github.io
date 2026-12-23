@@ -3254,6 +3254,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What is the lesson of this story?", options: ["Fast is always best", "Slow and steady wins the race", "Never race a tortoise", "Sleeping is good"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("Asking for Directions"),
+      questions: [
+        { q: "Where does the person want to go?", options: ["The bus stop", "The train station", "The airport", "The hotel"], answer: 1 },
+        { q: "How many blocks should they go straight?", options: ["One", "Two", "Three", "Four"], answer: 1 },
+        { q: "Which side is the destination on?", options: ["Left", "Right", "Straight ahead", "Behind"], answer: 1 },
+        { q: "How long does it take to walk there?", options: ["Five minutes", "Ten minutes", "Twenty minutes", "Half an hour"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
