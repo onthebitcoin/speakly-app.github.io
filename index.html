@@ -1294,8 +1294,11 @@
            mới sang câu khác, thay vì đọc lướt 1 lần rồi quên câu khó.
            Xem #savedSentencesOverlay. -->
       <button id="savedSentencesBtn" aria-label="Câu cần luyện thêm" data-tip="Câu cần luyện" data-tip-below
-        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        class="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="bookmark" class="w-[18px] h-[18px]"></i>
+        <!-- Số câu đã lưu — giúp biết ngay có bao nhiêu câu cần luyện mà
+             không cần mở modal ra xem (xem updateSavedSentencesBadge()). -->
+        <span id="savedSentencesBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center leading-none"></span>
       </button>
       <!-- Chọn màu chủ đề website: popover 8 lựa chọn (Indigo mặc định +
            Hồng/Xanh lá/Xanh dương/Cam/Đỏ/Tím/Pastel) — đổi TOÀN BỘ màu
@@ -2710,6 +2713,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const savedSentencesCloseBtn   = document.getElementById("savedSentencesCloseBtn");
   const savedSentencesEmptyState = document.getElementById("savedSentencesEmptyState");
   const savedSentencesList       = document.getElementById("savedSentencesList");
+  const savedSentencesBadge      = document.getElementById("savedSentencesBadge");
   const learningPathSetup           = document.getElementById("learningPathSetup");
   const learningPathLevelChoices    = document.getElementById("learningPathLevelChoices");
   const learningPathGenreChoices    = document.getElementById("learningPathGenreChoices");
@@ -5262,14 +5266,25 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     try { localStorage.setItem(SAVED_SENTENCES_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
   }
   function isSentenceSaved(text) { return loadSavedSentences().includes(text); }
+  // Cập nhật số hiện trên icon header — gọi NGAY TRONG toggleSavedSentence()
+  // (1 chỗ duy nhất) thay vì rải rác gọi riêng ở từng nơi dùng hàm này,
+  // tránh quên cập nhật badge ở 1 chỗ nào đó.
+  function updateSavedSentencesBadge() {
+    const n = loadSavedSentences().length;
+    const badge = document.getElementById("savedSentencesBadge");
+    if (!badge) return;
+    badge.textContent = n > 99 ? "99+" : String(n);
+    badge.classList.toggle("hidden", n === 0);
+  }
   // Trả về true/false = trạng thái SAU khi bấm (đã lưu hay chưa), để nút
   // gọi hàm này biết cách đổi nhãn/icon ngay mà không cần gọi lại isSentenceSaved.
   function toggleSavedSentence(text) {
     const list = loadSavedSentences();
     const idx = list.indexOf(text);
-    if (idx >= 0) { list.splice(idx, 1); saveSavedSentences(list); return false; }
+    if (idx >= 0) { list.splice(idx, 1); saveSavedSentences(list); updateSavedSentencesBadge(); return false; }
     list.unshift(text); // câu MỚI lưu lên đầu danh sách — dễ thấy nhất
     saveSavedSentences(list);
+    updateSavedSentencesBadge();
     return true;
   }
 
@@ -8960,6 +8975,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   setGroupSize(1); // mặc định an toàn trước khi loadState() có thể ghi đè
   loadState();
   syncRangeLabels();
+  updateSavedSentencesBadge(); // hiện số câu đã lưu từ phiên trước (nếu có) ngay khi vừa mở app
 
   // Chào mừng lần đầu mở app — chỉ hiện ĐÚNG 1 LẦN cho mỗi trình duyệt
   // (lưu cờ localStorage), không che mất các modal/luồng khác vì chỉ tự
