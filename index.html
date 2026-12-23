@@ -1233,6 +1233,19 @@
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="graduation-cap" class="w-[18px] h-[18px]"></i>
       </button>
+      <!-- LUYỆN NGHE CHÉP CHÍNH TẢ (dictation) — khác với mọi tính năng
+           khác (luôn hiện SẴN chữ tiếng Anh + đọc theo = luyện NÓI/đọc),
+           đây là tính năng luyện NGHE THUẦN TUÝ: ẩn chữ, chỉ nghe rồi tự
+           gõ lại — bắt buộc tai phải hiểu được câu, không "đọc theo" ăn
+           gian được. Dùng CHÍNH đoạn văn bản người dùng đang xử lý trong
+           app (không cần tìm nguồn nghe nào khác ở ngoài) — hoàn thiện bộ
+           đôi NGHE (tính năng này) + NÓI (Shadowing/Học từ/Luyện âm) ngay
+           trong 1 app, đúng mục tiêu "nghe nói fluent không cần đi đâu
+           khác". Xem #dictationOverlay. -->
+      <button id="dictationBtn" aria-label="Luyện nghe chép chính tả" data-tip="Luyện nghe" data-tip-below
+        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        <i data-lucide="headphones" class="w-[18px] h-[18px]"></i>
+      </button>
       <!-- Chọn màu chủ đề website: popover 8 lựa chọn (Indigo mặc định +
            Hồng/Xanh lá/Xanh dương/Cam/Đỏ/Tím/Pastel) — đổi TOÀN BỘ màu
            nhấn (nút, viền active, highlight...) qua biến CSS --accent-*,
@@ -1887,6 +1900,69 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 </div>
 
 <!-- ================================================================
+     LUYỆN NGHE CHÉP CHÍNH TẢ (dictation) — khác hẳn mọi tính năng khác:
+     ẨN CHỮ, chỉ nghe rồi tự gõ lại những gì nghe được, app so khớp +
+     hiện đáp án. Dùng CHÍNH văn bản người dùng đang xử lý trong khung
+     nhập chính (không cần nguồn nghe nào khác) — bổ sung đúng mảnh còn
+     thiếu để luyện NGHE thuần tuý (mọi tính năng khác đều hiện sẵn chữ
+     nên thực chất là luyện ĐỌC/NÓI theo, không bắt buộc TAI phải hiểu). -->
+<div id="dictationOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
+      <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i data-lucide="headphones" class="w-4 h-4 text-[var(--accent-500)]"></i> Luyện nghe chép chính tả
+      </h3>
+      <button id="dictationCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Chưa có văn bản nào đang xử lý -> hướng dẫn rõ cần làm gì trước,
+         không để màn trống khó hiểu. -->
+    <div id="dictationEmptyState" class="hidden px-5 py-8 text-center space-y-3">
+      <i data-lucide="file-text" class="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto"></i>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Hãy dán văn bản và bấm "Xử lý văn bản" trước đã nhé — tính năng này dùng chính đoạn bạn đang đọc để luyện nghe.</p>
+      <button id="dictationGoProcessBtn" class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+        Đến khung nhập văn bản
+      </button>
+    </div>
+
+    <div id="dictationPracticeView" class="hidden px-5 py-4 space-y-4 overflow-y-auto flex-1">
+      <div class="flex items-center justify-between">
+        <p class="text-xs text-slate-500 dark:text-slate-400">Nghe rồi gõ lại ĐÚNG những gì bạn nghe được (không cần hoa/thường, dấu câu).</p>
+        <span id="dictationProgress" class="text-xs font-semibold text-slate-400 dark:text-slate-500 flex-none whitespace-nowrap ml-2"></span>
+      </div>
+      <div class="flex gap-2">
+        <button id="dictationListenBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
+          <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe câu này
+        </button>
+        <button id="dictationListenSlowBtn" class="flex-none inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95" title="Nghe chậm lại">
+          <i data-lucide="turtle" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <textarea id="dictationInput" rows="3" placeholder="Gõ lại những gì bạn vừa nghe..." class="w-full rounded-xl px-3 py-2.5 text-sm bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border-0 focus:ring-2 focus:ring-[var(--accent-500)] resize-none"></textarea>
+      <div class="flex gap-2">
+        <button id="dictationCheckBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+          <i data-lucide="check" class="w-4 h-4"></i> Kiểm tra
+        </button>
+        <button id="dictationRevealBtn" class="flex-none inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
+          Xem đáp án
+        </button>
+      </div>
+      <div id="dictationResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed space-y-2"></div>
+      <div class="flex gap-2 pt-1">
+        <button id="dictationPrevBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> Câu trước
+        </button>
+        <button id="dictationNextBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+          <span id="dictationNextLabel">Câu tiếp</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
      HƯỚNG DẪN SỬ DỤNG + LỘ TRÌNH HỌC — 2 tab trong 1 modal:
      (1) "Cách dùng app" — giải thích TỪNG tính năng theo nhóm, dùng
          <details> để gọn (bấm mở ra mới đọc phần cần, không cuộn dài).
@@ -2515,6 +2591,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const wordLearnPlayBtn       = document.getElementById("wordLearnPlayBtn");
   const wordLearnNextBtn       = document.getElementById("wordLearnNextBtn");
   const wordLearnTipsPanel     = document.getElementById("wordLearnTipsPanel");
+  const dictationBtn           = document.getElementById("dictationBtn");
+  const dictationOverlay       = document.getElementById("dictationOverlay");
+  const dictationCloseBtn      = document.getElementById("dictationCloseBtn");
+  const dictationEmptyState    = document.getElementById("dictationEmptyState");
+  const dictationGoProcessBtn  = document.getElementById("dictationGoProcessBtn");
+  const dictationPracticeView  = document.getElementById("dictationPracticeView");
+  const dictationProgress      = document.getElementById("dictationProgress");
+  const dictationListenBtn     = document.getElementById("dictationListenBtn");
+  const dictationListenSlowBtn = document.getElementById("dictationListenSlowBtn");
+  const dictationInput         = document.getElementById("dictationInput");
+  const dictationCheckBtn      = document.getElementById("dictationCheckBtn");
+  const dictationRevealBtn     = document.getElementById("dictationRevealBtn");
+  const dictationResultBox     = document.getElementById("dictationResultBox");
+  const dictationPrevBtn       = document.getElementById("dictationPrevBtn");
+  const dictationNextBtn       = document.getElementById("dictationNextBtn");
+  const dictationNextLabel     = document.getElementById("dictationNextLabel");
   const learningPathSetup           = document.getElementById("learningPathSetup");
   const learningPathLevelChoices    = document.getElementById("learningPathLevelChoices");
   const learningPathGenreChoices    = document.getElementById("learningPathGenreChoices");
@@ -4305,6 +4397,25 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
     const percent = Math.round((totalScore / targetWords.length) * 100);
     return { percent, missingWords };
+  }
+
+  // Phiên bản CHI TIẾT theo từng từ của scorePronunciation() ở trên — dùng
+  // riêng cho Luyện nghe chép chính tả, cần biết CHÍNH XÁC từ nào (theo vị
+  // trí) đúng/sai để tô màu từng từ trong câu (scorePronunciation() chỉ trả
+  // DANH SÁCH các từ sai, không phân biệt được 2 từ GIỐNG NHAU xuất hiện ở
+  // 2 vị trí khác nhau trong câu — ví dụ câu có từ "the" lặp lại 2 lần).
+  function buildDictationDiff(targetSentence, typedText) {
+    const targetWords = normalizeWordsForScoring(targetSentence);
+    const saidWords = normalizeWordsForScoring(typedText || "");
+    if (targetWords.length === 0) return { percent: 0, items: [] };
+    if (saidWords.length === 0) return { percent: 0, items: targetWords.map(w => ({ word: w, ok: false })) };
+    const { totalScore, pairs } = alignWordsWithSimilarity(targetWords, saidWords);
+    const items = targetWords.map((w, idx) => {
+      const pair = pairs.get(idx);
+      return { word: w, ok: !!pair && pair.sim >= 1 };
+    });
+    const percent = Math.round((totalScore / targetWords.length) * 100);
+    return { percent, items };
   }
 
   // Ngưỡng % cho 3 mức đánh giá — HẠ THẤP so với trước (90/60 -> 70/40)
@@ -7517,6 +7628,126 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       wordLearnGroupView.classList.remove("hidden");
       wordLearnPracticeWords = [];
       renderWordLearnGroupList();
+    }
+  });
+
+  // ================================================================
+  // LUYỆN NGHE CHÉP CHÍNH TẢ (dictation) — khác hẳn mọi tính năng khác:
+  // KHÔNG hiện chữ tiếng Anh nào cả, chỉ nghe (TTS) rồi người học tự gõ
+  // lại. Dùng CHÍNH currentItems (văn bản đang xử lý trong khung nhập
+  // chính của app) làm nguồn câu — không cần đi tìm bài nghe ở đâu khác,
+  // đúng mục tiêu "luyện nghe nói fluent ngay trong app". Chấm điểm dùng
+  // chung buildDictationDiff() (dựa trên alignWordsWithSimilarity() đã
+  // có sẵn cho phần Ghi âm & chấm điểm từng câu — khoan dung với từ gần
+  // đúng, không cần gõ chính xác tuyệt đối từng ký tự).
+  // ================================================================
+  // Luyện nghe chép chính tả hiển thị lại câu gốc/các từ bằng innerHTML
+  // (để tô màu từng từ) — thoát ký tự HTML đặc biệt phòng câu có chứa
+  // &, <, > (hiếm nhưng vẫn có thể xảy ra, vd bài mẫu có ký hiệu & hoặc
+  // emoji dạng entity) để không vỡ layout hay chèn được HTML lạ vào.
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  let dictationIndex = 0;
+
+  function speakDictationSentence(text, slow) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    // Nút "nghe chậm" cố định rate thấp (0.55) bất kể tốc độ đọc mặc định
+    // của app đang để bao nhiêu — mục đích là nghe RÕ TỪNG ÂM khi bí, nên
+    // luôn chậm nhất có thể chứ không phụ thuộc cài đặt chung.
+    u.rate = slow ? 0.55 : readNumberInput(rateInput, 1.0, 0.3, 2.5);
+    const voice = getPreferredVoice();
+    if (voice) u.voice = voice;
+    window.speechSynthesis.speak(u);
+  }
+
+  function renderDictationCurrent() {
+    const item = currentItems[dictationIndex];
+    if (!item) return;
+    dictationProgress.textContent = `${dictationIndex + 1}/${currentItems.length}`;
+    dictationInput.value = "";
+    dictationResultBox.classList.add("hidden");
+    dictationPrevBtn.disabled = dictationIndex === 0;
+    dictationNextLabel.textContent = dictationIndex < currentItems.length - 1 ? "Câu tiếp" : "Xong, đóng lại";
+    // Nghe mẫu NGAY khi hiện câu mới — nhất quán với Học từ (nghe ngay,
+    // không bắt bấm thêm 1 lần mới nghe được câu đầu tiên).
+    speakDictationSentence(item.sentence, false);
+  }
+
+  function checkDictationAnswer() {
+    const item = currentItems[dictationIndex];
+    if (!item) return;
+    const typed = dictationInput.value.trim();
+    if (!typed) {
+      dictationResultBox.classList.remove("hidden");
+      dictationResultBox.className = "rounded-xl p-3 text-sm leading-relaxed space-y-2 bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300";
+      dictationResultBox.textContent = "Hãy gõ lại những gì bạn nghe được trước đã nhé.";
+      return;
+    }
+    const { percent, items } = buildDictationDiff(item.sentence, typed);
+    const tone = percent >= SCORE_GOOD_THRESHOLD ? "good" : percent >= SCORE_OK_THRESHOLD ? "ok" : "bad";
+    const toneClass = tone === "good" ? "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+      : tone === "ok" ? "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300"
+      : "bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300";
+    dictationResultBox.classList.remove("hidden");
+    dictationResultBox.className = "rounded-xl p-3 text-sm leading-relaxed space-y-2 " + toneClass;
+    const wordsHtml = items.map(it =>
+      `<span class="${it.ok ? "font-semibold" : "font-semibold underline decoration-2 decoration-rose-400"}">${escapeHtml(it.word)}</span>`
+    ).join(" ");
+    dictationResultBox.innerHTML =
+      `<p class="font-bold">Đúng khoảng ${percent}%</p>` +
+      `<p>${wordsHtml}</p>` +
+      `<p class="text-xs opacity-80">Từ gạch chân là từ bạn nghe/gõ chưa đúng — bấm "Xem đáp án" nếu muốn xem nguyên câu.</p>`;
+  }
+
+  function revealDictationAnswer() {
+    const item = currentItems[dictationIndex];
+    if (!item) return;
+    dictationResultBox.classList.remove("hidden");
+    dictationResultBox.className = "rounded-xl p-3 text-sm leading-relaxed space-y-2 bg-[var(--bg-subtle)] text-slate-700 dark:text-slate-200";
+    dictationResultBox.innerHTML = `<p class="font-bold">Đáp án:</p><p>${escapeHtml(item.sentence)}</p>`;
+  }
+
+  dictationBtn.addEventListener("click", () => {
+    window.speechSynthesis.cancel();
+    dictationOverlay.classList.remove("hidden");
+    if (currentItems.length === 0) {
+      dictationEmptyState.classList.remove("hidden");
+      dictationPracticeView.classList.add("hidden");
+    } else {
+      dictationEmptyState.classList.add("hidden");
+      dictationPracticeView.classList.remove("hidden");
+      dictationIndex = 0;
+      renderDictationCurrent();
+    }
+  });
+  dictationGoProcessBtn.addEventListener("click", () => {
+    dictationOverlay.classList.add("hidden");
+    inputText.focus();
+  });
+  dictationCloseBtn.addEventListener("click", () => {
+    dictationOverlay.classList.add("hidden");
+    window.speechSynthesis.cancel();
+  });
+  dictationOverlay.addEventListener("click", (e) => { if (e.target === dictationOverlay) { dictationOverlay.classList.add("hidden"); window.speechSynthesis.cancel(); } });
+  dictationListenBtn.addEventListener("click", () => speakDictationSentence(currentItems[dictationIndex]?.sentence || "", false));
+  dictationListenSlowBtn.addEventListener("click", () => speakDictationSentence(currentItems[dictationIndex]?.sentence || "", true));
+  dictationCheckBtn.addEventListener("click", checkDictationAnswer);
+  dictationRevealBtn.addEventListener("click", revealDictationAnswer);
+  dictationPrevBtn.addEventListener("click", () => {
+    if (dictationIndex > 0) { dictationIndex--; renderDictationCurrent(); }
+  });
+  dictationNextBtn.addEventListener("click", () => {
+    if (dictationIndex < currentItems.length - 1) {
+      dictationIndex++;
+      renderDictationCurrent();
+    } else {
+      dictationOverlay.classList.add("hidden");
+      window.speechSynthesis.cancel();
     }
   });
 
