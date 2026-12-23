@@ -3576,6 +3576,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     currentReadingBlockEl = null;
   }
 
+  // Cho phép ĐỔI TỐC ĐỘ ÁP DỤNG NGAY cho câu đang đọc dở, thay vì phải đợi
+  // sang câu kế mới nghe thấy khác (phản hồi thực tế: "chỉnh tốc độ thì
+  // câu sau nó mới áp dụng, cần áp dụng liền"). Web Speech API KHÔNG cho
+  // đổi rate của 1 utterance đang nói giữa chừng — cách duy nhất là HUỶ +
+  // ĐỌC LẠI TỪ ĐẦU câu đó với tốc độ mới (không tự nhiên bằng đổi tốc độ
+  // mượt, nhưng vẫn áp dụng ngay lập tức thay vì chờ hết câu). Biến này
+  // trỏ tới hàm "đọc lại câu đang nói với tốc độ hiện tại" — null khi
+  // không có câu nào đang đọc (vd đang nghỉ giữa câu, hoặc không đọc gì).
+  let restartCurrentSpeechWithNewRate = null;
+
   function speakItem(item) {
     return new Promise((resolve) => {
       if (!("speechSynthesis" in window)) {
@@ -3583,52 +3593,64 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         resolve();
         return;
       }
-      window.speechSynthesis.cancel();
 
-      const utterance = new SpeechSynthesisUtterance(item.sentence);
-      utterance.lang = "en-US";
-      utterance.rate = readNumberInput(rateInput, 1.0, 0.3, 2.5);
-
-      const voices = window.speechSynthesis.getVoices();
-      const usVoice = getPreferredVoice();
-      if (usVoice) utterance.voice = usVoice;
-
-      if (item.sentenceBlockEl) {
-        item.sentenceBlockEl.classList.add("active-playing");
-        // Câu đang đọc LUÔN cần cuộn vào GIỮA khung nhìn để dễ theo dõi:
-        //  - Focus mode: cuộn trong #focusContentArea (không phụ thuộc toggle
-        //    hiệu ứng zoom — zoom chỉ còn quyết định phần SCALE/DIM CSS).
-        //  - Mobile bình thường (không focus mode): #resultsToolbar bị cố
-        //    định che mất mép dưới màn hình -> cũng PHẢI tự cuộn cả trang để
-        //    câu đang đọc không bị trôi xuống khuất sau thanh công cụ (lỗi
-        //    thực tế đã gặp: chữ bị che khi đọc trên mobile).
-        //  - Desktop bình thường: không cuộn ở đây (để "nearest" theo từng
-        //    từ xử lý như trước).
-        // Chỉ cần đặt currentReadingBlockEl rồi bật vòng lặp "đuổi theo"
-        // (readerFollowTick, xem định nghĩa phía trên) — vòng lặp đó tự lo
-        // phần cuộn mượt mỗi khung hình, không cần tính/cuộn 1 lần ở đây.
-        currentReadingBlockEl = item.sentenceBlockEl;
-        ensureReaderFollowLoop();
-      }
-      setSentencePlayButtonState(item, true);
-
-      utterance.onboundary = (event) => {
-        if (event.name !== "word") return;
-        highlightSingleWord(item, event.charIndex);
-      };
+      // restarting=true nghĩa là lần speechSynthesis.cancel() SẮP GỌI là để
+      // ĐỌC LẠI câu này với tốc độ mới (không phải dừng hẳn) — utterance CŨ
+      // khi đó báo lỗi "interrupted" phải BỎ QUA (không resolve promise),
+      // để utterance MỚI (tốc độ mới) tiếp tục luồng y hệt utterance cũ.
+      let restarting = false;
 
       const cleanup = () => {
         if (item.sentenceBlockEl) item.sentenceBlockEl.classList.remove("active-playing");
         if (currentReadingBlockEl === item.sentenceBlockEl) currentReadingBlockEl = null;
         item.wordSpans.forEach(cell => cell.classList.remove("speaking"));
         setSentencePlayButtonState(item, false);
+        if (restartCurrentSpeechWithNewRate === restartForRate) restartCurrentSpeechWithNewRate = null;
         resolve();
       };
 
-      utterance.onend = cleanup;
-      utterance.onerror = cleanup;
+      // Hàm NGOÀI gọi được qua restartCurrentSpeechWithNewRate — phải bật cờ
+      // "restarting" TRƯỚC khi huỷ, để utterance CŨ biết đây là huỷ-để-đọc-lại
+      // chứ không phải dừng hẳn (xem onend/onerror bên dưới).
+      function restartForRate() {
+        restarting = true;
+        startUtterance();
+      }
 
-      window.speechSynthesis.speak(utterance);
+      function startUtterance() {
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(item.sentence);
+        utterance.lang = "en-US";
+        utterance.rate = readNumberInput(rateInput, 1.0, 0.3, 2.5);
+
+        const usVoice = getPreferredVoice();
+        if (usVoice) utterance.voice = usVoice;
+
+        if (item.sentenceBlockEl) {
+          item.sentenceBlockEl.classList.add("active-playing");
+          currentReadingBlockEl = item.sentenceBlockEl;
+          ensureReaderFollowLoop();
+        }
+        setSentencePlayButtonState(item, true);
+
+        utterance.onboundary = (event) => {
+          if (event.name !== "word") return;
+          highlightSingleWord(item, event.charIndex);
+        };
+
+        utterance.onend = () => { if (restarting) { restarting = false; return; } cleanup(); };
+        utterance.onerror = () => { if (restarting) { restarting = false; return; } cleanup(); };
+
+        window.speechSynthesis.speak(utterance);
+        // Câu này giờ là câu "đang đọc" -> cho phép hàm nghe sự kiện đổi tốc
+        // độ gọi lại ĐÚNG câu này khi cần áp dụng ngay (restartForRate tự
+        // bật cờ "restarting" trước khi huỷ, startUtterance thuần không làm
+        // vậy nên KHÔNG được gán trực tiếp ở đây).
+        restartCurrentSpeechWithNewRate = restartForRate;
+      }
+
+      startUtterance();
     });
   }
 
@@ -7242,7 +7264,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   });
 
   rateInput.addEventListener("input", () => syncRangeLabel(rateInput, rateValue, "×"));
-  rateInput.addEventListener("change", () => { readNumberInput(rateInput, 1.0, 0.3, 2.5); saveState(); });
+  rateInput.addEventListener("change", () => {
+    readNumberInput(rateInput, 1.0, 0.3, 2.5);
+    saveState();
+    // Áp dụng NGAY cho câu đang đọc dở, không đợi sang câu kế (phản hồi
+    // thực tế: "chỉnh tốc độ thì câu sau nó mới áp dụng, cần áp dụng
+    // liền") — xem giải thích cơ chế huỷ+đọc-lại ở speakItem().
+    if (restartCurrentSpeechWithNewRate) restartCurrentSpeechWithNewRate();
+  });
   sentencePauseInput.addEventListener("input", () => syncRangeLabel(sentencePauseInput, sentencePauseValue, "s"));
   sentencePauseInput.addEventListener("change", () => { readNumberInput(sentencePauseInput, 0.4, 0, 10); saveState(); });
   paragraphPauseInput.addEventListener("input", () => syncRangeLabel(paragraphPauseInput, paragraphPauseValue, "s"));
