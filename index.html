@@ -2151,6 +2151,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div id="reactionGameIntroView" class="text-center space-y-3">
         <div class="text-4xl">⚡</div>
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Nhìn 1 từ tiếng Anh đã học, chọn ĐÚNG nghĩa tiếng Việt trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!</p>
+        <p id="reactionGameHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400">🏆 Điểm cao nhất của bạn: 0/10</p>
         <button id="reactionGameStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95">Bắt đầu chơi</button>
       </div>
       <!-- MÀN CHƠI -->
@@ -2169,6 +2170,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div id="reactionGameResultView" class="hidden text-center space-y-2 py-4">
         <div class="text-4xl" id="reactionGameResultEmoji"></div>
         <p id="reactionGameResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="reactionGameResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400">🎉 Kỷ lục mới!</p>
         <p id="reactionGameResultMsg" class="text-sm text-slate-500 dark:text-slate-400"></p>
         <button id="reactionGameRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2">Chơi lại</button>
       </div>
@@ -3925,6 +3927,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // ----------------------------------------------------------------------
   const LOCAL_VI_FALLBACK = {
     "what": "gì, cái gì",
+    "phone": "điện thoại",
     "don't": "đừng / không (= do not)", "doesn't": "không (= does not)", "didn't": "đã không (= did not)",
     "isn't": "không phải (= is not)", "aren't": "không phải (= are not)", "wasn't": "đã không phải (= was not)",
     "weren't": "đã không phải (= were not)", "can't": "không thể (= cannot)", "couldn't": "đã không thể (= could not)",
@@ -9593,6 +9596,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const reactionGameResultEmoji = document.getElementById("reactionGameResultEmoji");
   const reactionGameResultScore = document.getElementById("reactionGameResultScore");
   const reactionGameResultMsg = document.getElementById("reactionGameResultMsg");
+  const reactionGameHighScoreIntro = document.getElementById("reactionGameHighScoreIntro");
+  const reactionGameResultNewHigh = document.getElementById("reactionGameResultNewHigh");
+  const REACTION_GAME_HIGH_SCORE_KEY = "reading-trainer-reaction-game-high-score-v1";
   let reactionGameWords = [];
   let reactionGameRoundIndex = 0;
   let reactionGameScore = 0;
@@ -9614,6 +9620,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     reactionGameIntroView.classList.remove("hidden");
     reactionGamePlayView.classList.add("hidden");
     reactionGameResultView.classList.add("hidden");
+    const high = parseInt(localStorage.getItem(REACTION_GAME_HIGH_SCORE_KEY) || "0", 10);
+    if (high > 0) {
+      reactionGameHighScoreIntro.textContent = `🏆 Điểm cao nhất của bạn: ${high}/${REACTION_GAME_ROUNDS}`;
+      reactionGameHighScoreIntro.classList.remove("hidden");
+    } else {
+      reactionGameHighScoreIntro.classList.add("hidden");
+    }
   }
   function closeReactionGame() {
     reactionGameOverlay.classList.add("hidden");
@@ -9694,6 +9707,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const pct = Math.round((reactionGameScore / total) * 100);
     reactionGameResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "⚡" : pct >= 40 ? "🙂" : "💪";
     reactionGameResultScore.textContent = `${reactionGameScore}/${total} điểm`;
+    const prevHigh = parseInt(localStorage.getItem(REACTION_GAME_HIGH_SCORE_KEY) || "0", 10);
+    if (reactionGameScore > prevHigh) {
+      localStorage.setItem(REACTION_GAME_HIGH_SCORE_KEY, String(reactionGameScore));
+      reactionGameResultNewHigh.classList.remove("hidden");
+    } else {
+      reactionGameResultNewHigh.classList.add("hidden");
+    }
     reactionGameResultMsg.textContent = pct === 100
       ? "Phản xạ cực nhanh! Bạn nhớ từ rất tốt."
       : pct >= 70 ? "Khá tốt! Luyện thêm vài lượt nữa cho nhanh tay hơn."
