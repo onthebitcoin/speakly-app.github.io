@@ -1885,82 +1885,119 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div id="helpGuideRoadmapPanel" class="hidden space-y-3">
         <p class="text-xs text-slate-500 dark:text-slate-400 italic">Lộ trình chỉ mang tính gợi ý, điều chỉnh theo tốc độ học của riêng bạn — quan trọng nhất là ĐỀU ĐẶN mỗi ngày, hơn là làm dồn 1 lúc rồi nghỉ dài.</p>
 
-        <!-- Thanh tiến độ tổng — tick "Đã hoàn thành" ở giai đoạn nào thì
-             thanh này tự cập nhật ngay (xem renderRoadmapProgress(), lưu
-             localStorage nên mở lại app vẫn giữ nguyên tiến độ). -->
-        <div class="flex items-center gap-3 px-1">
-          <div class="roadmap-progress-bar-track"><div id="roadmapProgressFill" class="roadmap-progress-bar-fill" style="width:0%"></div></div>
-          <span id="roadmapProgressLabel" class="text-xs font-bold text-slate-600 dark:text-slate-300 flex-none">0/6 giai đoạn</span>
+        <!-- MỚI: LỘ TRÌNH THEO NGÀY, CÁ NHÂN HOÁ — người dùng chọn trình độ
+             + chủ đề mình thích, app TỰ TẠO danh sách việc cần làm theo
+             từng ngày (không khoá theo ngày-lịch-thật, chỉ là thứ tự gợi
+             ý — học nhanh/chậm tuỳ người), mỗi việc có nút bấm MỞ THẲNG
+             đúng tính năng cần dùng (Học từ / Luyện âm khó / Bài mẫu đúng
+             mức+chủ đề), tick "Đã học" để lưu tiến độ qua localStorage. -->
+        <div id="learningPathSetup" class="space-y-4 bg-[var(--bg-subtle)] rounded-xl p-4">
+          <div>
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">Bạn đang ở trình độ nào?</p>
+            <div id="learningPathLevelChoices" class="space-y-1.5"></div>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">Bạn thích chủ đề nào? (chọn 1 hoặc nhiều)</p>
+            <div id="learningPathGenreChoices" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <button id="learningPathCreateBtn" type="button" disabled class="w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 disabled:opacity-50 disabled:pointer-events-none">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Tạo lộ trình cho tôi
+          </button>
         </div>
 
-        <div class="roadmap-stage" data-stage="1">
-          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 1-2</span> Làm quen</div>
-          <p class="roadmap-stage-goal">Mục tiêu: quen mặt chữ – IPA – nghĩa, tập đọc đúng từng từ.</p>
-          <ul>
-            <li>Dán đoạn ngắn 5-10 câu/ngày — ưu tiên bấm "Bài mẫu" cho nhanh, khỏi mất công tìm bài.</li>
-            <li>Hiện đủ cả 3 dòng Anh · IPA · Nghĩa.</li>
-            <li>Dùng Chế độ Tập trung, đọc từng câu + bấm "Lặp lại" vài lần mỗi câu.</li>
-            <li>10-15 phút/ngày là đủ, không cần vội.</li>
-          </ul>
-          <button type="button" class="roadmap-sample-link-btn" data-level="de">🟢 Mở Bài mẫu mức Dễ</button>
-          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
+        <div id="learningPathView" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Lộ trình của bạn</p>
+            <button id="learningPathChangeBtn" type="button" class="text-xs font-medium text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline">Đổi lựa chọn</button>
+          </div>
+          <div class="flex items-center gap-3 px-1">
+            <div class="roadmap-progress-bar-track"><div id="learningPathProgressFill" class="roadmap-progress-bar-fill" style="width:0%"></div></div>
+            <span id="learningPathProgressLabel" class="text-xs font-bold text-slate-600 dark:text-slate-300 flex-none"></span>
+          </div>
+          <div id="learningPathDayList" class="space-y-2"></div>
         </div>
 
-        <div class="roadmap-stage" data-stage="2">
-          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 3-4</span> Shadowing cơ bản</div>
-          <p class="roadmap-stage-goal">Mục tiêu: tập phản xạ đọc đuổi theo nhịp, chưa cần quá chuẩn.</p>
-          <ul>
-            <li>Mở cài đặt Shadowing: tốc độ "Chậm", TẮT ghi âm (chưa cần chấm điểm vội).</li>
-            <li>Luyện cả đoạn 1 lượt/ngày.</li>
-            <li>Thấy quen rồi thì tăng dần lên tốc độ "Vừa".</li>
-          </ul>
-          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
-        </div>
+        <!-- Lộ trình tổng quát CŨ (6 giai đoạn chung chung) — vẫn giữ lại
+             để tham khảo, nhưng gấp gọn mặc định vì lộ trình cá nhân hoá
+             ở trên đã cụ thể hơn hẳn cho phần lớn người dùng. -->
+        <details class="help-guide-item">
+          <summary>📋 Lộ trình tổng quát 6 giai đoạn (tham khảo chung)</summary>
+          <div class="help-guide-item-body space-y-3">
+            <div class="flex items-center gap-3 px-1">
+              <div class="roadmap-progress-bar-track"><div id="roadmapProgressFill" class="roadmap-progress-bar-fill" style="width:0%"></div></div>
+              <span id="roadmapProgressLabel" class="text-xs font-bold text-slate-600 dark:text-slate-300 flex-none">0/6 giai đoạn</span>
+            </div>
 
-        <div class="roadmap-stage" data-stage="3">
-          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 5-6</span> Shadowing có chấm điểm</div>
-          <p class="roadmap-stage-goal">Mục tiêu: biết chính xác từ nào đọc sai để sửa đúng chỗ.</p>
-          <ul>
-            <li>Bật "Ghi âm + chấm điểm" trong cài đặt Shadowing.</li>
-            <li>Sau mỗi lượt, xem từ nào bị tô đỏ/vàng — đó là từ cần sửa.</li>
-            <li>Nghe lại bản ghi âm của mình, so với giọng mẫu.</li>
-          </ul>
-          <button type="button" class="roadmap-sample-link-btn" data-level="tb">🟡 Mở Bài mẫu mức Trung bình</button>
-          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
-        </div>
+            <div class="roadmap-stage" data-stage="1">
+              <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 1-2</span> Làm quen</div>
+              <p class="roadmap-stage-goal">Mục tiêu: quen mặt chữ – IPA – nghĩa, tập đọc đúng từng từ.</p>
+              <ul>
+                <li>Dán đoạn ngắn 5-10 câu/ngày — ưu tiên bấm "Bài mẫu" cho nhanh, khỏi mất công tìm bài.</li>
+                <li>Hiện đủ cả 3 dòng Anh · IPA · Nghĩa.</li>
+                <li>Dùng Chế độ Tập trung, đọc từng câu + bấm "Lặp lại" vài lần mỗi câu.</li>
+                <li>10-15 phút/ngày là đủ, không cần vội.</li>
+              </ul>
+              <button type="button" class="roadmap-sample-link-btn" data-level="de">🟢 Mở Bài mẫu mức Dễ</button>
+              <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
+            </div>
 
-        <div class="roadmap-stage" data-stage="4">
-          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Song song từ tuần 5</span> Luyện âm khó riêng</div>
-          <p class="roadmap-stage-goal">Mục tiêu: sửa tận gốc các âm hay sai, không chỉ sửa từng từ lẻ tẻ.</p>
-          <ul>
-            <li>Nhìn lại các từ hay bị tô đỏ ở Shadowing, đoán xem mình hay sai ÂM gì (vd toàn sai từ có "th" → chọn luyện cặp TH/S).</li>
-            <li>Vào "Luyện âm khó", đọc kỹ phần Hướng dẫn phát âm TRƯỚC khi luyện.</li>
-            <li>5-10 phút/ngày, chỉ 1-2 cặp âm, không cần luyện hết 15 cặp cùng lúc.</li>
-          </ul>
-          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
-        </div>
+            <div class="roadmap-stage" data-stage="2">
+              <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 3-4</span> Shadowing cơ bản</div>
+              <p class="roadmap-stage-goal">Mục tiêu: tập phản xạ đọc đuổi theo nhịp, chưa cần quá chuẩn.</p>
+              <ul>
+                <li>Mở cài đặt Shadowing: tốc độ "Chậm", TẮT ghi âm (chưa cần chấm điểm vội).</li>
+                <li>Luyện cả đoạn 1 lượt/ngày.</li>
+                <li>Thấy quen rồi thì tăng dần lên tốc độ "Vừa".</li>
+              </ul>
+              <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
+            </div>
 
-        <div class="roadmap-stage" data-stage="5">
-          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 7+</span> Tăng độ khó</div>
-          <p class="roadmap-stage-goal">Mục tiêu: đọc tự nhiên hơn, bớt phụ thuộc gợi ý.</p>
-          <ul>
-            <li>Ẩn bớt IPA/Nghĩa, chỉ giữ tiếng Anh — tự nhớ lại, cần mới bật lại xem.</li>
-            <li>Dùng "Nhập từ link" để đọc tin tức/bài báo thật thay vì chỉ bài mẫu.</li>
-            <li>Tăng dần tốc độ đọc lên 1.0×-1.2×.</li>
-          </ul>
-          <button type="button" class="roadmap-sample-link-btn" data-level="kho">🔴 Mở Bài mẫu mức Khó</button>
-          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
-        </div>
+            <div class="roadmap-stage" data-stage="3">
+              <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 5-6</span> Shadowing có chấm điểm</div>
+              <p class="roadmap-stage-goal">Mục tiêu: biết chính xác từ nào đọc sai để sửa đúng chỗ.</p>
+              <ul>
+                <li>Bật "Ghi âm + chấm điểm" trong cài đặt Shadowing.</li>
+                <li>Sau mỗi lượt, xem từ nào bị tô đỏ/vàng — đó là từ cần sửa.</li>
+                <li>Nghe lại bản ghi âm của mình, so với giọng mẫu.</li>
+              </ul>
+              <button type="button" class="roadmap-sample-link-btn" data-level="tb">🟡 Mở Bài mẫu mức Trung bình</button>
+              <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
+            </div>
 
-        <div class="roadmap-stage" data-stage="6">
-          <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Duy trì</span> Giữ nhịp học lâu dài</div>
-          <p class="roadmap-stage-goal">Mục tiêu: không bị quên, tiến bộ đều.</p>
-          <ul>
-            <li>15-20 phút/ngày, luân phiên: 1 bài đọc mới + 1 lượt Shadowing + 1 chút luyện âm khó.</li>
-            <li>Đổi bài đọc thường xuyên (link mới, bài mẫu khác) để không bị nhàm chán.</li>
-          </ul>
-          <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
-        </div>
+            <div class="roadmap-stage" data-stage="4">
+              <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Song song từ tuần 5</span> Luyện âm khó riêng</div>
+              <p class="roadmap-stage-goal">Mục tiêu: sửa tận gốc các âm hay sai, không chỉ sửa từng từ lẻ tẻ.</p>
+              <ul>
+                <li>Nhìn lại các từ hay bị tô đỏ ở Shadowing, đoán xem mình hay sai ÂM gì (vd toàn sai từ có "th" → chọn luyện cặp TH/S).</li>
+                <li>Vào "Luyện âm khó", đọc kỹ phần Hướng dẫn phát âm TRƯỚC khi luyện.</li>
+                <li>5-10 phút/ngày, chỉ 1-2 cặp âm, không cần luyện hết 15 cặp cùng lúc.</li>
+              </ul>
+              <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
+            </div>
+
+            <div class="roadmap-stage" data-stage="5">
+              <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Tuần 7+</span> Tăng độ khó</div>
+              <p class="roadmap-stage-goal">Mục tiêu: đọc tự nhiên hơn, bớt phụ thuộc gợi ý.</p>
+              <ul>
+                <li>Ẩn bớt IPA/Nghĩa, chỉ giữ tiếng Anh — tự nhớ lại, cần mới bật lại xem.</li>
+                <li>Dùng "Nhập từ link" để đọc tin tức/bài báo thật thay vì chỉ bài mẫu.</li>
+                <li>Tăng dần tốc độ đọc lên 1.0×-1.2×.</li>
+              </ul>
+              <button type="button" class="roadmap-sample-link-btn" data-level="kho">🔴 Mở Bài mẫu mức Khó</button>
+              <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
+            </div>
+
+            <div class="roadmap-stage" data-stage="6">
+              <div class="roadmap-stage-head"><span class="roadmap-stage-badge">Duy trì</span> Giữ nhịp học lâu dài</div>
+              <p class="roadmap-stage-goal">Mục tiêu: không bị quên, tiến bộ đều.</p>
+              <ul>
+                <li>15-20 phút/ngày, luân phiên: 1 bài đọc mới + 1 lượt Shadowing + 1 chút luyện âm khó.</li>
+                <li>Đổi bài đọc thường xuyên (link mới, bài mẫu khác) để không bị nhàm chán.</li>
+              </ul>
+              <label class="roadmap-stage-done-row"><input type="checkbox" class="roadmap-stage-done-cb w-4 h-4 accent-emerald-600"><span>Đã hoàn thành giai đoạn này</span></label>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -2274,6 +2311,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const wordLearnResultBox     = document.getElementById("wordLearnResultBox");
   const wordLearnNextBtn       = document.getElementById("wordLearnNextBtn");
   const wordLearnTipsPanel     = document.getElementById("wordLearnTipsPanel");
+  const learningPathSetup           = document.getElementById("learningPathSetup");
+  const learningPathLevelChoices    = document.getElementById("learningPathLevelChoices");
+  const learningPathGenreChoices    = document.getElementById("learningPathGenreChoices");
+  const learningPathCreateBtn       = document.getElementById("learningPathCreateBtn");
+  const learningPathView            = document.getElementById("learningPathView");
+  const learningPathChangeBtn       = document.getElementById("learningPathChangeBtn");
+  const learningPathProgressFill    = document.getElementById("learningPathProgressFill");
+  const learningPathProgressLabel   = document.getElementById("learningPathProgressLabel");
+  const learningPathDayList         = document.getElementById("learningPathDayList");
   const groupSizeToggleEl   = document.getElementById("groupSizeToggle");
   const fontScaleToggleEl   = document.getElementById("fontScaleToggle");
   const shadowingSpeedToggleEl = document.getElementById("shadowingSpeedToggle");
@@ -6259,11 +6305,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     samplePickerInsertBtn.classList.toggle("cursor-not-allowed", n === 0);
   }
 
-  function openSamplePicker(levelFilter) {
+  function openSamplePicker(levelFilter, genreFilter) {
     if (levelFilter === "all" || levelFilter === "de" || levelFilter === "tb" || levelFilter === "kho") {
       samplePickerLevelFilter = levelFilter;
-      samplePickerGenreFilter = "all"; // reset lọc thể loại để chắc chắn mức vừa chọn có bài hiện ra
-      const visibleIdx = SAMPLE_TEXTS.map((_, i) => i).filter(sampleMatchesFilters);
+      // Nếu có chỉ định sẵn thể loại (vd từ Lộ trình theo ngày) thì áp luôn,
+      // ngược lại reset về "all" để chắc chắn mức vừa chọn có bài hiện ra.
+      samplePickerGenreFilter = (genreFilter && SAMPLE_GENRE_FILTERS.some(f => f.key === genreFilter)) ? genreFilter : "all";
+      let visibleIdx = SAMPLE_TEXTS.map((_, i) => i).filter(sampleMatchesFilters);
+      // Phòng trường hợp mức+thể loại chỉ định sẵn KHÔNG có bài nào (vd
+      // thể loại đó chưa có bài ở mức này) — rơi về chỉ lọc theo mức thôi
+      // để vẫn có bài hiện ra, không để trống trơn khó hiểu.
+      if (!visibleIdx.length && samplePickerGenreFilter !== "all") {
+        samplePickerGenreFilter = "all";
+        visibleIdx = SAMPLE_TEXTS.map((_, i) => i).filter(sampleMatchesFilters);
+      }
       if (visibleIdx.length) samplePickerActiveTab = visibleIdx[0];
     }
     renderSamplePickerLevelMenu();
@@ -6887,6 +6942,207 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       helpGuideOverlay.classList.add("hidden");
       openSamplePicker(btn.dataset.level);
     });
+  });
+
+  // ------------------------------------------------------------------
+  // LỘ TRÌNH HỌC THEO NGÀY, CÁ NHÂN HOÁ — người dùng chọn trình độ hiện
+  // tại + chủ đề mình thích, app tự tạo danh sách việc cần làm theo thứ
+  // tự ngày 1, 2, 3... (không khoá theo lịch thật, chỉ là THỨ TỰ gợi ý —
+  // học nhanh/chậm tuỳ người). Mỗi việc bấm "Bắt đầu" là mở THẲNG đúng
+  // tính năng cần dùng (tái dùng openSamplePicker/startWordLearnGroup/
+  // showMinimalPairsGuide đã có, không viết lại logic nào), tick xong thì
+  // lưu tiến độ vào localStorage để mở lại app vẫn thấy đúng chỗ đang học.
+  // ------------------------------------------------------------------
+  const LEARNING_PATH_KEY = "reading-trainer-learning-path-v1";
+  const LEARNING_PATH_LEVELS = [
+    { key: "moi", label: "Mới bắt đầu — chưa biết gì" },
+    { key: "co-ban", label: "Biết chút ít — đọc được từ đơn giản" },
+    { key: "nen-tang", label: "Có nền tảng — muốn luyện sâu hơn" },
+  ];
+  const LEARNING_PATH_PHASE_LABEL = { A: "🟢 Làm quen", B: "🟡 Cơ bản", C: "🟠 Nâng cao phát âm", D: "🔴 Thử thách & duy trì" };
+
+  // Danh sách việc CỐ ĐỊNH cho từng giai đoạn — "genre" trong action kiểu
+  // "sample" được thay bằng chủ đề NGƯỜI DÙNG CHỌN qua hàm g() bên dưới
+  // (xoay vòng qua các chủ đề đã chọn nếu chọn nhiều hơn 1).
+  function buildLearningPathDays(level, genres) {
+    const g = (i) => genres[i % genres.length];
+    const ALL_DAYS = [
+      { phase: "A", title: "Học từ: Chào hỏi cơ bản", desc: "Nghe và đọc theo 8 từ chào hỏi cơ bản, không cần gõ gì.", action: { type: "word", id: "chao-hoi" } },
+      { phase: "A", title: "Học từ: Số đếm 1-10", desc: "Nghe và đọc theo các số đếm cơ bản.", action: { type: "word", id: "so-dem" } },
+      { phase: "A", title: "Học từ: Màu sắc", desc: "Nghe và đọc theo tên các màu sắc thông dụng.", action: { type: "word", id: "mau-sac" } },
+      { phase: "A", title: "Học từ: Gia đình", desc: "Nghe và đọc theo các từ gọi người thân trong gia đình.", action: { type: "word", id: "gia-dinh" } },
+      { phase: "A", title: "Đọc mẹo: Nghe trước, nói sau", desc: "Đọc mẹo quan trọng này trước khi bắt đầu đọc bài dài.", action: { type: "tips" } },
+      { phase: "A", title: "Đọc 1 bài mẫu mức Dễ", desc: "Chọn 1 câu hoặc cả bài mẫu Dễ thuộc chủ đề bạn thích, nghe mẫu rồi đọc theo.", action: { type: "sample", level: "de", genreIdx: 0 } },
+      { phase: "B", title: "Học từ: Đồ vật trong nhà", desc: "Nghe và đọc theo tên các đồ vật quen thuộc.", action: { type: "word", id: "do-vat" } },
+      { phase: "B", title: "Học từ: Thức ăn & đồ uống", desc: "Nghe và đọc theo tên món ăn, đồ uống thông dụng.", action: { type: "word", id: "thuc-an" } },
+      { phase: "B", title: "Đọc 1 bài mẫu mức Dễ khác", desc: "Đọc thêm 1 bài mẫu Dễ thuộc chủ đề bạn thích.", action: { type: "sample", level: "de", genreIdx: 1 } },
+      { phase: "B", title: "Học từ: Động từ thường gặp", desc: "Nghe và đọc theo các động từ hay dùng hàng ngày.", action: { type: "word", id: "dong-tu" } },
+      { phase: "B", title: "Học từ: Tính từ thường gặp", desc: "Nghe và đọc theo các tính từ hay dùng.", action: { type: "word", id: "tinh-tu" } },
+      { phase: "B", title: "Luyện Shadowing cơ bản", desc: "Mở 1 bài mẫu Dễ, bật Shadowing tốc độ Chậm, tắt ghi âm — tập đọc đuổi theo nhịp.", action: { type: "sample", level: "de", genreIdx: 2 } },
+      { phase: "C", title: "Luyện âm khó: TH ↔ S", desc: "Âm \"th\" rất hay bị người Việt đọc nhầm thành \"s\" — luyện phân biệt.", action: { type: "minimalpairs", id: "th-s" } },
+      { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình", desc: "Thử sức với bài khó hơn một chút, thuộc chủ đề bạn thích.", action: { type: "sample", level: "tb", genreIdx: 0 } },
+      { phase: "C", title: "Học từ: Âm TH khó", desc: "Luyện thêm các từ chứa âm TH trong ngữ cảnh từ vựng thường gặp.", action: { type: "word", id: "am-th" } },
+      { phase: "C", title: "Luyện âm khó: R ↔ L", desc: "Cặp âm người Việt hay nhầm nhất — luyện phân biệt kỹ.", action: { type: "minimalpairs", id: "r-l" } },
+      { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình khác", desc: "Đọc thêm 1 bài Trung bình thuộc chủ đề khác bạn thích.", action: { type: "sample", level: "tb", genreIdx: 1 } },
+      { phase: "C", title: "Shadowing có chấm điểm", desc: "Bật \"Ghi âm + chấm điểm\" trong Shadowing, xem từ nào bị tô đỏ/vàng để sửa.", action: { type: "sample", level: "tb", genreIdx: 2 } },
+      { phase: "D", title: "Học từ: Từ nhiều âm tiết", desc: "Luyện các từ dài, dễ sai trọng âm.", action: { type: "word", id: "tu-dai" } },
+      { phase: "D", title: "Đọc 1 bài mẫu mức Khó", desc: "Thử sức với 1 bài mẫu mức Khó thuộc chủ đề bạn thích.", action: { type: "sample", level: "kho", genreIdx: 0 } },
+      { phase: "D", title: "Học từ: Âm cuối dễ nuốt", desc: "Luyện giữ rõ âm cuối (-s, -ed) hay bị bỏ qua.", action: { type: "word", id: "am-cuoi" } },
+      { phase: "D", title: "Dùng Chế độ Tập trung", desc: "Mở 1 bài mẫu Khó, bật Chế độ Tập trung để luyện không bị phân tâm.", action: { type: "sample", level: "kho", genreIdx: 1 } },
+      { phase: "D", title: "Đọc 1 bài mẫu mức Khó khác", desc: "Đọc thêm 1 bài Khó thuộc chủ đề khác.", action: { type: "sample", level: "kho", genreIdx: 2 } },
+      { phase: "D", title: "Ôn tập & đọc Mẹo học tiếng Anh", desc: "Xem lại các mẹo học tiếng Anh, rồi tự chọn 1 bài bất kỳ để ôn tập.", action: { type: "tips" } },
+    ];
+    // Cắt bớt theo trình độ: "moi" học đủ cả 4 giai đoạn; "co-ban" bỏ giai
+    // đoạn A (đã biết từ cơ bản rồi); "nen-tang" bỏ cả A lẫn B (vào thẳng
+    // phần luyện âm khó + bài khó).
+    const skipPhases = level === "nen-tang" ? ["A", "B"] : level === "co-ban" ? ["A"] : [];
+    return ALL_DAYS.filter(d => !skipPhases.includes(d.phase))
+      .map((d, i) => ({ ...d, day: i + 1, action: d.action.genreIdx !== undefined ? { ...d.action, genre: g(d.action.genreIdx) } : d.action }));
+  }
+
+  function loadLearningPath() {
+    try { const raw = localStorage.getItem(LEARNING_PATH_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function saveLearningPath(state) {
+    try { localStorage.setItem(LEARNING_PATH_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+
+  function renderLearningPathSetup() {
+    learningPathLevelChoices.innerHTML = LEARNING_PATH_LEVELS.map(l => `
+      <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--bg-card)] cursor-pointer text-sm text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:ring-[var(--accent-500)] transition">
+        <input type="radio" name="learningPathLevel" value="${l.key}" class="w-4 h-4 accent-[var(--accent-600)] flex-none">
+        ${l.label}
+      </label>
+    `).join("");
+    learningPathGenreChoices.innerHTML = SAMPLE_GENRE_FILTERS.filter(f => f.key !== "all").map(f => `
+      <button type="button" class="learning-path-genre-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--bg-card)] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700 transition" data-genre="${f.key}">${f.label}</button>
+    `).join("");
+    [...learningPathLevelChoices.querySelectorAll("input[name=learningPathLevel]")].forEach(r => r.addEventListener("change", updateLearningPathCreateBtnState));
+    [...learningPathGenreChoices.querySelectorAll(".learning-path-genre-chip")].forEach(chip => {
+      chip.addEventListener("click", () => {
+        const selected = !chip.classList.contains("lp-genre-selected");
+        chip.classList.toggle("lp-genre-selected", selected);
+        chip.classList.toggle("bg-[var(--accent-600)]", selected);
+        chip.classList.toggle("text-white", selected);
+        chip.classList.toggle("ring-[var(--accent-600)]", selected);
+        updateLearningPathCreateBtnState();
+      });
+    });
+    updateLearningPathCreateBtnState();
+  }
+
+  function updateLearningPathCreateBtnState() {
+    const levelChosen = learningPathLevelChoices.querySelector("input[name=learningPathLevel]:checked");
+    const genresChosen = [...learningPathGenreChoices.querySelectorAll(".lp-genre-selected")];
+    learningPathCreateBtn.disabled = !levelChosen || genresChosen.length === 0;
+  }
+
+  function renderLearningPathView() {
+    const state = loadLearningPath();
+    if (!state) return;
+    const days = buildLearningPathDays(state.level, state.genres);
+    const doneSet = new Set(state.doneDays || []);
+    const firstUndone = days.find(d => !doneSet.has(d.day));
+    let lastPhase = null;
+    learningPathDayList.innerHTML = days.map(d => {
+      const isDone = doneSet.has(d.day);
+      const isToday = !!firstUndone && d.day === firstUndone.day;
+      const phaseHeader = d.phase !== lastPhase
+        ? `<p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide pt-2 first:pt-0">${LEARNING_PATH_PHASE_LABEL[d.phase]}</p>` : "";
+      lastPhase = d.phase;
+      return phaseHeader + `
+        <div class="rounded-xl p-3 bg-[var(--bg-subtle)] flex items-start gap-2.5 ${isDone ? "opacity-60" : ""}">
+          <input type="checkbox" class="learning-path-day-cb w-4 h-4 mt-0.5 accent-emerald-600 flex-none" ${isDone ? "checked" : ""} data-day="${d.day}">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-bold text-slate-400 dark:text-slate-500">Ngày ${d.day}</span>
+              ${isToday ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--accent-600)] text-white">Hôm nay nên học</span>' : ""}
+            </div>
+            <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 ${isDone ? "line-through" : ""}">${d.title}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${d.desc}</p>
+            <button type="button" class="learning-path-day-start-btn text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline mt-1.5" data-day="${d.day}">Bắt đầu →</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+    const total = days.length;
+    const n = doneSet.size;
+    const pct = total ? Math.round((n / total) * 100) : 0;
+    learningPathProgressFill.style.width = pct + "%";
+    learningPathProgressLabel.textContent = n + "/" + total + " ngày";
+    [...learningPathDayList.querySelectorAll(".learning-path-day-cb")].forEach(cb => {
+      cb.addEventListener("change", () => {
+        const st = loadLearningPath();
+        if (!st) return;
+        const set = new Set(st.doneDays || []);
+        const day = Number(cb.dataset.day);
+        if (cb.checked) set.add(day); else set.delete(day);
+        st.doneDays = [...set];
+        saveLearningPath(st);
+        renderLearningPathView();
+      });
+    });
+    [...learningPathDayList.querySelectorAll(".learning-path-day-start-btn")].forEach(btn => {
+      btn.addEventListener("click", () => {
+        const day = days.find(d => d.day === Number(btn.dataset.day));
+        if (day) runLearningPathAction(day.action);
+      });
+    });
+  }
+
+  function runLearningPathAction(action) {
+    helpGuideOverlay.classList.add("hidden");
+    if (action.type === "sample") {
+      openSamplePicker(action.level, action.genre);
+    } else if (action.type === "word") {
+      wordLearnOverlay.classList.remove("hidden");
+      wordLearnTabWordsBtn.classList.add("active");
+      wordLearnTabTipsBtn.classList.remove("active");
+      wordLearnTipsPanel.classList.add("hidden");
+      renderWordLearnGroupList();
+      startWordLearnGroup(action.id);
+    } else if (action.type === "minimalpairs") {
+      minimalPairsOverlay.classList.remove("hidden");
+      if (!minimalPairsGroupList.children.length) renderMinimalPairsGroupList();
+      showMinimalPairsGuide(action.id);
+    } else if (action.type === "tips") {
+      wordLearnOverlay.classList.remove("hidden");
+      wordLearnTabTipsBtn.classList.add("active");
+      wordLearnTabWordsBtn.classList.remove("active");
+      wordLearnGroupView.classList.add("hidden");
+      wordLearnPracticeView.classList.add("hidden");
+      wordLearnTipsPanel.classList.remove("hidden");
+      renderWordLearnTips();
+    }
+  }
+
+  function showLearningPathSetupOrView() {
+    const state = loadLearningPath();
+    if (state && state.level && state.genres && state.genres.length) {
+      learningPathSetup.classList.add("hidden");
+      learningPathView.classList.remove("hidden");
+      renderLearningPathView();
+    } else {
+      learningPathView.classList.add("hidden");
+      learningPathSetup.classList.remove("hidden");
+      renderLearningPathSetup();
+    }
+  }
+  showLearningPathSetupOrView();
+
+  learningPathCreateBtn.addEventListener("click", () => {
+    const levelChosen = learningPathLevelChoices.querySelector("input[name=learningPathLevel]:checked");
+    const genresChosen = [...learningPathGenreChoices.querySelectorAll(".lp-genre-selected")].map(c => c.dataset.genre);
+    if (!levelChosen || !genresChosen.length) return;
+    saveLearningPath({ level: levelChosen.value, genres: genresChosen, doneDays: [] });
+    showLearningPathSetupOrView();
+  });
+  learningPathChangeBtn.addEventListener("click", () => {
+    // Đổi lựa chọn nghĩa là làm LẠI lộ trình -> hỏi xác nhận vì sẽ mất
+    // tiến độ (doneDays) của lộ trình cũ, tránh bấm nhầm mất công đã học.
+    if (!confirm("Đổi lựa chọn sẽ tạo lộ trình mới và mất tiến độ đã tick của lộ trình hiện tại. Tiếp tục?")) return;
+    localStorage.removeItem(LEARNING_PATH_KEY);
+    showLearningPathSetupOrView();
   });
 
   minimalPairsBtn.addEventListener("click", () => {
