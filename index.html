@@ -660,6 +660,14 @@
   .dark .sentence-record-bookmark-btn:hover { background: rgba(124,58,237,.18); color: #c4b5fd; }
   .dark .sentence-record-bookmark-btn.is-saved { background: rgba(124,58,237,.28); color: #ddd6fe; border-color: rgba(167,139,250,.5); }
 
+  /* Câu hỏi hiểu bài — tô màu đáp án SAU khi đã chọn (xem selectQuizOption()).
+     Đúng = xanh lá, Sai (đáp án người dùng chọn nhầm) = đỏ — giữ ĐÁP ÁN
+     ĐÚNG luôn tô xanh dù người dùng chọn sai, để biết ngay đáp án đúng là gì. */
+  .quiz-option-correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
+  .quiz-option-wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+  .dark .quiz-option-correct { background: rgba(34,197,94,.18) !important; border-color: #22c55e !important; color: #4ade80 !important; }
+  .dark .quiz-option-wrong { background: rgba(239,68,68,.18) !important; border-color: #ef4444 !important; color: #f87171 !important; }
+
   /* CHẤM ĐIỂM TỪNG TỪ khi Shadowing — bôi màu TRỰC TIẾP lên đúng ô-từ của
      câu (không chỉ 1 con số % chung chung) để biết NGAY từ nào mình đọc
      chưa chuẩn mà sửa liền, không cần đoán. Cùng tông màu với khung kết
@@ -1416,6 +1424,17 @@
       <span id="focusModeLabel" class="toolbar-btn-label"><span id="focusModeLabelMobile" class="sm:hidden">Tập</span><span id="focusModeLabelDesktop" class="hidden sm:inline">Tập trung</span></span>
     </button>
 
+    <!-- CÂU HỎI HIỂU BÀI (listening/reading comprehension quiz) — chỉ hiện
+         khi bài ĐANG XỬ LÝ trùng khớp 1 trong các bài mẫu có sẵn câu hỏi
+         soạn sẵn (xem COMPREHENSION_QUIZZES, maybeShowQuizBtn() gọi cuối
+         processText()). Không tự sinh câu hỏi từ văn bản tự do (chất
+         lượng sẽ kém) — chỉ áp dụng cho bài mẫu đã viết câu hỏi THỦ CÔNG
+         để đảm bảo chất lượng, mở rộng dần theo thời gian. Xem #quizOverlay. -->
+    <button id="quizBtn" class="hidden inline-flex items-center gap-1.5 text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] font-semibold text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Làm câu hỏi kiểm tra hiểu bài" data-tip="Câu hỏi hiểu bài">
+      <i data-lucide="list-checks" class="w-4 h-4"></i>
+      <span class="toolbar-btn-label"><span class="sm:hidden">Hỏi</span><span class="hidden sm:inline">Câu hỏi hiểu bài</span></span>
+    </button>
+
     <!-- Popover "Thêm" — DÙNG CHUNG cho mọi kích thước màn hình (trước đây
          chỉ mobile mới gom vào đây, desktop hiện riêng từng icon rời rạc
          gây rối). Gồm: ẩn/hiện Anh-IPA-Nghĩa-Dịch câu, Copy/Tải/In, Luyện
@@ -2048,6 +2067,48 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <p class="text-sm text-slate-500 dark:text-slate-400">Chưa có câu nào được lưu. Khi luyện Shadowing, nếu vấp câu nào hãy bấm "Lưu câu khó" trong khung kết quả — câu đó sẽ hiện ở đây để luyện lại bất cứ lúc nào.</p>
     </div>
     <div id="savedSentencesList" class="overflow-y-auto flex-1 px-5 py-4 space-y-2"></div>
+  </div>
+</div>
+
+<!-- ================================================================
+     CÂU HỎI HIỂU BÀI (listening/reading comprehension quiz) — trắc
+     nghiệm 4 đáp án, từng câu 1, chấm điểm cuối cùng bằng tiếng Việt.
+     Dữ liệu soạn sẵn thủ công cho TỪNG bài mẫu cụ thể (COMPREHENSION_QUIZZES)
+     để đảm bảo câu hỏi thực sự kiểm tra hiểu bài, không phải câu hỏi
+     chung chung vô nghĩa tự sinh máy móc. Xem maybeShowQuizBtn()/
+     renderQuizQuestion(). -->
+<div id="quizOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-md max-h-[85vh] flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
+      <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i data-lucide="list-checks" class="w-4 h-4 text-[var(--accent-500)]"></i> Câu hỏi hiểu bài
+      </h3>
+      <button id="quizCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="overflow-y-auto flex-1 px-5 py-4">
+      <!-- MÀN LÀM BÀI -->
+      <div id="quizQuestionView">
+        <p id="quizProgressText" class="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-2"></p>
+        <p id="quizQuestionText" class="text-[1.05rem] font-semibold text-slate-800 dark:text-slate-100 leading-relaxed mb-4"></p>
+        <div id="quizOptionsList" class="space-y-2"></div>
+        <p id="quizFeedbackText" class="text-sm font-semibold mt-3"></p>
+      </div>
+      <!-- MÀN KẾT QUẢ CUỐI CÙNG -->
+      <div id="quizResultView" class="hidden text-center py-4">
+        <div class="text-4xl mb-2" id="quizResultEmoji"></div>
+        <p id="quizResultScoreText" class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1"></p>
+        <p id="quizResultMsg" class="text-sm text-slate-500 dark:text-slate-400"></p>
+      </div>
+    </div>
+    <div class="flex items-center justify-between gap-2 px-5 py-4 border-t border-slate-100 dark:border-slate-800 flex-none">
+      <button id="quizRetryBtn" class="hidden text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition px-2.5 py-2 rounded-lg">Làm lại</button>
+      <div class="flex-1"></div>
+      <button id="quizNextBtn" disabled class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm px-5 py-2.5 rounded-xl transition active:scale-95">
+        Câu tiếp theo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -3011,6 +3072,46 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     { level: "de",  levelLabel: "Dễ",        genre: "doi-song",  genreLabel: "Đời sống",       titleVi: "Sở thích của tôi",       descVi: "Kể về sở thích đọc sách lúc rảnh rỗi và lý do yêu thích nó." },
     { level: "tb",  levelLabel: "Trung bình", genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Mua sắm quần áo",       descVi: "Hội thoại mua áo khoác tại cửa hàng: thử đồ, hỏi giá, thanh toán." },
   ];
+
+  // ----------------------------------------------------------------------
+  // 1b. CÂU HỎI HIỂU BÀI (listening/reading comprehension quiz) — soạn thủ
+  //     công cho TỪNG bài mẫu cụ thể (match theo DÒNG TIÊU ĐỀ đầu tiên của
+  //     SAMPLE_TEXTS, không theo index — tránh lệch khi thêm/bớt bài mẫu
+  //     sau này). Mỗi câu hỏi: 4 đáp án, đúng 1. Xem maybeShowQuizBtn(),
+  //     renderQuizQuestion() ở phần xử lý JS phía dưới.
+  // ----------------------------------------------------------------------
+  function findSampleTextByTitle(title) {
+    return SAMPLE_TEXTS.find((t) => t.startsWith(title + "\n"));
+  }
+  const COMPREHENSION_QUIZZES = [
+    {
+      text: findSampleTextByTitle("My Morning"),
+      questions: [
+        { q: "What time does the person wake up?", options: ["Five o'clock", "Six o'clock", "Seven o'clock", "Eight o'clock"], answer: 1 },
+        { q: "What does the person do first after waking up?", options: ["Eat breakfast", "Get dressed", "Brush teeth and wash face", "Go to school"], answer: 2 },
+        { q: "What does the person usually eat for breakfast?", options: ["Rice and fish", "Bread and eggs", "Noodles", "Fruit"], answer: 1 },
+        { q: "Who does the person eat breakfast with?", options: ["Friends", "Alone", "Family", "Teacher"], answer: 2 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("Ordering Food at a Restaurant"),
+      questions: [
+        { q: "How many people are in the group?", options: ["One", "Two", "Three", "Four"], answer: 1 },
+        { q: "What does the first guest order to drink?", options: ["Water", "Coffee", "Orange juice", "Tea"], answer: 2 },
+        { q: "What does the first guest order to eat?", options: ["Spaghetti", "Grilled chicken with rice", "Soup", "Salad"], answer: 1 },
+        { q: "About how long will the food take?", options: ["Five minutes", "Ten minutes", "Fifteen minutes", "Thirty minutes"], answer: 2 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("Shopping for Clothes"),
+      questions: [
+        { q: "What is the customer looking for?", options: ["A shirt", "A jacket", "Shoes", "A hat"], answer: 1 },
+        { q: "What size does the customer think they wear?", options: ["Small", "Medium", "Large", "Extra large"], answer: 1 },
+        { q: "How much is the jacket after the discount?", options: ["$50", "$40", "$30", "$20"], answer: 2 },
+        { q: "How does the customer pay?", options: ["Cash", "Card", "Check", "Mobile app"], answer: 1 },
+      ],
+    },
+  ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
   // 2. Lưu & khôi phục trạng thái (localStorage)
@@ -6449,6 +6550,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     collapseInputCard(); // thu gọn khung nhập, đưa phần văn bản/IPA/nghĩa lên làm trọng tâm
     saveState();
     maybeShowPostProcessTour(); // lần ĐẦU TIÊN xử lý xong -> chỉ luôn chỗ Nghe/Luyện nói (xem #tourOverlay)
+    maybeShowQuizBtn(); // hiện nút "Câu hỏi hiểu bài" nếu văn bản khớp 1 bài mẫu có soạn sẵn câu hỏi
   }
 
   // ----------------------------------------------------------------------
@@ -7121,6 +7223,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     currentItems = [];
     allWordCells = [];
     stopAll();
+    // Xoá hết nội dung -> ẩn luôn nút "Câu hỏi hiểu bài" nếu đang hiện
+    // (tránh còn trỏ tới bộ câu hỏi của bài VỪA bị xoá).
+    currentQuiz = null;
+    quizBtn?.classList.add("hidden");
     saveState();
   }
 
@@ -9175,6 +9281,117 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // vừa chạy animation thu gọn khung nhập ngay trước đó).
     setTimeout(() => startGuidedTour(TOUR_STEPS_AFTER_PROCESS), 450);
   }
+
+  // ================================================================
+  // CÂU HỎI HIỂU BÀI (comprehension quiz) — xem COMPREHENSION_QUIZZES
+  // + comment HTML tại #quizOverlay. currentQuiz = bộ câu hỏi đang khớp
+  // với văn bản VỪA xử lý xong (null nếu không khớp bài mẫu nào).
+  // ================================================================
+  const quizBtn = document.getElementById("quizBtn");
+  const quizOverlay = document.getElementById("quizOverlay");
+  const quizCloseBtn = document.getElementById("quizCloseBtn");
+  const quizQuestionView = document.getElementById("quizQuestionView");
+  const quizResultView = document.getElementById("quizResultView");
+  const quizProgressText = document.getElementById("quizProgressText");
+  const quizQuestionText = document.getElementById("quizQuestionText");
+  const quizOptionsList = document.getElementById("quizOptionsList");
+  const quizFeedbackText = document.getElementById("quizFeedbackText");
+  const quizNextBtn = document.getElementById("quizNextBtn");
+  const quizRetryBtn = document.getElementById("quizRetryBtn");
+  const quizResultEmoji = document.getElementById("quizResultEmoji");
+  const quizResultScoreText = document.getElementById("quizResultScoreText");
+  const quizResultMsg = document.getElementById("quizResultMsg");
+  let currentQuiz = null;
+  let quizIndex = 0;
+  let quizCorrectCount = 0;
+  let quizAnswered = false; // đã chọn đáp án cho câu hiện tại chưa (chặn chọn lại)
+
+  // Gọi cuối processText() — văn bản vừa xử lý xong có TRÙNG KHỚP 1 bài
+  // mẫu đã soạn sẵn câu hỏi không? So khớp bằng nguyên văn (trim) để
+  // tránh nhận nhầm khi người dùng chỉ chèn 1 phần/sửa lại bài mẫu.
+  function maybeShowQuizBtn() {
+    const text = inputText.value.trim();
+    const match = COMPREHENSION_QUIZZES.find((qz) => qz.text.trim() === text);
+    currentQuiz = match || null;
+    quizBtn.classList.toggle("hidden", !currentQuiz);
+  }
+
+  function renderQuizQuestion() {
+    quizAnswered = false;
+    const total = currentQuiz.questions.length;
+    const item = currentQuiz.questions[quizIndex];
+    quizProgressText.textContent = `Câu ${quizIndex + 1}/${total}`;
+    quizQuestionText.textContent = item.q;
+    quizFeedbackText.textContent = "";
+    quizOptionsList.innerHTML = item.options.map((opt, i) => `
+      <button type="button" class="quiz-option-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-sm font-medium text-slate-700 dark:text-slate-200 transition" data-i="${i}">
+        <span class="font-bold text-slate-400 dark:text-slate-500 mr-1.5">${String.fromCharCode(65 + i)}.</span>${escapeHtml(opt)}
+      </button>
+    `).join("");
+    quizNextBtn.disabled = true;
+    quizNextBtn.innerHTML = quizIndex === total - 1
+      ? `Xem kết quả <i data-lucide="flag" class="w-4 h-4"></i>`
+      : `Câu tiếp theo <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+    if (window.lucide) lucide.createIcons({ root: quizNextBtn });
+  }
+
+  function selectQuizOption(btn) {
+    if (quizAnswered) return; // chỉ cho chọn 1 lần/câu, tránh "dò đáp án"
+    quizAnswered = true;
+    const i = Number(btn.dataset.i);
+    const item = currentQuiz.questions[quizIndex];
+    const correct = i === item.answer;
+    if (correct) quizCorrectCount++;
+    [...quizOptionsList.children].forEach((b, bi) => {
+      b.classList.remove("hover:bg-[var(--bg-subtle-hover)]");
+      if (bi === item.answer) b.classList.add("quiz-option-correct");
+      else if (bi === i) b.classList.add("quiz-option-wrong");
+    });
+    quizFeedbackText.textContent = correct ? "✅ Chính xác!" : `❌ Chưa đúng — đáp án đúng là ${String.fromCharCode(65 + item.answer)}.`;
+    quizFeedbackText.className = "text-sm font-semibold mt-3 " + (correct ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400");
+    quizNextBtn.disabled = false;
+  }
+
+  function showQuizResult() {
+    const total = currentQuiz.questions.length;
+    quizQuestionView.classList.add("hidden");
+    quizResultView.classList.remove("hidden");
+    quizRetryBtn.classList.remove("hidden");
+    quizNextBtn.classList.add("hidden");
+    const pct = Math.round((quizCorrectCount / total) * 100);
+    quizResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 75 ? "🎉" : pct >= 50 ? "🙂" : "💪";
+    quizResultScoreText.textContent = `Đúng ${quizCorrectCount}/${total} câu (${pct}%)`;
+    quizResultMsg.textContent = pct === 100
+      ? "Xuất sắc! Bạn hiểu bài rất tốt."
+      : pct >= 75 ? "Khá tốt! Nghe/đọc lại vài chỗ chưa chắc là ổn ngay."
+      : pct >= 50 ? "Tạm ổn — nên nghe/đọc lại bài 1 lần nữa rồi làm lại."
+      : "Nên nghe/đọc lại kỹ bài này rồi quay lại làm lại nhé, đừng nản!";
+  }
+
+  function startQuiz() {
+    if (!currentQuiz) return;
+    quizIndex = 0;
+    quizCorrectCount = 0;
+    quizQuestionView.classList.remove("hidden");
+    quizResultView.classList.add("hidden");
+    quizRetryBtn.classList.add("hidden");
+    quizNextBtn.classList.remove("hidden");
+    quizOverlay.classList.remove("hidden");
+    renderQuizQuestion();
+  }
+
+  quizBtn.addEventListener("click", startQuiz);
+  quizCloseBtn.addEventListener("click", () => quizOverlay.classList.add("hidden"));
+  quizOverlay.addEventListener("click", (e) => { if (e.target === quizOverlay) quizOverlay.classList.add("hidden"); });
+  quizOptionsList.addEventListener("click", (e) => {
+    const btn = e.target.closest(".quiz-option-btn");
+    if (btn) selectQuizOption(btn);
+  });
+  quizNextBtn.addEventListener("click", () => {
+    if (quizIndex < currentQuiz.questions.length - 1) { quizIndex++; renderQuizQuestion(); }
+    else showQuizResult();
+  });
+  quizRetryBtn.addEventListener("click", startQuiz);
 
   // Tooltip data-tip bật khi RÊ CHUỘT (:hover) — trên di động không có
   // hover, nên icon-only (Nghe/Lặp/Ghi âm/Shadowing...) không ai biết
