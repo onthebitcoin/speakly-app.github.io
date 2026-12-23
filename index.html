@@ -9401,6 +9401,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
   function startQuiz() {
     if (!currentQuiz) return;
+    // Nếu tour đang mở (hiếm nhưng có thể, vd đang ở tour 2 mà người
+    // dùng tự bấm quizBtn) -> đóng tour lại, ưu tiên quiz (người dùng
+    // CHỦ ĐỘNG bấm mở quiz, không nên bị 2 overlay chồng nhau).
+    if (typeof endGuidedTour === "function") endGuidedTour();
     quizIndex = 0;
     quizCorrectCount = 0;
     quizQuestionView.classList.remove("hidden");
