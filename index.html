@@ -1245,6 +1245,15 @@
         <p class="font-bold text-[15px] text-slate-900 dark:text-white tracking-tight">ReadFluent</p>
         <p class="text-[11px] text-slate-500 dark:text-slate-400 -mt-0.5">Luyện đọc tiếng Anh · IPA · Dịch nghĩa</p>
       </div>
+      <!-- CHUỖI NGÀY HỌC (streak) — chỉ hiện SAU KHI có ít nhất 1 ngày đã
+           học (ẩn hoàn toàn với người dùng hoàn toàn mới, tránh rối mắt).
+           Tăng 1 mỗi NGÀY MỚI có xử lý văn bản thật sự (không tính chỉ mở
+           app) — xem updateStudyStreak() gọi từ processText(). Mẫu quen
+           thuộc từ Duolingo/các app học ngôn ngữ khác: tạo động lực quay
+           lại học MỖI NGÀY để không mất chuỗi. -->
+      <div id="studyStreakBadge" class="hidden ml-1 items-center gap-1 px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 text-xs font-bold" data-tip="Số ngày liên tiếp có học" data-tip-below>
+        <span>🔥</span><span id="studyStreakCount">0</span>
+      </div>
     </div>
 
     <!-- BUG đã phát hiện khi tự kiểm tra: ở màn hình hẹp (~375px), 6 icon
@@ -5527,6 +5536,49 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     try { localStorage.setItem(SAVED_SENTENCES_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
   }
   function isSentenceSaved(text) { return loadSavedSentences().includes(text); }
+
+  // ----------------------------------------------------------------------
+  // CHUỖI NGÀY HỌC (streak) — xem comment HTML tại #studyStreakBadge.
+  // Dùng ngày THEO GIỜ ĐỊA PHƯƠNG của máy người dùng (không dùng UTC, tránh
+  // lệch ngày vì múi giờ), so sánh bằng chuỗi "YYYY-MM-DD" đơn giản.
+  // ----------------------------------------------------------------------
+  const STUDY_STREAK_KEY = "reading-trainer-study-streak-v1";
+  function todayLocalStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function renderStudyStreak() {
+    const badge = document.getElementById("studyStreakBadge");
+    const countEl = document.getElementById("studyStreakCount");
+    if (!badge || !countEl) return;
+    let data;
+    try { data = JSON.parse(localStorage.getItem(STUDY_STREAK_KEY) || "null"); } catch (e) { data = null; }
+    const streak = data && typeof data.streak === "number" ? data.streak : 0;
+    if (streak > 0) {
+      countEl.textContent = String(streak);
+      badge.classList.remove("hidden");
+      badge.classList.add("flex");
+    } else {
+      badge.classList.add("hidden");
+      badge.classList.remove("flex");
+    }
+  }
+  function updateStudyStreak() {
+    const today = todayLocalStr();
+    let data;
+    try { data = JSON.parse(localStorage.getItem(STUDY_STREAK_KEY) || "null"); } catch (e) { data = null; }
+    if (data && data.lastDate === today) return; // đã tính hôm nay rồi, không tính lần xử lý thứ 2 trong ngày
+    let streak = 1;
+    if (data && data.lastDate) {
+      const prev = new Date(data.lastDate + "T00:00:00");
+      const cur = new Date(today + "T00:00:00");
+      const diffDays = Math.round((cur - prev) / 86400000);
+      if (diffDays === 1) streak = (data.streak || 0) + 1; // đúng NGÀY LIỀN KỀ hôm qua -> nối chuỗi
+      // else: cách hơn 1 ngày (bỏ lỡ) -> reset về 1, bắt đầu chuỗi mới
+    }
+    try { localStorage.setItem(STUDY_STREAK_KEY, JSON.stringify({ lastDate: today, streak })); } catch (e) { /* ignore */ }
+    renderStudyStreak();
+  }
   // Cập nhật số hiện trên icon header — gọi NGAY TRONG toggleSavedSentence()
   // (1 chỗ duy nhất) thay vì rải rác gọi riêng ở từng nơi dùng hàm này,
   // tránh quên cập nhật badge ở 1 chỗ nào đó.
@@ -6661,6 +6713,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     saveState();
     maybeShowPostProcessTour(); // lần ĐẦU TIÊN xử lý xong -> chỉ luôn chỗ Nghe/Luyện nói (xem #tourOverlay)
     maybeShowQuizBtn(); // hiện nút "Câu hỏi hiểu bài" nếu văn bản khớp 1 bài mẫu có soạn sẵn câu hỏi
+    updateStudyStreak(); // +1 chuỗi ngày học nếu đây là lần xử lý văn bản ĐẦU TIÊN trong ngày hôm nay
   }
 
   // ----------------------------------------------------------------------
@@ -9298,6 +9351,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   loadState();
   syncRangeLabels();
   updateSavedSentencesBadge(); // hiện số câu đã lưu từ phiên trước (nếu có) ngay khi vừa mở app
+  renderStudyStreak(); // hiện chuỗi ngày học đã có từ trước (nếu có) ngay khi vừa mở app
 
   // Chào mừng lần đầu mở app — chỉ hiện ĐÚNG 1 LẦN cho mỗi trình duyệt
   // (lưu cờ localStorage), không che mất các modal/luồng khác vì chỉ tự
