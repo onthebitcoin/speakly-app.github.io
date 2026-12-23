@@ -3245,6 +3245,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What is the total price for the stay?", options: ["$50", "$100", "$150", "$200"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("The Tortoise and the Hare"),
+      questions: [
+        { q: "What did the hare say about the tortoise?", options: ["He is strong", "He is so slow", "He is very fast", "He is lazy"], answer: 1 },
+        { q: "What did the hare do during the race?", options: ["Kept running", "Stopped to eat", "Took a nap under a tree", "Turned back"], answer: 2 },
+        { q: "Who won the race?", options: ["The hare", "The tortoise", "They tied", "Nobody finished"], answer: 1 },
+        { q: "What is the lesson of this story?", options: ["Fast is always best", "Slow and steady wins the race", "Never race a tortoise", "Sleeping is good"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
