@@ -3392,6 +3392,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What is the lesson of this story?", options: ["Always try your best", "It is easy to despise what you cannot have", "Foxes cannot jump high", "Grapes are always sour"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("The Boy Who Cried Wolf"),
+      questions: [
+        { q: "What did the boy shout to trick the villagers?", options: ["Fire! Fire!", "Help! Help!", "Wolf! Wolf!", "Thief! Thief!"], answer: 2 },
+        { q: "How many times did the boy trick the villagers before the real wolf came?", options: ["Once", "Twice", "Three times", "Four times"], answer: 1 },
+        { q: "What happened when the real wolf appeared?", options: ["The villagers came quickly", "Nobody came to help", "The boy caught the wolf himself", "The wolf ran away"], answer: 1 },
+        { q: "What is the lesson of this story?", options: ["Wolves are dangerous", "If you always lie, no one will believe you even when you tell the truth", "Sheep should stay inside", "Villagers are always helpful"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
