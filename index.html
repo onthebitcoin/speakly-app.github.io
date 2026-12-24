@@ -2283,10 +2283,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
              tiếp — gần với phản xạ nghe hiểu thật khi giao tiếp, không qua
              bước "nhận mặt chữ" trung gian như chế độ Nghe & đoán từ). Xem
              reactionGameMode, showReactionRound() branch theo mode. -->
-        <div class="flex gap-2">
-          <button type="button" id="reactionGameModeMeaningBtn" data-mode="meaning" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition">📖 Đọc & đoán nghĩa</button>
-          <button type="button" id="reactionGameModeListenBtn" data-mode="listen" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition">🎧 Nghe & đoán từ</button>
-          <button type="button" id="reactionGameModeListenMeaningBtn" data-mode="listen-meaning" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition">👂 Nghe & đoán nghĩa</button>
+        <div class="flex gap-2" role="radiogroup" aria-label="Chọn chế độ chơi">
+          <button type="button" id="reactionGameModeMeaningBtn" data-mode="meaning" role="radio" aria-checked="true" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition">📖 Đọc & đoán nghĩa</button>
+          <button type="button" id="reactionGameModeListenBtn" data-mode="listen" role="radio" aria-checked="false" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition">🎧 Nghe & đoán từ</button>
+          <button type="button" id="reactionGameModeListenMeaningBtn" data-mode="listen-meaning" role="radio" aria-checked="false" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition">👂 Nghe & đoán nghĩa</button>
         </div>
         <p id="reactionGameHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400">🏆 Điểm cao nhất của bạn: 0/10</p>
         <button id="reactionGameStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95">Bắt đầu chơi</button>
@@ -10490,6 +10490,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     reactionGameModeMeaningBtn.classList.toggle("active", reactionGameMode === "meaning");
     reactionGameModeListenBtn.classList.toggle("active", reactionGameMode === "listen");
     reactionGameModeListenMeaningBtn.classList.toggle("active", reactionGameMode === "listen-meaning");
+    reactionGameModeMeaningBtn.setAttribute("aria-checked", String(reactionGameMode === "meaning"));
+    reactionGameModeListenBtn.setAttribute("aria-checked", String(reactionGameMode === "listen"));
+    reactionGameModeListenMeaningBtn.setAttribute("aria-checked", String(reactionGameMode === "listen-meaning"));
     reactionGameIntroDesc.textContent = reactionGameMode === "listen"
       ? "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!"
       : reactionGameMode === "listen-meaning"
