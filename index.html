@@ -4532,6 +4532,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const LOCAL_VI_FALLBACK = {
     "what": "gì, cái gì",
     "phone": "điện thoại",
+    // 3 từ sau bị dịch vụ online hiểu SAI HẲN sang nghĩa khác (không phải
+    // trường hợp "2 nghĩa cạnh tranh" như march/may/second từng bị hoàn tác
+    // ở trên — nghĩa đúng dưới đây áp đảo tuyệt đối trong tiếng Anh thông
+    // dụng, không có rủi ro global): "doctor" -> dịch nhầm "tiến sĩ" thay vì
+    // "bác sĩ" (nghĩa nghề nghiệp phổ biến hơn hẳn); "scared" (tính từ "sợ")
+    // -> dịch nhầm thành "sẹo" (scar, từ khác hẳn, có vẻ lỗi stem sai của
+    // dịch vụ); "bored" (tính từ "chán") -> dịch nhầm thành "khoan, đục"
+    // (nghĩa động từ "bore" = khoan lỗ, rất hiếm dùng so với nghĩa cảm xúc).
+    "doctor": "bác sĩ", "scared": "sợ, sợ hãi", "bored": "chán, chán nản",
     "don't": "đừng / không (= do not)", "doesn't": "không (= does not)", "didn't": "đã không (= did not)",
     "isn't": "không phải (= is not)", "aren't": "không phải (= are not)", "wasn't": "đã không phải (= was not)",
     "weren't": "đã không phải (= were not)", "can't": "không thể (= cannot)", "couldn't": "đã không thể (= could not)",
