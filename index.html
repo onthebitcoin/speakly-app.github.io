@@ -10274,6 +10274,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let quizAnswered = false; // đã chọn đáp án cho câu hiện tại chưa (chặn chọn lại)
   let quizShuffledIndices = []; // thứ tự xáo trộn 4 đáp án của câu đang hiện
   let quizCorrectDisplayIndex = -1; // vị trí (sau xáo trộn) của đáp án đúng
+  const QUIZ_DONE_KEY = "reading-trainer-quiz-done-v1";
+  function loadQuizDoneSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(QUIZ_DONE_KEY) || "[]")); }
+    catch (e) { return new Set(); }
+  }
+  function markQuizDone(title) {
+    const s = loadQuizDoneSet();
+    s.add(title);
+    localStorage.setItem(QUIZ_DONE_KEY, JSON.stringify([...s]));
+  }
 
   // Gọi cuối processText() — văn bản vừa xử lý xong có TRÙNG KHỚP 1 bài
   // mẫu đã soạn sẵn câu hỏi không? So khớp bằng nguyên văn (trim) để
@@ -10333,6 +10343,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     quizResultView.classList.remove("hidden");
     quizRetryBtn.classList.remove("hidden");
     quizNextBtn.classList.add("hidden");
+    // Đánh dấu "đã làm" quiz này (theo tiêu đề tiếng Anh, giống cách
+    // findSampleTextByTitle nhận diện bài) — tính là đã làm bất kể điểm số,
+    // nhất quán với cách Học từ/Luyện âm khó đánh dấu "đã học" (không yêu
+    // cầu điểm tuyệt đối, chỉ cần đã thực sự luyện qua).
+    markQuizDone(currentQuiz.text.split("\n")[0]);
     const pct = Math.round((quizCorrectCount / total) * 100);
     quizResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 75 ? "🎉" : pct >= 50 ? "🙂" : "💪";
     quizResultScoreText.textContent = `Đúng ${quizCorrectCount}/${total} câu (${pct}%)`;
@@ -10813,6 +10828,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     try {
       const fsDone = loadFreeSpeakingDoneSet().size;
       if (fsDone > 0) rows.push({ icon: "🗣️", label: "Nói tự do", done: fsDone, total: FREE_SPEAKING_TOPICS.length });
+    } catch (e) { /* ignore */ }
+    try {
+      const quizDone = loadQuizDoneSet().size;
+      if (quizDone > 0) rows.push({ icon: "📝", label: "Câu hỏi hiểu bài", done: quizDone, total: COMPREHENSION_QUIZZES.length });
     } catch (e) { /* ignore */ }
     try {
       // Điểm cao nhất của Trò chơi phản xạ được lưu RIÊNG theo chế độ (xem
