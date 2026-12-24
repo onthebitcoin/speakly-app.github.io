@@ -9160,16 +9160,25 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     dictationResultBox.className = "rounded-xl p-3 text-sm leading-relaxed space-y-2 " + toneClass;
     // Từ SAI/THIẾU bấm được luôn để nghe lại RIÊNG đúng từ đó (không phải
     // nghe lại cả câu) — giúp người học biết CHÍNH XÁC âm nào mình chưa
-    // bắt được, thay vì phải đoán lại từ đầu câu.
-    const wordsHtml = items.map(it =>
+    // bắt được, thay vì phải đoán lại từ đầu câu. Mỗi từ có thêm 1 dòng
+    // IPA nhỏ bên dưới (tra bất đồng bộ, không chặn hiện văn bản ngay).
+    const wordsHtml = items.map((it, idx) =>
       it.ok
-        ? `<span class="font-semibold">${escapeHtml(it.word)}</span>`
-        : `<button type="button" class="dict-word-replay font-semibold underline decoration-2 decoration-rose-400 bg-transparent border-0 p-0 m-0 cursor-pointer" style="color:inherit;font:inherit;" data-word="${escapeHtml(it.word)}">${escapeHtml(it.word)}</button>`
+        ? `<span class="inline-flex flex-col items-center mx-0.5 align-top"><span class="font-semibold">${escapeHtml(it.word)}</span><span id="dictWordIpa${idx}" class="block text-[10px] font-normal opacity-60"></span></span>`
+        : `<button type="button" class="dict-word-replay inline-flex flex-col items-center mx-0.5 align-top bg-transparent border-0 p-0 m-0 cursor-pointer" style="color:inherit;font:inherit;" data-word="${escapeHtml(it.word)}"><span class="font-semibold underline decoration-2 decoration-rose-400">${escapeHtml(it.word)}</span><span id="dictWordIpa${idx}" class="block text-[10px] font-normal opacity-70"></span></button>`
     ).join(" ");
     dictationResultBox.innerHTML =
       `<p class="font-bold">Đúng khoảng ${percent}%</p>` +
       `<p>${wordsHtml}</p>` +
       `<p class="text-xs opacity-80">Từ gạch chân là từ bạn nghe/gõ chưa đúng — bấm vào từ đó để nghe lại riêng, hoặc bấm "Xem đáp án" nếu muốn xem nguyên câu.</p>`;
+    const dictationIndexAtFetch = dictationIndex;
+    items.forEach((it, idx) => {
+      fetchWordIPA(it.word).then((ipa) => {
+        if (dictationIndex !== dictationIndexAtFetch) return;
+        const el = document.getElementById(`dictWordIpa${idx}`);
+        if (el) el.textContent = ipa || "";
+      });
+    });
   }
 
   function revealDictationAnswer() {
@@ -9177,7 +9186,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (!item) return;
     dictationResultBox.classList.remove("hidden");
     dictationResultBox.className = "rounded-xl p-3 text-sm leading-relaxed space-y-2 bg-[var(--bg-subtle)] text-slate-700 dark:text-slate-200";
-    dictationResultBox.innerHTML = `<p class="font-bold">Đáp án:</p><p>${escapeHtml(item.sentence)}</p>`;
+    // Tách câu thành từng từ để hiện IPA riêng cho mỗi từ (nhất quán với
+    // nguyên tắc "mọi tiếng Anh hiện ra đều có phiên âm" áp dụng khắp app).
+    const rawWords = item.sentence.trim().split(/\s+/);
+    const wordsHtml = rawWords.map((raw, idx) =>
+      `<span class="inline-flex flex-col items-center mx-0.5 align-top"><span class="font-semibold">${escapeHtml(raw)}</span><span id="dictRevealIpa${idx}" class="block text-[10px] font-normal opacity-60"></span></span>`
+    ).join(" ");
+    dictationResultBox.innerHTML = `<p class="font-bold">Đáp án:</p><p>${wordsHtml}</p>`;
+    const dictationIndexAtFetch = dictationIndex;
+    rawWords.forEach((raw, idx) => {
+      const clean = raw.replace(/^[.,!?;:"“”'’()]+|[.,!?;:"“”'’()]+$/g, "");
+      if (!clean) return;
+      fetchWordIPA(clean).then((ipa) => {
+        if (dictationIndex !== dictationIndexAtFetch) return;
+        const el = document.getElementById(`dictRevealIpa${idx}`);
+        if (el) el.textContent = ipa || "";
+      });
+    });
   }
 
   dictationBtn.addEventListener("click", openDictationOverlay);
