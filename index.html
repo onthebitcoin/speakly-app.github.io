@@ -2243,6 +2243,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <div class="text-4xl mb-2" id="quizResultEmoji"></div>
         <p id="quizResultScoreText" class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1"></p>
         <p id="quizResultMsg" class="text-sm text-slate-500 dark:text-slate-400"></p>
+        <!-- Danh sách câu SAI (nếu có) — chỉ hiện khi điểm < 100%, giúp
+             người học biết CHÍNH XÁC câu nào cần xem lại thay vì chỉ thấy
+             % chung chung. Xem renderQuizWrongReview(). -->
+        <div id="quizWrongReviewList" class="hidden text-left mt-4 space-y-2.5 max-h-48 overflow-y-auto"></div>
       </div>
     </div>
     <div class="flex items-center justify-between gap-2 px-5 py-4 border-t border-slate-100 dark:border-slate-800 flex-none">
@@ -10349,6 +10353,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let quizAnswered = false; // đã chọn đáp án cho câu hiện tại chưa (chặn chọn lại)
   let quizShuffledIndices = []; // thứ tự xáo trộn 4 đáp án của câu đang hiện
   let quizCorrectDisplayIndex = -1; // vị trí (sau xáo trộn) của đáp án đúng
+  let quizWrongAnswers = []; // { q, correctText } các câu trả lời SAI trong lượt hiện tại
+  const quizWrongReviewList = document.getElementById("quizWrongReviewList");
   const QUIZ_DONE_KEY = "reading-trainer-quiz-done-v1";
   function loadQuizDoneSet() {
     try { return new Set(JSON.parse(localStorage.getItem(QUIZ_DONE_KEY) || "[]")); }
@@ -10402,6 +10408,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const i = Number(btn.dataset.i);
     const correct = i === quizCorrectDisplayIndex;
     if (correct) quizCorrectCount++;
+    else {
+      // Ghi lại câu SAI để hiện danh sách ôn tập ở màn kết quả — lấy nghĩa
+      // đáp án đúng theo VĂN BẢN GỐC (item.options[item.answer]), không phụ
+      // thuộc vị trí hiển thị đã xáo trộn.
+      const item = currentQuiz.questions[quizIndex];
+      quizWrongAnswers.push({ q: item.q, correctText: item.options[item.answer] });
+    }
     [...quizOptionsList.children].forEach((b, bi) => {
       b.classList.remove("hover:bg-[var(--bg-subtle-hover)]");
       if (bi === quizCorrectDisplayIndex) b.classList.add("quiz-option-correct");
@@ -10431,6 +10444,28 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       : pct >= 75 ? "Khá tốt! Nghe/đọc lại vài chỗ chưa chắc là ổn ngay."
       : pct >= 50 ? "Tạm ổn — nên nghe/đọc lại bài 1 lần nữa rồi làm lại."
       : "Nên nghe/đọc lại kỹ bài này rồi quay lại làm lại nhé, đừng nản!";
+    renderQuizWrongReview();
+  }
+
+  // Hiện danh sách CHÍNH XÁC câu nào trả lời sai + đáp án đúng — thiết
+  // thực hơn hẳn chỉ hiện % chung chung, giúp người học biết NGAY cần
+  // xem lại phần nào của bài đọc thay vì phải đoán hoặc làm lại mù quáng.
+  function renderQuizWrongReview() {
+    if (!quizWrongAnswers.length) {
+      quizWrongReviewList.classList.add("hidden");
+      quizWrongReviewList.innerHTML = "";
+      return;
+    }
+    quizWrongReviewList.classList.remove("hidden");
+    quizWrongReviewList.innerHTML = `
+      <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">📋 Xem lại ${quizWrongAnswers.length} câu chưa đúng:</p>
+      ${quizWrongAnswers.map((w) => `
+        <div class="rounded-lg bg-[var(--bg-subtle)] px-3 py-2 text-xs">
+          <p class="font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(w.q)}</p>
+          <p class="text-emerald-600 dark:text-emerald-400 mt-0.5">✅ ${escapeHtml(w.correctText)}</p>
+        </div>
+      `).join("")}
+    `;
   }
 
   function startQuiz() {
@@ -10442,6 +10477,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     closeOtherHeaderOverlays("quizOverlay");
     quizIndex = 0;
     quizCorrectCount = 0;
+    quizWrongAnswers = [];
     quizQuestionView.classList.remove("hidden");
     quizResultView.classList.add("hidden");
     quizRetryBtn.classList.add("hidden");
