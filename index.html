@@ -2936,20 +2936,27 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
            hệ số đệm thêm trên thời gian đọc mẫu thật) — Chậm = chờ lâu hơn
            cho người mới, Nhanh = chờ ít hơn cho người đã quen tốc độ đọc. -->
       <label class="flex items-center justify-between cursor-pointer select-none">
-        <span class="text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5"></i> Ghi âm + chấm điểm lượt của bạn</span>
+        <span class="text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5"></i> Ghi âm lượt của bạn</span>
         <input type="checkbox" id="shadowingRecordCb" class="w-4 h-4 accent-[var(--accent-600)]">
+      </label>
+      <!-- Tách RIÊNG "ghi âm" và "chấm điểm" theo phản hồi thực tế: nhiều
+           người chỉ muốn LUYỆN ĐỌC + tự nghe lại, không cần/không thích bị
+           tô màu đỏ/vàng ngay trên câu (nhìn rối mắt) mỗi lượt. Mặc định
+           BẬT (giữ nguyên hành vi cũ cho người đã quen) nhưng tắt được
+           riêng — ẩn hẳn khi chưa bật ghi âm vì chấm điểm cần có bản ghi. -->
+      <label id="shadowingScoreRow" class="flex items-center justify-between cursor-pointer select-none hidden pl-5">
+        <span class="text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="target" class="w-3.5 h-3.5"></i> Chấm điểm (tô màu từ sai ngay trên câu)</span>
+        <input type="checkbox" id="shadowingScoreCb" class="w-4 h-4 accent-[var(--accent-600)]" checked>
       </label>
       <!-- Giải thích rõ: KHÔNG ghi âm đè lên lúc máy đang đọc (mic sẽ lẫn
            tiếng loa, ghi âm vô dụng) — nếu bật "Kèm giọng đọc máy", lượt
            đầu là máy đọc mẫu, lượt CUỐI (lượt của bạn) máy luôn im
            lặng dù có ghi âm hay không; bật tuỳ chọn này thì lượt đó cũng
            được LƯU lại thành file, tắt thì vẫn có lượt tự đọc như thường,
-           chỉ là không lưu file. Cùng lúc BẬT luôn chấm điểm từng từ (nếu
-           trình duyệt hỗ trợ nhận diện giọng nói) — từ nào chưa nhận ra
-           đúng sẽ bôi màu NGAY TRÊN câu đó để biết sai ở đâu mà sửa ngay,
-           không chỉ 1 con số % chung chung. -->
+           chỉ là không lưu file. Tuỳ chọn "Chấm điểm" bên dưới quyết định
+           có tô màu + giải thích lỗi từng từ hay chỉ ghi âm đơn thuần. -->
       <p id="shadowingRecordNote" class="hidden text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-        Lượt của bạn luôn máy im lặng (có highlight từ đang nói, tự đợi đủ thời gian) — bật tuỳ chọn này để LƯU LẠI lượt đó thành file sạch (không lẫn tiếng máy) + CHẤM ĐIỂM từng từ ngay trên câu (từ đỏ = chưa nhận ra, từ vàng = nhận ra một phần, không màu = đã khớp) nếu trình duyệt hỗ trợ nhận diện giọng nói.
+        Lượt của bạn luôn máy im lặng (có highlight từ đang nói, tự đợi đủ thời gian) — bật tuỳ chọn này để LƯU LẠI lượt đó thành file sạch (không lẫn tiếng máy), có thể nghe lại ngay bên dưới mỗi câu.
       </p>
     </div>
     <!-- NÚT BẮT ĐẦU — rõ ràng, bấm là CHẠY NGAY (không cần bước "bật" riêng
@@ -3296,6 +3303,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let shadowingVoiceEnabled = false;   // mặc định KHÔNG giọng máy — chỉ active câu để tự đọc; bật = máy đọc mẫu trước mỗi câu như phiên bản cũ
   let shadowingSpeedMultiplier = 1;    // hệ số tốc độ đọc Shadowing (0.75 Nhanh / 1 Vừa / 1.3 Chậm) — nhân vào thời gian chờ "đến lượt bạn"
   let shadowRecordActive = false;      // có ghi âm LƯỢT CUỐI (người dùng tự đọc, máy im lặng) không — chỉ để nghe lại/tải xuống, không chấm điểm
+  let shadowScoreActive = true;        // có CHẤM ĐIỂM + tô màu từ sai ngay trên câu không (tách riêng khỏi ghi âm — mặc định bật để giữ hành vi cũ)
   const shadowingSettingsOverlay   = document.getElementById("shadowingSettingsOverlay");
   const shadowingSettingsCloseBtn  = document.getElementById("shadowingSettingsCloseBtn");
   const shadowingSettingsBtnDesktop = document.getElementById("shadowingSettingsBtnDesktop");
@@ -3303,6 +3311,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const shadowingStartBtn = document.getElementById("shadowingStartBtn");
   const shadowingVoiceCb = document.getElementById("shadowingVoiceCb");
   const shadowingRecordCb = document.getElementById("shadowingRecordCb");
+  const shadowingScoreCb = document.getElementById("shadowingScoreCb");
+  const shadowingScoreRow = document.getElementById("shadowingScoreRow");
   const shadowingRecordNote = document.getElementById("shadowingRecordNote");
 
   const ipaCache = new Map();          // cache IPA theo từ để đỡ gọi API lại
@@ -3891,7 +3901,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         accentColor: document.documentElement.getAttribute("data-accent") || "indigo",
         shadowingSpeedMultiplier: shadowingSpeedMultiplier,
         shadowingVoiceEnabled: shadowingVoiceEnabled,
-        shadowRecordActive: shadowRecordActive
+        shadowRecordActive: shadowRecordActive,
+        shadowScoreActive: shadowScoreActive
       }));
     } catch (e) { /* một số trình duyệt ở chế độ ẩn danh chặn localStorage */ }
   }
@@ -3976,6 +3987,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     shadowRecordActive = active;
     if (shadowingRecordCb) shadowingRecordCb.checked = active;
     if (shadowingRecordNote) shadowingRecordNote.classList.toggle("hidden", !active);
+    // Chấm điểm phụ thuộc vào có ghi âm hay không (cần bản ghi mới chấm
+    // được) — ẩn hẳn dòng "Chấm điểm" khi chưa bật ghi âm, tránh rối.
+    if (shadowingScoreRow) shadowingScoreRow.classList.toggle("hidden", !active);
+  }
+
+  function setShadowScoreActive(active) {
+    shadowScoreActive = active;
+    if (shadowingScoreCb) shadowingScoreCb.checked = active;
   }
 
   function setShadowingVoiceEnabled(active) {
@@ -4170,6 +4189,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       setShadowingSpeedMultiplier(s.shadowingSpeedMultiplier !== undefined ? s.shadowingSpeedMultiplier : 1);
       setShadowingVoiceEnabled(s.shadowingVoiceEnabled === true); // mặc định false (không giọng máy) nếu chưa từng lưu
       setShadowRecordActive(s.shadowRecordActive === true);
+      setShadowScoreActive(s.shadowScoreActive !== undefined ? s.shadowScoreActive === true : true);
       syncRangeLabels();
     } catch (e) { /* ignore lỗi parse dữ liệu cũ/hỏng */ }
   }
@@ -6369,17 +6389,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     panel.classList.remove("hidden", "score-good", "score-ok", "score-bad");
     panel.innerHTML = "";
 
-    if (SpeechRecognitionCtor) {
-      const { percent, missingWords } = scoreAndHighlightShadowing(item, transcript || "");
-      panel.classList.add(percent >= SCORE_GOOD_THRESHOLD ? "score-good" : percent >= SCORE_OK_THRESHOLD ? "score-ok" : "score-bad");
-
-      const badge = document.createElement("div");
-      badge.className = "sentence-record-score-badge";
-      badge.innerHTML = `<i data-lucide="target" class="w-3.5 h-3.5"></i> ${percent}% khớp`;
-
-      // Nút "Lưu câu khó" — theo đúng khuyến nghị luyện Shadowing thực tế:
-      // kéo riêng câu hay vấp ra luyện cho mượt, thay vì đọc lướt 1 lần
-      // rồi quên. Toggle lưu/bỏ lưu ngay tại đây, không cần rời khỏi câu.
+    // Nút "Lưu câu khó" — dùng CHUNG cho cả 3 nhánh bên dưới (chấm điểm,
+    // chỉ ghi âm, hay trình duyệt không hỗ trợ nhận diện) vì lưu câu chỉ
+    // cần VĂN BẢN câu, không phụ thuộc có chấm điểm hay không.
+    function buildBookmarkBtn() {
       const bookmarkBtn = document.createElement("button");
       bookmarkBtn.type = "button";
       bookmarkBtn.className = "sentence-record-bookmark-btn";
@@ -6392,6 +6405,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       };
       renderBookmarkState(isSentenceSaved(item.sentence));
       bookmarkBtn.addEventListener("click", () => renderBookmarkState(toggleSavedSentence(item.sentence)));
+      return bookmarkBtn;
+    }
+
+    if (SpeechRecognitionCtor && shadowScoreActive) {
+      const { percent, missingWords } = scoreAndHighlightShadowing(item, transcript || "");
+      panel.classList.add(percent >= SCORE_GOOD_THRESHOLD ? "score-good" : percent >= SCORE_OK_THRESHOLD ? "score-ok" : "score-bad");
+
+      const badge = document.createElement("div");
+      badge.className = "sentence-record-score-badge";
+      badge.innerHTML = `<i data-lucide="target" class="w-3.5 h-3.5"></i> ${percent}% khớp`;
 
       const feedback = document.createElement("div");
       feedback.className = "sentence-record-feedback";
@@ -6407,16 +6430,28 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       disclaimer.textContent = "(% và màu tô ước lượng theo nhận diện giọng nói của trình duyệt, không phải máy chấm ngữ âm chuyên sâu)";
 
       panel.appendChild(badge);
-      panel.appendChild(bookmarkBtn);
+      panel.appendChild(buildBookmarkBtn());
       panel.appendChild(feedback);
       panel.appendChild(hint);
       panel.appendChild(disclaimer);
-    } else {
+    } else if (!SpeechRecognitionCtor) {
       panel.classList.add("score-ok");
       const note = document.createElement("div");
       note.className = "sentence-record-feedback";
       note.textContent = "Trình duyệt này không hỗ trợ tự nhận diện để chấm điểm từng từ, nhưng vẫn ghi âm được (nếu có) — nghe lại hoặc tải xuống để tự so với bản mẫu.";
       panel.appendChild(note);
+      panel.appendChild(buildBookmarkBtn());
+    } else {
+      // Người dùng CHỦ ĐỘNG tắt "Chấm điểm" (chỉ muốn ghi âm + tự nghe lại,
+      // không muốn bị tô màu/giải thích lỗi ngay trên câu — nhìn gọn hơn).
+      // Đảm bảo không còn sót highlight CŨ từ lượt trước lúc chấm điểm còn bật.
+      clearShadowWordHighlights(item);
+      panel.classList.add("score-ok");
+      const note = document.createElement("div");
+      note.className = "sentence-record-feedback";
+      note.textContent = "Đã ghi âm xong lượt này — bấm nghe lại bên dưới để tự so sánh với giọng mẫu.";
+      panel.appendChild(note);
+      panel.appendChild(buildBookmarkBtn());
     }
 
     if (hasAudio) {
@@ -9816,6 +9851,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
   if (shadowingRecordCb) {
     shadowingRecordCb.addEventListener("change", () => { setShadowRecordActive(shadowingRecordCb.checked); saveState(); });
+  }
+  if (shadowingScoreCb) {
+    shadowingScoreCb.addEventListener("change", () => { setShadowScoreActive(shadowingScoreCb.checked); saveState(); });
   }
   if (shadowingVoiceCb) {
     shadowingVoiceCb.addEventListener("change", () => { setShadowingVoiceEnabled(shadowingVoiceCb.checked); saveState(); });
