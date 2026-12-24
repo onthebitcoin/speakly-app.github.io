@@ -9185,6 +9185,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       { phase: "D", title: "Học từ: Âm cuối dễ nuốt", desc: "Luyện giữ rõ âm cuối (-s, -ed) hay bị bỏ qua.", action: { type: "word", id: "am-cuoi" } },
       { phase: "D", title: "Dùng Chế độ Tập trung", desc: "Mở 1 bài mẫu Khó, bật Chế độ Tập trung để luyện không bị phân tâm.", action: { type: "sample", level: "kho", genreIdx: 1 } },
       { phase: "D", title: "Đọc 1 bài mẫu mức Khó khác", desc: "Đọc thêm 1 bài Khó thuộc chủ đề khác.", action: { type: "sample", level: "kho", genreIdx: 2 } },
+      { phase: "D", title: "Thử Nói tự do: Giới thiệu bản thân", desc: "Bấm icon 🗣️ \"Nói tự do\", chọn chủ đề Giới thiệu bản thân, trả lời câu hỏi gợi ý bằng tiếng Anh theo ý bạn, ghi âm rồi nghe lại.", action: { type: "freespeaking", topicId: "gioi-thieu" } },
       { phase: "D", title: "Ôn tập & đọc Mẹo học tiếng Anh", desc: "Xem lại các mẹo học tiếng Anh, rồi tự chọn 1 bài bất kỳ để ôn tập.", action: { type: "tips" } },
     ];
     // Cắt bớt theo trình độ: "moi" học đủ cả 4 giai đoạn; "co-ban" bỏ giai
@@ -9329,6 +9330,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         listenFirstToggle.dispatchEvent(new Event("change"));
       }
       openSamplePicker(action.level, action.genre);
+    } else if (action.type === "freespeaking") {
+      // Mở thẳng overlay Nói tự do — không cần văn bản/bài mẫu nào trước,
+      // tính năng này độc lập hoàn toàn với luồng đọc.
+      freeSpeakingBtn.click();
+      if (action.topicId) openFreeSpeakingTopic(action.topicId);
     }
   }
 
