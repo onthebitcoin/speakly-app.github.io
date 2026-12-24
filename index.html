@@ -3401,6 +3401,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What is the lesson of this story?", options: ["Wolves are dangerous", "If you always lie, no one will believe you even when you tell the truth", "Sheep should stay inside", "Villagers are always helpful"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("A Trip to the Beach"),
+      questions: [
+        { q: "How long did the drive to the beach take?", options: ["One hour", "Two hours", "Three hours", "Five hours"], answer: 2 },
+        { q: "What did the brothers do at the beach?", options: ["Built sandcastles", "Swam in the sea", "Played volleyball", "Fished"], answer: 1 },
+        { q: "What did the family eat in the afternoon?", options: ["Pizza", "Fresh seafood", "Sandwiches", "Ice cream"], answer: 1 },
+        { q: "What did the family promise at the end?", options: ["Never to go back", "To go back again next summer", "To stay longer next time", "To bring more friends"], answer: 1 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("Healthy Habits"),
+      questions: [
+        { q: "How many hours of sleep does the text recommend at least?", options: ["Five hours", "Six hours", "Seven hours", "Nine hours"], answer: 2 },
+        { q: "What does the text say can improve energy levels?", options: ["Eating more vegetables and fruit", "Drinking coffee", "Sleeping less", "Skipping meals"], answer: 0 },
+        { q: "How long should you exercise, even if just a short walk?", options: ["Ten minutes", "Twenty minutes", "Thirty minutes", "One hour"], answer: 2 },
+        { q: "What should you do less of before bed?", options: ["Reading books", "Looking at your phone", "Drinking water", "Stretching"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
