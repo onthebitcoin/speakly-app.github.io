@@ -1,9 +1,24 @@
-# SpeaklyApp (ReadFluent)
+# ReadFluent (SpeaklyApp) — Luyện đọc, phát âm & nghe tiếng Anh miễn phí
 
-Công cụ luyện đọc tiếng Anh chuẩn phát âm — mở trực tiếp bằng trình duyệt,
-không cần cài đặt hay chạy server.
+[![Live Demo](https://img.shields.io/badge/Demo%20trực%20tiếp-speakly--app.github.io-4f46e5?style=for-the-badge)](https://speakly-app.github.io/)
+![No install](https://img.shields.io/badge/cài%20đặt-không%20cần-brightgreen)
+![Free](https://img.shields.io/badge/giá-miễn%20phí-brightgreen)
+![Single file](https://img.shields.io/badge/kiến%20trúc-1%20file%20HTML-blue)
 
-Demo trực tiếp: https://speakly-app.github.io/
+**👉 Dùng thử ngay, không cần đăng ký, không cần cài gì: https://speakly-app.github.io/**
+
+Công cụ luyện đọc, phát âm và nghe tiếng Anh **miễn phí**, chạy thẳng trên
+trình duyệt — không cần cài đặt, không cần tài khoản, không cần server. Mỗi
+từ tiếng Anh hiện sẵn **phiên âm IPA + nghĩa tiếng Việt** ngay bên dưới, đọc
+to kiểu karaoke (highlight đúng từ đang đọc), luyện **Shadowing** (nói đuổi
+có chấm điểm), luyện **nghe chép chính tả** (dictation), luyện **17 cặp âm
+khó** người Việt hay nhầm khi nói tiếng Anh (th/s, r/l, v/w...), học từ vựng
+theo 38+ chủ đề, và trò chơi phản xạ từ vựng. Phù hợp cho người Việt tự học
+tiếng Anh ở mọi trình độ, từ mất gốc đến nâng cao phát âm.
+
+Nếu bạn đang tìm công cụ luyện phát âm tiếng Anh online miễn phí, công cụ
+luyện nghe tiếng Anh, hoặc cách luyện Shadowing tiếng Anh tại nhà — đây là
+app dành cho bạn, dùng ngay trên trình duyệt, không cần tải app.
 
 ## Chạy thử
 

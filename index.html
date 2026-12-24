@@ -3,8 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReadFluent — Luyện Đọc Tiếng Anh Chuẩn Phát Âm</title>
-<meta name="description" content="Công cụ luyện đọc tiếng Anh: mỗi từ xếp chồng Anh - IPA - Việt, highlight cả 3 khi đọc, luyện shadowing.">
+<title>ReadFluent — Luyện Đọc, Phát Âm & Nghe Tiếng Anh Miễn Phí (IPA + Nghĩa Việt)</title>
+<meta name="description" content="Công cụ luyện đọc, phát âm và nghe tiếng Anh MIỄN PHÍ, chạy ngay trên trình duyệt — không cần cài đặt, không cần tài khoản. Mỗi từ hiện sẵn IPA + nghĩa tiếng Việt, đọc to kiểu karaoke, luyện Shadowing (nói đuổi) có chấm điểm, luyện nghe chép chính tả, 17 cặp âm khó người Việt hay nhầm, học từ vựng theo chủ đề, trò chơi phản xạ từ vựng.">
+<meta name="keywords" content="luyện đọc tiếng anh, luyện phát âm tiếng anh, học tiếng anh miễn phí, IPA tiếng anh, shadowing tiếng anh, luyện nghe tiếng anh, dictation, minimal pairs, học từ vựng tiếng anh, text to speech tiếng anh, app học tiếng anh online, công cụ luyện đọc tiếng anh">
+<meta name="author" content="Thanh Nguyen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://speakly-app.github.io/">
+
+<!-- Open Graph / Facebook / Zalo — hiện đẹp khi chia sẻ link lên mạng xã hội
+     (không có ảnh riêng -> dùng favicon SVG emoji làm og:image tạm, vẫn hiện
+     tiêu đề + mô tả rõ ràng, không bị trống/vỡ layout khi share). -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://speakly-app.github.io/">
+<meta property="og:title" content="ReadFluent — Luyện Đọc, Phát Âm & Nghe Tiếng Anh Miễn Phí">
+<meta property="og:description" content="Mỗi từ hiện sẵn IPA + nghĩa tiếng Việt, đọc to kiểu karaoke, luyện Shadowing có chấm điểm, luyện nghe chép chính tả, 17 cặp âm khó, học từ vựng, trò chơi phản xạ — chạy ngay trên trình duyệt, miễn phí, không cần cài đặt.">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="ReadFluent">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ReadFluent — Luyện Đọc, Phát Âm & Nghe Tiếng Anh Miễn Phí">
+<meta name="twitter:description" content="Công cụ luyện đọc/phát âm/nghe tiếng Anh miễn phí, chạy ngay trên trình duyệt — IPA + nghĩa Việt từng từ, Shadowing, Dictation, Minimal Pairs, học từ vựng.">
+
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+
+<!-- Dữ liệu có cấu trúc (JSON-LD) — giúp Google hiểu đây là 1 ứng dụng web
+     học tiếng Anh miễn phí, có thể hiện rich snippet (đánh giá/giá/loại ứng
+     dụng) trong kết quả tìm kiếm thay vì chỉ link + mô tả suông. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ReadFluent",
+  "alternateName": "SpeaklyApp",
+  "url": "https://speakly-app.github.io/",
+  "description": "Công cụ luyện đọc, phát âm và nghe tiếng Anh miễn phí, chạy ngay trên trình duyệt. Hiện sẵn IPA + nghĩa tiếng Việt cho từng từ, luyện Shadowing có chấm điểm, luyện nghe chép chính tả, 17 cặp âm khó người Việt hay nhầm, học từ vựng theo chủ đề, trò chơi phản xạ từ vựng.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (chạy trên trình duyệt web)",
+  "inLanguage": ["vi", "en"],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Thanh Nguyen"
+  }
+}
+</script>
 
 <!-- ================================================================
      THƯ VIỆN DÙNG QUA CDN (vẫn chỉ 1 file HTML duy nhất, không cần cài gì
