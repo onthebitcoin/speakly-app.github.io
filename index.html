@@ -3482,6 +3482,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "How does the interviewer describe this approach?", options: ["Disorganized", "A very structured way of thinking", "Too slow", "Risky"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("A Logistics Interview"),
+      questions: [
+        { q: "What does the person check first in a typical day?", options: ["Emails only", "The delivery schedule", "Social media", "The weather"], answer: 1 },
+        { q: "What does the person do when a shipment is delayed?", options: ["Say nothing to the customer", "Inform the customer quickly and find the fastest solution", "Cancel the order", "Wait and hope it arrives"], answer: 1 },
+        { q: "What skills does the person say are most important in logistics?", options: ["Only speed", "Organization, communication, and staying calm under pressure", "Only physical strength", "Only computer skills"], answer: 1 },
+        { q: "How does the interviewer react at the end?", options: ["Disagrees", "Says those are exactly the qualities they want", "Asks for more experience", "Ends the interview early"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
