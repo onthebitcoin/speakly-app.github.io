@@ -454,6 +454,11 @@
   .expand-input-btn:hover { background: var(--accent-50); }
   .dark .expand-input-btn:hover { background: rgba(var(--accent-500-rgb),.1) !important; }
 
+  /* Danh sách giọng đọc (voice-select-row) — cùng bug Tailwind hover +
+     arbitrary-value opacity (hover:bg-[var(...)]/60) không được áp dụng,
+     xác nhận qua kiểm tra CSSOM (không tìm thấy rule nào được sinh ra). */
+  .voice-select-row:hover { background: color-mix(in srgb, var(--bg-subtle-hover) 60%, transparent); }
+
   /* Khi câu này đang được đọc, nút chuyển thành nút DỪNG màu đỏ, dễ thấy,
      để người dùng dừng ngay tại vị trí đang đọc mà không cần cuộn lên trên. */
   .sentence-play-btn-active { color: #e11d48 !important; background: #ffe4e6 !important; }
@@ -9954,7 +9959,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     voiceSelectMenu.innerHTML = "";
     const makeRow = (label, sublabel, isSelected, onPick, voiceForPreview) => {
       const row = document.createElement("div");
-      row.className = "flex items-center gap-2 px-2.5 py-2 hover:bg-[var(--bg-subtle-hover)]/60 rounded-lg mx-1 cursor-pointer transition";
+      row.className = "voice-select-row flex items-center gap-2 px-2.5 py-2 rounded-lg mx-1 cursor-pointer transition";
       row.innerHTML = `
         <span class="w-4 h-4 flex-none flex items-center justify-center">${isSelected ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--accent-500)]"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}</span>
         <span class="flex-1 min-w-0 text-sm text-slate-700 dark:text-slate-200 truncate">${label}</span>
