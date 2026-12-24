@@ -47,7 +47,7 @@ Luyện nói & nghe chép chính tả:
   chấm điểm đúng/sai vì đây là câu trả lời mở.
 
 Học từ vựng & kiểm tra:
-- Học từ theo 36+ nhóm chủ đề (màu sắc, ngày trong tuần, cảm xúc, nghề
+- Học từ theo 38+ nhóm chủ đề (màu sắc, ngày trong tuần, cảm xúc, nghề
   nghiệp, phương tiện...), có IPA + nghĩa + phát âm mẫu từng từ.
 - Câu hỏi hiểu bài (quiz) cho hơn 2/3 số bài mẫu — kiểm tra đọc hiểu sau khi
   đọc xong 1 bài.
