@@ -2033,7 +2033,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <i data-lucide="mic" class="w-4 h-4"></i> <span id="minimalPairsRecordLabel">Ghi âm & chấm</span>
         </button>
       </div>
-      <div id="minimalPairsResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed"></div>
+      <div id="minimalPairsResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed" aria-live="polite"></div>
       <!-- "Nghe lại" bản ghi giọng của chính mình — phản hồi thực tế: trước
            đây chỉ nhận diện giọng nói để chấm điểm, KHÔNG lưu lại âm thanh
            nào cả nên không có gì để nghe lại (khác hẳn phần Ghi âm & chấm
@@ -2177,7 +2177,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           Xem đáp án
         </button>
       </div>
-      <div id="dictationResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed space-y-2"></div>
+      <div id="dictationResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed space-y-2" aria-live="polite"></div>
       <div class="flex gap-2 pt-1">
         <button id="dictationPrevBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none">
           <i data-lucide="chevron-left" class="w-4 h-4"></i> Câu trước
@@ -2236,7 +2236,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <p id="quizProgressText" class="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-2"></p>
         <p id="quizQuestionText" class="text-[1.05rem] font-semibold text-slate-800 dark:text-slate-100 leading-relaxed mb-4"></p>
         <div id="quizOptionsList" class="space-y-2"></div>
-        <p id="quizFeedbackText" class="text-sm font-semibold mt-3"></p>
+        <p id="quizFeedbackText" class="text-sm font-semibold mt-3" aria-live="polite"></p>
       </div>
       <!-- MÀN KẾT QUẢ CUỐI CÙNG -->
       <div id="quizResultView" class="hidden text-center py-4">
