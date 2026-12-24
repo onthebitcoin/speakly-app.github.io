@@ -3464,6 +3464,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "How does the interviewer describe this approach?", options: ["Aggressive", "Customer-focused", "Old-fashioned", "Risky"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("An English Teacher Interview"),
+      questions: [
+        { q: "Why did the person become an English teacher?", options: ["High salary", "Loves languages and enjoys watching students improve", "Family pressure", "No other job options"], answer: 1 },
+        { q: "How does the person keep students motivated?", options: ["Only grammar exercises", "Songs, games, and real-life conversations", "Strict tests every day", "Giving homework only"], answer: 1 },
+        { q: "What does the person do when a student is struggling?", options: ["Move to the next lesson anyway", "Slow down and find exactly what is confusing them", "Give up on that student", "Make the lesson harder"], answer: 1 },
+        { q: "How does the interviewer describe this teaching style?", options: ["Strict", "Very supportive", "Boring", "Too fast"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
