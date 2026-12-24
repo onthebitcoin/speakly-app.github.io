@@ -2304,7 +2304,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <div class="h-1.5 bg-[var(--bg-subtle)] rounded-full overflow-hidden">
           <div id="reactionGameTimerBar" class="h-full bg-amber-500 rounded-full" style="width:100%"></div>
         </div>
-        <p id="reactionGameWord" class="text-3xl font-bold text-center text-slate-800 dark:text-slate-100 py-3"></p>
+        <p id="reactionGameWord" class="text-3xl font-bold text-center text-slate-800 dark:text-slate-100 pt-3"></p>
+        <p id="reactionGameWordIpa" class="text-sm text-center text-slate-400 dark:text-slate-500 pb-1 min-h-[1.25rem]"></p>
         <!-- Chỉ hiện ở chế độ "Nghe & đoán từ" — thay cho #reactionGameWord
              (ẩn chữ đi, chỉ phát âm thanh qua TTS). Bấm lại để nghe lại. -->
         <button type="button" id="reactionGameListenBtn" class="hidden mx-auto w-20 h-20 rounded-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white items-center justify-center transition active:scale-95">
@@ -10615,6 +10616,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const reactionGameScoreText = document.getElementById("reactionGameScoreText");
   const reactionGameTimerBar = document.getElementById("reactionGameTimerBar");
   const reactionGameWordEl = document.getElementById("reactionGameWord");
+  const reactionGameWordIpaEl = document.getElementById("reactionGameWordIpa");
   const reactionGameOptionsEl = document.getElementById("reactionGameOptions");
   const reactionGameResultEmoji = document.getElementById("reactionGameResultEmoji");
   const reactionGameResultScore = document.getElementById("reactionGameResultScore");
@@ -10745,15 +10747,27 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // của từ (không phải nghĩa), không cần tra từ điển nên hiện ngay,
       // không có khoảng chờ "Đang tải..." như chế độ đọc.
       reactionGameWordEl.classList.add("hidden");
+      reactionGameWordIpaEl.textContent = "";
       reactionGameListenBtn.classList.remove("hidden");
       reactionGameListenBtn.classList.add("flex");
       speakReactionWord(word);
-      reactionGameOptionsEl.innerHTML = allWords.map((w) => `
+      reactionGameOptionsEl.innerHTML = allWords.map((w, i) => `
         <button type="button" class="reaction-option-btn text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-sm font-medium text-slate-700 dark:text-slate-200 transition" data-word="${escapeHtml(w)}">
           ${escapeHtml(w)}
+          <span id="reactionGameListenIpa${i}" class="block text-xs font-normal text-slate-400 dark:text-slate-500"></span>
         </button>
       `).join("");
       runReactionTimer();
+      // Tra IPA cho 4 lựa chọn (không chặn hiển thị — hiện ngay, IPA bổ
+      // sung sau) để người học thấy đúng phiên âm ngay cả khi chỉ nghe.
+      const roundAtListenFetch = reactionGameRoundIndex;
+      allWords.forEach((w, i) => {
+        fetchWordIPA(w).then((ipa) => {
+          if (reactionGameRoundIndex !== roundAtListenFetch) return;
+          const el = document.getElementById(`reactionGameListenIpa${i}`);
+          if (el) el.textContent = ipa || "";
+        });
+      });
       return;
     }
     if (reactionGameMode === "listen-meaning") {
@@ -10762,6 +10776,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // viết. Vẫn cần tra nghĩa song song cho 4 từ nên có khoảng chờ ngắn
       // giống chế độ đọc, khác "listen" (không cần tra từ điển).
       reactionGameWordEl.classList.add("hidden");
+      reactionGameWordIpaEl.textContent = "";
       reactionGameListenBtn.classList.remove("hidden");
       reactionGameListenBtn.classList.add("flex");
       speakReactionWord(word);
@@ -10779,6 +10794,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     reactionGameListenBtn.classList.add("hidden");
     reactionGameListenBtn.classList.remove("flex");
     reactionGameWordEl.textContent = word;
+    reactionGameWordIpaEl.textContent = "";
+    const roundAtFetchTime = reactionGameRoundIndex;
+    fetchWordIPA(word).then((ipa) => {
+      if (reactionGameRoundIndex === roundAtFetchTime) reactionGameWordIpaEl.textContent = ipa || "";
+    });
     reactionGameOptionsEl.innerHTML = `<p class="col-span-2 text-center text-xs text-slate-400 py-3">Đang tải...</p>`;
     // Tra nghĩa SONG SONG cho cả 4 từ (nhanh hơn tra tuần tự từng từ).
     const meanings = await Promise.all(allWords.map((w) => translateWordToVietnamese(w)));
