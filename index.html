@@ -4549,6 +4549,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         }
         if (!ipa && entry.phonetic) { ipa = entry.phonetic; break; }
       }
+      // Phòng hờ API trả về "IPA" không hợp lệ cho từ ghép gạch nối hiếm gặp
+      // (lỗi thực tế phát hiện: "surface-level" trả về đúng 1 ký tự "?" thay
+      // vì phiên âm thật) — loại bỏ chuỗi không chứa KÝ TỰ CHỮ CÁI nào (chỉ
+      // toàn dấu câu/ký hiệu) để không hiện rác cho người học.
+      if (ipa && !/[a-zA-Zɑæʌɔəɛɪʊʒʃθðŋ]/.test(ipa)) ipa = "";
       ipaCache.set(key, ipa);
       return ipa;
     } catch (err) {
@@ -4587,6 +4592,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // "công dụng" (nghĩa "usefulness" chung chung) thay vì nghĩa ĐÚNG và
     // ÁP ĐẢO trong ngữ cảnh thực tế: tiền điện/nước/gas hàng tháng.
     "utilities": "tiện ích (điện, nước, gas...)",
+    // "comes" (động từ "come" chia ngôi 3 số ít) bị dịch nhầm thành "tên
+    // miền .com" (co nhầm dấu chấm/stemming với ".com") - loi nghiêm trọng
+    // vì "comes" rất phổ biến (vd "when it comes to...") và không có nghĩa
+    // nào khác cạnh tranh, an toàn khi ép cứng toàn cục.
+    "comes": "đến, xảy đến",
     // "faster"/"fastest" không bị dịch sai (không có nghĩa khác cạnh tranh),
     // chỉ là dịch vụ trả về nghĩa gốc "fast" không có đuôi so sánh — trong
     // nhóm "Tính từ so sánh hơn & nhất", mục đích chính là DẠY đúng dạng so
