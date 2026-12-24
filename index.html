@@ -4523,7 +4523,26 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // NHẤT. Xác nhận: mọi dạng liên quan khác (reads/rˈidz/, reading/rˈidɪŋ/,
   // reader/rˈidɚ/...) đều dùng đúng âm "rid" - chỉ riêng từ gốc "read" bị
   // lệch sang nghĩa quá khứ. Người dùng thực tế phát hiện và báo lỗi này.
-  const IPA_CORRECTIONS = { "dr": "/ˈdɑktər/", "read": "/rid/" };
+  const IPA_CORRECTIONS = {
+    "dr": "/ˈdɑktər/",
+    "read": "/rid/",
+    // "lead" (động từ "dẫn dắt", vd "actions that lead to a good life")
+    // bị từ điển offline tra nhầm sang nghĩa DANH TỪ "chì" (kim loại chì,
+    // /lɛd/) trong khi các dạng liên quan đều dùng đúng động từ: "leads"
+    // -> /lidz/, "leading" -> /lˈidɪŋ/, "leader" -> /lˈidɚ/. Động từ là
+    // nghĩa DUY NHẤT xuất hiện trong toàn bộ nội dung app.
+    "lead": "/lid/",
+    // "live" (động từ "sống", vd "Where do you live?") bị từ điển offline
+    // tra nhầm sang nghĩa TÍNH TỪ "trực tiếp" (live broadcast, /laɪv/)
+    // trong khi các dạng liên quan đều dùng đúng động từ: "lives" -> /lɪvz/,
+    // "living" -> /lˈɪvɪŋ/. Động từ là nghĩa DUY NHẤT xuất hiện trong app.
+    "live": "/lɪv/",
+    // "wind" (danh từ "gió", vd thời tiết "windy") bị từ điển offline tra
+    // nhầm sang nghĩa ĐỘNG TỪ "quay/lên dây" (/waɪnd/) trong khi dạng số
+    // nhiều dùng đúng danh từ: "winds" -> /wɪndz/. Danh từ thời tiết phổ
+    // biến hơn nhiều trong nội dung học tiếng Anh cơ bản.
+    "wind": "/wɪnd/",
+  };
 
   async function fetchWordIPA(word, attempt = 0) {
     const key = word.toLowerCase();
