@@ -2935,6 +2935,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
            lượng theo số từ khi KHÔNG có giọng máy; khi CÓ giọng máy thì làm
            hệ số đệm thêm trên thời gian đọc mẫu thật) — Chậm = chờ lâu hơn
            cho người mới, Nhanh = chờ ít hơn cho người đã quen tốc độ đọc. -->
+      <div id="shadowingPrepGroup" class="flex items-center justify-between">
+        <span class="text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> Thời gian chuẩn bị mỗi câu</span>
+        <div id="shadowingPrepToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
+          <button type="button" class="shadowing-speed-btn" data-prep="0">Không</button>
+          <button type="button" class="shadowing-speed-btn" data-prep="1200">Ngắn</button>
+          <button type="button" class="shadowing-speed-btn" data-prep="2200">Vừa</button>
+          <button type="button" class="shadowing-speed-btn" data-prep="3500">Dài</button>
+        </div>
+      </div>
+      <!-- Phản hồi thực tế: đếm ngược "Chuẩn bị..." TRƯỚC MỖI CÂU trước đây
+           CỐ ĐỊNH 2.2s, người đọc đã quen/muốn đọc LIỀN MẠCH không có cách
+           nào bỏ qua — thêm tuỳ chọn này để tự chỉnh, "Không" = bỏ hẳn
+           bước đếm ngược, chuyển thẳng sang câu tiếp theo ngay lập tức. -->
+
       <label class="flex items-center justify-between cursor-pointer select-none">
         <span class="text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5"></i> Ghi âm lượt của bạn</span>
         <input type="checkbox" id="shadowingRecordCb" class="w-4 h-4 accent-[var(--accent-600)]">
@@ -3180,6 +3194,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const groupSizeToggleEl   = document.getElementById("groupSizeToggle");
   const fontScaleToggleEl   = document.getElementById("fontScaleToggle");
   const shadowingSpeedToggleEl = document.getElementById("shadowingSpeedToggle");
+  const shadowingPrepToggleEl = document.getElementById("shadowingPrepToggle");
   const rateInput           = document.getElementById("rateInput");
   const sentencePauseInput  = document.getElementById("sentencePauseInput");
   const paragraphPauseInput = document.getElementById("paragraphPauseInput");
@@ -3302,6 +3317,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let shadowingModeActive = false;     // Luyện Shadowing: mỗi câu tự lặp vài lần rồi mới chuyển câu kế, không cần bấm tay
   let shadowingVoiceEnabled = false;   // mặc định KHÔNG giọng máy — chỉ active câu để tự đọc; bật = máy đọc mẫu trước mỗi câu như phiên bản cũ
   let shadowingSpeedMultiplier = 1;    // hệ số tốc độ đọc Shadowing (0.75 Nhanh / 1 Vừa / 1.3 Chậm) — nhân vào thời gian chờ "đến lượt bạn"
+  let shadowingPrepMs = 2200;           // thời gian đếm ngược "Chuẩn bị..." trước MỖI câu (0 = bỏ hẳn, đọc liền mạch không ngắt quãng)
   let shadowRecordActive = false;      // có ghi âm LƯỢT CUỐI (người dùng tự đọc, máy im lặng) không — chỉ để nghe lại/tải xuống, không chấm điểm
   let shadowScoreActive = true;        // có CHẤM ĐIỂM + tô màu từ sai ngay trên câu không (tách riêng khỏi ghi âm — mặc định bật để giữ hành vi cũ)
   const shadowingSettingsOverlay   = document.getElementById("shadowingSettingsOverlay");
@@ -3900,6 +3916,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         voiceName: selectedVoiceName,
         accentColor: document.documentElement.getAttribute("data-accent") || "indigo",
         shadowingSpeedMultiplier: shadowingSpeedMultiplier,
+        shadowingPrepMs: shadowingPrepMs,
         shadowingVoiceEnabled: shadowingVoiceEnabled,
         shadowRecordActive: shadowRecordActive,
         shadowScoreActive: shadowScoreActive
@@ -3975,6 +3992,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (shadowingSpeedToggleEl) {
       shadowingSpeedToggleEl.querySelectorAll(".shadowing-speed-btn").forEach(btn => {
         btn.classList.toggle("active", parseFloat(btn.dataset.speed) === shadowingSpeedMultiplier);
+      });
+    }
+  }
+
+  function setShadowingPrepMs(ms) {
+    const allowed = [0, 1200, 2200, 3500];
+    let n = parseInt(ms, 10);
+    if (!allowed.includes(n)) n = 2200;
+    shadowingPrepMs = n;
+    if (shadowingPrepToggleEl) {
+      shadowingPrepToggleEl.querySelectorAll(".shadowing-speed-btn").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.prep, 10) === shadowingPrepMs);
       });
     }
   }
@@ -4168,6 +4197,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         setShowVi(true);
         setShowSentenceVi(false);
         setShadowingSpeedMultiplier(1);
+        setShadowingPrepMs(2200);
         setShadowingVoiceEnabled(false); // mặc định KHÔNG giọng máy
         if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
         return;
@@ -4187,6 +4217,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       if (s.voiceName) { selectedVoiceName = s.voiceName; setVoiceSelectLabel(); }
       if (s.accentColor) { applyColorTheme(s.accentColor); renderThemeSwatches(); }
       setShadowingSpeedMultiplier(s.shadowingSpeedMultiplier !== undefined ? s.shadowingSpeedMultiplier : 1);
+      setShadowingPrepMs(s.shadowingPrepMs !== undefined ? s.shadowingPrepMs : 2200);
       setShadowingVoiceEnabled(s.shadowingVoiceEnabled === true); // mặc định false (không giọng máy) nếu chưa từng lưu
       setShadowRecordActive(s.shadowRecordActive === true);
       setShadowScoreActive(s.shadowScoreActive !== undefined ? s.shadowScoreActive === true : true);
@@ -5641,8 +5672,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // và biết"). Hiện cùng vị trí badge, có nút Dừng luôn sẵn trong lúc chờ.
   function prepareForSentence(item, progressLabel) {
     return new Promise((resolve) => {
-      const prepMs = 2200;
+      const prepMs = shadowingPrepMs;
       const badge = item.shadowTurnBadgeEl;
+      // "Không" (0ms) — người đọc đã quen muốn đọc LIỀN MẠCH, bỏ hẳn bước
+      // đếm ngược thay vì chỉ rút ngắn về gần 0 (tránh 1 lần render/tick
+      // thừa không cần thiết, chuyển thẳng sang câu tiếp theo ngay lập tức).
+      if (prepMs <= 0) {
+        currentItems.forEach(it => { if (it.shadowTurnBadgeEl) it.shadowTurnBadgeEl.classList.add("hidden"); });
+        resolve();
+        return;
+      }
       currentItems.forEach(it => { if (it !== item && it.shadowTurnBadgeEl) it.shadowTurnBadgeEl.classList.add("hidden"); });
       // Dựng khung thẻ 1 LẦN DUY NHẤT (không build lại innerHTML mỗi tick
       // 150ms như bản cũ — vừa đỡ tốn, vừa tránh gắn lại listener "Dừng"
@@ -9879,6 +9918,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   if (shadowingSpeedToggleEl) {
     shadowingSpeedToggleEl.querySelectorAll(".shadowing-speed-btn").forEach(btn => {
       btn.addEventListener("click", () => { setShadowingSpeedMultiplier(btn.dataset.speed); saveState(); });
+    });
+  }
+  if (shadowingPrepToggleEl) {
+    shadowingPrepToggleEl.querySelectorAll(".shadowing-speed-btn").forEach(btn => {
+      btn.addEventListener("click", () => { setShadowingPrepMs(btn.dataset.prep); saveState(); });
     });
   }
   if (shadowingRecordCb) {
