@@ -10432,6 +10432,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       const mpDone = loadMinimalPairsDoneSet().size;
       rows.push({ icon: "🎯", label: "Luyện âm khó", done: mpDone, total: MINIMAL_PAIR_GROUPS.length });
     } catch (e) { /* ignore */ }
+    try {
+      // Điểm cao nhất của Trò chơi phản xạ được lưu RIÊNG theo chế độ (xem
+      // reactionGameHighScoreKeyForMode) — ở đây chỉ hiện điểm cao nhất
+      // trong 2 chế độ để không làm rối bảng tổng quan, kèm rõ chế độ nào.
+      const meaningHigh = parseInt(localStorage.getItem(reactionGameHighScoreKeyForMode("meaning")) || "0", 10);
+      const listenHigh = parseInt(localStorage.getItem(reactionGameHighScoreKeyForMode("listen")) || "0", 10);
+      if (meaningHigh > 0 || listenHigh > 0) {
+        const bestMode = listenHigh > meaningHigh ? "listen" : "meaning";
+        const bestScore = Math.max(meaningHigh, listenHigh);
+        rows.push({ icon: "🎮", label: "Trò chơi phản xạ", text: `${bestScore}/${REACTION_GAME_ROUNDS} (${bestMode === "listen" ? "chế độ Nghe" : "chế độ Đọc"})` });
+      }
+    } catch (e) { /* ignore */ }
     if (!rows.length) {
       progressListEmpty.classList.remove("hidden");
       progressList.innerHTML = "";
