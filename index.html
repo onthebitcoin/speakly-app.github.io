@@ -449,6 +449,11 @@
   .accent-tip-box { background: var(--accent-50); }
   .dark .accent-tip-box { background: rgba(var(--accent-500-rgb),.1) !important; }
 
+  /* Nút "Sửa văn bản" (expand input) — hover cùng bug Tailwind dark:hover
+     với arbitrary-value opacity, xem comment ở trên. */
+  .expand-input-btn:hover { background: var(--accent-50); }
+  .dark .expand-input-btn:hover { background: rgba(var(--accent-500-rgb),.1) !important; }
+
   /* Khi câu này đang được đọc, nút chuyển thành nút DỪNG màu đỏ, dễ thấy,
      để người dùng dừng ngay tại vị trí đang đọc mà không cần cuộn lên trên. */
   .sentence-play-btn-active { color: #e11d48 !important; background: #ffe4e6 !important; }
@@ -1595,7 +1600,7 @@
         <i data-lucide="file-text" class="w-4 h-4 text-[var(--accent-400)] flex-none"></i>
         <span id="inputCardSummaryText" class="truncate"></span>
       </div>
-      <button id="expandInputBtn" class="inline-flex items-center gap-1.5 text-[var(--accent-600)] dark:text-[var(--accent-400)] font-medium text-sm px-3 py-1.5 rounded-lg hover:bg-[var(--accent-50)] dark:hover:bg-[var(--accent-500)]/10 flex-none transition">
+      <button id="expandInputBtn" class="expand-input-btn inline-flex items-center gap-1.5 text-[var(--accent-600)] dark:text-[var(--accent-400)] font-medium text-sm px-3 py-1.5 rounded-lg flex-none transition">
         <i data-lucide="pencil-line" class="w-3.5 h-3.5"></i> Sửa văn bản
       </button>
     </div>
