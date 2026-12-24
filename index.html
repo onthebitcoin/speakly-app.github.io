@@ -444,6 +444,11 @@
   .dark .word-learn-review-btn { background: rgba(var(--accent-500-rgb),.1) !important; border-color: rgba(var(--accent-500-rgb),.3) !important; }
   .dark .word-learn-review-btn:hover { background: rgba(var(--accent-500-rgb),.18) !important; }
 
+  /* Hộp "mẹo nhanh" (lightbulb) trong Luyện âm khó — CÙNG BUG như trên:
+     Tailwind dark:bg-[var(--accent-500)]/10 không ăn trong dark mode. */
+  .accent-tip-box { background: var(--accent-50); }
+  .dark .accent-tip-box { background: rgba(var(--accent-500-rgb),.1) !important; }
+
   /* Khi câu này đang được đọc, nút chuyển thành nút DỪNG màu đỏ, dễ thấy,
      để người dùng dừng ngay tại vị trí đang đọc mà không cần cuộn lên trên. */
   .sentence-play-btn-active { color: #e11d48 !important; background: #ffe4e6 !important; }
@@ -1989,7 +1994,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <!-- Mẹo phân biệt NHANH (rút từ guide) luôn hiện sẵn trong lúc luyện
            — không cần nhớ hết hướng dẫn chi tiết, chỉ cần nhìn lại mẹo
            này là đủ áp dụng ngay; bấm "Xem hướng dẫn đầy đủ" nếu quên gốc. -->
-      <div class="bg-[var(--accent-50)] dark:bg-[var(--accent-500)]/10 rounded-xl px-3 py-2.5 flex items-start gap-2">
+      <div class="accent-tip-box rounded-xl px-3 py-2.5 flex items-start gap-2">
         <i data-lucide="lightbulb" class="w-4 h-4 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex-none mt-0.5"></i>
         <p id="minimalPairsQuickTip" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
       </div>
@@ -8258,7 +8263,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // thay vì khung "âm A / âm B" (không áp dụng được cho 26 chữ riêng lẻ).
     if (group.type === "alphabet") {
       minimalPairsGuideBody.innerHTML = `
-        <div class="bg-[var(--accent-50)] dark:bg-[var(--accent-500)]/10 rounded-xl px-3 py-2.5 flex items-start gap-2">
+        <div class="accent-tip-box rounded-xl px-3 py-2.5 flex items-start gap-2">
           <i data-lucide="lightbulb" class="w-4 h-4 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex-none mt-0.5"></i>
           <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Nghe kỹ TÊN GỌI từng chữ cái (không phải âm trong từ, ví dụ chữ "W" đọc là "đắp-bồ-liu" chứ không phải "guờ"), rồi đọc theo và ghi âm để app chấm. Đây là bước ĐẦU TIÊN nên học trước khi học từ/câu, vì các bước sau đều giả định bạn đã quen tên gọi 26 chữ cái.</p>
         </div>
@@ -8273,7 +8278,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <p class="text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] mb-1">${group.guide.b.sound}</p>
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${group.guide.b.desc}</p>
       </div>
-      <div class="bg-[var(--accent-50)] dark:bg-[var(--accent-500)]/10 rounded-xl px-3 py-2.5 flex items-start gap-2">
+      <div class="accent-tip-box rounded-xl px-3 py-2.5 flex items-start gap-2">
         <i data-lucide="lightbulb" class="w-4 h-4 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex-none mt-0.5"></i>
         <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><span class="font-bold">Mẹo phân biệt nhanh:</span> ${group.guide.tip}</p>
       </div>
