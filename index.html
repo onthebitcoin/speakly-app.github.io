@@ -557,76 +557,32 @@
      hơn hẳn so với chỉ đọc số giây lẫn trong câu chữ dài. 2 màu RIÊNG BIỆT
      để không nhầm 2 giai đoạn: hổ phách (.badge-prep) = "sắp đọc, chuẩn bị"
      — chưa cần làm gì; tím (mặc định) = "ĐẾN LƯỢT BẠN" — đọc ngay. */
-  .shadow-turn-badge {
-    margin: 6px 0 12px 0; width: 100%; box-sizing: border-box;
-    display: flex; align-items: center; gap: 12px;
-    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
-    border: 1.5px solid #ddd6fe; border-radius: 16px; padding: 10px 14px;
-    box-shadow: 0 3px 14px rgba(124,58,237,.1);
-    animation: shadow-badge-pulse 1.1s ease-in-out infinite;
-  }
-  .shadow-turn-badge.badge-prep {
-    background: linear-gradient(135deg, #fffbeb, #fef3c7);
-    border-color: #fde68a; box-shadow: 0 3px 14px rgba(217,119,6,.1);
-    animation: shadow-badge-pulse-amber 1.1s ease-in-out infinite;
-  }
-  .dark .shadow-turn-badge { background: linear-gradient(135deg, rgba(124,58,237,.22), rgba(124,58,237,.1)); border-color: rgba(124,58,237,.4); }
-  .dark .shadow-turn-badge.badge-prep { background: linear-gradient(135deg, rgba(217,119,6,.22), rgba(217,119,6,.1)); border-color: rgba(217,119,6,.4); }
-  /* Vòng tròn đếm ngược — conic-gradient vẽ "miếng bánh" vơi dần theo thời
-     gian còn lại (--p = % còn lại, 100 -> 0), vòng tròn trắng nhỏ bên
-     trong hiện SỐ GIÂY to rõ, không cần đọc chữ nhỏ mới biết còn bao lâu. */
-  .shadow-turn-ring {
-    flex: none; width: 48px; height: 48px; border-radius: 50%;
+  /* Vòng tròn đếm ngược NHỎ GỌN bên PHẢI câu (thay bản TO, full-width có
+     tiêu đề/phụ đề/nút Dừng riêng trước đây — phản hồi thực tế: nhìn RỐI
+     MẮT, dư thừa vì nút Dừng ngay ở thanh công cụ trên cùng đã đủ dùng).
+     Chỉ còn 1 vòng tròn conic-gradient (--p = % thời gian còn lại) + số
+     giây bên trong — đặt NGAY TRONG hàng câu (sentence-main-row), không
+     chiếm thêm dòng riêng. 2 màu để phân biệt: hổ phách (.badge-prep) =
+     "sắp đọc, chuẩn bị"; tím (mặc định) = "đến lượt tự đọc". */
+  .shadow-turn-mini {
+    flex: none; margin-left: auto; align-self: center;
+    width: 34px; height: 34px; border-radius: 50%;
     background: conic-gradient(#7c3aed calc(var(--p, 100) * 1%), rgba(124,58,237,.18) 0);
     display: flex; align-items: center; justify-content: center;
     transition: background .15s linear;
   }
-  .badge-prep .shadow-turn-ring { background: conic-gradient(#d97706 calc(var(--p, 100) * 1%), rgba(217,119,6,.2) 0); }
-  .shadow-turn-ring-inner {
-    width: 38px; height: 38px; border-radius: 50%; background: #fff;
+  .shadow-turn-mini.badge-prep { background: conic-gradient(#d97706 calc(var(--p, 100) * 1%), rgba(217,119,6,.2) 0); }
+  .shadow-turn-mini-inner {
+    width: 26px; height: 26px; border-radius: 50%; background: #fff;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 1rem; color: #6d28d9;
+    font-weight: 800; font-size: .72rem; color: #6d28d9;
   }
-  .badge-prep .shadow-turn-ring-inner { color: #b45309; }
-  .dark .shadow-turn-ring-inner { background: #241b3d; color: #c4b5fd; }
-  .dark .badge-prep .shadow-turn-ring-inner { background: #2e2109; color: #fcd34d; }
-  .shadow-turn-text { flex: 1; min-width: 0; }
-  .shadow-turn-title { font-weight: 800; font-size: .88rem; color: #6d28d9; line-height: 1.3; }
-  .badge-prep .shadow-turn-title { color: #b45309; }
-  .dark .shadow-turn-title { color: #c4b5fd; }
-  .dark .badge-prep .shadow-turn-title { color: #fcd34d; }
-  .shadow-turn-sub { font-size: .76rem; color: #7c6fae; margin-top: 1px; }
-  .badge-prep .shadow-turn-sub { color: #a1740a; }
-  .dark .shadow-turn-sub { color: #b4a6e0; }
-  .dark .badge-prep .shadow-turn-sub { color: #d4ab4e; }
-  /* Nút "Dừng" NGAY TRONG thẻ — luôn có chỗ dừng tiện tay ngay cạnh câu
-     đang active, không cần cuộn lên tìm nút "Dừng ngay" ở thanh công cụ
-     (đặc biệt khi câu đang active nằm giữa/cuối 1 trang dài). To hơn bản
-     cũ, dễ bấm trúng kể cả trên điện thoại khi đang vội. */
-  .shadow-turn-badge-stop {
-    flex: none; padding: 9px 16px; border-radius: 9999px;
-    font-size: .8rem; font-weight: 700; color: #be123c; background: #ffe4e6;
-    transition: background .15s, transform .1s;
-  }
-  .shadow-turn-badge-stop:hover { background: #fecdd3; }
-  .shadow-turn-badge-stop:active { transform: scale(.94); }
-  .dark .shadow-turn-badge-stop { color: #fda4af; background: rgba(225,29,72,.22); }
-  .dark .shadow-turn-badge-stop:hover { background: rgba(225,29,72,.34); }
-  @keyframes shadow-badge-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(124,58,237,.35); }
-    50% { box-shadow: 0 0 0 4px rgba(124,58,237,0); }
-  }
-  @keyframes shadow-badge-pulse-amber {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(217,119,6,.35); }
-    50% { box-shadow: 0 0 0 4px rgba(217,119,6,0); }
-  }
+  .shadow-turn-mini.badge-prep .shadow-turn-mini-inner { color: #b45309; }
+  .dark .shadow-turn-mini-inner { background: #241b3d; color: #c4b5fd; }
+  .dark .shadow-turn-mini.badge-prep .shadow-turn-mini-inner { background: #2e2109; color: #fcd34d; }
   @media (max-width: 639px) {
-    .shadow-turn-badge { padding: 8px 10px; gap: 9px; }
-    .shadow-turn-ring { width: 40px; height: 40px; }
-    .shadow-turn-ring-inner { width: 31px; height: 31px; font-size: .88rem; }
-    .shadow-turn-title { font-size: .82rem; }
-    .shadow-turn-sub { font-size: .72rem; }
-    .shadow-turn-badge-stop { padding: 8px 13px; font-size: .76rem; }
+    .shadow-turn-mini { width: 28px; height: 28px; }
+    .shadow-turn-mini-inner { width: 21px; height: 21px; font-size: .64rem; }
   }
   /* Nút Dừng nổi — chỉ hiện khi đang đọc (is-reading) VÀ không ở Tập trung
      (focus-active đã có nút Dừng cố định riêng ở đáy màn hình). CHỈ cần
@@ -5683,21 +5639,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         return;
       }
       currentItems.forEach(it => { if (it !== item && it.shadowTurnBadgeEl) it.shadowTurnBadgeEl.classList.add("hidden"); });
-      // Dựng khung thẻ 1 LẦN DUY NHẤT (không build lại innerHTML mỗi tick
-      // 150ms như bản cũ — vừa đỡ tốn, vừa tránh gắn lại listener "Dừng"
-      // nhiều lần). Mỗi tick chỉ CẬP NHẬT số giây + % vòng tròn.
-      let ringEl = null, numEl = null, subEl = null;
-      if (badge) {
-        badge.classList.add("badge-prep");
-        badge.innerHTML = `<div class="shadow-turn-ring" style="--p:100"><div class="shadow-turn-ring-inner"></div></div>
-          <div class="shadow-turn-text"><div class="shadow-turn-title">⏳ Chuẩn bị...</div><div class="shadow-turn-sub"></div></div>
-          <button type="button" class="shadow-turn-badge-stop" aria-label="Dừng đọc">Dừng</button>`;
-        ringEl = badge.querySelector(".shadow-turn-ring");
-        numEl = badge.querySelector(".shadow-turn-ring-inner");
-        subEl = badge.querySelector(".shadow-turn-sub");
-        const stopBtn = badge.querySelector(".shadow-turn-badge-stop");
-        if (stopBtn) stopBtn.addEventListener("click", (e) => { e.stopPropagation(); stopAll(); });
-      }
+      // Vòng tròn đếm ngược NHỎ GỌN bên phải câu — không còn tiêu đề/phụ đề/
+      // nút Dừng riêng (xem giải thích ở chỗ tạo shadowTurnBadge phía trên),
+      // mỗi tick chỉ cập nhật số giây + % vòng tròn, không build lại DOM.
+      const numEl = badge ? badge.querySelector(".shadow-turn-mini-inner") : null;
+      if (badge) badge.classList.add("badge-prep");
       const startTime = Date.now();
       let timer = null;
       let done = false;
@@ -5721,9 +5667,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         if (badge) {
           badge.classList.remove("hidden");
           const pct = Math.max(0, Math.min(100, (remainingMs / prepMs) * 100));
-          if (ringEl) ringEl.style.setProperty("--p", pct.toFixed(1));
+          badge.style.setProperty("--p", pct.toFixed(1));
           if (numEl) numEl.textContent = secs;
-          if (subEl) subEl.textContent = (progressLabel ? `${progressLabel} — ` : "") + "sắp đọc câu này, chuẩn bị sẵn sàng";
         }
         if (elapsed >= prepMs) { finish(); return; }
         timer = setTimeout(tick, 150);
@@ -5765,21 +5710,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // Dọn badge ở các câu KHÁC (phòng hờ câu trước chưa kịp ẩn).
       currentItems.forEach(it => { if (it !== item && it.shadowTurnBadgeEl) it.shadowTurnBadgeEl.classList.add("hidden"); });
       if (item.recordBtnEl) item.recordBtnEl.classList.add("sentence-record-btn-active");
-      // Dựng khung thẻ 1 LẦN DUY NHẤT (xem giải thích ở prepareForSentence()
-      // phía trên) — màu TÍM (mặc định, không phải badge-prep) báo đây là
-      // "ĐẾN LƯỢT BẠN" — khác hẳn màu hổ phách lúc còn đang "Chuẩn bị".
-      let ringEl = null, numEl = null, subEl = null;
-      if (badge) {
-        badge.classList.remove("badge-prep");
-        badge.innerHTML = `<div class="shadow-turn-ring" style="--p:100"><div class="shadow-turn-ring-inner"></div></div>
-          <div class="shadow-turn-text"><div class="shadow-turn-title">🎤 Đến lượt bạn!</div><div class="shadow-turn-sub"></div></div>
-          <button type="button" class="shadow-turn-badge-stop" aria-label="Dừng đọc">Dừng</button>`;
-        ringEl = badge.querySelector(".shadow-turn-ring");
-        numEl = badge.querySelector(".shadow-turn-ring-inner");
-        subEl = badge.querySelector(".shadow-turn-sub");
-        const stopBtn = badge.querySelector(".shadow-turn-badge-stop");
-        if (stopBtn) stopBtn.addEventListener("click", (e) => { e.stopPropagation(); stopAll(); });
-      }
+      // Vòng tròn đếm ngược NHỎ GỌN bên phải câu (xem giải thích ở chỗ tạo
+      // shadowTurnBadge) — màu TÍM mặc định (không phải badge-prep) báo
+      // đây là lượt tự đọc, khác màu hổ phách lúc "Chuẩn bị". Không còn
+      // tiêu đề "Đến lượt bạn!"/phụ đề/nút Dừng riêng — chỉ 1 con số giây.
+      const numEl = badge ? badge.querySelector(".shadow-turn-mini-inner") : null;
+      if (badge) badge.classList.remove("badge-prep");
       const startTime = Date.now();
       let timer = null;
       let done = false;
@@ -5806,9 +5742,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         if (badge) {
           badge.classList.remove("hidden");
           const pct = Math.max(0, Math.min(100, (remainingMs / durationMs) * 100));
-          if (ringEl) ringEl.style.setProperty("--p", pct.toFixed(1));
+          badge.style.setProperty("--p", pct.toFixed(1));
           if (numEl) numEl.textContent = secs;
-          if (subEl) subEl.textContent = (progressLabel ? `${progressLabel} — ` : "") + "tự đọc lại câu này ngay";
         }
         if (words.length) {
           const progress = Math.min(1, elapsed / durationMs);
@@ -7336,10 +7271,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // layout "flex items-start" cũ, chỉ chuyển vào 1 div con vì
       // sentenceBlock giờ là flex-col (để chứa thêm khung kết quả ghi âm
       // bên dưới, full-width, xem recordPanel).
+      // Phản hồi thực tế: badge đếm ngược "Chuẩn bị.../Đến lượt bạn!" kiểu
+      // thẻ TO, FULL-WIDTH riêng bên dưới câu (tiêu đề + phụ đề + nút Dừng
+      // riêng) nhìn RỐI MẮT và thừa (đã có nút "Dừng ngay" ở thanh công cụ
+      // trên cùng rồi) — bỏ hẳn phần chữ "Đến lượt bạn"/"Chuẩn bị" + phụ đề,
+      // chỉ giữ lại 1 VÒNG TRÒN ĐẾM NGƯỢC NHỎ GỌN đặt NGAY BÊN PHẢI của câu
+      // (cùng hàng với câu, không chiếm thêm 1 dòng riêng) — đủ để biết còn
+      // bao nhiêu giây, không cần đọc thêm chữ giải thích.
+      const shadowTurnBadge = document.createElement("div");
+      shadowTurnBadge.className = "shadow-turn-mini hidden";
+      shadowTurnBadge.innerHTML = `<div class="shadow-turn-mini-inner"></div>`;
+
       const sentenceMainRow = document.createElement("div");
       sentenceMainRow.className = "sentence-main-row flex items-start";
       sentenceMainRow.appendChild(controlsCol);
       sentenceMainRow.appendChild(sentenceContentCol);
+      sentenceMainRow.appendChild(shadowTurnBadge);
 
       // Khung hiện kết quả ghi âm (% khớp, nhận xét, câu nhận diện được,
       // nút nghe lại/tải xuống/ghi lại) — ẨN SẴN, chỉ hiện sau khi ghi âm
@@ -7347,15 +7294,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       const recordPanel = document.createElement("div");
       recordPanel.className = "sentence-record-panel hidden";
 
-      // Badge đếm ngược "Đến lượt bạn" khi Shadowing — xem waitShadowTurn().
-      // Đặt ngay DƯỚI câu (không phải chỉ ở thanh trạng thái phía trên,
-      // dễ bị cuộn mất khi câu đang active nằm giữa/cuối trang dài) để
-      // người đọc LUÔN thấy rõ đang ở câu nào + còn bao nhiêu giây.
-      const shadowTurnBadge = document.createElement("div");
-      shadowTurnBadge.className = "shadow-turn-badge hidden";
-
       sentenceBlock.appendChild(sentenceMainRow);
-      sentenceBlock.appendChild(shadowTurnBadge);
       sentenceBlock.appendChild(recordPanel);
       currentParaWrap.appendChild(sentenceBlock);
 
