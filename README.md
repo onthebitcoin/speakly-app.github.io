@@ -41,6 +41,10 @@ Luyện nói & nghe chép chính tả:
 - Luyện âm khó (Minimal Pairs): 15 cặp âm người Việt hay nhầm (th/s, r/l,
   v/w...), nghe mẫu + ghi âm + chấm điểm xem giống âm nào hơn, có hướng dẫn
   phát âm bài bản (vị trí lưỡi/môi, mẹo phân biệt).
+- Nói tự do: chọn 1 trong 10 chủ đề đời thường (giới thiệu bản thân, sở
+  thích, gia đình...), đọc câu hỏi gợi ý bằng tiếng Việt rồi tự do trả lời
+  bằng tiếng Anh theo ý mình, ghi âm và nghe lại để tự đánh giá — không
+  chấm điểm đúng/sai vì đây là câu trả lời mở.
 
 Học từ vựng & kiểm tra:
 - Học từ theo 33+ nhóm chủ đề (màu sắc, ngày trong tuần, cảm xúc, nghề
