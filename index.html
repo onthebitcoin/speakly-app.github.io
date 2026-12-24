@@ -3509,6 +3509,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What does the interviewer say about the portfolio?", options: ["It needs more work", "It looks very professional", "It is too simple", "It is missing examples"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("The Benefits of Reading"),
+      questions: [
+        { q: "How does reading help compared to studying from a textbook?", options: ["It doesn't help at all", "It helps learn words and grammar more naturally", "It is slower", "It only helps with spelling"], answer: 1 },
+        { q: "What ability does reading improve, according to the text?", options: ["Memory for numbers", "Ability to focus", "Physical strength", "Singing ability"], answer: 1 },
+        { q: "How many minutes a day is mentioned as enough to build a reading habit?", options: ["Five minutes", "Ten minutes", "Twenty minutes", "One hour"], answer: 2 },
+        { q: "What advice does the text give for starting a reading habit?", options: ["Start with long difficult books", "Start with short and interesting books", "Read only textbooks", "Read only in the morning"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
