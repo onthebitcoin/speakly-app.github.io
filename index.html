@@ -8874,8 +8874,17 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   wordLearnCloseBtn.addEventListener("click", () => {
     wordLearnOverlay.classList.add("hidden");
     window.speechSynthesis.cancel();
+    // Nhả mic khi đóng hẳn (cùng pattern đã áp dụng cho Nói tự do/Luyện âm
+    // khó) — tránh đèn báo mic sáng mãi dù đã rời khỏi tính năng Học từ.
+    if (!activeRecordingItem) releaseSharedMicStream();
   });
-  wordLearnOverlay.addEventListener("click", (e) => { if (e.target === wordLearnOverlay) { wordLearnOverlay.classList.add("hidden"); window.speechSynthesis.cancel(); } });
+  wordLearnOverlay.addEventListener("click", (e) => {
+    if (e.target === wordLearnOverlay) {
+      wordLearnOverlay.classList.add("hidden");
+      window.speechSynthesis.cancel();
+      if (!activeRecordingItem) releaseSharedMicStream();
+    }
+  });
   wordLearnTabWordsBtn.addEventListener("click", () => setWordLearnTab("words"));
   wordLearnTabTipsBtn.addEventListener("click", () => setWordLearnTab("tips"));
   wordLearnBackBtn.addEventListener("click", () => {
@@ -9458,8 +9467,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     minimalPairsAlphabetPickerView.classList.remove("flex");
     if (!minimalPairsGroupList.children.length) renderMinimalPairsGroupList();
   });
-  minimalPairsCloseBtn.addEventListener("click", () => { minimalPairsOverlay.classList.add("hidden"); window.speechSynthesis.cancel(); });
-  minimalPairsOverlay.addEventListener("click", (e) => { if (e.target === minimalPairsOverlay) { minimalPairsOverlay.classList.add("hidden"); window.speechSynthesis.cancel(); } });
+  minimalPairsCloseBtn.addEventListener("click", () => {
+    minimalPairsOverlay.classList.add("hidden");
+    window.speechSynthesis.cancel();
+    // Nhả mic khi đóng hẳn (cùng pattern đã áp dụng cho Nói tự do) — tránh
+    // đèn báo mic sáng mãi dù đã rời khỏi tính năng Luyện âm khó.
+    if (!activeRecordingItem) releaseSharedMicStream();
+  });
+  minimalPairsOverlay.addEventListener("click", (e) => {
+    if (e.target === minimalPairsOverlay) {
+      minimalPairsOverlay.classList.add("hidden");
+      window.speechSynthesis.cancel();
+      if (!activeRecordingItem) releaseSharedMicStream();
+    }
+  });
   minimalPairsGuideBackBtn.addEventListener("click", () => {
     minimalPairsGuideView.classList.add("hidden");
     minimalPairsGroupView.classList.remove("hidden");
