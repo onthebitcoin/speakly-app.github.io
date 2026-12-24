@@ -4532,6 +4532,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const LOCAL_VI_FALLBACK = {
     "what": "gì, cái gì",
     "phone": "điện thoại",
+    // "second" mặc định bị dịch vụ online hiểu nhầm thành đơn vị thời gian
+    // ("giây") thay vì số thứ tự ("thứ hai") — chỉ dùng DUY NHẤT trong nhóm
+    // "Số đếm 20-1000" đi cùng first/third nên ép đúng nghĩa thứ tự tại đây.
+    "second": "thứ hai, thứ nhì",
     "don't": "đừng / không (= do not)", "doesn't": "không (= does not)", "didn't": "đã không (= did not)",
     "isn't": "không phải (= is not)", "aren't": "không phải (= are not)", "wasn't": "đã không phải (= was not)",
     "weren't": "đã không phải (= were not)", "can't": "không thể (= cannot)", "couldn't": "đã không thể (= could not)",
