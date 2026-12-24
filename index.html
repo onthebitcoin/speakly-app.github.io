@@ -10704,6 +10704,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   });
   freeSpeakingCloseBtn.addEventListener("click", () => {
     if (freeSpeakingRecorder && freeSpeakingRecorder.state !== "inactive") freeSpeakingRecorder.stop();
+    // Nhả mic khi đóng hẳn overlay (tương tự hành vi "Dừng ngay" ở luồng đọc
+    // chính) — tránh đèn báo mic của trình duyệt sáng mãi dù người dùng đã
+    // rời khỏi tính năng này. Giữ nguyên guard activeRecordingItem để không
+    // vô tình cắt ngang 1 bản ghi khác đang dang dở ở luồng đọc chính.
+    if (!activeRecordingItem) releaseSharedMicStream();
     freeSpeakingOverlay.classList.add("hidden");
   });
   freeSpeakingOverlay.addEventListener("click", (e) => { if (e.target === freeSpeakingOverlay) freeSpeakingCloseBtn.click(); });
