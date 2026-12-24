@@ -3308,6 +3308,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "Which type of day does the person like better?", options: ["Rainy days", "Sunny days", "Both equally", "Snowy days"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("My Favorite Hobby"),
+      questions: [
+        { q: "What is the person's favorite hobby?", options: ["Playing sports", "Reading books", "Watching movies", "Cooking"], answer: 1 },
+        { q: "When does the person usually do this hobby?", options: ["In the morning", "During lunch", "In the evening", "On weekends only"], answer: 2 },
+        { q: "What is the person's favorite kind of book?", options: ["Romance", "Mystery stories", "History", "Science fiction"], answer: 1 },
+        { q: "What is one benefit of this hobby mentioned in the text?", options: ["It saves money", "It helps learn new English words", "It helps you sleep", "It makes you famous"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
