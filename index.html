@@ -3249,6 +3249,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     "Asking for Directions\nExcuse me, could you tell me how to get to the train station?\nSure. Go straight ahead for two blocks, then turn left at the traffic light.\nTurn left at the traffic light. What's next?\nAfter that, the train station is on your right. You can't miss it.\nHow long will it take to walk there?\nIt usually takes about ten minutes on foot.\nThank you so much for your help!\nYou're welcome. Have a nice trip!",
     "A Phone Call\nHello, this is Mai speaking.\nHi Mai, this is Tom. Is now a good time to talk?\nYes, go ahead.\nI just wanted to check if you are free this weekend.\nSorry, I'm busy on Saturday, but Sunday is fine for me.\nGreat, let's meet on Sunday then. How about two o'clock?\nSounds perfect. See you on Sunday at two.\nOkay, bye for now!\nBye!",
     "Calling a Taxi\nHello, I would like to book a taxi, please.\nSure, where would you like to be picked up?\nI am at the City Hotel on Main Street.\nAnd where are you going?\nI need to go to the airport.\nOkay, a taxi will arrive in about ten minutes.\nGreat, thank you. How much will it cost?\nIt usually costs around twenty dollars, depending on the traffic.\nThat's fine. I will be waiting outside.",
+    "At the Pharmacy\nHello, how can I help you today?\nHi, I have a headache and a cough. Can you recommend something?\nSure. This medicine is good for headaches, and this syrup helps with coughs.\nHow many times a day should I take them?\nTake the headache medicine twice a day, and the cough syrup three times a day after meals.\nShould I take them with food?\nYes, it is better to take them after eating to protect your stomach.\nThank you. How much do I owe you?\nThat will be fifteen dollars in total.",
     "At the Bank\nGood morning. I would like to open a new savings account.\nOf course. Do you already have an account with our bank?\nNo, this will be my first account here.\nNo problem. I will need your ID card and a small deposit to open the account.\nHere is my ID. How much is the minimum deposit?\nThe minimum deposit is twenty dollars. Would you also like to set up online banking?\nYes, please. That would be very convenient for me.\nGreat, I will prepare everything for you now.",
     "At the Doctor's\nGood morning. What seems to be the problem today?\nI have had a headache and a sore throat for the past three days.\nI see. Have you had a fever as well?\nYes, a mild fever, especially in the evening.\nLet me check your throat and temperature. ... It looks like you have a mild infection. I will prescribe some medicine.\nHow often should I take the medicine?\nTake it twice a day after meals, and make sure to drink plenty of water and get enough rest.\nThank you, doctor.",
     "The Ant and the Grasshopper\nIn a field, an ant worked hard all summer, collecting food for the winter.\nA grasshopper spent the summer singing and playing instead of working.\n\"Why don't you rest and enjoy the sunshine with me?\" asked the grasshopper.\n\"I am preparing for winter,\" said the ant. \"You should do the same.\"\nThe grasshopper just laughed and continued to play.\nWhen winter came, the grasshopper had no food and was very cold and hungry.\nThe ant, however, had plenty of food stored safely in his home.\nIt is wise to prepare today for the needs of tomorrow.",
@@ -3308,6 +3309,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Hỏi đường",              descVi: "Hội thoại hỏi đường đến nhà ga, chỉ đường đơn giản." },
     { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Gọi điện thoại",          descVi: "Hội thoại gọi điện hỏi thăm bạn bè và hẹn gặp mặt — mẫu câu dùng được ngay khi gọi điện thật." },
     { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Gọi taxi",                descVi: "Hội thoại đặt taxi qua điện thoại: điểm đón, điểm đến, giá tiền ước tính." },
+    { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở hiệu thuốc",            descVi: "Hội thoại mua thuốc cảm cúm, hỏi liều dùng và giá tiền — tình huống rất hay gặp." },
     { level: "tb",  levelLabel: "Trung bình", genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở ngân hàng",            descVi: "Hội thoại mở tài khoản tiết kiệm mới tại ngân hàng." },
     { level: "tb",  levelLabel: "Trung bình", genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở phòng khám",           descVi: "Hội thoại khám bệnh khi bị đau họng, sốt nhẹ." },
     { level: "de",  levelLabel: "Dễ",        genre: "ngu-ngon",  genreLabel: "Truyện ngụ ngôn", titleVi: "Kiến và Châu Chấu",      descVi: "Truyện ngụ ngôn Aesop: chăm chỉ chuẩn bị trước sẽ không lo khi khó khăn đến." },
@@ -3437,6 +3439,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "Where does the customer want to go?", options: ["The airport", "The bank", "The hotel", "The hospital"], answer: 0 },
         { q: "How long will the taxi take to arrive?", options: ["Five minutes", "Ten minutes", "Twenty minutes", "Half an hour"], answer: 1 },
         { q: "About how much will the ride cost?", options: ["Ten dollars", "Twenty dollars", "Thirty dollars", "Fifty dollars"], answer: 1 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("At the Pharmacy"),
+      questions: [
+        { q: "What two problems does the customer have?", options: ["Fever and rash", "Headache and cough", "Stomachache and cold", "Toothache and fever"], answer: 1 },
+        { q: "How many times a day should the cough syrup be taken?", options: ["Once", "Twice", "Three times", "Four times"], answer: 2 },
+        { q: "When is it better to take the medicine?", options: ["Before eating", "After eating", "On an empty stomach", "Only at night"], answer: 1 },
+        { q: "How much does the customer pay in total?", options: ["Ten dollars", "Fifteen dollars", "Twenty dollars", "Twenty-five dollars"], answer: 1 },
       ],
     },
     {
