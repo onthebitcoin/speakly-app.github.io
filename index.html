@@ -3281,6 +3281,33 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "How often should the patient take the medicine?", options: ["Once a day", "Twice a day after meals", "Only at night", "Every hour"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("At the Restaurant"),
+      questions: [
+        { q: "How many people are in the group?", options: ["One", "Two", "Three", "Four"], answer: 1 },
+        { q: "What drink do they order?", options: ["Coffee", "Orange juice", "Tea", "Water"], answer: 1 },
+        { q: "What food do they order?", options: ["Pizza and salad", "Chicken salad and soup", "Burger and fries", "Fish and rice"], answer: 1 },
+        { q: "How long until the food is ready?", options: ["Five minutes", "Ten minutes", "Fifteen minutes", "Thirty minutes"], answer: 2 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("At the Supermarket"),
+      questions: [
+        { q: "Who did the person go to the supermarket with?", options: ["Father", "Mother", "Brother", "Friend"], answer: 1 },
+        { q: "What did they NOT buy?", options: ["Rice", "Milk", "Vegetables", "Bread"], answer: 3 },
+        { q: "Why was the supermarket crowded?", options: ["It was a holiday", "It was the weekend", "There was a sale", "It just opened"], answer: 1 },
+        { q: "How did the person feel at the end?", options: ["Angry", "Bored", "Tired but happy", "Sick"], answer: 2 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("Today's Weather"),
+      questions: [
+        { q: "What is the weather like today?", options: ["Rainy", "Sunny", "Snowy", "Windy"], answer: 1 },
+        { q: "What are some children doing?", options: ["Sleeping", "Playing in the park", "Studying", "Swimming"], answer: 1 },
+        { q: "What does the person think will happen tomorrow?", options: ["It will be sunny again", "It will rain", "It will snow", "Nothing will change"], answer: 1 },
+        { q: "Which type of day does the person like better?", options: ["Rainy days", "Sunny days", "Both equally", "Snowy days"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
