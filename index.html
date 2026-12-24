@@ -8084,6 +8084,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     helpGuideRoadmapPanel.classList.toggle("hidden", isUsage);
   }
   helpGuideBtn.addEventListener("click", () => {
+    if (typeof endGuidedTour === "function") endGuidedTour();
     helpGuideOverlay.classList.remove("hidden");
   });
   helpGuideCloseBtn.addEventListener("click", () => helpGuideOverlay.classList.add("hidden"));
@@ -8398,6 +8399,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
 
   wordLearnBtn.addEventListener("click", () => {
+    if (typeof endGuidedTour === "function") endGuidedTour();
     wordLearnOverlay.classList.remove("hidden");
     renderWordLearnGroupList();
     renderWordLearnTips();
@@ -8524,6 +8526,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // Mở Luyện nghe ở trạng thái mặc định — dùng chung cho nút header VÀ
   // hành động "dictation" trong Lộ trình theo ngày (xem runLearningPathAction).
   function openDictationOverlay() {
+    if (typeof endGuidedTour === "function") endGuidedTour();
     window.speechSynthesis.cancel();
     dictationOverlay.classList.remove("hidden");
     if (currentItems.length === 0) {
@@ -8631,6 +8634,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
 
   savedSentencesBtn.addEventListener("click", () => {
+    if (typeof endGuidedTour === "function") endGuidedTour();
     savedSentencesOverlay.classList.remove("hidden");
     renderSavedSentencesList();
   });
@@ -8951,6 +8955,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   });
 
   minimalPairsBtn.addEventListener("click", () => {
+    if (typeof endGuidedTour === "function") endGuidedTour();
     minimalPairsOverlay.classList.remove("hidden");
     minimalPairsGroupView.classList.remove("hidden");
     minimalPairsGuideView.classList.add("hidden");
@@ -9878,6 +9883,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
 
   function openReactionGame() {
+    // Nếu tour đang mở (ví dụ người dùng chủ động bấm icon này trong lúc
+    // tour onboarding/post-process đang chạy) -> đóng tour lại, ưu tiên
+    // hành động CHỦ ĐỘNG của người dùng, tránh 2 overlay chồng nhau.
+    if (typeof endGuidedTour === "function") endGuidedTour();
     reactionGameOverlay.classList.remove("hidden");
     reactionGameIntroView.classList.remove("hidden");
     reactionGamePlayView.classList.add("hidden");
@@ -10054,6 +10063,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
 
   progressBtn.addEventListener("click", () => {
+    if (typeof endGuidedTour === "function") endGuidedTour();
     renderProgressOverlayContent();
     progressOverlay.classList.remove("hidden");
   });
