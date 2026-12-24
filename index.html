@@ -3491,6 +3491,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "How does the interviewer react at the end?", options: ["Disagrees", "Says those are exactly the qualities they want", "Asks for more experience", "Ends the interview early"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("Customer Service Interview"),
+      questions: [
+        { q: "What is the candidate's name?", options: ["Linh", "Mai", "Hoa", "Lan"], answer: 1 },
+        { q: "How much experience does the candidate have?", options: ["Six months", "One year", "Two years", "Three years"], answer: 1 },
+        { q: "What does the candidate enjoy most about customer service?", options: ["The salary", "Helping people solve their problems", "Working alone", "Fixed working hours"], answer: 1 },
+        { q: "How does the candidate handle an angry customer?", options: ["Argues back", "Stays calm, listens, and finds a solution quickly", "Transfers the call immediately", "Ignores the complaint"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
