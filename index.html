@@ -3500,6 +3500,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "How does the candidate handle an angry customer?", options: ["Argues back", "Stays calm, listens, and finds a solution quickly", "Transfers the call immediately", "Ignores the complaint"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("A Graphic Designer Interview"),
+      questions: [
+        { q: "What does the person do FIRST in their design process?", options: ["Open the computer", "Understand the client's goals", "Choose colors", "Ask for payment"], answer: 1 },
+        { q: "How does the person handle feedback they disagree with?", options: ["Ignore it", "Try to understand the reason behind it first", "Argue immediately", "Quit the project"], answer: 1 },
+        { q: "What software does the person mainly use?", options: ["Microsoft Word", "Adobe Photoshop, Illustrator, and Figma", "Excel", "PowerPoint"], answer: 1 },
+        { q: "What does the interviewer say about the portfolio?", options: ["It needs more work", "It looks very professional", "It is too simple", "It is missing examples"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
