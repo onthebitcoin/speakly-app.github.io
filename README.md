@@ -38,7 +38,7 @@ Luyện nói & nghe chép chính tả:
   chỉ rõ từ nào phát âm chưa chuẩn.
 - Luyện nghe chép chính tả (Dictation): nghe câu rồi gõ lại, chấm điểm % đúng,
   gạch chân từ sai, bấm nghe lại riêng từng từ hoặc xem đáp án.
-- Luyện âm khó (Minimal Pairs): 15 cặp âm người Việt hay nhầm (th/s, r/l,
+- Luyện âm khó (Minimal Pairs): 17 cặp âm người Việt hay nhầm (th/s, r/l,
   v/w...), nghe mẫu + ghi âm + chấm điểm xem giống âm nào hơn, có hướng dẫn
   phát âm bài bản (vị trí lưỡi/môi, mẹo phân biệt).
 - Nói tự do: chọn 1 trong 10 chủ đề đời thường (giới thiệu bản thân, sở
