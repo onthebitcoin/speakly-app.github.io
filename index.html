@@ -3473,6 +3473,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "How does the interviewer describe this teaching style?", options: ["Strict", "Very supportive", "Boring", "Too fast"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("A Project Manager Interview"),
+      questions: [
+        { q: "What does the person do first when a deadline suddenly changes?", options: ["Panic", "Review the project scope with the team", "Quit the project", "Blame the client"], answer: 1 },
+        { q: "How does the person keep the team motivated during a stressful project?", options: ["Add more work", "Break the project into smaller milestones", "Work them overtime", "Ignore the stress"], answer: 1 },
+        { q: "What is the person's approach to risk management?", options: ["React only after a problem occurs", "Identify risks early and prepare a backup plan", "Avoid planning", "Let the client handle risks"], answer: 1 },
+        { q: "How does the interviewer describe this approach?", options: ["Disorganized", "A very structured way of thinking", "Too slow", "Risky"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
