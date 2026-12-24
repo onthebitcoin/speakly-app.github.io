@@ -5744,6 +5744,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     return new Promise((resolve) => {
       const words = item.wordSpans || [];
       const badge = item.shadowTurnBadgeEl;
+      // Phản hồi thực tế: trước đây chia đều thời gian highlight cho MỖI
+      // TỪ (durationMs / words.length) — từ ngắn ("a", "the") và từ dài
+      // nhiều âm tiết ("documentation") trong CÙNG 1 câu bị zoom sáng
+      // CÙNG MỘT khoảng thời gian như nhau, không hợp lý (từ dài cần
+      // nhìn/đọc lâu hơn từ ngắn nhiều). Tính lại: mỗi từ được cấp 1 TỈ
+      // LỆ thời gian theo SỐ ÂM TIẾT của chính nó trên tổng số âm tiết cả
+      // câu (dùng chung estimateSyllableCount() với estimateReadingTimeMs()
+      // ở trên để nhất quán) — từ càng nhiều âm tiết càng được zoom lâu.
+      let wordTimeBoundaries = [];
+      if (words.length) {
+        const sylCounts = words.map(w => {
+          const text = w.querySelector(".word-en")?.textContent || w.textContent || "";
+          return estimateSyllableCount(text);
+        });
+        const totalSyl = sylCounts.reduce((a, b) => a + b, 0) || words.length;
+        let cum = 0;
+        wordTimeBoundaries = sylCounts.map(s => { cum += s; return cum / totalSyl; });
+      }
       // Dọn badge ở các câu KHÁC (phòng hờ câu trước chưa kịp ẩn).
       currentItems.forEach(it => { if (it !== item && it.shadowTurnBadgeEl) it.shadowTurnBadgeEl.classList.add("hidden"); });
       if (item.recordBtnEl) item.recordBtnEl.classList.add("sentence-record-btn-active");
@@ -5794,7 +5812,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         }
         if (words.length) {
           const progress = Math.min(1, elapsed / durationMs);
-          const idx = Math.min(words.length - 1, Math.floor(progress * words.length));
+          let idx = wordTimeBoundaries.findIndex(b => progress <= b);
+          if (idx === -1) idx = words.length - 1;
           // "shadow-your-turn-word" (riêng cho lúc tự đọc lại, zoom to RÕ
           // RÀNG hơn hẳn mức 4.5% của .speaking dùng chung lúc nghe mẫu
           // bình thường) — zoom THẲNG vào đúng từ đó trong câu (không phải
