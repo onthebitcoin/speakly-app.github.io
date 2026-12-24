@@ -3253,6 +3253,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     "Calling a Taxi\nHello, I would like to book a taxi, please.\nSure, where would you like to be picked up?\nI am at the City Hotel on Main Street.\nAnd where are you going?\nI need to go to the airport.\nOkay, a taxi will arrive in about ten minutes.\nGreat, thank you. How much will it cost?\nIt usually costs around twenty dollars, depending on the traffic.\nThat's fine. I will be waiting outside.",
     "At the Pharmacy\nHello, how can I help you today?\nHi, I have a headache and a cough. Can you recommend something?\nSure. This medicine is good for headaches, and this syrup helps with coughs.\nHow many times a day should I take them?\nTake the headache medicine twice a day, and the cough syrup three times a day after meals.\nShould I take them with food?\nYes, it is better to take them after eating to protect your stomach.\nThank you. How much do I owe you?\nThat will be fifteen dollars in total.",
     "Returning an Item\nHi, I would like to return this shirt, please.\nSure, what seems to be the problem with it?\nIt doesn't fit me well, it's too small.\nNo problem. Do you have the receipt with you?\nYes, here it is.\nGreat. Would you like a refund or an exchange for a different size?\nI would like to exchange it for a larger size, please.\nOf course. Let me get that for you right away.",
+    "At the Dentist\nGood morning, what brings you in today?\nI have had a toothache for the past three days, and it hurts when I eat something cold.\nLet's take a look. Can you open your mouth wide for me?\nSure.\nI can see a small cavity in this back tooth. We will need to fill it today.\nWill it hurt during the treatment?\nDon't worry, I will give you a local anesthetic first, so you won't feel any pain.\nOkay, thank you. How long will the treatment take?\nIt should only take about thirty minutes.",
     "At the Bank\nGood morning. I would like to open a new savings account.\nOf course. Do you already have an account with our bank?\nNo, this will be my first account here.\nNo problem. I will need your ID card and a small deposit to open the account.\nHere is my ID. How much is the minimum deposit?\nThe minimum deposit is twenty dollars. Would you also like to set up online banking?\nYes, please. That would be very convenient for me.\nGreat, I will prepare everything for you now.",
     "At the Doctor's\nGood morning. What seems to be the problem today?\nI have had a headache and a sore throat for the past three days.\nI see. Have you had a fever as well?\nYes, a mild fever, especially in the evening.\nLet me check your throat and temperature. ... It looks like you have a mild infection. I will prescribe some medicine.\nHow often should I take the medicine?\nTake it twice a day after meals, and make sure to drink plenty of water and get enough rest.\nThank you, doctor.",
     "The Ant and the Grasshopper\nIn a field, an ant worked hard all summer, collecting food for the winter.\nA grasshopper spent the summer singing and playing instead of working.\n\"Why don't you rest and enjoy the sunshine with me?\" asked the grasshopper.\n\"I am preparing for winter,\" said the ant. \"You should do the same.\"\nThe grasshopper just laughed and continued to play.\nWhen winter came, the grasshopper had no food and was very cold and hungry.\nThe ant, however, had plenty of food stored safely in his home.\nIt is wise to prepare today for the needs of tomorrow.",
@@ -3316,6 +3317,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Gọi taxi",                descVi: "Hội thoại đặt taxi qua điện thoại: điểm đón, điểm đến, giá tiền ước tính." },
     { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở hiệu thuốc",            descVi: "Hội thoại mua thuốc cảm cúm, hỏi liều dùng và giá tiền — tình huống rất hay gặp." },
     { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Trả lại hàng",            descVi: "Hội thoại trả lại/đổi đồ ở cửa hàng khi đồ không vừa — cần có hóa đơn." },
+    { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở phòng khám nha khoa",   descVi: "Hội thoại khám răng khi bị đau răng — rất hữu ích khi đi khám ở nước ngoài." },
     { level: "tb",  levelLabel: "Trung bình", genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở ngân hàng",            descVi: "Hội thoại mở tài khoản tiết kiệm mới tại ngân hàng." },
     { level: "tb",  levelLabel: "Trung bình", genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở phòng khám",           descVi: "Hội thoại khám bệnh khi bị đau họng, sốt nhẹ." },
     { level: "de",  levelLabel: "Dễ",        genre: "ngu-ngon",  genreLabel: "Truyện ngụ ngôn", titleVi: "Kiến và Châu Chấu",      descVi: "Truyện ngụ ngôn Aesop: chăm chỉ chuẩn bị trước sẽ không lo khi khó khăn đến." },
@@ -3463,6 +3465,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "Why does the customer want to return it?", options: ["Wrong color", "Too expensive", "Doesn't fit, too small", "It's broken"], answer: 2 },
         { q: "What does the staff ask for?", options: ["An ID card", "The receipt", "A phone number", "Payment"], answer: 1 },
         { q: "What does the customer choose in the end?", options: ["A full refund", "Store credit", "Exchange for a larger size", "Nothing"], answer: 2 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("At the Dentist"),
+      questions: [
+        { q: "How long has the patient had a toothache?", options: ["One day", "Two days", "Three days", "A week"], answer: 2 },
+        { q: "When does it hurt the most?", options: ["When sleeping", "When eating something cold", "When talking", "All the time"], answer: 1 },
+        { q: "What does the dentist find?", options: ["Nothing wrong", "A small cavity", "A broken tooth", "An infection"], answer: 1 },
+        { q: "What will the dentist give before the treatment?", options: ["Painkillers to take home", "A local anesthetic", "Nothing", "A mouthwash"], answer: 1 },
       ],
     },
     {
