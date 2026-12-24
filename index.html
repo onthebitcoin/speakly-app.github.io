@@ -3419,6 +3419,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What should you do less of before bed?", options: ["Reading books", "Looking at your phone", "Drinking water", "Stretching"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("A Software Developer Interview"),
+      questions: [
+        { q: "How many years has the person worked as a backend developer?", options: ["One year", "Two years", "Three years", "Five years"], answer: 2 },
+        { q: "What programming languages does the person mention?", options: ["Java and C++", "Python and Java", "JavaScript and Ruby", "PHP and Swift"], answer: 1 },
+        { q: "What is the FIRST thing the person does when finding a bug?", options: ["Fix it immediately", "Reproduce it to understand the problem", "Ask a teammate", "Rewrite the whole function"], answer: 1 },
+        { q: "What does the person say helps them write cleaner code?", options: ["Working alone", "Code reviews from teammates", "Using more comments", "Working overtime"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
