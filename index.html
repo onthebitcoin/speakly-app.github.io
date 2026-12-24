@@ -8961,6 +8961,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình khác", desc: "Đọc thêm 1 bài Trung bình thuộc chủ đề khác bạn thích.", action: { type: "sample", level: "tb", genreIdx: 1 } },
       { phase: "C", title: "Shadowing có chấm điểm", desc: "Bật \"Ghi âm + chấm điểm\" trong Shadowing, xem từ nào bị tô đỏ/vàng để sửa.", action: { type: "sample", level: "tb", genreIdx: 2 } },
       { phase: "C", title: "Luyện nghe chép chính tả", desc: "Ẩn hẳn chữ, chỉ nghe rồi tự gõ lại — khó hơn hẳn vừa nhìn chữ vừa nghe, giúp tai quen với tốc độ nói thật.", action: { type: "dictation" } },
+      { phase: "C", title: "Thử chế độ Nghe trước khi xem chữ", desc: "Tick ô \"🎧 Nghe trước khi xem chữ\", chọn 1 bài mẫu, nghe kỹ rồi mới xem lại chữ để kiểm tra mình nghe đúng chưa.", action: { type: "listenfirst", level: "tb", genreIdx: 1 } },
       { phase: "C", title: "Học từ: Tính từ so sánh hơn & nhất", desc: "Luyện nói các tính từ so sánh (bigger, happier...) — quy tắc hay dùng khi mô tả, so sánh.", action: { type: "word", id: "tinh-tu-so-sanh" } },
       { phase: "C", title: "Học từ: Danh từ số nhiều", desc: "Luyện nói các danh từ số nhiều (books, cities, children...) — gồm cả quy tắc và bất quy tắc.", action: { type: "word", id: "danh-tu-so-nhieu" } },
       { phase: "C", title: "Học từ: Giới từ chỉ nơi chốn (in/on/at)", desc: "Luyện nói các cụm giới từ chỉ nơi chốn hay dùng trong câu.", action: { type: "word", id: "gioi-tu" } },
@@ -9106,6 +9107,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // có sẵn nút "Chọn 1 bài mẫu có sẵn" để tự dẫn người dùng qua bước
       // đó trước — không cần ép phải có currentItems TRƯỚC KHI gọi hàm.
       openDictationOverlay();
+    } else if (action.type === "listenfirst") {
+      // Bật sẵn checkbox "Nghe trước khi xem chữ" rồi mở Bài mẫu để người
+      // dùng chọn 1 bài — khi họ bấm "Xử lý văn bản" tiếp theo, tính năng
+      // tự kích hoạt luôn (xem maybeActivateListenFirstMode()).
+      if (listenFirstToggle && !listenFirstToggle.checked) {
+        listenFirstToggle.checked = true;
+        listenFirstToggle.dispatchEvent(new Event("change"));
+      }
+      openSamplePicker(action.level, action.genre);
     }
   }
 
