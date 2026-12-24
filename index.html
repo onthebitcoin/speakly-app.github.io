@@ -3374,6 +3374,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What is one benefit of this hobby mentioned in the text?", options: ["It saves money", "It helps learn new English words", "It helps you sleep", "It makes you famous"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("A Job Interview"),
+      questions: [
+        { q: "How long ago did the person graduate from university?", options: ["One year ago", "Two years ago", "Three years ago", "Five years ago"], answer: 1 },
+        { q: "What job has the person been doing since graduating?", options: ["Teacher", "Customer service assistant", "Accountant", "Manager"], answer: 1 },
+        { q: "What does the person say is their biggest strength?", options: ["Being very fast", "Staying calm and solving problems under pressure", "Working alone", "Being very strict"], answer: 1 },
+        { q: "What does the candidate ask about at the end?", options: ["Salary", "The training program for new employees", "Vacation days", "The office location"], answer: 1 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("The Fox and the Grapes"),
+      questions: [
+        { q: "What did the fox see in the orchard?", options: ["Apples", "Grapes", "Oranges", "A rabbit"], answer: 1 },
+        { q: "Why couldn't the fox get the grapes?", options: ["They were poisonous", "They were too high to reach", "A dog chased him away", "They had already been picked"], answer: 1 },
+        { q: "What did the fox say about the grapes before leaving?", options: ["They look delicious", "They are probably sour anyway", "He will come back tomorrow", "He will climb the tree"], answer: 1 },
+        { q: "What is the lesson of this story?", options: ["Always try your best", "It is easy to despise what you cannot have", "Foxes cannot jump high", "Grapes are always sour"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
