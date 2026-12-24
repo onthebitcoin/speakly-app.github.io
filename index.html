@@ -10272,6 +10272,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let quizIndex = 0;
   let quizCorrectCount = 0;
   let quizAnswered = false; // đã chọn đáp án cho câu hiện tại chưa (chặn chọn lại)
+  let quizShuffledIndices = []; // thứ tự xáo trộn 4 đáp án của câu đang hiện
+  let quizCorrectDisplayIndex = -1; // vị trí (sau xáo trộn) của đáp án đúng
 
   // Gọi cuối processText() — văn bản vừa xử lý xong có TRÙNG KHỚP 1 bài
   // mẫu đã soạn sẵn câu hỏi không? So khớp bằng nguyên văn (trim) để
@@ -10290,9 +10292,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     quizProgressText.textContent = `Câu ${quizIndex + 1}/${total}`;
     quizQuestionText.textContent = item.q;
     quizFeedbackText.textContent = "";
-    quizOptionsList.innerHTML = item.options.map((opt, i) => `
+    // Xáo trộn vị trí 4 đáp án MỖI LẦN hiện câu hỏi (kể cả khi "Làm lại" cùng
+    // bộ quiz) — nếu không, vị trí đáp án đúng luôn cố định ở 1 ô, người
+    // dùng có thể "học thuộc vị trí" thay vì thực sự hiểu bài khi làm lại.
+    // quizShuffledIndices[hiểnThị] = chỉ số GỐC trong item.options; lưu lại
+    // vị trí hiển thị của đáp án đúng vào quizCorrectDisplayIndex để chấm.
+    quizShuffledIndices = shuffleArray(item.options.map((_, i) => i));
+    quizCorrectDisplayIndex = quizShuffledIndices.indexOf(item.answer);
+    quizOptionsList.innerHTML = quizShuffledIndices.map((origIdx, i) => `
       <button type="button" class="quiz-option-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-sm font-medium text-slate-700 dark:text-slate-200 transition" data-i="${i}">
-        <span class="font-bold text-slate-400 dark:text-slate-500 mr-1.5">${String.fromCharCode(65 + i)}.</span>${escapeHtml(opt)}
+        <span class="font-bold text-slate-400 dark:text-slate-500 mr-1.5">${String.fromCharCode(65 + i)}.</span>${escapeHtml(item.options[origIdx])}
       </button>
     `).join("");
     quizNextBtn.disabled = true;
@@ -10306,15 +10315,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (quizAnswered) return; // chỉ cho chọn 1 lần/câu, tránh "dò đáp án"
     quizAnswered = true;
     const i = Number(btn.dataset.i);
-    const item = currentQuiz.questions[quizIndex];
-    const correct = i === item.answer;
+    const correct = i === quizCorrectDisplayIndex;
     if (correct) quizCorrectCount++;
     [...quizOptionsList.children].forEach((b, bi) => {
       b.classList.remove("hover:bg-[var(--bg-subtle-hover)]");
-      if (bi === item.answer) b.classList.add("quiz-option-correct");
+      if (bi === quizCorrectDisplayIndex) b.classList.add("quiz-option-correct");
       else if (bi === i) b.classList.add("quiz-option-wrong");
     });
-    quizFeedbackText.textContent = correct ? "✅ Chính xác!" : `❌ Chưa đúng — đáp án đúng là ${String.fromCharCode(65 + item.answer)}.`;
+    quizFeedbackText.textContent = correct ? "✅ Chính xác!" : `❌ Chưa đúng — đáp án đúng là ${String.fromCharCode(65 + quizCorrectDisplayIndex)}.`;
     quizFeedbackText.className = "text-sm font-semibold mt-3 " + (correct ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400");
     quizNextBtn.disabled = false;
   }
