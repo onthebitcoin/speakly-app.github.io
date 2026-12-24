@@ -10969,6 +10969,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // de khong bi "mat tien do" khi dang nhap tren thiet bi khac.
       freeSpeaking: read(typeof FREE_SPEAKING_DONE_KEY !== "undefined" ? FREE_SPEAKING_DONE_KEY : "reading-trainer-free-speaking-done-v1"),
       quizDone: read(typeof QUIZ_DONE_KEY !== "undefined" ? QUIZ_DONE_KEY : "reading-trainer-quiz-done-v1"),
+      // Câu đã lưu (nội dung người dùng chủ động lưu lại) và điểm cao Trò
+      // chơi phản xạ (thành tích, lưu RIÊNG theo mode — xem
+      // reactionGameHighScoreKeyForMode) — cũng là dữ liệu đáng giữ qua
+      // nhiều máy, không chỉ các danh sách "đã hoàn thành".
+      savedSentences: read(typeof SAVED_SENTENCES_KEY !== "undefined" ? SAVED_SENTENCES_KEY : "reading-trainer-saved-sentences-v1"),
+      reactionGameHighScoreMeaning: read(reactionGameHighScoreKeyForMode("meaning")),
+      reactionGameHighScoreListen: read(reactionGameHighScoreKeyForMode("listen")),
     };
   }
 
@@ -10983,6 +10990,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     write(ACTIVITY_DATES_KEY, snapshot.activityDates);
     write(typeof FREE_SPEAKING_DONE_KEY !== "undefined" ? FREE_SPEAKING_DONE_KEY : "reading-trainer-free-speaking-done-v1", snapshot.freeSpeaking);
     write(typeof QUIZ_DONE_KEY !== "undefined" ? QUIZ_DONE_KEY : "reading-trainer-quiz-done-v1", snapshot.quizDone);
+    write(typeof SAVED_SENTENCES_KEY !== "undefined" ? SAVED_SENTENCES_KEY : "reading-trainer-saved-sentences-v1", snapshot.savedSentences);
+    if (typeof reactionGameHighScoreKeyForMode === "function") {
+      write(reactionGameHighScoreKeyForMode("meaning"), snapshot.reactionGameHighScoreMeaning);
+      write(reactionGameHighScoreKeyForMode("listen"), snapshot.reactionGameHighScoreListen);
+    }
   }
 
   // Gộp dữ liệu LOCAL (máy đang dùng, có thể đã học 1 ít ở chế độ khách
@@ -11009,6 +11021,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // bài) — cùng quy tắc với roadmap/wordLearn/minimalPairs ở trên.
       freeSpeaking: unionArrays(local.freeSpeaking, remote.freeSpeaking),
       quizDone: unionArrays(local.quizDone, remote.quizDone),
+      savedSentences: unionArrays(local.savedSentences, remote.savedSentences),
+      // Điểm cao là 1 SỐ (không phải danh sách) — gộp bằng cách lấy số LỚN
+      // HƠN giữa 2 bên, không union (union chỉ hợp lý cho mảng).
+      reactionGameHighScoreMeaning: Math.max(Number(local.reactionGameHighScoreMeaning) || 0, Number(remote.reactionGameHighScoreMeaning) || 0),
+      reactionGameHighScoreListen: Math.max(Number(local.reactionGameHighScoreListen) || 0, Number(remote.reactionGameHighScoreListen) || 0),
     };
     if (merged.main && local.main && local.main.text && local.main.text.trim() && local.main.text !== merged.main.text) {
       merged.main = { ...merged.main, text: local.main.text };
