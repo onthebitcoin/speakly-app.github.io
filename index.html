@@ -434,6 +434,16 @@
   .dark .sentence-play-btn { color: var(--accent-300); background: rgba(var(--accent-500-rgb),.15); }
   .dark .sentence-play-btn:hover { background: rgba(var(--accent-500-rgb),.25); }
 
+  /* Nút "Ôn tập từ đã học" trong Học từ — dùng CSS .dark riêng thay vì
+     Tailwind dark:bg-[var(...)]/10 vì tổ hợp arbitrary-value + opacity +
+     dark: KHÔNG được Tailwind Play CDN (JIT runtime) áp dụng đúng, khiến
+     nút vẫn giữ nền sáng (--accent-50) ngay cả khi bật dark mode — phát
+     hiện khi tự kiểm tra bằng getComputedStyle(), không phải đoán. */
+  .word-learn-review-btn { background: var(--accent-50); border-color: var(--accent-100); }
+  .word-learn-review-btn:hover { filter: brightness(0.97); }
+  .dark .word-learn-review-btn { background: rgba(var(--accent-500-rgb),.1) !important; border-color: rgba(var(--accent-500-rgb),.3) !important; }
+  .dark .word-learn-review-btn:hover { background: rgba(var(--accent-500-rgb),.18) !important; }
+
   /* Khi câu này đang được đọc, nút chuyển thành nút DỪNG màu đỏ, dễ thấy,
      để người dùng dừng ngay tại vị trí đang đọc mà không cần cuộn lên trên. */
   .sentence-play-btn-active { color: #e11d48 !important; background: #ffe4e6 !important; }
@@ -2039,6 +2049,17 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <!-- TAB 1 — BƯỚC 1: chọn nhóm từ muốn học, xếp theo 3 mức dễ->khó -->
     <div id="wordLearnGroupView" class="overflow-y-auto flex-1 px-5 py-4 space-y-4">
       <p class="text-xs text-slate-500 dark:text-slate-400">Chọn 1 nhóm từ để học — không cần gõ gì cả, chỉ cần nghe và đọc theo. Học hết nhóm "Mới bắt đầu" trước khi sang nhóm khó hơn.</p>
+      <!-- ÔN TẬP TỪ ĐÃ HỌC — chỉ hiện khi đã học xong ÍT NHẤT 1 nhóm. Gom
+           NGẪU NHIÊN các từ từ MỌI nhóm đã hoàn thành (không phải chỉ 1
+           nhóm) để chống quên — học xong 1 lần không có nghĩa là nhớ mãi,
+           cần ôn lại định kỳ. Xem startWordLearnReview(). -->
+      <button id="wordLearnReviewBtn" class="word-learn-review-btn hidden w-full flex items-center gap-3 px-4 py-3 rounded-xl border transition">
+        <span class="text-xl flex-none">🔁</span>
+        <span class="flex-1 text-left">
+          <span class="block text-sm font-bold text-[var(--accent-700)] dark:text-[var(--accent-300)]">Ôn tập từ đã học</span>
+          <span id="wordLearnReviewDesc" class="block text-xs text-slate-500 dark:text-slate-400"></span>
+        </span>
+      </button>
       <div id="wordLearnGroupList" class="space-y-4"></div>
     </div>
 
@@ -3057,6 +3078,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const wordLearnTabTipsBtn    = document.getElementById("wordLearnTabTipsBtn");
   const wordLearnGroupView     = document.getElementById("wordLearnGroupView");
   const wordLearnGroupList     = document.getElementById("wordLearnGroupList");
+  const wordLearnReviewBtn     = document.getElementById("wordLearnReviewBtn");
+  const wordLearnReviewDesc    = document.getElementById("wordLearnReviewDesc");
   const wordLearnPracticeView  = document.getElementById("wordLearnPracticeView");
   const wordLearnBackBtn       = document.getElementById("wordLearnBackBtn");
   const wordLearnProgress      = document.getElementById("wordLearnProgress");
@@ -8562,6 +8585,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const byLevel = { de: [], tb: [], kho: [] };
     WORD_LEARN_GROUPS.forEach(g => byLevel[g.level].push(g));
     const doneSet = loadWordLearnDoneSet();
+    // Nút "Ôn tập từ đã học" chỉ hiện khi có ít nhất 1 nhóm hoàn thành —
+    // trước đó không có gì để ôn, hiện nút ra sẽ chỉ gây khó hiểu.
+    if (doneSet.size > 0) {
+      const totalReviewWords = WORD_LEARN_GROUPS.filter(g => doneSet.has(g.id)).reduce((sum, g) => sum + g.words.length, 0);
+      wordLearnReviewDesc.textContent = `${doneSet.size} nhóm đã học — ${totalReviewWords} từ, xáo trộn ngẫu nhiên`;
+      wordLearnReviewBtn.classList.remove("hidden");
+    } else {
+      wordLearnReviewBtn.classList.add("hidden");
+    }
     wordLearnGroupList.innerHTML = ["de", "tb", "kho"].map(level => `
       <div>
         <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-1.5">${WORD_LEARN_LEVEL_LABEL[level]}</p>
@@ -8627,6 +8659,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     wordLearnPracticeView.classList.remove("hidden");
     renderWordLearnCurrent();
   }
+  // Ôn tập NGẪU NHIÊN các từ từ MỌI nhóm đã học xong — không gắn với 1
+  // groupId cụ thể nào (wordLearnCurrentGroupId = null), nên lúc học hết
+  // danh sách này sẽ KHÔNG đánh dấu nhầm 1 nhóm nào là "mới hoàn thành"
+  // (xem chỗ gọi markWordLearnGroupDone() chỉ chạy khi có groupId thật).
+  // Tái dùng shuffleArray() đã có sẵn (định nghĩa ở phần Trò chơi phản xạ
+  // phía dưới — function declaration được hoisted nên gọi được từ đây).
+  function startWordLearnReview() {
+    const doneSet = loadWordLearnDoneSet();
+    const words = shuffleArray(WORD_LEARN_GROUPS.filter(g => doneSet.has(g.id)).flatMap(g => g.words));
+    if (!words.length) return;
+    wordLearnPracticeWords = words;
+    wordLearnCurrentGroupId = null;
+    wordLearnIndex = 0;
+    wordLearnGroupView.classList.add("hidden");
+    wordLearnPracticeView.classList.remove("hidden");
+    renderWordLearnCurrent();
+  }
+  wordLearnReviewBtn.addEventListener("click", startWordLearnReview);
 
   async function renderWordLearnCurrent() {
     const word = wordLearnPracticeWords[wordLearnIndex];
