@@ -10191,6 +10191,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const reactionGameHighScoreIntro = document.getElementById("reactionGameHighScoreIntro");
   const reactionGameResultNewHigh = document.getElementById("reactionGameResultNewHigh");
   const REACTION_GAME_HIGH_SCORE_KEY = "reading-trainer-reaction-game-high-score-v1";
+  // Điểm cao nhất lưu RIÊNG theo từng chế độ chơi (đọc & đoán nghĩa vs nghe &
+  // đoán từ) — đây là 2 kỹ năng khác nhau hẳn (đọc hiểu vs nghe hiểu thuần
+  // tuý), gộp chung 1 điểm cao sẽ gây hiểu lầm khi so sánh giữa 2 chế độ.
+  function reactionGameHighScoreKeyForMode(mode) { return REACTION_GAME_HIGH_SCORE_KEY + "-" + mode; }
   // CHẾ ĐỘ CHƠI — xem comment HTML tại #reactionGameModeMeaningBtn. "meaning"
   // (mặc định, như trước giờ) = đọc chữ, đoán NGHĨA tiếng Việt. "listen" =
   // nghe phát âm qua TTS (ẩn chữ hẳn), đoán đúng CÁCH VIẾT của từ — luyện kỹ
@@ -10208,11 +10212,21 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       ? "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!"
       : "Nhìn 1 từ tiếng Anh đã học, chọn ĐÚNG nghĩa tiếng Việt trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!";
   }
+  function refreshReactionGameHighScoreDisplay() {
+    const high = parseInt(localStorage.getItem(reactionGameHighScoreKeyForMode(reactionGameMode)) || "0", 10);
+    if (high > 0) {
+      reactionGameHighScoreIntro.textContent = `🏆 Điểm cao nhất của bạn (${reactionGameMode === "listen" ? "chế độ Nghe" : "chế độ Đọc"}): ${high}/${REACTION_GAME_ROUNDS}`;
+      reactionGameHighScoreIntro.classList.remove("hidden");
+    } else {
+      reactionGameHighScoreIntro.classList.add("hidden");
+    }
+  }
   [reactionGameModeMeaningBtn, reactionGameModeListenBtn].forEach((btn) => {
     btn.addEventListener("click", () => {
       reactionGameMode = btn.dataset.mode;
       localStorage.setItem(REACTION_GAME_MODE_KEY, reactionGameMode);
       updateReactionGameModeUI();
+      refreshReactionGameHighScoreDisplay();
     });
   });
   function speakReactionWord(word) {
@@ -10255,13 +10269,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     reactionGamePlayView.classList.add("hidden");
     reactionGameResultView.classList.add("hidden");
     updateReactionGameModeUI();
-    const high = parseInt(localStorage.getItem(REACTION_GAME_HIGH_SCORE_KEY) || "0", 10);
-    if (high > 0) {
-      reactionGameHighScoreIntro.textContent = `🏆 Điểm cao nhất của bạn: ${high}/${REACTION_GAME_ROUNDS}`;
-      reactionGameHighScoreIntro.classList.remove("hidden");
-    } else {
-      reactionGameHighScoreIntro.classList.add("hidden");
-    }
+    refreshReactionGameHighScoreDisplay();
   }
   function closeReactionGame() {
     reactionGameOverlay.classList.add("hidden");
@@ -10362,9 +10370,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const pct = Math.round((reactionGameScore / total) * 100);
     reactionGameResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "⚡" : pct >= 40 ? "🙂" : "💪";
     reactionGameResultScore.textContent = `${reactionGameScore}/${total} điểm`;
-    const prevHigh = parseInt(localStorage.getItem(REACTION_GAME_HIGH_SCORE_KEY) || "0", 10);
+    const prevHigh = parseInt(localStorage.getItem(reactionGameHighScoreKeyForMode(reactionGameMode)) || "0", 10);
     if (reactionGameScore > prevHigh) {
-      localStorage.setItem(REACTION_GAME_HIGH_SCORE_KEY, String(reactionGameScore));
+      localStorage.setItem(reactionGameHighScoreKeyForMode(reactionGameMode), String(reactionGameScore));
       reactionGameResultNewHigh.classList.remove("hidden");
     } else {
       reactionGameResultNewHigh.classList.add("hidden");
