@@ -10965,6 +10965,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       wordLearn: read(typeof WORD_LEARN_PROGRESS_KEY !== "undefined" ? WORD_LEARN_PROGRESS_KEY : "reading-trainer-word-learn-progress-v1"),
       minimalPairs: read(typeof MINIMAL_PAIRS_PROGRESS_KEY !== "undefined" ? MINIMAL_PAIRS_PROGRESS_KEY : "reading-trainer-minimal-pairs-progress-v1"),
       activityDates: read(ACTIVITY_DATES_KEY),
+      // 2 key moi them sau (Noi tu do, Cau hoi hieu bai) — phai dong bo cung
+      // de khong bi "mat tien do" khi dang nhap tren thiet bi khac.
+      freeSpeaking: read(typeof FREE_SPEAKING_DONE_KEY !== "undefined" ? FREE_SPEAKING_DONE_KEY : "reading-trainer-free-speaking-done-v1"),
+      quizDone: read(typeof QUIZ_DONE_KEY !== "undefined" ? QUIZ_DONE_KEY : "reading-trainer-quiz-done-v1"),
     };
   }
 
@@ -10977,6 +10981,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     write(typeof WORD_LEARN_PROGRESS_KEY !== "undefined" ? WORD_LEARN_PROGRESS_KEY : "reading-trainer-word-learn-progress-v1", snapshot.wordLearn);
     write(typeof MINIMAL_PAIRS_PROGRESS_KEY !== "undefined" ? MINIMAL_PAIRS_PROGRESS_KEY : "reading-trainer-minimal-pairs-progress-v1", snapshot.minimalPairs);
     write(ACTIVITY_DATES_KEY, snapshot.activityDates);
+    write(typeof FREE_SPEAKING_DONE_KEY !== "undefined" ? FREE_SPEAKING_DONE_KEY : "reading-trainer-free-speaking-done-v1", snapshot.freeSpeaking);
+    write(typeof QUIZ_DONE_KEY !== "undefined" ? QUIZ_DONE_KEY : "reading-trainer-quiz-done-v1", snapshot.quizDone);
   }
 
   // Gộp dữ liệu LOCAL (máy đang dùng, có thể đã học 1 ít ở chế độ khách
@@ -10999,6 +11005,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       minimalPairs: unionArrays(local.minimalPairs, remote.minimalPairs),
       learningPath: remote.learningPath || local.learningPath || null,
       activityDates: unionArrays(local.activityDates, remote.activityDates),
+      // Gộp union 2 danh sách "đã hoàn thành" mới (Nói tự do, Câu hỏi hiểu
+      // bài) — cùng quy tắc với roadmap/wordLearn/minimalPairs ở trên.
+      freeSpeaking: unionArrays(local.freeSpeaking, remote.freeSpeaking),
+      quizDone: unionArrays(local.quizDone, remote.quizDone),
     };
     if (merged.main && local.main && local.main.text && local.main.text.trim() && local.main.text !== merged.main.text) {
       merged.main = { ...merged.main, text: local.main.text };
