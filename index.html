@@ -3247,6 +3247,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     "At the Airport\nGood morning! May I see your passport and ticket, please?\nGood morning. Here you are.\nThank you. Do you have any luggage to check in?\nYes, I have one suitcase.\nPlease put it on the scale. ... Okay, here is your boarding pass. Your flight is at gate twelve.\nThank you. What time does boarding start?\nBoarding starts at nine thirty, one hour before the flight.\nGreat, thank you for your help.",
     "Booking a Hotel Room\nGood afternoon, how can I help you?\nHi, I would like to book a room for two nights.\nOf course. Would you like a single room or a double room?\nA double room, please. Does it include breakfast?\nYes, breakfast is included from seven to ten in the morning.\nThat sounds great. How much is the room per night?\nIt is fifty dollars per night, so one hundred dollars in total.\nPerfect, I will take it.",
     "Asking for Directions\nExcuse me, could you tell me how to get to the train station?\nSure. Go straight ahead for two blocks, then turn left at the traffic light.\nTurn left at the traffic light. What's next?\nAfter that, the train station is on your right. You can't miss it.\nHow long will it take to walk there?\nIt usually takes about ten minutes on foot.\nThank you so much for your help!\nYou're welcome. Have a nice trip!",
+    "A Phone Call\nHello, this is Mai speaking.\nHi Mai, this is Tom. Is now a good time to talk?\nYes, go ahead.\nI just wanted to check if you are free this weekend.\nSorry, I'm busy on Saturday, but Sunday is fine for me.\nGreat, let's meet on Sunday then. How about two o'clock?\nSounds perfect. See you on Sunday at two.\nOkay, bye for now!\nBye!",
     "At the Bank\nGood morning. I would like to open a new savings account.\nOf course. Do you already have an account with our bank?\nNo, this will be my first account here.\nNo problem. I will need your ID card and a small deposit to open the account.\nHere is my ID. How much is the minimum deposit?\nThe minimum deposit is twenty dollars. Would you also like to set up online banking?\nYes, please. That would be very convenient for me.\nGreat, I will prepare everything for you now.",
     "At the Doctor's\nGood morning. What seems to be the problem today?\nI have had a headache and a sore throat for the past three days.\nI see. Have you had a fever as well?\nYes, a mild fever, especially in the evening.\nLet me check your throat and temperature. ... It looks like you have a mild infection. I will prescribe some medicine.\nHow often should I take the medicine?\nTake it twice a day after meals, and make sure to drink plenty of water and get enough rest.\nThank you, doctor.",
     "The Ant and the Grasshopper\nIn a field, an ant worked hard all summer, collecting food for the winter.\nA grasshopper spent the summer singing and playing instead of working.\n\"Why don't you rest and enjoy the sunshine with me?\" asked the grasshopper.\n\"I am preparing for winter,\" said the ant. \"You should do the same.\"\nThe grasshopper just laughed and continued to play.\nWhen winter came, the grasshopper had no food and was very cold and hungry.\nThe ant, however, had plenty of food stored safely in his home.\nIt is wise to prepare today for the needs of tomorrow.",
@@ -3304,6 +3305,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở sân bay",              descVi: "Hội thoại làm thủ tục check-in và gửi hành lý tại sân bay." },
     { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Đặt phòng khách sạn",     descVi: "Hội thoại đặt phòng khách sạn, hỏi giá và dịch vụ ăn sáng." },
     { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Hỏi đường",              descVi: "Hội thoại hỏi đường đến nhà ga, chỉ đường đơn giản." },
+    { level: "de",  levelLabel: "Dễ",        genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Gọi điện thoại",          descVi: "Hội thoại gọi điện hỏi thăm bạn bè và hẹn gặp mặt — mẫu câu dùng được ngay khi gọi điện thật." },
     { level: "tb",  levelLabel: "Trung bình", genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở ngân hàng",            descVi: "Hội thoại mở tài khoản tiết kiệm mới tại ngân hàng." },
     { level: "tb",  levelLabel: "Trung bình", genre: "hoi-thoai", genreLabel: "Hội thoại",      titleVi: "Ở phòng khám",           descVi: "Hội thoại khám bệnh khi bị đau họng, sốt nhẹ." },
     { level: "de",  levelLabel: "Dễ",        genre: "ngu-ngon",  genreLabel: "Truyện ngụ ngôn", titleVi: "Kiến và Châu Chấu",      descVi: "Truyện ngụ ngôn Aesop: chăm chỉ chuẩn bị trước sẽ không lo khi khó khăn đến." },
@@ -3415,6 +3417,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "How many blocks should they go straight?", options: ["One", "Two", "Three", "Four"], answer: 1 },
         { q: "Which side is the destination on?", options: ["Left", "Right", "Straight ahead", "Behind"], answer: 1 },
         { q: "How long does it take to walk there?", options: ["Five minutes", "Ten minutes", "Twenty minutes", "Half an hour"], answer: 1 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("A Phone Call"),
+      questions: [
+        { q: "Who is calling Mai?", options: ["Her brother", "Tom", "Her mother", "A stranger"], answer: 1 },
+        { q: "Why is Tom calling?", options: ["To ask for money", "To check if Mai is free this weekend", "To cancel a trip", "To say sorry"], answer: 1 },
+        { q: "Which day is Mai busy?", options: ["Saturday", "Sunday", "Both days", "Neither day"], answer: 0 },
+        { q: "What time will they meet?", options: ["One o'clock", "Two o'clock", "Three o'clock", "Four o'clock"], answer: 1 },
       ],
     },
     {
