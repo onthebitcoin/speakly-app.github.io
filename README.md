@@ -51,8 +51,9 @@ Học từ vựng & kiểm tra:
   nghiệp, phương tiện...), có IPA + nghĩa + phát âm mẫu từng từ.
 - Câu hỏi hiểu bài (quiz) cho hơn 2/3 số bài mẫu — kiểm tra đọc hiểu sau khi
   đọc xong 1 bài.
-- Trò chơi Phản xạ nhanh: 2 chế độ "Đọc & đoán nghĩa" / "Nghe & đoán từ",
-  tính giờ, chấm điểm, lưu điểm cao nhất riêng theo từng chế độ.
+- Trò chơi Phản xạ nhanh: 3 chế độ "Đọc & đoán nghĩa" / "Nghe & đoán từ" /
+  "Nghe & đoán nghĩa", tính giờ, chấm điểm, lưu điểm cao nhất riêng theo
+  từng chế độ.
 
 Theo dõi tiến độ & hướng dẫn:
 - Study streak (chuỗi ngày học liên tục), bảng Tiến độ học tập tổng hợp.
