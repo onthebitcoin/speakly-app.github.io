@@ -3210,6 +3210,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const SAMPLE_TEXTS = [
     "My Morning\nI wake up at six o'clock every morning.\nFirst, I brush my teeth and wash my face.\nThen I eat breakfast with my family.\nI usually eat bread and eggs.\nAfter breakfast, I get dressed and go to school.\nI feel happy when the sun is shining.",
     "My Family\nI have a small family.\nThere are four people in my family: my father, my mother, my brother, and me.\nMy father is a teacher. He works at a school near our house.\nMy mother is a nurse. She helps sick people every day.\nMy brother is ten years old. He likes to play football.\nI love my family very much.",
+    "Introducing Myself\nHello, my name is Linh.\nNice to meet you.\nI am twenty years old.\nI am from Hanoi, Vietnam.\nI am a student. I study at a university in the city.\nIn my free time, I like listening to music and reading books.\nI am learning English because I want to travel and talk to more people.",
     "At the Supermarket\nYesterday, I went to the supermarket with my mother.\nWe bought rice, milk, and fresh vegetables.\nThe supermarket was very crowded because it was the weekend.\nMy mother paid for the food at the counter.\nThen we carried the bags home together.\nI was tired, but happy to help her.",
     "Today's Weather\nToday is a sunny day.\nThe sky is blue and there are no clouds.\nIt is warm, so many people are walking outside.\nSome children are playing in the park.\nI think it will rain tomorrow, so I will stay at home.\nI like sunny days better than rainy days.",
     "A Trip to the Beach\nLast summer, my family and I went on a trip to the beach.\nWe woke up early and drove for three hours to get there.\nWhen we arrived, the sand was warm and the water was clear blue.\nMy brother and I swam in the sea while our parents rested under an umbrella.\nIn the afternoon, we ate fresh seafood at a small restaurant near the shore.\nIt was one of the best days of the year, and we promised to go back again next summer.",
@@ -3266,6 +3267,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const SAMPLE_META = [
     { level: "de",  levelLabel: "Dễ",        genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Buổi sáng của tôi",      descVi: "Kể lại 1 buổi sáng bình thường: thức dậy, vệ sinh cá nhân, ăn sáng, đi học." },
     { level: "de",  levelLabel: "Dễ",        genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Gia đình của tôi",        descVi: "Giới thiệu các thành viên trong gia đình và công việc của từng người." },
+    { level: "de",  levelLabel: "Dễ",        genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Tự giới thiệu bản thân",  descVi: "Những câu nói đầu tiên cần biết: tên, tuổi, quê quán, nghề nghiệp, sở thích — dùng được ngay khi gặp người mới." },
     { level: "de",  levelLabel: "Dễ",        genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Đi siêu thị",             descVi: "Đi siêu thị mua đồ ăn cùng mẹ vào ngày cuối tuần." },
     { level: "de",  levelLabel: "Dễ",        genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Thời tiết hôm nay",       descVi: "Miêu tả 1 ngày nắng đẹp và dự đoán trời sẽ mưa vào ngày mai." },
     { level: "tb",  levelLabel: "Trung bình", genre: "doi-song", genreLabel: "Đời sống",       titleVi: "Chuyến đi biển",         descVi: "Kỳ nghỉ hè đi biển cùng gia đình: tắm biển, ăn hải sản, kỷ niệm đáng nhớ." },
@@ -3377,6 +3379,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What is the father's job?", options: ["Nurse", "Teacher", "Doctor", "Driver"], answer: 1 },
         { q: "What is the mother's job?", options: ["Teacher", "Nurse", "Chef", "Engineer"], answer: 1 },
         { q: "How old is the brother?", options: ["Eight", "Nine", "Ten", "Eleven"], answer: 2 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("Introducing Myself"),
+      questions: [
+        { q: "How old is the speaker?", options: ["Eighteen", "Nineteen", "Twenty", "Twenty-one"], answer: 2 },
+        { q: "Where is the speaker from?", options: ["Ho Chi Minh City", "Da Nang", "Hanoi", "Hue"], answer: 2 },
+        { q: "What does the speaker do?", options: ["Teacher", "Student", "Nurse", "Engineer"], answer: 1 },
+        { q: "Why is the speaker learning English?", options: ["For a test only", "To travel and talk to more people", "Because of family pressure", "No reason given"], answer: 1 },
       ],
     },
     {
