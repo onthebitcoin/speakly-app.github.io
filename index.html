@@ -2639,7 +2639,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
          1 hàng ngang bình thường từ breakpoint sm trở lên. -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-5 py-4 border-t border-slate-100 dark:border-slate-800 flex-none">
       <span id="samplePickerCount" class="text-sm font-semibold text-slate-500 dark:text-slate-400 flex-none whitespace-nowrap">Đã chọn: 0 câu</span>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center flex-wrap gap-2">
         <!-- "Chèn vào ô nhập" LUÔN NỐI THÊM (không thay thế) vào nội dung
              đang có sẵn trong ô nhập — nếu ô nhập còn bài cũ, bài mới sẽ bị
              DÍNH LIỀN vào sau, rối. Thêm nút xoá NGAY TẠI ĐÂY để xoá nội
@@ -2649,6 +2649,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <button id="samplePickerClearInputBtn" type="button" title="Xoá sạch nội dung đang có trong ô nhập (không phải bỏ tick chọn)"
           class="flex-none whitespace-nowrap inline-flex items-center gap-1 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition px-2.5 py-2 rounded-lg">
           <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xoá ô nhập
+        </button>
+        <!-- NGẪU NHIÊN — người mới (48 bài mẫu) dễ bị "tê liệt lựa chọn"
+             (choice paralysis), không biết chọn bài nào. Nút này tự chọn 1
+             bài BẤT KỲ (ưu tiên mức Dễ nếu người dùng chưa đổi bộ lọc) và
+             chèn luôn vào ô nhập — 1 bấm là xong, không cần duyệt qua 48
+             tab. Xem randomSampleInsert(). -->
+        <button id="samplePickerRandomBtn" type="button" title="Chọn ngẫu nhiên 1 bài mẫu và chèn luôn"
+          class="flex-none whitespace-nowrap inline-flex items-center gap-1 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-[var(--accent-600)] dark:hover:text-[var(--accent-400)] transition px-2.5 py-2 rounded-lg">
+          🎲 Ngẫu nhiên
         </button>
         <button id="samplePickerClearBtn" class="flex-none whitespace-nowrap text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition px-2.5 py-2 rounded-lg">Bỏ chọn hết</button>
         <button id="samplePickerInsertBtn" class="flex-1 sm:flex-none justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition active:scale-95">
@@ -2826,6 +2835,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerCount      = document.getElementById("samplePickerCount");
   const samplePickerClearBtn   = document.getElementById("samplePickerClearBtn");
   const samplePickerClearInputBtn = document.getElementById("samplePickerClearInputBtn");
+  const samplePickerRandomBtn = document.getElementById("samplePickerRandomBtn");
   const samplePickerInsertBtn  = document.getElementById("samplePickerInsertBtn");
   const samplePickerSelectAllCb    = document.getElementById("samplePickerSelectAllCb");
   const samplePickerSelectAllLabel = document.getElementById("samplePickerSelectAllLabel");
@@ -7481,6 +7491,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       return chosenIdxsSorted.map(i => allSentences[i]).join("\n\n");
     });
     appendToInputText(blocks.join("\n\n"));
+    saveState();
+    samplePickerSelections.clear();
+    closeSamplePicker();
+  });
+  samplePickerRandomBtn.addEventListener("click", () => {
+    // Ưu tiên chọn trong các bài ĐANG được bộ lọc hiện tại cho phép hiện
+    // (nếu người dùng đã lọc theo mức độ/thể loại) — tôn trọng lựa chọn
+    // đó thay vì bỏ qua hoàn toàn khi bấm Ngẫu nhiên.
+    const candidates = [];
+    SAMPLE_TEXTS.forEach((_, i) => { if (sampleMatchesFilters(i)) candidates.push(i); });
+    const pool = candidates.length > 0 ? candidates : SAMPLE_TEXTS.map((_, i) => i);
+    const randomIdx = pool[Math.floor(Math.random() * pool.length)];
+    const current = inputText.value.trim();
+    if (current && current !== SAMPLE_TEXTS[randomIdx].trim()) {
+      if (!confirm("Ô nhập đang có nội dung khác. Thay bằng bài ngẫu nhiên mới?")) return;
+    }
+    inputText.value = SAMPLE_TEXTS[randomIdx];
     saveState();
     samplePickerSelections.clear();
     closeSamplePicker();
