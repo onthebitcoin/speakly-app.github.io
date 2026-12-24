@@ -1108,6 +1108,11 @@
      đầu trang) thì bật tooltip XUỐNG DƯỚI để không bị cắt ngoài viewport. */
   [data-tip-below]::after { bottom: auto; top: calc(100% + 7px); transform: translateX(-50%) translateY(-3px); }
 
+  /* NGHE TRƯỚC KHI XEM CHỮ — xem comment HTML tại #listenFirstToggle.
+     Blur mạnh + chặn tương tác để không ai "lách" đọc được chữ mờ mờ hay
+     bấm trúng từ bên dưới lớp phủ. */
+  #fullTextBlock.listen-first-blurred { filter: blur(14px); user-select: none; pointer-events: none; transition: filter .2s ease; }
+
   /* Chấm màu + nhãn mức độ khó cho popup "Bài mẫu" (xem SAMPLE_META) —
      xanh = Dễ, vàng = Trung bình, đỏ = Khó. Dùng chung 1 bảng màu cho cả
      chấm nhỏ trên tab và nhãn to trong dòng mô tả. */
@@ -1611,6 +1616,18 @@
          sau văn bản như trước, nên cần 1 dòng nhắc nhỏ để không ai hiểu
          lầm phải bấm nút đó trước khi gõ. -->
     <p class="text-xs text-slate-400 dark:text-slate-500 mb-3">Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.</p>
+    <!-- NGHE TRƯỚC KHI XEM CHỮ (tuỳ chọn, mặc định TẮT) — luyện kỹ năng
+         NGHE HIỂU thực sự: nếu bật, sau khi xử lý xong văn bản sẽ bị làm
+         mờ (blur) ngay, người dùng phải bấm "Đọc toàn bộ" ở thanh công cụ
+         để NGHE trước, rồi mới bấm nút lộ chữ ra để đọc/kiểm tra lại. Nếu
+         tắt (mặc định) thì hành vi y hệt trước giờ — chữ hiện ngay, không
+         ảnh hưởng ai không dùng tính năng này. Xem activateListenFirstMode()/
+         revealListenFirstText() ở phần JS, và maybeActivateListenFirstMode()
+         được gọi cuối processText(). -->
+    <label class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-3 cursor-pointer select-none w-fit">
+      <input type="checkbox" id="listenFirstToggle" class="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--accent-600)] focus:ring-[var(--accent-500)]">
+      <span>🎧 Nghe trước khi xem chữ <span class="text-slate-400 dark:text-slate-500">(luyện nghe hiểu, không bắt buộc)</span></span>
+    </label>
     <textarea id="inputText" rows="7"
       class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-4 py-3.5 text-[1.05rem] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]/60 focus:border-[var(--accent-400)] transition resize-y"
       placeholder="Ví dụ:
@@ -1706,7 +1723,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
        KHU VỰC VĂN BẢN CHÍNH — mỗi TỪ xếp chồng 3 dòng: Anh → IPA → Việt.
        Khi đọc, cả 3 phần của từ đang đọc được active cùng lúc.
        ============================================================ -->
-  <section id="printArea" class="hidden bg-[var(--bg-card)] rounded-2xl card-elevated ring-1 ring-slate-200 dark:ring-slate-800 p-5 sm:p-8">
+  <section id="printArea" class="hidden relative bg-[var(--bg-card)] rounded-2xl card-elevated ring-1 ring-slate-200 dark:ring-slate-800 p-5 sm:p-8">
     <h2 class="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 mb-5">
       <span class="flex items-center gap-2 min-w-0">
         <i data-lucide="align-left" class="w-3.5 h-3.5 flex-none"></i>
@@ -1726,6 +1743,21 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       </button>
     </h2>
     <div id="fullTextBlock"></div>
+    <!-- Lớp phủ "Nghe trước khi xem chữ" — chỉ hiện khi #listenFirstToggle
+         đang bật VÀ vừa xử lý xong văn bản (xem maybeActivateListenFirstMode()).
+         Che toàn bộ fullTextBlock bằng backdrop mờ, chữ bên dưới bị blur qua
+         class listen-first-blurred (không dùng display:none vì cần layout
+         giữ nguyên để lớp phủ định vị đúng kích thước). -->
+    <div id="listenFirstPanel" class="hidden absolute inset-0 z-20 flex items-center justify-center p-4">
+      <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-xl max-w-sm w-full p-5 text-center">
+        <div class="text-3xl mb-2">🎧</div>
+        <p class="font-bold text-slate-800 dark:text-slate-100 mb-1">Hãy nghe trước đã nhé!</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Bấm <b>"Đọc toàn bộ"</b> ở phía trên để nghe bài này. Nghe xong (có thể nghe lại nhiều lần), bấm nút bên dưới để xem chữ.</p>
+        <button id="listenFirstRevealBtn" class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+          <i data-lucide="eye" class="w-4 h-4"></i> Tôi nghe xong rồi, hiện chữ ra
+        </button>
+      </div>
+    </div>
     <!-- Khoảng TRỐNG ĐỆM phía dưới cùng, chiều cao đặt ĐỘNG qua JS (xem
          ensureReaderBottomSpacer()) — không có khoảng đệm này, các câu ở
          GẦN CUỐI văn bản không có đủ chỗ để cuộn lên GIỮA màn hình (đã hết
@@ -3035,6 +3067,33 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const toggleSentenceViBtn  = document.getElementById("toggleSentenceViBtn");
 
   const fullTextBlock       = document.getElementById("fullTextBlock");
+
+  // NGHE TRƯỚC KHI XEM CHỮ — xem comment HTML tại #listenFirstToggle.
+  const listenFirstToggle    = document.getElementById("listenFirstToggle");
+  const listenFirstPanel     = document.getElementById("listenFirstPanel");
+  const listenFirstRevealBtn = document.getElementById("listenFirstRevealBtn");
+  const LISTEN_FIRST_KEY = "reading-trainer-listen-first-v1";
+  if (listenFirstToggle) {
+    listenFirstToggle.checked = localStorage.getItem(LISTEN_FIRST_KEY) === "1";
+    listenFirstToggle.addEventListener("change", () => {
+      localStorage.setItem(LISTEN_FIRST_KEY, listenFirstToggle.checked ? "1" : "0");
+    });
+  }
+  function clearListenFirstOverlay() {
+    fullTextBlock.classList.remove("listen-first-blurred");
+    listenFirstPanel.classList.add("hidden");
+  }
+  function maybeActivateListenFirstMode() {
+    if (listenFirstToggle && listenFirstToggle.checked) {
+      fullTextBlock.classList.add("listen-first-blurred");
+      listenFirstPanel.classList.remove("hidden");
+    } else {
+      clearListenFirstOverlay();
+    }
+  }
+  if (listenFirstRevealBtn) {
+    listenFirstRevealBtn.addEventListener("click", clearListenFirstOverlay);
+  }
 
   const resultsToolbar      = document.getElementById("resultsToolbar");
   const resultsCountEl      = document.getElementById("resultsCount");
@@ -6868,6 +6927,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     resultsToolbar.classList.add("hidden");
     resultsToolbar.classList.remove("flex");
     printArea.classList.add("hidden"); // chưa có dữ liệu -> ẩn luôn khung "Văn bản · IPA · Dịch nghĩa"
+    clearListenFirstOverlay(); // văn bản mới -> xoá lớp phủ "nghe trước" cũ (nếu có) trước khi build lại
     stopAll();
 
     if (units.length === 0) {
@@ -7012,6 +7072,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     maybeShowPostProcessTour(); // lần ĐẦU TIÊN xử lý xong -> chỉ luôn chỗ Nghe/Luyện nói (xem #tourOverlay)
     maybeShowQuizBtn(); // hiện nút "Câu hỏi hiểu bài" nếu văn bản khớp 1 bài mẫu có soạn sẵn câu hỏi
     updateStudyStreak(); // +1 chuỗi ngày học nếu đây là lần xử lý văn bản ĐẦU TIÊN trong ngày hôm nay
+    maybeActivateListenFirstMode(); // nếu bật "Nghe trước khi xem chữ" -> làm mờ chữ + hiện lớp phủ ngay
   }
 
   // ----------------------------------------------------------------------
