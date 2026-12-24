@@ -3446,6 +3446,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What is the overall tone of this interview?", options: ["Angry", "Thoughtful and positive", "Confused", "Rushed"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("An Accounting Interview"),
+      questions: [
+        { q: "Why did the person choose accounting?", options: ["Easy job", "Likes working with numbers and keeping things organized", "High pay", "Family tradition"], answer: 1 },
+        { q: "What did the person prepare in their previous job?", options: ["Marketing plans", "Monthly financial reports", "Sales calls", "Product designs"], answer: 1 },
+        { q: "What does the person do when numbers don't match?", options: ["Guess the answer", "Go back through records step by step", "Ignore the difference", "Ask a coworker to fix it"], answer: 1 },
+        { q: "What skill does the interviewer say is important in this field?", options: ["Speaking loudly", "Checking records carefully instead of guessing", "Working fast", "Being friendly"], answer: 1 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("A Sales Interview"),
+      questions: [
+        { q: "What does the person believe is more important than closing a deal?", options: ["Talking fast", "Understanding what the customer truly needs", "Giving discounts", "Working long hours"], answer: 1 },
+        { q: "How does the person handle rejection?", options: ["Gets angry", "Doesn't take it personally and learns from it", "Stops trying", "Blames the customer"], answer: 1 },
+        { q: "What is the FIRST step in the person's sales process?", options: ["Close the deal", "Understand the customer's needs", "Give a discount", "Call the manager"], answer: 1 },
+        { q: "How does the interviewer describe this approach?", options: ["Aggressive", "Customer-focused", "Old-fashioned", "Risky"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
