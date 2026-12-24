@@ -4517,7 +4517,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // "Dr." dùng làm CHỨC DANH ("Dr. Smith" = Doctor Smith) bị tra NHẦM ra
   // phát âm của "drive" (lỗi thực tế phát hiện khi rà soát). Kiểm tra
   // bảng này TRƯỚC CẢ từ điển lớn vì đây là các từ đã BIẾT CHẮC sai.
-  const IPA_CORRECTIONS = { "dr": "/ˈdɑktər/" };
+  // "read" (dạng NGUYÊN THỂ/HIỆN TẠI, vd "I read books every day") trong
+  // từ điển offline (CMU dict) lại lưu phiên âm THÌ QUÁ KHỨ "/rɛd/" (giống
+  // "red") thay vì "/rid/" (giống "reed") - SAI cho dạng dùng PHỔ BIẾN
+  // NHẤT. Xác nhận: mọi dạng liên quan khác (reads/rˈidz/, reading/rˈidɪŋ/,
+  // reader/rˈidɚ/...) đều dùng đúng âm "rid" - chỉ riêng từ gốc "read" bị
+  // lệch sang nghĩa quá khứ. Người dùng thực tế phát hiện và báo lỗi này.
+  const IPA_CORRECTIONS = { "dr": "/ˈdɑktər/", "read": "/rid/" };
 
   async function fetchWordIPA(word, attempt = 0) {
     const key = word.toLowerCase();
