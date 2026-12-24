@@ -5639,21 +5639,21 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
   // ----------------------------------------------------------------------
   // CHUỖI NGÀY HỌC (streak) — xem comment HTML tại #studyStreakBadge.
-  // Dùng ngày THEO GIỜ ĐỊA PHƯƠNG của máy người dùng (không dùng UTC, tránh
-  // lệch ngày vì múi giờ), so sánh bằng chuỗi "YYYY-MM-DD" đơn giản.
+  // QUAN TRỌNG: dùng CHUNG nguồn dữ liệu với hệ thống streak đã có sẵn
+  // (ACTIVITY_DATES_KEY / recordActivityToday() / computeStudyStreak(),
+  // định nghĩa phía dưới — gọi được từ đây nhờ function hoisting) thay vì
+  // tự đếm riêng. Hệ thống đó đã được nối sẵn với Học từ/Luyện âm
+  // khó/Luyện nghe chép chính tả/Lộ trình VÀ đồng bộ khi đăng nhập — tự
+  // làm 1 bộ đếm streak riêng sẽ cho 2 con số KHÁC NHAU, gây rối. Badge ở
+  // đây chỉ là 1 nơi HIỂN THỊ DỄ THẤY HƠN (luôn hiện cạnh logo) của CÙNG
+  // 1 con số đang có trong menu tài khoản (accountProgressSummary).
   // ----------------------------------------------------------------------
-  const STUDY_STREAK_KEY = "reading-trainer-study-streak-v1";
-  function todayLocalStr() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }
+  const STREAK_MILESTONES_CELEBRATED_KEY = "reading-trainer-streak-milestones-celebrated-v1";
   function renderStudyStreak() {
     const badge = document.getElementById("studyStreakBadge");
     const countEl = document.getElementById("studyStreakCount");
     if (!badge || !countEl) return;
-    let data;
-    try { data = JSON.parse(localStorage.getItem(STUDY_STREAK_KEY) || "null"); } catch (e) { data = null; }
-    const streak = data && typeof data.streak === "number" ? data.streak : 0;
+    const streak = computeStudyStreak();
     if (streak > 0) {
       countEl.textContent = String(streak);
       badge.classList.remove("hidden");
@@ -5664,28 +5664,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     }
   }
   function updateStudyStreak() {
-    const today = todayLocalStr();
-    let data;
-    try { data = JSON.parse(localStorage.getItem(STUDY_STREAK_KEY) || "null"); } catch (e) { data = null; }
-    if (data && data.lastDate === today) return; // đã tính hôm nay rồi, không tính lần xử lý thứ 2 trong ngày
-    let streak = 1;
-    let celebrated = (data && Array.isArray(data.celebrated)) ? data.celebrated : [];
-    if (data && data.lastDate) {
-      const prev = new Date(data.lastDate + "T00:00:00");
-      const cur = new Date(today + "T00:00:00");
-      const diffDays = Math.round((cur - prev) / 86400000);
-      if (diffDays === 1) streak = (data.streak || 0) + 1; // đúng NGÀY LIỀN KỀ hôm qua -> nối chuỗi
-      else celebrated = []; // bắt đầu chuỗi mới (bị ngắt quãng) -> reset luôn danh sách mốc đã ăn mừng
-    }
-    try { localStorage.setItem(STUDY_STREAK_KEY, JSON.stringify({ lastDate: today, streak, celebrated })); } catch (e) { /* ignore */ }
+    recordActivityToday(); // xử lý văn bản cũng tính là 1 hoạt động học (giống Học từ/Luyện âm khó/Lộ trình)
+    const streak = computeStudyStreak();
     renderStudyStreak();
     // Mốc đáng ăn mừng (quen thuộc với các app luyện tập hằng ngày khác) —
-    // chỉ rung/phóng to iCON ĐÚNG 1 LẦN cho mỗi mốc, không lặp lại nếu mở
-    // app nhiều lần trong ngày đã đạt mốc đó.
+    // chỉ rung/phóng to icon ĐÚNG 1 LẦN cho mỗi mốc, không lặp lại nếu mở
+    // app nhiều lần trong ngày đã đạt mốc đó. Reset danh sách đã ăn mừng
+    // nếu streak hiện tại NHỎ HƠN mốc lớn nhất đã ăn mừng trước đó (nghĩa
+    // là chuỗi vừa bị đứt quãng rồi bắt đầu lại).
     const MILESTONES = [3, 7, 14, 30, 60, 100, 365];
+    let celebrated;
+    try { celebrated = JSON.parse(localStorage.getItem(STREAK_MILESTONES_CELEBRATED_KEY) || "[]"); } catch (e) { celebrated = []; }
+    if (!Array.isArray(celebrated)) celebrated = [];
+    if (celebrated.length && streak < Math.max(...celebrated)) celebrated = [];
     if (MILESTONES.includes(streak) && !celebrated.includes(streak)) {
       celebrated.push(streak);
-      try { localStorage.setItem(STUDY_STREAK_KEY, JSON.stringify({ lastDate: today, streak, celebrated })); } catch (e) { /* ignore */ }
+      try { localStorage.setItem(STREAK_MILESTONES_CELEBRATED_KEY, JSON.stringify(celebrated)); } catch (e) { /* ignore */ }
       const badge = document.getElementById("studyStreakBadge");
       if (badge) {
         badge.classList.add("streak-milestone-pulse");
@@ -9978,6 +9972,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (set.has(today)) return; // đã ghi hôm nay rồi, khỏi ghi lại nhiều lần vô ích
     set.add(today);
     try { localStorage.setItem(ACTIVITY_DATES_KEY, JSON.stringify([...set])); } catch (e) { /* ignore */ }
+    // Cập nhật NGAY badge 🔥 cạnh logo (xem #studyStreakBadge) — nếu không
+    // gọi ở đây, badge sẽ đứng yên/sai số cho tới lần xử lý văn bản hoặc
+    // tải lại trang kế tiếp, dù người dùng VỪA hoàn thành 1 hoạt động khác
+    // (Học từ/Luyện âm khó/Luyện nghe chép chính tả/Lộ trình) đáng lẽ phải
+    // tính vào chuỗi ngay lúc đó.
+    if (typeof renderStudyStreak === "function") renderStudyStreak();
   }
   // Đếm NGƯỢC từ hôm nay: nếu hôm nay CHƯA học gì thì bắt đầu đếm từ hôm
   // qua (không huỷ chuỗi oan chỉ vì chưa kịp học trong ngày, miễn hôm qua
