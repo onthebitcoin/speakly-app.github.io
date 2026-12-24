@@ -13,12 +13,16 @@ dùng Web Speech API để đọc văn bản). Có thể mở trực tiếp qua 
 
 ## Tính năng chính
 
-- Dán văn bản tiếng Anh bất kỳ → tự tách câu/từ, hiện IPA + nghĩa tiếng Việt
-  xếp chồng dưới mỗi từ (Anh → IPA → Việt).
+Đọc & nghe:
+- Dán văn bản tiếng Anh bất kỳ (hoặc nhập link, app tự lấy nội dung chính qua
+  r.jina.ai) → tự tách câu/từ, hiện IPA + nghĩa tiếng Việt xếp chồng dưới mỗi
+  từ (Anh → IPA → Việt).
 - Đọc to bằng Web Speech API của trình duyệt, highlight đúng từ đang đọc.
 - Đọc toàn bộ / đọc từ 1 câu bất kỳ / lặp lại 1 câu / lặp lại toàn bộ văn bản
   liên tục — có thể bật lặp lại ngay giữa lúc đang đọc mà không bị ngắt về
   đầu.
+- "Nghe trước khi xem chữ": tuỳ chọn làm mờ hẳn văn bản cho đến khi nghe xong
+  rồi mới bấm hiện chữ ra — luyện nghe hiểu thật sự, không bị "nhìn trước".
 - Chế độ Tập trung (toàn màn hình): câu đang đọc tự phóng to + căn giữa màn
   hình, các câu khác mờ đi — có thể tắt riêng hiệu ứng zoom này nếu không
   thích, không cần thoát hẳn chế độ toàn màn hình.
@@ -28,6 +32,31 @@ dùng Web Speech API để đọc văn bản). Có thể mở trực tiếp qua 
   đổi giọng đọc, đổi theme màu, chế độ sáng/tối, lưu trạng thái vào
   localStorage.
 - Copy / tải .txt / in văn bản đã xử lý.
+
+Luyện nói & nghe chép chính tả:
+- Shadowing (nói đuổi): ghi âm theo câu, chấm điểm độ giống so với câu gốc,
+  chỉ rõ từ nào phát âm chưa chuẩn.
+- Luyện nghe chép chính tả (Dictation): nghe câu rồi gõ lại, chấm điểm % đúng,
+  gạch chân từ sai, bấm nghe lại riêng từng từ hoặc xem đáp án.
+- Luyện âm khó (Minimal Pairs): 15 cặp âm người Việt hay nhầm (th/s, r/l,
+  v/w...), nghe mẫu + ghi âm + chấm điểm xem giống âm nào hơn, có hướng dẫn
+  phát âm bài bản (vị trí lưỡi/môi, mẹo phân biệt).
+
+Học từ vựng & kiểm tra:
+- Học từ theo 33+ nhóm chủ đề (màu sắc, ngày trong tuần, cảm xúc, nghề
+  nghiệp, phương tiện...), có IPA + nghĩa + phát âm mẫu từng từ.
+- Câu hỏi hiểu bài (quiz) cho hơn 2/3 số bài mẫu — kiểm tra đọc hiểu sau khi
+  đọc xong 1 bài.
+- Trò chơi Phản xạ nhanh: 2 chế độ "Đọc & đoán nghĩa" / "Nghe & đoán từ",
+  tính giờ, chấm điểm, lưu điểm cao nhất riêng theo từng chế độ.
+
+Theo dõi tiến độ & hướng dẫn:
+- Study streak (chuỗi ngày học liên tục), bảng Tiến độ học tập tổng hợp.
+- Lưu câu yêu thích để ôn lại sau.
+- Hướng dẫn sử dụng chi tiết + Lộ trình học cá nhân hoá theo trình độ và chủ
+  đề yêu thích (tạo lộ trình nhiều ngày với các bước hành động cụ thể, dùng
+  đúng tính năng có sẵn trong app).
+- Tour hướng dẫn từng bước cho người dùng mới, xem lại được bất cứ lúc nào.
 
 ## Cấu trúc file
 
