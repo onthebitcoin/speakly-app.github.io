@@ -5511,7 +5511,39 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // việc thừa/thiếu 1-2 từ ở giữa (không làm lệch toàn bộ phần còn lại),
   // phù hợp hơn so sánh so khớp cứng từng vị trí.
   function normalizeWordsForScoring(sentence) {
-    return sentence.toLowerCase().replace(/[.,!?;:"""''()]/g, "").trim().split(/\s+/).filter(Boolean);
+    return sentence.toLowerCase().replace(/[.,!?;:""''()]/g, "").trim().split(/\s+/).filter(Boolean);
+  }
+
+  // ----------------------------------------------------------------------
+  // ƯỚC LƯỢNG SỐ ÂM TIẾT của 1 từ — dùng để tính thời gian chờ "đến lượt
+  // bạn" lúc Shadowing KHÔNG có giọng máy đọc mẫu (không có cách nào ĐO
+  // thời gian đọc thật như lúc có TTS, phải ước lượng). Đếm SỐ TỪ thôi
+  // là không đủ: câu ngắn nhưng chứa 1 từ dài nhiều âm tiết (vd
+  // "documentation" — 5 âm tiết) vẫn cần NHIỀU thời gian hơn hẳn câu
+  // cùng số từ nhưng toàn từ ngắn (vd "the cat sat") — phát hiện thực tế
+  // từ người dùng: từ dài bị cắt ngang lúc đang đọc vì thời gian chờ
+  // tính theo SỐ TỪ không đủ cho SỐ ÂM TIẾT thật.
+  // Thuật toán: đếm NHÓM NGUYÊN ÂM liên tiếp (heuristic phổ biến cho
+  // tiếng Anh, không cần từ điển âm tiết đầy đủ) + trừ 1 cho "e" câm ở
+  // cuối từ (vd "take" không phải 2 âm tiết) trừ khi từ kết thúc "le".
+  function estimateSyllableCount(word) {
+    const w = word.toLowerCase().replace(/[^a-z]/g, "");
+    if (!w) return 1;
+    const groups = w.match(/[aeiouy]+/g);
+    let count = groups ? groups.length : 1;
+    if (w.length > 2 && w.endsWith("e") && !w.endsWith("le")) count--;
+    return Math.max(1, count);
+  }
+
+  // Ước lượng tổng thời gian đọc (ms) của cả câu dựa trên TỔNG SỐ ÂM TIẾT
+  // (không chỉ số từ) — mỗi âm tiết ~480ms khi đọc CHẬM RÃI có chủ đích
+  // (luyện phát âm, không phải nói chuyện tự nhiên 160 từ/phút), cộng
+  // thêm 120ms/từ cho khoảng ngắt giữa các từ + 500ms khởi động chung.
+  function estimateReadingTimeMs(sentence) {
+    const words = normalizeWordsForScoring(sentence);
+    if (words.length === 0) return 2500;
+    const totalSyllables = words.reduce((sum, w) => sum + estimateSyllableCount(w), 0);
+    return 500 + words.length * 120 + totalSyllables * 480;
   }
 
   function scorePronunciation(targetSentence, transcript) {
@@ -7639,13 +7671,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
               await runShadowingYourTurn(item, waitMs, isWholeTextShadow, progressLabel);
             }
           } else {
-            // KHÔNG giọng máy: ước lượng thời gian đọc dựa trên SỐ TỪ của
-            // câu (không có lượt TTS thật nào để đo) — làm tròn theo tốc
-            // độ đọc CHẬM HƠN tốc độ nói chuẩn khá nhiều (người mới học
-            // đọc tiếng Anh thường chậm hơn nhiều so với tốc độ nói tự
-            // nhiên 160 từ/phút), có sàn/trần hợp lý, không bao giờ quá ngắn.
-            const wordCount = (item.wordSpans && item.wordSpans.length) || item.sentence.split(/\s+/).filter(Boolean).length;
-            const estimatedMs = Math.max(2500, Math.min(20000, (wordCount * 550 + 700) * shadowingSpeedMultiplier));
+            // KHÔNG giọng máy: ước lượng thời gian đọc dựa trên TỔNG SỐ ÂM
+            // TIẾT của câu (không chỉ số từ — xem estimateReadingTimeMs())
+            // vì không có lượt TTS thật nào để đo. Phát hiện thực tế: đếm
+            // theo SỐ TỪ khiến câu ngắn chứa 1 từ dài nhiều âm tiết (vd
+            // "documentation" — 5 âm tiết) bị cắt ngang giữa chừng vì thời
+            // gian chờ tính ra quá ngắn so với thời gian đọc thật cần.
+            const estimatedMs = Math.max(2500, Math.min(20000, estimateReadingTimeMs(item.sentence) * shadowingSpeedMultiplier));
             await runShadowingYourTurn(item, estimatedMs, isWholeTextShadow, progressLabel);
           }
         } else {
