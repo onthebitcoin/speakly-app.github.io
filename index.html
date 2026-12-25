@@ -4166,6 +4166,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // thay vì chỉ nhắc markNeedsReprocess() như group-size/cỡ chữ — người
   // dùng thấy ngay kết quả, không cần bấm thêm bước nào.
   const NATIVE_LANG_VALUES = ["vi", "en", "zh-CN", "ko", "ja"];
+  // Tên tiếng Việt của từng ngôn ngữ nghĩa — dùng để các câu mô tả ĐỘNG
+  // (vd intro Trò chơi phản xạ) luôn nói đúng ngôn ngữ đang chọn, thay vì
+  // hardcode "tiếng Việt" cố định (lỗi phát hiện lúc tự kiểm tra: intro
+  // Trò chơi phản xạ nói "chọn nghĩa tiếng Việt" dù đã đổi sang tiếng
+  // Hàn/Nhật/Trung/Anh — tuỳ chọn trong game thì đúng, chỉ câu MÔ TẢ sai).
+  const NATIVE_LANG_LABELS = { vi: "tiếng Việt", en: "tiếng Anh", "zh-CN": "tiếng Trung", ko: "tiếng Hàn", ja: "tiếng Nhật" };
   function setNativeLang(lang) {
     nativeLang = NATIVE_LANG_VALUES.includes(lang) ? lang : "vi";
     document.querySelectorAll(".native-lang-option").forEach(btn => {
@@ -4181,6 +4187,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       btn.classList.toggle("text-slate-600", !active);
       btn.classList.toggle("dark:text-slate-300", !active);
     });
+    if (typeof updateReactionGameModeUI === "function") updateReactionGameModeUI(); // câu mô tả Trò chơi phản xạ nhắc đúng tên ngôn ngữ mới
+    if (typeof setShowVi === "function") setShowVi(showVi); // làm mới tooltip + nhãn menu "Ẩn/Hiện nghĩa ..." cho khớp ngôn ngữ mới (giữ nguyên trạng thái hiện/ẩn hiện tại)
     if (currentItems.length > 0) processText();
   }
 
@@ -4329,7 +4337,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     fullTextBlock.classList.toggle("hide-vi", !show);
     if (!show) hideWordDetailPopover(); // ẩn nghĩa thì đóng luôn popover chi tiết đang mở (nếu có)
     toggleViBtn.classList.toggle("is-off", !show);
-    toggleViBtn.title = show ? "Ẩn dòng nghĩa tiếng Việt" : "Đang ẩn nghĩa — bấm để hiện lại";
+    toggleViBtn.title = show ? `Ẩn dòng nghĩa ${NATIVE_LANG_LABELS[nativeLang] || "tiếng Việt"}` : "Đang ẩn nghĩa — bấm để hiện lại";
     const iconWrap = toggleViBtn.querySelector(".toggle-view-icon");
     iconWrap.innerHTML = `<i data-lucide="${show ? "eye" : "eye-off"}" class="w-4 h-4"></i>`;
     if (window.lucide) lucide.createIcons({ root: iconWrap });
@@ -4398,10 +4406,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // gọi mỗi khi trạng thái đổi (từ nút toolbar HOẶC từ chính menu này) để
   // 2 nơi luôn đồng bộ, không bao giờ lệch nhau.
   function syncMenuToggleLabels() {
+    const viShortLabel = "nghĩa " + (NATIVE_LANG_LABELS[nativeLang] || "tiếng Việt").replace(/^tiếng /, "");
     const rows = [
       [document.getElementById("toggleEnMenuBtn"), showEn, "tiếng Anh"],
       [document.getElementById("toggleIpaMenuBtn"), showIpa, "IPA"],
-      [document.getElementById("toggleViMenuBtn"), showVi, "nghĩa Việt"],
+      [document.getElementById("toggleViMenuBtn"), showVi, viShortLabel],
     ];
     rows.forEach(([btn, show, name]) => {
       if (!btn) return;
@@ -11364,11 +11373,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     reactionGameModeMeaningBtn.setAttribute("aria-checked", String(reactionGameMode === "meaning"));
     reactionGameModeListenBtn.setAttribute("aria-checked", String(reactionGameMode === "listen"));
     reactionGameModeListenMeaningBtn.setAttribute("aria-checked", String(reactionGameMode === "listen-meaning"));
+    // FIX phát hiện lúc tự kiểm tra tính năng đa ngôn ngữ: câu mô tả này
+    // từng hardcode "nghĩa tiếng Việt" — SAI khi người dùng đã đổi "Ngôn
+    // ngữ xem nghĩa" sang English/Trung/Hàn/Nhật (lựa chọn trong trò chơi
+    // THỰC TẾ hiện đúng ngôn ngữ đã chọn, chỉ có câu MÔ TẢ là nói sai).
+    // Dùng NATIVE_LANG_LABELS (tên tiếng Việt của từng ngôn ngữ) để câu mô
+    // tả luôn khớp đúng ngôn ngữ đang chọn.
+    const langLabel = NATIVE_LANG_LABELS[nativeLang] || "tiếng Việt";
     reactionGameIntroDesc.textContent = reactionGameMode === "listen"
       ? "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!"
       : reactionGameMode === "listen-meaning"
-      ? "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG nghĩa tiếng Việt trong 4 lựa chọn — không hiện chữ tiếng Anh, luyện phản xạ nghe hiểu trực tiếp. 10 câu, mỗi câu có giới hạn thời gian!"
-      : "Nhìn 1 từ tiếng Anh đã học, chọn ĐÚNG nghĩa tiếng Việt trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!";
+      ? `Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG nghĩa ${langLabel} trong 4 lựa chọn — không hiện chữ tiếng Anh, luyện phản xạ nghe hiểu trực tiếp. 10 câu, mỗi câu có giới hạn thời gian!`
+      : `Nhìn 1 từ tiếng Anh đã học, chọn ĐÚNG nghĩa ${langLabel} trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!`;
   }
   function refreshReactionGameHighScoreDisplay() {
     const high = parseInt(localStorage.getItem(reactionGameHighScoreKeyForMode(reactionGameMode)) || "0", 10);
