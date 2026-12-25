@@ -11192,25 +11192,35 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // ================================================================
   const FREE_SPEAKING_TOPICS = [
     { id: "gioi-thieu", icon: "👋", titleVi: "Giới thiệu bản thân",
-      hints: ["Tên bạn là gì, bao nhiêu tuổi?", "Bạn đang làm công việc gì / học gì?", "Bạn sống ở đâu?", "1 điều thú vị về bản thân bạn"] },
+      hints: ["Tên bạn là gì, bao nhiêu tuổi?", "Bạn đang làm công việc gì / học gì?", "Bạn sống ở đâu?", "1 điều thú vị về bản thân bạn"],
+      starters: ["My name is ___. I am ___ years old.", "I am a/an ___. / I study ___.", "I live in ___.", "One interesting thing about me is ___."] },
     { id: "so-thich", icon: "🎨", titleVi: "Sở thích",
-      hints: ["Sở thích của bạn là gì?", "Bạn bắt đầu thích nó từ khi nào?", "Bạn thường làm việc đó vào lúc nào?", "Vì sao bạn thích nó?"] },
+      hints: ["Sở thích của bạn là gì?", "Bạn bắt đầu thích nó từ khi nào?", "Bạn thường làm việc đó vào lúc nào?", "Vì sao bạn thích nó?"],
+      starters: ["My hobby is ___.", "I started liking it when I was ___.", "I usually do it ___.", "I like it because ___."] },
     { id: "gia-dinh", icon: "👨‍👩‍👧", titleVi: "Gia đình",
-      hints: ["Gia đình bạn có mấy người?", "Mỗi người làm nghề gì?", "Ai là người bạn thân thiết nhất trong nhà?", "Gia đình bạn thường làm gì cùng nhau?"] },
+      hints: ["Gia đình bạn có mấy người?", "Mỗi người làm nghề gì?", "Ai là người bạn thân thiết nhất trong nhà?", "Gia đình bạn thường làm gì cùng nhau?"],
+      starters: ["There are ___ people in my family.", "My father/mother is a ___.", "I am closest to my ___.", "We often ___ together."] },
     { id: "cong-viec-mo-uoc", icon: "💼", titleVi: "Công việc mơ ước",
-      hints: ["Công việc mơ ước của bạn là gì?", "Vì sao bạn muốn làm công việc đó?", "Bạn cần học gì để làm được việc đó?", "Bạn nghĩ công việc đó khó ở điểm nào?"] },
+      hints: ["Công việc mơ ước của bạn là gì?", "Vì sao bạn muốn làm công việc đó?", "Bạn cần học gì để làm được việc đó?", "Bạn nghĩ công việc đó khó ở điểm nào?"],
+      starters: ["My dream job is to be a/an ___.", "I want this job because ___.", "I need to learn ___ to do this job.", "I think the hardest part is ___."] },
     { id: "ngay-binh-thuong", icon: "☀️", titleVi: "Một ngày bình thường của bạn",
-      hints: ["Bạn thức dậy lúc mấy giờ?", "Buổi sáng bạn thường làm gì?", "Bạn làm gì vào buổi chiều/tối?", "Phần nào trong ngày bạn thích nhất?"] },
+      hints: ["Bạn thức dậy lúc mấy giờ?", "Buổi sáng bạn thường làm gì?", "Bạn làm gì vào buổi chiều/tối?", "Phần nào trong ngày bạn thích nhất?"],
+      starters: ["I wake up at ___ o'clock.", "In the morning, I ___.", "In the afternoon/evening, I ___.", "My favorite part of the day is ___."] },
     { id: "ky-nghi", icon: "🏖️", titleVi: "Kỳ nghỉ đáng nhớ",
-      hints: ["Bạn đã đi đâu trong kỳ nghỉ đó?", "Bạn đi cùng ai?", "Điều gì làm bạn nhớ nhất?", "Bạn có muốn quay lại đó không? Vì sao?"] },
+      hints: ["Bạn đã đi đâu trong kỳ nghỉ đó?", "Bạn đi cùng ai?", "Điều gì làm bạn nhớ nhất?", "Bạn có muốn quay lại đó không? Vì sao?"],
+      starters: ["I went to ___.", "I went with my ___.", "The thing I remember most is ___.", "I would/would not like to go back because ___."] },
     { id: "thanh-pho-que-huong", icon: "🏙️", titleVi: "Thành phố/quê hương của bạn",
-      hints: ["Bạn sống ở thành phố/vùng nào?", "Nơi đó có gì đặc biệt?", "Món ăn đặc sản ở đó là gì?", "Bạn thích điều gì nhất ở nơi đó?"] },
+      hints: ["Bạn sống ở thành phố/vùng nào?", "Nơi đó có gì đặc biệt?", "Món ăn đặc sản ở đó là gì?", "Bạn thích điều gì nhất ở nơi đó?"],
+      starters: ["I live in ___.", "It is famous for ___.", "The special food there is ___.", "What I like most about it is ___."] },
     { id: "mon-an-yeu-thich", icon: "🍜", titleVi: "Món ăn yêu thích",
-      hints: ["Món ăn yêu thích của bạn là gì?", "Món đó có vị như thế nào?", "Bạn thường ăn nó ở đâu / ai nấu?", "Vì sao bạn thích món đó?"] },
+      hints: ["Món ăn yêu thích của bạn là gì?", "Món đó có vị như thế nào?", "Bạn thường ăn nó ở đâu / ai nấu?", "Vì sao bạn thích món đó?"],
+      starters: ["My favorite food is ___.", "It tastes ___.", "I usually eat it at ___ / My ___ cooks it.", "I like it because ___."] },
     { id: "ke-hoach-cuoi-tuan", icon: "📅", titleVi: "Kế hoạch cuối tuần",
-      hints: ["Cuối tuần này bạn định làm gì?", "Bạn sẽ đi đâu, với ai?", "Vì sao bạn chọn làm việc đó?", "Bạn mong chờ điều gì nhất?"] },
+      hints: ["Cuối tuần này bạn định làm gì?", "Bạn sẽ đi đâu, với ai?", "Vì sao bạn chọn làm việc đó?", "Bạn mong chờ điều gì nhất?"],
+      starters: ["This weekend, I am going to ___.", "I will go to ___ with ___.", "I chose to do this because ___.", "I am most looking forward to ___."] },
     { id: "muc-tieu-tuong-lai", icon: "🎯", titleVi: "Mục tiêu trong tương lai",
-      hints: ["1 mục tiêu quan trọng của bạn trong năm tới là gì?", "Vì sao mục tiêu đó quan trọng với bạn?", "Bạn sẽ làm gì để đạt được nó?", "Điều gì khó nhất khi theo đuổi mục tiêu đó?"] },
+      hints: ["1 mục tiêu quan trọng của bạn trong năm tới là gì?", "Vì sao mục tiêu đó quan trọng với bạn?", "Bạn sẽ làm gì để đạt được nó?", "Điều gì khó nhất khi theo đuổi mục tiêu đó?"],
+      starters: ["One important goal for me next year is to ___.", "This goal is important to me because ___.", "I will ___ to achieve it.", "The hardest part is ___."] },
   ];
   const FREE_SPEAKING_DONE_KEY = "reading-trainer-free-speaking-done-v1";
   function loadFreeSpeakingDoneSet() {
@@ -11231,6 +11241,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const freeSpeakingBackBtn = document.getElementById("freeSpeakingBackBtn");
   const freeSpeakingTopicTitle = document.getElementById("freeSpeakingTopicTitle");
   const freeSpeakingHints = document.getElementById("freeSpeakingHints");
+  // Nút loa nhỏ cạnh mỗi mẫu câu gợi ý — nghe mẫu đọc đúng cấu trúc câu đó
+  // (event delegation vì nội dung được render động mỗi lần đổi chủ đề).
+  freeSpeakingHints.addEventListener("click", (e) => {
+    const btn = e.target.closest(".free-speaking-starter-play");
+    if (!btn || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(btn.dataset.text.replace(/_+/g, "something"));
+    u.lang = "en-US";
+    u.rate = readNumberInput(rateInput, 1.0, 0.3, 2.5);
+    const voice = getPreferredVoice();
+    if (voice) u.voice = voice;
+    window.speechSynthesis.speak(u);
+  });
   const freeSpeakingRecordBtn = document.getElementById("freeSpeakingRecordBtn");
   const freeSpeakingStatus = document.getElementById("freeSpeakingStatus");
   const freeSpeakingPlaybackRow = document.getElementById("freeSpeakingPlaybackRow");
@@ -11259,7 +11282,25 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     freeSpeakingTopicListView.classList.add("hidden");
     freeSpeakingPracticeView.classList.remove("hidden");
     freeSpeakingTopicTitle.textContent = `${topic.icon} ${topic.titleVi}`;
-    freeSpeakingHints.innerHTML = topic.hints.map((h) => `<div>• ${escapeHtml(h)}</div>`).join("");
+    // Mỗi gợi ý tiếng Việt kèm 1 MẪU CÂU TIẾNG ANH đơn giản (điền chỗ trống)
+    // ngay bên dưới — người HOÀN TOÀN chưa biết tiếng Anh trước đây chỉ có
+    // câu hỏi tiếng Việt, không biết BẮT ĐẦU nói bằng tiếng Anh thế nào.
+    // Mẫu câu chỉ là GỢI Ý CẤU TRÚC (không phải đáp án bắt buộc) — người
+    // đã biết tiếng Anh vẫn tự do nói theo ý mình, không bị ép khuôn.
+    // Có nút loa nhỏ để NGHE MẪU đọc đúng mẫu câu đó (dùng lại speakSingleWord
+    // đã có, không cần hàm phát âm riêng).
+    freeSpeakingHints.innerHTML = topic.hints.map((h, i) => {
+      const starter = (topic.starters && topic.starters[i]) || "";
+      const starterHtml = starter ? `
+        <div class="flex items-center gap-1.5 mt-0.5 pl-3">
+          <button type="button" class="free-speaking-starter-play flex-none w-5 h-5 rounded-full bg-[var(--accent-100)] dark:bg-[var(--accent-600)]/25 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex items-center justify-center" data-text="${escapeHtml(starter)}" aria-label="Nghe mẫu câu">
+            <i data-lucide="volume-2" class="w-3 h-3"></i>
+          </button>
+          <span class="text-xs italic text-[var(--accent-600)] dark:text-[var(--accent-400)]">${escapeHtml(starter)}</span>
+        </div>` : "";
+      return `<div>• ${escapeHtml(h)}${starterHtml}</div>`;
+    }).join("");
+    if (window.lucide) lucide.createIcons({ root: freeSpeakingHints });
     resetFreeSpeakingRecordingUI();
   }
   function resetFreeSpeakingRecordingUI() {
