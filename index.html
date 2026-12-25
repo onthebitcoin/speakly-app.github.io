@@ -3968,6 +3968,42 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         { q: "What happened while walking back to get it?", options: ["It got very hot", "It started raining heavily", "They got lost", "They met a friend"], answer: 1 },
       ],
     },
+    {
+      text: findSampleTextByTitle("Twinkle, Twinkle, Little Star"),
+      questions: [
+        { q: "What does the song compare the star to?", options: ["A diamond", "A flower", "A bird", "The moon"], answer: 0 },
+        { q: "Where is the star, according to the song?", options: ["Under the sea", "Up above the world", "Inside a house", "On the ground"], answer: 1 },
+        { q: "When does the star show its light?", options: ["Only in the morning", "When the sun is gone", "During a storm", "It never shows light"], answer: 1 },
+        { q: "What does the singer wonder about the star?", options: ["How big it is", "What you are", "How old it is", "Where it lives"], answer: 1 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("If You're Happy and You Know It"),
+      questions: [
+        { q: "What do you do FIRST if you're happy and you know it?", options: ["Stomp your feet", "Clap your hands", "Jump up", "Shout out loud"], answer: 1 },
+        { q: "What is the second action mentioned in the song?", options: ["Clap your hands", "Stomp your feet", "Wave your arms", "Nod your head"], answer: 1 },
+        { q: "What does the song say you want to do if you're happy?", options: ["Hide it", "Show it", "Forget it", "Ignore it"], answer: 1 },
+        { q: "What is this song mainly about?", options: ["Being sad", "Showing happiness through actions", "Going to school", "Eating food"], answer: 1 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("The Gettysburg Address"),
+      questions: [
+        { q: "What event happened \"four score and seven years ago\"?", options: ["The war ended", "A new nation was founded", "The battlefield was built", "A treaty was signed"], answer: 1 },
+        { q: "What kind of war is the nation fighting?", options: ["A world war", "A trade war", "A civil war", "A cold war"], answer: 2 },
+        { q: "Why have they gathered at the battlefield?", options: ["To celebrate a victory", "To dedicate a resting place for soldiers who died", "To build a new nation", "To sign a treaty"], answer: 1 },
+        { q: "According to the speech, what will people never forget?", options: ["What was said here", "What the soldiers did here", "The name of the battlefield", "The exact date"], answer: 1 },
+      ],
+    },
+    {
+      text: findSampleTextByTitle("A Graduation Speech"),
+      questions: [
+        { q: "How did the speaker feel on the very first day?", options: ["Excited", "Nervous", "Bored", "Angry"], answer: 1 },
+        { q: "Besides textbook knowledge, what did they learn?", options: ["How to cook", "How to work hard and support each other", "How to travel", "How to swim"], answer: 1 },
+        { q: "Who does the speaker thank in the speech?", options: ["Only friends", "Teachers and families", "The government", "No one"], answer: 1 },
+        { q: "What does the speaker hope for after graduation?", options: ["To forget everyone", "To stay in touch and keep chasing dreams", "To stop studying", "To never meet again"], answer: 1 },
+      ],
+    },
   ].filter((quiz) => !!quiz.text); // bỏ qua nếu không tìm thấy bài mẫu khớp (vd tiêu đề bị đổi)
 
   // ----------------------------------------------------------------------
