@@ -665,6 +665,23 @@
   @media (max-width: 639px) {
     #floatingStopBtn { display: none !important; }
   }
+  /* Nút "Giữ để xem" của Shadowing MÙ — CHỈ hiện trên desktop/tablet rộng
+     (giống quy tắc #floatingStopBtn/#floatingProgressBadge: mobile đã có
+     #resultsToolbar cố định đáy màn hình, thêm nút nổi dễ chồng lấn).
+     Trên MOBILE, giữ/chạm TRỰC TIẾP vào vùng chữ đang mờ (#fullTextBlock)
+     để xem tạm — xem listener touchstart/mousedown gắn thẳng lên
+     #fullTextBlock trong JS, hoạt động y hệt trên mọi kích thước màn
+     hình, không phụ thuộc nút nổi này. */
+  @media (max-width: 639px) {
+    #shadowingBlindPeekBtn { display: none !important; }
+  }
+  /* Luyện Shadowing MÙ — mờ toàn bộ khối văn bản đang luyện (tái dùng
+     cùng mức blur với "Nghe trước khi xem chữ" để nhất quán 1 ngôn ngữ
+     hình ảnh trong toàn app), con trỏ đổi thành "grab" gợi ý có thể GIỮ
+     để xem tạm (khác hẳn listen-first-blurred — đó chặn hẳn tương tác,
+     còn đây CHO PHÉP giữ/chạm để xem, không user-select/pointer-events:none). */
+  #fullTextBlock.shadowing-blind-blurred { filter: blur(11px); transition: filter .15s ease; cursor: grab; }
+  #fullTextBlock.shadowing-blind-blurred:active { cursor: grabbing; }
   /* Thẻ "Câu X/Y" nổi — giúp DỄ THEO DÕI đang đọc tới đâu trong bài dài
      nhiều đoạn (trước đây chỉ biết qua nhìn câu nào đang sáng/zoom trên
      trang, dễ mất dấu khi cuộn xa khỏi vùng đang đọc). Cùng quy tắc hiện/
@@ -3234,6 +3251,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <input type="checkbox" id="shadowingVoiceCb" class="w-4 h-4 accent-[var(--accent-600)]">
       </label>
 
+      <!-- LUYỆN SHADOWING MÙ — bước CUỐI CÙNG trong "5 loại Shadowing"
+           tham khảo từ các app/hướng dẫn khác (MuonAI, ShadowingChinese,
+           MirrorSay): Slow -> Selective -> Full-speed -> Interactive ->
+           BLIND (không nhìn chữ). Đây là "bài test thật" xem tai đã THỰC
+           SỰ nghe quen âm hay mới chỉ quen mắt đọc theo chữ có sẵn. Chỉ
+           nên bật SAU KHI đã luyện quen câu đó qua vài lượt thấy chữ —
+           không phải bước đầu tiên cho người mới. -->
+      <label class="flex items-center justify-between cursor-pointer select-none">
+        <span class="text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="eye-off" class="w-3.5 h-3.5"></i> <span data-i18n="shadowing_blind_label">Luyện Shadowing MÙ (ẩn chữ, chỉ nghe)</span></span>
+        <input type="checkbox" id="shadowingBlindCb" class="w-4 h-4 accent-[var(--accent-600)]">
+      </label>
+      <p class="text-xs text-slate-500 dark:text-slate-400 -mt-2.5 pl-5" data-i18n="shadowing_blind_desc">Chữ sẽ bị làm mờ khi đang luyện — bạn chỉ nghe và tự đọc theo trí nhớ, không nhìn chữ. Giữ nút 👁 nổi để xem tạm khi thực sự bí.</p>
+
       <div id="shadowingSpeedGroup" class="flex items-center justify-between">
         <span class="text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5"></i> Nhịp Shadowing (chờ đến lượt bạn)</span>
         <div id="shadowingSpeedToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
@@ -3326,6 +3356,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
      thanh công cụ chính (vấn đề thực tế với văn bản dài/Shadowing). -->
 <button id="floatingStopBtn" aria-label="Dừng đọc ngay" class="hidden fixed bottom-5 right-5 z-40 items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm px-4 py-3 rounded-full shadow-lg shadow-rose-600/30 transition active:scale-95">
   <i data-lucide="square" class="w-4 h-4"></i> Dừng
+</button>
+<!-- Nút "Giữ để xem" — CHỈ hiện khi ĐANG luyện Shadowing MÙ (ẩn chữ).
+     Giữ (mousedown/touchstart) để XEM TẠM câu đang luyện khi thực sự bí,
+     thả ra (mouseup/touchend) là mờ lại ngay — xem applyShadowingBlindOverlay().
+     Đặt NGAY TRÊN nút Dừng (bottom-20, cùng right-5) — KHÔNG dùng right-
+     [6.6rem] vì trùng vị trí #floatingProgressBadge (cũng hiện cùng lúc
+     khi đang Shadowing, sẽ đè lên nhau nếu cùng 1 chỗ). -->
+<button id="shadowingBlindPeekBtn" aria-label="Giữ để xem tạm chữ đang bị ẩn" data-i18n-aria="shadowing_blind_peek_aria" class="hidden flex fixed bottom-20 right-5 z-40 items-center gap-2 bg-[var(--bg-card)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-4 py-3 rounded-full shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 transition active:scale-95 select-none">
+  <i data-lucide="eye" class="w-4 h-4"></i> <span data-i18n="shadowing_blind_peek_btn">Giữ để xem</span>
 </button>
 <!-- Banner cảnh báo "hết hạn mức lưu trữ" — chỉ hiện khi THỰC SỰ gặp lỗi
      QuotaExceededError lúc ghi localStorage (xem safeLocalStorageSet()),
@@ -3671,6 +3710,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let shadowingPrepMs = 2200;           // thời gian đếm ngược "Chuẩn bị..." trước MỖI câu (0 = bỏ hẳn, đọc liền mạch không ngắt quãng)
   let shadowRecordActive = false;      // có ghi âm LƯỢT CUỐI (người dùng tự đọc, máy im lặng) không — chỉ để nghe lại/tải xuống, không chấm điểm
   let shadowScoreActive = true;        // có CHẤM ĐIỂM + tô màu từ sai ngay trên câu không (tách riêng khỏi ghi âm — mặc định bật để giữ hành vi cũ)
+  // LUYỆN SHADOWING MÙ (Blind Shadowing) — tham khảo phương pháp "5 loại
+  // Shadowing" phổ biến ở các app/hướng dẫn khác (MuonAI, ShadowingChinese,
+  // MirrorSay): Slow -> Selective -> Full-speed -> Interactive -> BLIND
+  // (không nhìn chữ, chỉ nghe) là bước CUỐI CÙNG, "bài test thật" xem tai
+  // đã thực sự nghe quen âm chưa hay mới chỉ quen MẮT đọc theo chữ. Khi
+  // bật, câu đang luyện bị LÀM MỜ hẳn (reuse cơ chế blur có sẵn ở "Nghe
+  // trước khi xem chữ"), có nút nổi "👁 Giữ để xem" — giữ (mousedown/
+  // touchstart) để xem tạm khi THỰC SỰ bí, thả ra lại mờ ngay — không ép
+  // buộc tuyệt đối, tôn trọng khi người mới cần "nhìn trộm" 1 chút.
+  let shadowingBlindActive = false;    // có luyện Shadowing MÙ (ẩn chữ, chỉ nghe) không — mặc định false để giữ hành vi cũ (vẫn thấy chữ)
   const shadowingSettingsOverlay   = document.getElementById("shadowingSettingsOverlay");
   const shadowingSettingsCloseBtn  = document.getElementById("shadowingSettingsCloseBtn");
   const shadowingSettingsBtnDesktop = document.getElementById("shadowingSettingsBtnDesktop");
@@ -3681,6 +3730,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const shadowingScoreCb = document.getElementById("shadowingScoreCb");
   const shadowingScoreRow = document.getElementById("shadowingScoreRow");
   const shadowingRecordNote = document.getElementById("shadowingRecordNote");
+  const shadowingBlindCb = document.getElementById("shadowingBlindCb");
+  const shadowingBlindPeekBtn = document.getElementById("shadowingBlindPeekBtn");
 
   const ipaCache = new Map();          // cache IPA theo từ để đỡ gọi API lại
   const viCache  = new Map();          // cache nghĩa tiếng Việt theo từ
@@ -4345,7 +4396,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       shadowingPrepMs: shadowingPrepMs,
       shadowingVoiceEnabled: shadowingVoiceEnabled,
       shadowRecordActive: shadowRecordActive,
-      shadowScoreActive: shadowScoreActive
+      shadowScoreActive: shadowScoreActive,
+      shadowingBlindActive: shadowingBlindActive
     }));
   }
 
@@ -4446,7 +4498,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       btn.classList.toggle("text-slate-600", !active);
       btn.classList.toggle("dark:text-slate-300", !active);
     });
-    if (typeof updateReactionGameModeUI === "function") updateReactionGameModeUI(); // câu mô tả Trò chơi phản xạ nhắc đúng tên ngôn ngữ mới
+    if (typeof updateReactionGameModeUI === "function") { try { updateReactionGameModeUI(); } catch (e) { /* có thể chưa khởi tạo xong (TDZ) lúc gọi rất sớm từ loadState() khi khởi động trang — bỏ qua, không ảnh hưởng các dòng sau trong hàm này */ } } // câu mô tả Trò chơi phản xạ nhắc đúng tên ngôn ngữ mới
     if (typeof setShowVi === "function") setShowVi(showVi); // làm mới tooltip + nhãn menu "Ẩn/Hiện nghĩa ..." cho khớp ngôn ngữ mới (giữ nguyên trạng thái hiện/ẩn hiện tại)
     if (currentItems.length > 0) processText();
   }
@@ -4513,9 +4565,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       more_actions_tip: "Thêm",
       menu_copy: "Copy", menu_download: "Tải .txt", menu_print: "In",
       menu_shadowing: "Luyện Shadowing",      menu_rate_voice: "Tốc độ & giọng đọc",
+      shadowing_blind_label: "Luyện Shadowing MÙ (ẩn chữ, chỉ nghe)",
+      shadowing_blind_desc: "Chữ sẽ bị làm mờ khi đang luyện — bạn chỉ nghe và tự đọc theo trí nhớ, không nhìn chữ. Giữ nút 👁 nổi để xem tạm khi thực sự bí.",
+      shadowing_blind_peek_aria: "Giữ để xem tạm chữ đang bị ẩn",
+      shadowing_blind_peek_btn: "Giữ để xem",
       shadowing_intro: "Đọc toàn bộ từ trên xuống dưới — mỗi câu tự \"sáng\" (active) để bạn tự đọc theo, có highlight từ + tự đợi đủ thời gian rồi mới chuyển câu kế, không cần bấm tay từng câu. Mặc định MÁY KHÔNG ĐỌC MẪU. Chỉnh xong thì bấm nút \"Bắt đầu Shadowing\" ở dưới để chạy ngay.",
       shadowing_tip_summary: "💡 Mẹo luyện Shadowing hiệu quả",
-      shadowing_tip_body: "<p>Cách luyện hiệu quả theo phương pháp \"3 lượt\" được nhiều app Shadowing khác dùng:</p><p><b>Lượt 1 — Nghe trước, chưa đọc:</b> bật \"Kèm giọng đọc máy\", chạy hết cả đoạn 1 lần chỉ để NGHE, chưa cần đọc theo — quen nhịp điệu, chỗ ngắt câu, lên xuống giọng.</p><p><b>Lượt 2 — Đọc nhỏ/lẩm nhẩm:</b> tắt giọng máy, chạy lại, đọc theo nhưng chỉ cần lẩm nhẩm nhỏ tiếng — tập trung vào TỐC ĐỘ và NHỊP, chưa cần rõ từng âm.</p><p><b>Lượt 3 — Đọc to, rõ ràng:</b> chạy lại lần nữa, lần này đọc THẬT TO và rõ ràng như nói chuyện bình thường (không thì thầm) — bật thêm \"Ghi âm + chấm điểm\" ở lượt này để biết mình đọc đúng tới đâu.</p><p>Mẹo nhỏ: nếu thấy nhịp \"chờ đến lượt bạn\" quá nhanh/chậm so với tốc độ đọc của mình, chỉnh lại ở mục \"Nhịp Shadowing\" bên dưới — không cần ép mình theo đúng 1 tốc độ cố định.</p>",
+      shadowing_tip_body: "<p>Cách luyện hiệu quả theo phương pháp \"3 lượt\" được nhiều app Shadowing khác dùng:</p><p><b>Lượt 1 — Nghe trước, chưa đọc:</b> bật \"Kèm giọng đọc máy\", chạy hết cả đoạn 1 lần chỉ để NGHE, chưa cần đọc theo — quen nhịp điệu, chỗ ngắt câu, lên xuống giọng.</p><p><b>Lượt 2 — Đọc nhỏ/lẩm nhẩm:</b> tắt giọng máy, chạy lại, đọc theo nhưng chỉ cần lẩm nhẩm nhỏ tiếng — tập trung vào TỐC ĐỘ và NHỊP, chưa cần rõ từng âm.</p><p><b>Lượt 3 — Đọc to, rõ ràng:</b> chạy lại lần nữa, lần này đọc THẬT TO và rõ ràng như nói chuyện bình thường (không thì thầm) — bật thêm \"Ghi âm + chấm điểm\" ở lượt này để biết mình đọc đúng tới đâu.</p><p><b>Lượt 4 (nâng cao) — Shadowing MÙ:</b> sau khi đã quen câu qua 3 lượt trên, bật \"Luyện Shadowing MÙ\" để ẩn chữ, chỉ nghe và tự đọc theo trí nhớ — đây là bài test THẬT xem tai đã nghe quen âm hay mới chỉ quen mắt đọc theo chữ có sẵn. Giữ nút 👁 nổi (hoặc chạm giữ vào vùng chữ mờ) để xem tạm khi thực sự bí.</p><p>Mẹo nhỏ: nếu thấy nhịp \"chờ đến lượt bạn\" quá nhanh/chậm so với tốc độ đọc của mình, chỉnh lại ở mục \"Nhịp Shadowing\" bên dưới — không cần ép mình theo đúng 1 tốc độ cố định.</p>",
       quiz_title: "Câu hỏi hiểu bài", quiz_retry_btn: "Làm lại", quiz_next_btn: "Câu tiếp theo",
       quiz_progress_prefix: "Câu", quiz_see_result_btn: "Xem kết quả",
       quiz_feedback_correct: "✅ Chính xác!", quiz_feedback_wrong_prefix: "❌ Chưa đúng — đáp án đúng là",
@@ -4744,9 +4800,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       more_actions_tip: "More",
       menu_copy: "Copy", menu_download: "Download .txt", menu_print: "Print",
       menu_shadowing: "Shadowing Practice", menu_rate_voice: "Speed & Voice",
+      shadowing_blind_label: "Blind Shadowing (hide text, listen only)",
+      shadowing_blind_desc: "The text will be blurred while practicing — you only listen and speak from memory, without looking at the text. Hold the floating 👁 button to peek when you're really stuck.",
+      shadowing_blind_peek_aria: "Hold to peek at the hidden text",
+      shadowing_blind_peek_btn: "Hold to peek",
       shadowing_intro: "Read through top to bottom — each sentence lights up (active) for you to echo along, with word highlighting + an automatic wait before moving to the next line, no manual tapping needed. By default NO sample voice reads first. When ready, tap \"Start Shadowing\" below to begin.",
       shadowing_tip_summary: "💡 Tips for effective Shadowing practice",
-      shadowing_tip_body: "<p>A \"3-pass\" method used by many other Shadowing apps:</p><p><b>Pass 1 — Listen first, don't speak yet:</b> turn on \"Include machine voice\", run through the whole passage just to LISTEN — get used to the rhythm, pauses, and intonation.</p><p><b>Pass 2 — Mumble quietly:</b> turn the voice off, run it again and echo along but just mumble quietly — focus on SPEED and RHYTHM, not perfect pronunciation yet.</p><p><b>Pass 3 — Speak out loud, clearly:</b> run it one more time, this time speak LOUD and CLEAR like normal conversation (not a whisper) — turn on \"Record + Score\" this time to see how accurate you are.</p><p>Tip: if the \"wait for your turn\" pace feels too fast or slow for you, adjust it in the \"Shadowing Pace\" setting below — no need to force yourself into one fixed speed.</p>",
+      shadowing_tip_body: "<p>A \"3-pass\" method used by many other Shadowing apps:</p><p><b>Pass 1 — Listen first, don't speak yet:</b> turn on \"Include machine voice\", run through the whole passage just to LISTEN — get used to the rhythm, pauses, and intonation.</p><p><b>Pass 2 — Mumble quietly:</b> turn the voice off, run it again and echo along but just mumble quietly — focus on SPEED and RHYTHM, not perfect pronunciation yet.</p><p><b>Pass 3 — Speak out loud, clearly:</b> run it one more time, this time speak LOUD and CLEAR like normal conversation (not a whisper) — turn on \"Record + Score\" this time to see how accurate you are.</p><p><b>Pass 4 (advanced) — Blind Shadowing:</b> once you're comfortable with passes 1-3, turn on \"Blind Shadowing\" to hide the text — listen only and speak from memory. This is the real test of whether your ear has truly learned the sounds, or just your eyes following the text. Hold the floating 👁 button (or press-and-hold the blurred text) to peek when you're really stuck.</p><p>Tip: if the \"wait for your turn\" pace feels too fast or slow for you, adjust it in the \"Shadowing Pace\" setting below — no need to force yourself into one fixed speed.</p>",
       quiz_title: "Comprehension Quiz", quiz_retry_btn: "Retry", quiz_next_btn: "Next question",
       quiz_progress_prefix: "Question", quiz_see_result_btn: "See results",
       quiz_feedback_correct: "✅ Correct!", quiz_feedback_wrong_prefix: "❌ Not quite — the correct answer is",
@@ -5000,9 +5060,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       menu_print: "打印",
       menu_shadowing: "跟读练习 Shadowing",
       menu_rate_voice: "语速与发音",
+      shadowing_blind_label: "盲跟读(隐藏文字,只听)",
+      shadowing_blind_desc: "练习时文字会被模糊——你只靠听和记忆跟读,不看文字。真的卡住时,按住悬浮的👁按钮可临时看一下。",
+      shadowing_blind_peek_aria: "按住以临时查看隐藏的文字",
+      shadowing_blind_peek_btn: "按住查看",
       shadowing_intro: "从头到尾通读——每句自动高亮(active)供你跟读,有逐词高亮+自动等待后再切换到下一句,无需手动点击。默认不播放示范语音。设置好后点击下方「开始跟读」即可开始。",
       shadowing_tip_summary: "💡 高效跟读练习小技巧",
-      shadowing_tip_body: "<p>很多跟读App常用的「三遍」练习法:</p><p><b>第一遍——先听不读:</b>打开「加入机器示范语音」,整段只听一遍——熟悉语调、停顿和节奏。</p><p><b>第二遍——小声跟读:</b>关掉示范语音,再跟读一遍,只需小声嘟囔——专注在速度和节奏上,先不用咬字很准。</p><p><b>第三遍——大声清晰朗读:</b>再跟读一遍,这次要大声清晰地读,像正常说话一样(不是小声)——这一遍可以打开「录音+打分」看看自己读得准不准。</p><p>小提示:如果觉得「等待你跟读」的节奏太快或太慢,可以在下方「跟读节奏」里自行调整——不必强迫自己固定一种速度。</p>",
+      shadowing_tip_body: "<p>很多跟读App常用的「三遍」练习法:</p><p><b>第一遍——先听不读:</b>打开「加入机器示范语音」,整段只听一遍——熟悉语调、停顿和节奏。</p><p><b>第二遍——小声跟读:</b>关掉示范语音,再跟读一遍,只需小声嘟囔——专注在速度和节奏上,先不用咬字很准。</p><p><b>第三遍——大声清晰朗读:</b>再跟读一遍,这次要大声清晰地读,像正常说话一样(不是小声)——这一遍可以打开「录音+打分」看看自己读得准不准。</p><p><b>第四遍(进阶)——盲跟读:</b>前3遍熟悉之后,打开「盲跟读模式」隐藏文字,只靠听和记忆跟读——这是检验耳朵是否真正听懂、而不是只靠眼睛看字的真实测试。真的卡住时,按住悬浮的👁按钮(或长按模糊的文字区域)可临时看一下。</p><p>小提示:如果觉得「等待你跟读」的节奏太快或太慢,可以在下方「跟读节奏」里自行调整——不必强迫自己固定一种速度。</p>",
       quiz_title: "理解测验", quiz_retry_btn: "重做", quiz_next_btn: "下一题",
       quiz_progress_prefix: "第", quiz_see_result_btn: "查看结果",
       quiz_feedback_correct: "✅ 回答正确!", quiz_feedback_wrong_prefix: "❌ 不太对——正确答案是",
@@ -5274,6 +5338,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // Vài nhãn SINH ĐỘNG bằng JS (không nằm trong data-i18n tĩnh) cần gọi
     // lại hàm tương ứng để cập nhật ngay — cùng cơ chế "if (currentItems)"
     // như setNativeLang() ở trên.
+    //
+    // BỌC CẢ KHỐI NÀY trong 1 try/catch DUY NHẤT (không phải lỗi "phòng xa"
+    // — ĐÃ THỰC SỰ XẢY RA): nhiều overlay dùng pattern "typeof X !== undefined
+    // && X && ..." để tự bảo vệ, NHƯNG `typeof` trên 1 biến const/let khai
+    // báo PHÍA SAU trong cùng scope (declared nhưng chưa chạy tới — "TDZ")
+    // vẫn NÉM ReferenceError y hệt truy cập trực tiếp — KHÔNG an toàn như
+    // typeof trên 1 global chưa từng khai báo. setUiLang() được gọi RẤT SỚM
+    // từ loadState() lúc khởi động trang (trước khi nhiều const overlay ở
+    // cuối file kịp chạy tới dòng khai báo của chúng, vd progressOverlay/
+    // freeSpeakingOverlay) — 1 ReferenceError ở BẤT KỲ dòng nào trong khối
+    // này từng làm HUỶ NGANG toàn bộ phần còn lại của setUiLang(), kéo theo
+    // loadState() CŨNG huỷ ngang theo (ReferenceError văng lên try/catch
+    // ngoài cùng của loadState()) — làm MẤT khôi phục nativeLang/showEn/
+    // showIpa/showVi/giọng đọc đã lưu/màu chủ đề/tốc độ Shadowing/Shadowing
+    // mù/... sau MỖI LẦN tải lại trang có lưu uiLang (tức gần như luôn luôn
+    // sau lần lưu đầu tiên). Khối này CHỈ "refresh lại overlay ĐANG MỞ cho
+    // đúng ngôn ngữ mới" — không phải luồng chính, an toàn để bỏ qua nếu lỗi.
+    try {
     if (typeof setProcessBtnLabel === "function") setProcessBtnLabel();
     if (typeof updateFocusModeButtonUI === "function") updateFocusModeButtonUI();
     if (typeof renderTodayActionCard === "function") renderTodayActionCard();
@@ -5361,6 +5443,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       const key = minimalPairsRecordState === "listening" ? "listening_label" : minimalPairsRecordState === "redo" ? "record_again_btn" : "record_and_score_btn";
       minimalPairsRecordLabel.textContent = t(key);
     }
+    } catch (e) { /* xem giải thích try{ ở trên — 1 overlay/biến chưa khởi tạo (TDZ) lúc gọi sớm KHÔNG được làm hỏng phần còn lại của loadState() */ }
   }
 
   // Bật/tắt chế độ Luyện Shadowing — chỉ gọi bởi nút "Bắt đầu Shadowing"
@@ -5370,6 +5453,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   function setShadowingMode(active) {
     shadowingModeActive = active;
     document.body.classList.toggle("shadowing-active", active); // dùng để chỉ pulse nút Shadowing của câu KHI thực sự đang Shadowing, không lẫn với đọc/lặp thường
+    applyShadowingBlindOverlay(active); // Shadowing mù: mờ/hiện chữ theo đúng trạng thái Shadowing mới nhất
     // Dấu chấm xanh nhỏ trên 2 nút mở cài đặt (desktop icon + dòng trong
     // popover "Thêm" mobile) — báo ĐANG CHẠY Shadowing mà không cần mở
     // modal ra xem.
@@ -5447,6 +5531,37 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (shadowingVoiceCb) shadowingVoiceCb.checked = active;
   }
 
+  function setShadowingBlindActive(active) {
+    shadowingBlindActive = active;
+    if (shadowingBlindCb) shadowingBlindCb.checked = active;
+  }
+  // Bật/tắt lớp mờ che chữ khi ĐANG THỰC SỰ chạy Shadowing (gọi từ
+  // setShadowingMode() — chỉ mờ khi CẢ 2 điều kiện đúng: đang Shadowing
+  // VÀ đã bật "Luyện Shadowing mù"). Tắt Shadowing (dù vì lý do gì) LUÔN
+  // dọn sạch lớp mờ + ẩn nút "Giữ để xem" — không để mờ "mồ côi" còn sót
+  // lại sau khi đã dừng luyện.
+  function applyShadowingBlindOverlay(shadowingActive) {
+    const shouldBlur = shadowingActive && shadowingBlindActive;
+    fullTextBlock.classList.toggle("shadowing-blind-blurred", shouldBlur);
+    if (shadowingBlindPeekBtn) shadowingBlindPeekBtn.classList.toggle("hidden", !shouldBlur);
+  }
+  // Giữ (chuột xuống/chạm) để xem TẠM chữ khi thực sự bí, thả ra mờ lại
+  // ngay — không phải nút bật/tắt vĩnh viễn. Gắn lên CẢ nút nổi "👁 Giữ để
+  // xem" (desktop) LẪN trực tiếp lên #fullTextBlock (hoạt động mọi kích
+  // thước màn hình, kể cả mobile nơi nút nổi bị ẩn — xem CSS @media).
+  const shadowingBlindPeekOn = () => fullTextBlock.classList.remove("shadowing-blind-blurred");
+  const shadowingBlindPeekOff = () => { if (shadowingModeActive && shadowingBlindActive) fullTextBlock.classList.add("shadowing-blind-blurred"); };
+  if (shadowingBlindPeekBtn) {
+    shadowingBlindPeekBtn.addEventListener("mousedown", shadowingBlindPeekOn);
+    shadowingBlindPeekBtn.addEventListener("touchstart", (e) => { e.preventDefault(); shadowingBlindPeekOn(); }, { passive: false });
+    ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach(evt => shadowingBlindPeekBtn.addEventListener(evt, shadowingBlindPeekOff));
+  }
+  // Chạm/giữ TRỰC TIẾP vào vùng chữ bị mờ — chỉ phản ứng khi THỰC SỰ đang
+  // mờ (tránh chặn các thao tác thường khác trên fullTextBlock lúc không
+  // ở chế độ Shadowing mù, vd bấm vào từng từ để nghe).
+  fullTextBlock.addEventListener("mousedown", () => { if (fullTextBlock.classList.contains("shadowing-blind-blurred")) shadowingBlindPeekOn(); });
+  fullTextBlock.addEventListener("touchstart", () => { if (fullTextBlock.classList.contains("shadowing-blind-blurred")) shadowingBlindPeekOn(); }, { passive: true });
+  ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach(evt => fullTextBlock.addEventListener(evt, shadowingBlindPeekOff));
   // Làm nổi bật nút "Xử lý văn bản" + đổi nhãn để nhắc người dùng bấm lại
   // sau khi đổi cách nhóm câu hiển thị (số câu/khối).
   function markNeedsReprocess() {
@@ -5608,6 +5723,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     }
   }
 
+  // Gọi 1 bước khôi phục cài đặt, CÔ LẬP lỗi của riêng bước đó — không để 1
+  // TDZ ReferenceError (const/let khai báo RẤT XA phía dưới trong file,
+  // chưa kịp chạy tới lúc loadState() gọi sớm lúc khởi động trang — đã GẶP
+  // THẬT ở progressOverlay/freeSpeakingOverlay/reactionGameModeMeaningBtn,
+  // xem comment ở setUiLang()) hay bất kỳ lỗi không lường trước nào khác ở
+  // 1 bước làm HUỶ NGANG toàn bộ các bước khôi phục CÒN LẠI phía sau trong
+  // loadState() — trước khi có hàm này, 1 lỗi ở BẤT KỲ dòng nào cũng làm
+  // mất khôi phục MỌI cài đặt phía sau nó (uiLang/nativeLang/hiện Anh-IPA-
+  // nghĩa/giọng đọc đã chọn/màu chủ đề/tốc độ & chế độ Shadowing/...).
+  function safeRestore(fn) {
+    try { fn(); } catch (e) { /* 1 bước khôi phục lỗi (thường do TDZ — const/let khai báo xa phía dưới chưa kịp chạy tới) KHÔNG được làm hỏng các bước khôi phục khác */ }
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -5632,22 +5760,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       if (s.rate) rateInput.value = s.rate;
       if (s.sentencePause !== undefined) sentencePauseInput.value = s.sentencePause;
       if (s.paragraphPause !== undefined) paragraphPauseInput.value = s.paragraphPause;
-      setGroupSize(s.groupSize !== undefined ? s.groupSize : 1);
-      setFontScale(s.fontScale !== undefined ? s.fontScale : 1);
-      setUiLang(s.uiLang !== undefined ? s.uiLang : "vi");
-      setNativeLang(s.nativeLang !== undefined ? s.nativeLang : "vi");
-      setShowEn(s.showEn !== undefined ? s.showEn : true);
-      setShowIpa(s.showIpa !== undefined ? s.showIpa : true);
-      setShowVi(s.showVi !== undefined ? s.showVi : true);
-      setShowSentenceVi(s.showSentenceVi === true); // mặc định false (ẩn) nếu chưa từng lưu
-      if (s.voiceName) { selectedVoiceName = s.voiceName; setVoiceSelectLabel(); }
-      if (s.accentColor) { applyColorTheme(s.accentColor); renderThemeSwatches(); }
-      setShadowingSpeedMultiplier(s.shadowingSpeedMultiplier !== undefined ? s.shadowingSpeedMultiplier : 1);
-      setShadowingPrepMs(s.shadowingPrepMs !== undefined ? s.shadowingPrepMs : 2200);
-      setShadowingVoiceEnabled(s.shadowingVoiceEnabled === true); // mặc định false (không giọng máy) nếu chưa từng lưu
-      setShadowRecordActive(s.shadowRecordActive === true);
-      setShadowScoreActive(s.shadowScoreActive !== undefined ? s.shadowScoreActive === true : true);
-      syncRangeLabels();
+      safeRestore(() => setGroupSize(s.groupSize !== undefined ? s.groupSize : 1));
+      safeRestore(() => setFontScale(s.fontScale !== undefined ? s.fontScale : 1));
+      safeRestore(() => setUiLang(s.uiLang !== undefined ? s.uiLang : "vi"));
+      safeRestore(() => setNativeLang(s.nativeLang !== undefined ? s.nativeLang : "vi"));
+      safeRestore(() => setShowEn(s.showEn !== undefined ? s.showEn : true));
+      safeRestore(() => setShowIpa(s.showIpa !== undefined ? s.showIpa : true));
+      safeRestore(() => setShowVi(s.showVi !== undefined ? s.showVi : true));
+      safeRestore(() => setShowSentenceVi(s.showSentenceVi === true)); // mặc định false (ẩn) nếu chưa từng lưu
+      safeRestore(() => { if (s.voiceName) { selectedVoiceName = s.voiceName; setVoiceSelectLabel(); } });
+      safeRestore(() => { if (s.accentColor) { applyColorTheme(s.accentColor); renderThemeSwatches(); } });
+      safeRestore(() => setShadowingSpeedMultiplier(s.shadowingSpeedMultiplier !== undefined ? s.shadowingSpeedMultiplier : 1));
+      safeRestore(() => setShadowingPrepMs(s.shadowingPrepMs !== undefined ? s.shadowingPrepMs : 2200));
+      safeRestore(() => setShadowingVoiceEnabled(s.shadowingVoiceEnabled === true)); // mặc định false (không giọng máy) nếu chưa từng lưu
+      safeRestore(() => setShadowRecordActive(s.shadowRecordActive === true));
+      safeRestore(() => setShadowScoreActive(s.shadowScoreActive !== undefined ? s.shadowScoreActive === true : true));
+      safeRestore(() => setShadowingBlindActive(s.shadowingBlindActive === true)); // mặc định false (vẫn thấy chữ) nếu chưa từng lưu
+      safeRestore(() => syncRangeLabels());
     } catch (e) { /* ignore lỗi parse dữ liệu cũ/hỏng */ }
   }
 
@@ -12354,6 +12483,13 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   }
   if (shadowingVoiceCb) {
     shadowingVoiceCb.addEventListener("change", () => { setShadowingVoiceEnabled(shadowingVoiceCb.checked); saveState(); });
+  }
+  if (shadowingBlindCb) {
+    shadowingBlindCb.addEventListener("change", () => {
+      setShadowingBlindActive(shadowingBlindCb.checked);
+      applyShadowingBlindOverlay(shadowingModeActive); // nếu đang Shadowing SẴN, bật/tắt mờ NGAY, không cần dừng-bắt-đầu lại
+      saveState();
+    });
   }
   inputText.addEventListener("input", saveState);
 
