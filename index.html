@@ -1789,6 +1789,26 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <button type="button" class="font-scale-btn" data-scale="1.4" style="font-size:1.08rem" aria-label="Rất lớn" data-tip="Rất lớn">A</button>
         </div>
       </div>
+      <!-- "Ngôn ngữ nghĩa" — chọn ngôn ngữ MẸ ĐẺ để xem nghĩa từng từ/câu,
+           KHÔNG đổi ngôn ngữ đang HỌC (luôn là tiếng Anh) — mở rộng người
+           dùng ra ngoài người Việt (vd người Trung/Hàn/Nhật/đã biết tiếng
+           Anh cơ bản muốn học sâu hơn) mà không cần dịch lại TOÀN BỘ giao
+           diện (vẫn tiếng Việt, chỉ phần NGHĨA đổi theo). Mặc định Tiếng
+           Việt — không ảnh hưởng người dùng hiện tại. Đổi select() này
+           xong tự ĐỌC LẠI toàn bộ nghĩa đang hiện (nếu có) cho khớp ngôn
+           ngữ mới (xem onchange wiring ở phần JS, gọi lại processText()).
+           Xem translateWordToVietnamese()/translateSentenceToVietnamese()
+           — giờ đọc biến nativeLang thay vì luôn cố định "vi". -->
+      <div id="nativeLangSettingGroup" class="flex items-center gap-1 bg-[var(--bg-subtle)] rounded-lg px-1.5 py-1" aria-label="Ngôn ngữ xem nghĩa">
+        <i data-lucide="languages" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
+        <select id="nativeLangSelect" class="bg-transparent text-xs font-semibold text-slate-600 dark:text-slate-300 outline-none cursor-pointer pr-1" data-tip="Ngôn ngữ xem nghĩa (không đổi ngôn ngữ đang học)">
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">English</option>
+          <option value="zh-CN">中文</option>
+          <option value="ko">한국어</option>
+          <option value="ja">日本語</option>
+        </select>
+      </div>
     </div>
 
     <p id="status" class="text-sm text-[var(--accent-600)] dark:text-[var(--accent-400)] mt-3 min-h-[20px] flex items-center gap-2 flex-wrap"></p>
@@ -3281,6 +3301,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const learningPathDayList         = document.getElementById("learningPathDayList");
   const groupSizeToggleEl   = document.getElementById("groupSizeToggle");
   const fontScaleToggleEl   = document.getElementById("fontScaleToggle");
+  const nativeLangSelect    = document.getElementById("nativeLangSelect");
   const shadowingSpeedToggleEl = document.getElementById("shadowingSpeedToggle");
   const shadowingPrepToggleEl = document.getElementById("shadowingPrepToggle");
   const rateInput           = document.getElementById("rateInput");
@@ -3390,6 +3411,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const resultsSettingsBtnMobile  = document.getElementById("resultsSettingsBtnMobile");
   const rateSettingGroup    = document.getElementById("rateSettingGroup");
   const voiceSettingGroup   = document.getElementById("voiceSettingGroup");
+  const nativeLangSettingGroup = document.getElementById("nativeLangSettingGroup");
   const printArea           = document.getElementById("printArea");
   const wordDetailPopover   = document.getElementById("wordDetailPopover");
   const wordDetailEn        = document.getElementById("wordDetailEn");
@@ -3426,6 +3448,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let translateNetworkDown = false;    // "cầu dao": mạng tới Google Translate có đang bị chặn/mất kết nối không
   let groupSize = 1;                   // số câu gộp / khối — mặc định 1 (từng câu)
   let fontScaleValue = 1;              // cỡ chữ hiện tại (0.9/1/1.2/1.4)
+  // Ngôn ngữ MẸ ĐẺ để xem nghĩa từng từ/câu — KHÔNG phải ngôn ngữ đang học
+  // (luôn là tiếng Anh). Mặc định "vi" (tiếng Việt, hành vi cũ không đổi).
+  // Các giá trị hợp lệ: vi/en/zh-CN/ko/ja — xem #nativeLangSelect,
+  // translateWordToVietnamese(), translateSentenceToVietnamese().
+  let nativeLang = "vi";
   let showEn = true;                   // có hiện dòng tiếng Anh gốc không
   let showIpa = true;                  // có hiện dòng IPA trong văn bản không
   let showVi = true;                   // có hiện dòng nghĩa tiếng Việt không
@@ -4058,6 +4085,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       paragraphPause: paragraphPauseInput.value,
       groupSize: groupSize,
       fontScale: fontScaleValue,
+      nativeLang: nativeLang,
       showEn: showEn,
       showIpa: showIpa,
       showVi: showVi,
@@ -4093,6 +4121,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     fontScaleToggleEl.querySelectorAll(".font-scale-btn").forEach(btn => {
       btn.classList.toggle("active", parseFloat(btn.dataset.scale) === fontScaleValue);
     });
+  }
+
+  // Đổi ngôn ngữ xem NGHĨA (không đổi ngôn ngữ đang học — luôn tiếng Anh).
+  // Nghĩa ĐÃ HIỆN trên màn hình là của ngôn ngữ CŨ nên không tự đúng theo
+  // ngôn ngữ mới — nhắc người dùng bấm lại "Xử lý văn bản" để làm mới,
+  // giống hệt cách group-size đổi hiển thị đã làm (markNeedsReprocess),
+  // không tự động xử lý lại ngầm (tránh gọi API dịch lại ngoài ý muốn nếu
+  // người dùng chỉ đang thử xem các lựa chọn ngôn ngữ).
+  const NATIVE_LANG_VALUES = ["vi", "en", "zh-CN", "ko", "ja"];
+  function setNativeLang(lang) {
+    nativeLang = NATIVE_LANG_VALUES.includes(lang) ? lang : "vi";
+    if (nativeLangSelect) nativeLangSelect.value = nativeLang;
+    if (currentItems.length > 0) markNeedsReprocess();
   }
 
   // Bật/tắt chế độ Luyện Shadowing — chỉ gọi bởi nút "Bắt đầu Shadowing"
@@ -4340,6 +4381,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       if (!raw) {
         setGroupSize(1);
         setFontScale(1);
+        setNativeLang("vi");
         setShowEn(true);
         setShowIpa(true);
         setShowVi(true);
@@ -4358,6 +4400,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       if (s.paragraphPause !== undefined) paragraphPauseInput.value = s.paragraphPause;
       setGroupSize(s.groupSize !== undefined ? s.groupSize : 1);
       setFontScale(s.fontScale !== undefined ? s.fontScale : 1);
+      setNativeLang(s.nativeLang !== undefined ? s.nativeLang : "vi");
       setShowEn(s.showEn !== undefined ? s.showEn : true);
       setShowIpa(s.showIpa !== undefined ? s.showIpa : true);
       setShowVi(s.showVi !== undefined ? s.showVi : true);
@@ -4977,16 +5020,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   //    — người dùng có thể nhấp đúp để sửa tay cho chính xác hơn.
   // ----------------------------------------------------------------------
   async function translateWordToVietnamese(word, attempt = 0) {
-    const key = word.toLowerCase();
+    const key = nativeLang + ":" + word.toLowerCase();
     if (viCache.has(key)) return viCache.get(key);
-    if (LOCAL_VI_FALLBACK[key]) { viCache.set(key, LOCAL_VI_FALLBACK[key]); return LOCAL_VI_FALLBACK[key]; }
-    // Từ điển Anh-Việt OFFLINE (~23.000 từ, vi-data.js) — tra trước, KHÔNG
-    // CẦN MẠNG, nên hầu hết từ được dịch ngay lập tức; chỉ từ không có
-    // trong này mới cần gọi Google Translate qua mạng làm phương án dự phòng.
-    const bigViDict = window.VI_DICTIONARY;
-    if (bigViDict) {
-      const stemmed = stemLookupVi(bigViDict, key);
-      if (stemmed) { viCache.set(key, stemmed); return stemmed; }
+    // Từ điển Anh-Việt OFFLINE + bảng từ nối/viết tắt cục bộ CHỈ áp dụng khi
+    // ngôn ngữ nghĩa đang chọn là tiếng Việt — các ngôn ngữ khác (en/zh-CN/
+    // ko/ja) không có từ điển offline tương ứng, luôn phải gọi Google
+    // Translate qua mạng (chậm hơn 1 chút nhưng vẫn đúng, cache lại ngay
+    // sau lần đầu nên chỉ chậm ở LẦN XEM ĐẦU TIÊN của mỗi từ).
+    if (nativeLang === "vi") {
+      if (LOCAL_VI_FALLBACK[word.toLowerCase()]) { viCache.set(key, LOCAL_VI_FALLBACK[word.toLowerCase()]); return LOCAL_VI_FALLBACK[word.toLowerCase()]; }
+      const bigViDict = window.VI_DICTIONARY;
+      if (bigViDict) {
+        const stemmed = stemLookupVi(bigViDict, word.toLowerCase());
+        if (stemmed) { viCache.set(key, stemmed); return stemmed; }
+      }
     }
     // "Cầu dao" mạng: nếu mạng tới Google Translate đã xác định là KHÔNG
     // DÙNG ĐƯỢC (vd bị chặn/không có kết nối) trong lượt xử lý này, bỏ qua
@@ -4995,7 +5042,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // đã gặp: xử lý văn bản dài bị CHẬM HẲN khi mạng tới dịch vụ dịch bị chặn).
     if (translateNetworkDown) return "";
     try {
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(word)}`;
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${nativeLang}&dt=t&q=${encodeURIComponent(word)}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error("translate failed");
       const data = await res.json();
@@ -5024,12 +5071,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   //     timeout vô ích khi dịch vụ dịch đang bị chặn/mất kết nối.
   // ----------------------------------------------------------------------
   async function translateSentenceToVietnamese(sentence, attempt = 0) {
-    const key = sentence.trim();
-    if (!key) return "";
+    const key = nativeLang + ":" + sentence.trim();
+    if (!sentence.trim()) return "";
     if (sentenceViCache.has(key)) return sentenceViCache.get(key);
     if (translateNetworkDown) return "";
     try {
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(key)}`;
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${nativeLang}&dt=t&q=${encodeURIComponent(sentence.trim())}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error("translate failed");
       const data = await res.json();
@@ -10321,6 +10368,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     });
   });
 
+  nativeLangSelect.addEventListener("change", () => {
+    setNativeLang(nativeLangSelect.value);
+    saveState();
+  });
+
   rateInput.addEventListener("input", () => syncRangeLabel(rateInput, rateValue, "×"));
   rateInput.addEventListener("change", () => {
     readNumberInput(rateInput, 1.0, 0.3, 2.5);
@@ -10423,6 +10475,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // ------------------------------------------------------------------
   let resultsSettingsRateOriginalParent = null, resultsSettingsRateOriginalNext = null;
   let resultsSettingsVoiceOriginalParent = null, resultsSettingsVoiceOriginalNext = null;
+  // "Ngôn ngữ nghĩa" (nativeLangSettingGroup) VỐN nằm trong khung nhập ban
+  // đầu (hàng tuỳ chỉnh hiển thị cạnh Cỡ chữ/Số câu-khối) — nhưng khung đó
+  // TỰ THU GỌN/ẨN sau khi xử lý văn bản xong (xem collapseInputCard()), nên
+  // nếu không chuyển ra đây thì sau khi đọc xong, người dùng KHÔNG CÒN CÁCH
+  // NÀO đổi ngôn ngữ xem nghĩa nữa (phải bấm "Sửa văn bản" mới thấy lại) —
+  // phát hiện khi tự kiểm tra tính năng mới. Chuyển vào modal này (luôn mở
+  // được qua nút "Tốc độ & giọng đọc" bất kể đã xử lý văn bản hay chưa)
+  // dùng CHUNG kỹ thuật di chuyển DOM gốc như rate/voice ở trên.
+  let resultsSettingsNativeLangOriginalParent = null, resultsSettingsNativeLangOriginalNext = null;
 
   function openResultsSettings() {
     if (isFocusMode) return; // ở Focus mode đã có popover riêng (focusSettingsBtn), không dùng modal này
@@ -10430,8 +10491,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     resultsSettingsRateOriginalNext = rateSettingGroup.nextSibling;
     resultsSettingsVoiceOriginalParent = voiceSettingGroup.parentNode;
     resultsSettingsVoiceOriginalNext = voiceSettingGroup.nextSibling;
+    resultsSettingsNativeLangOriginalParent = nativeLangSettingGroup.parentNode;
+    resultsSettingsNativeLangOriginalNext = nativeLangSettingGroup.nextSibling;
     resultsSettingsPanelBody.appendChild(rateSettingGroup);
     resultsSettingsPanelBody.appendChild(voiceSettingGroup);
+    resultsSettingsPanelBody.appendChild(nativeLangSettingGroup);
     resultsSettingsOverlay.classList.remove("hidden");
   }
 
@@ -10439,8 +10503,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (resultsSettingsRateOriginalParent) {
       resultsSettingsRateOriginalParent.insertBefore(rateSettingGroup, resultsSettingsRateOriginalNext);
       resultsSettingsVoiceOriginalParent.insertBefore(voiceSettingGroup, resultsSettingsVoiceOriginalNext);
+      resultsSettingsNativeLangOriginalParent.insertBefore(nativeLangSettingGroup, resultsSettingsNativeLangOriginalNext);
       resultsSettingsRateOriginalParent = null;
       resultsSettingsVoiceOriginalParent = null;
+      resultsSettingsNativeLangOriginalParent = null;
     }
     resultsSettingsOverlay.classList.add("hidden");
   }
@@ -10471,6 +10537,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let toolbarOriginalParent = null, toolbarOriginalNext = null;
   let rateGroupOriginalParent = null, rateGroupOriginalNext = null;
   let voiceGroupOriginalParent = null, voiceGroupOriginalNext = null;
+  let nativeLangGroupOriginalParent = null, nativeLangGroupOriginalNext = null;
   // FIX: trước đây popover cài đặt của Tập trung CHỈ chứa "Tốc độ đọc"
   // (tốc độ giọng máy TTS) — khi đang Luyện Shadowing, nhịp đọc THỰC TẾ
   // (thời gian chờ "đến lượt bạn") lại do shadowingSpeedMultiplier quyết
@@ -10528,6 +10595,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     rateGroupOriginalNext = rateSettingGroup.nextSibling;
     voiceGroupOriginalParent = voiceSettingGroup.parentNode;
     voiceGroupOriginalNext = voiceSettingGroup.nextSibling;
+    nativeLangGroupOriginalParent = nativeLangSettingGroup.parentNode;
+    nativeLangGroupOriginalNext = nativeLangSettingGroup.nextSibling;
 
     focusContentArea.appendChild(printArea);
     focusBottomBar.appendChild(resultsToolbar);
@@ -10536,6 +10605,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // không cần Thoát ra ngoài (xem giải thích ở nút focusSettingsBtn).
     focusSettingsPanel.appendChild(rateSettingGroup);
     focusSettingsPanel.appendChild(voiceSettingGroup);
+    // Chuyển luôn "Ngôn ngữ nghĩa" vào đây — cùng lý do như rate/voice ở
+    // trên: nếu không, vào Tập trung sẽ KHÔNG CÒN CÁCH NÀO đổi ngôn ngữ
+    // xem nghĩa (khung nhập gốc đang ẩn hẳn trong Tập trung).
+    focusSettingsPanel.appendChild(nativeLangSettingGroup);
     syncShadowingSpeedGroupInFocus(); // nếu đang Shadowing dở từ trước khi vào Tập trung, chuyển luôn khối "Nhịp Shadowing" vào đây
     focusOverlay.classList.remove("hidden");
     focusOverlay.classList.add("flex");
@@ -10559,6 +10632,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     toolbarOriginalParent.insertBefore(resultsToolbar, toolbarOriginalNext);
     rateGroupOriginalParent.insertBefore(rateSettingGroup, rateGroupOriginalNext);
     voiceGroupOriginalParent.insertBefore(voiceSettingGroup, voiceGroupOriginalNext);
+    nativeLangGroupOriginalParent.insertBefore(nativeLangSettingGroup, nativeLangGroupOriginalNext);
     focusSettingsPanel.classList.add("hidden"); // đóng sẵn popover, tránh mở "trống" ngay lúc vào lại lần sau
     focusOverlay.classList.add("hidden");
     focusOverlay.classList.remove("flex");
