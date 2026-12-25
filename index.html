@@ -9089,7 +9089,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // Nút "Ôn tập từ đã học" chỉ hiện khi có ít nhất 1 nhóm hoàn thành —
     // trước đó không có gì để ôn, hiện nút ra sẽ chỉ gây khó hiểu.
     if (doneSet.size > 0) {
-      const allReviewWords = WORD_LEARN_GROUPS.filter(g => doneSet.has(g.id)).flatMap(g => g.words);
+      const allReviewWords = collectUniqueReviewWords(doneSet);
       const dueCount = countWordsDueForReview(allReviewWords);
       // Ưu tiên nói rõ số từ ĐẾN HẠN ôn hôm nay (tín hiệu rõ ràng, có hành
       // động cụ thể) thay vì chỉ nói chung chung "xáo trộn ngẫu nhiên" —
@@ -9197,6 +9197,24 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     return shuffleArray(due).concat(shuffleArray(notDue));
   }
 
+  // Gom DUY NHẤT danh sách từ cần ôn từ các nhóm đã học xong — 1 số từ
+  // (vd "orange" vừa ở nhóm Màu sắc vừa ở nhóm Trái cây) xuất hiện ở NHIỀU
+  // nhóm khác nhau; nếu cả 2 nhóm đều đã học xong, từ đó sẽ bị LẶP LẠI 2
+  // LẦN trong cùng 1 phiên ôn tập nếu không khử trùng — lãng phí thời gian
+  // người học + làm sai số đếm "X từ đến hạn". So khớp không phân biệt
+  // hoa/thường (khớp đúng key dùng trong WORD_SRS_KEY).
+  function collectUniqueReviewWords(doneSet) {
+    const seen = new Set();
+    const result = [];
+    WORD_LEARN_GROUPS.filter(g => doneSet.has(g.id)).forEach(g => {
+      g.words.forEach(w => {
+        const key = w.toLowerCase();
+        if (!seen.has(key)) { seen.add(key); result.push(w); }
+      });
+    });
+    return result;
+  }
+
   let wordLearnPracticeWords = []; // mảng từ (string) của nhóm đang học
   let wordLearnIndex = 0;
   let wordLearnCurrentGroupId = null;
@@ -9238,7 +9256,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // đủ ở sortWordsBySrsPriority().
   function startWordLearnReview() {
     const doneSet = loadWordLearnDoneSet();
-    const words = sortWordsBySrsPriority(WORD_LEARN_GROUPS.filter(g => doneSet.has(g.id)).flatMap(g => g.words));
+    const words = sortWordsBySrsPriority(collectUniqueReviewWords(doneSet));
     if (!words.length) return;
     wordLearnPracticeWords = words;
     wordLearnCurrentGroupId = null;
