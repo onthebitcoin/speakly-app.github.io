@@ -1542,6 +1542,19 @@
           <span id="headerMoreBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center leading-none"></span>
         </button>
         <div id="headerMoreMenu" class="hidden absolute right-0 top-full mt-2 w-64 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-1.5 z-30 max-h-[80vh] overflow-y-auto">
+          <!-- "HÔM NAY NÊN HỌC GÌ" — chuyển từ card luôn-hiện-đầu-trang cũ
+               (#todayActionCard, đã bỏ) vào ĐÂY theo phản hồi "quá loạn":
+               giờ chỉ là 1 dòng ở ĐẦU menu, nhãn đổi theo tiến độ Lộ trình
+               học (xem renderTodayActionCard() — giữ NGUYÊN tên hàm, chỉ
+               đổi mục tiêu cập nhật từ card cũ sang dòng menu này, mọi nơi
+               gọi hàm này không cần sửa gì). Bấm thẳng vào dòng này để
+               nhảy tới đúng việc cần làm (hoặc mở màn tạo lộ trình nếu
+               chưa có) — không cần xem card riêng hay bấm thêm bước nào. -->
+          <button type="button" id="headerTodayActionItem" class="header-more-item">
+            <i data-lucide="target" class="w-4 h-4 text-[var(--accent-500)] flex-none"></i>
+            <span id="headerTodayActionLabel" class="flex-1 truncate text-left"></span>
+          </button>
+          <div class="h-px bg-slate-100 dark:bg-slate-800 my-1"></div>
           <!-- 4 mục mobile-only — delegate .click() lên đúng nút gốc đã
                ẩn phía trên (helpGuideBtn/wordLearnBtn/themeToggle/
                authOpenBtn), tái dùng 100% logic mở overlay có sẵn. -->
@@ -1728,31 +1741,6 @@
 </header>
 
 <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-
-  <!-- "HÔM NAY CẦN LÀM GÌ" — trả lời thẳng câu hỏi lớn nhất của người mới:
-       "tôi vừa mở app, giờ phải làm gì để tiến tới nói trôi chảy?" thay vì
-       phải tự mò qua nhiều tính năng rời rạc không biết thứ tự. Luôn hiện
-       ĐẦU TRANG (trước cả khung nhập văn bản) — nếu CHƯA có Lộ trình học
-       thì mời tạo (CTA mở thẳng tab "Lộ trình học"); nếu ĐÃ có thì hiện
-       đúng việc của NGÀY HÔM NAY (ngày đầu tiên CHƯA đánh dấu xong) kèm nút
-       nhảy thẳng vào đúng tính năng đó (dùng lại runLearningPathAction() đã
-       có sẵn, không viết lại logic điều hướng). Xem renderTodayActionCard(). -->
-  <section id="todayActionCard" class="hidden bg-[var(--bg-card)] rounded-2xl card-elevated ring-2 ring-[var(--accent-300)] dark:ring-[var(--accent-600)] p-5 sm:p-6">
-    <div class="flex items-start gap-3">
-      <span class="flex-none w-10 h-10 rounded-full bg-[var(--accent-100)] dark:bg-[var(--accent-600)]/25 flex items-center justify-center text-xl">🎯</span>
-      <div class="flex-1 min-w-0">
-        <p id="todayActionEyebrow" class="text-xs font-semibold text-[var(--accent-600)] dark:text-[var(--accent-400)] uppercase tracking-wide"></p>
-        <h3 id="todayActionTitle" class="font-bold text-slate-800 dark:text-slate-100 mt-0.5 text-[1.05rem]"></h3>
-        <p id="todayActionDesc" class="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed"></p>
-        <div class="flex flex-wrap items-center gap-2 mt-3">
-          <button id="todayActionStartBtn" type="button" class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2 rounded-xl transition active:scale-95">
-            <i data-lucide="play" class="w-4 h-4"></i> <span id="todayActionStartLabel"></span>
-          </button>
-          <button id="todayActionDismissBtn" type="button" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 rounded-lg transition px-3 py-2" data-i18n="today_action_dismiss_btn">Ẩn hôm nay</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Khung kết quả ghi âm "Luyện Shadowing" cho TOÀN BỘ văn bản — khác với
        khung ghi âm riêng từng câu (nằm ngay dưới mỗi câu): khi bấm "Bắt đầu
@@ -4487,6 +4475,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       today_action_eyebrow_inprogress: "Lộ trình học", today_action_day_label: "Ngày",
       today_action_start_btn: "Bắt đầu ngay",
       today_action_dismiss_btn: "Ẩn hôm nay",
+      header_today_action_prefix: "Hôm nay:",
       rate_label: "Tốc độ đọc", slow_label: "Chậm", fast_label: "Nhanh",
       sentence_pause_label: "Nghỉ giữa câu", paragraph_pause_label: "Nghỉ giữa đoạn",
       short_label: "Ngắn", long_label: "Dài",
@@ -4715,6 +4704,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       today_action_eyebrow_inprogress: "Learning Path", today_action_day_label: "Day",
       today_action_start_btn: "Start Now",
       today_action_dismiss_btn: "Hide for today",
+      header_today_action_prefix: "Today:",
       rate_label: "Reading Speed", slow_label: "Slow", fast_label: "Fast",
       sentence_pause_label: "Pause Between Sentences", paragraph_pause_label: "Pause Between Paragraphs",
       short_label: "Short", long_label: "Long",
@@ -4972,6 +4962,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       today_action_day_label: "第",
       today_action_start_btn: "立即开始",
       today_action_dismiss_btn: "今天先不用",
+      header_today_action_prefix: "今天:",
       rate_label: "朗读速度",
       slow_label: "慢",
       fast_label: "快",
@@ -11810,62 +11801,49 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   // nhưng so sánh ngày hiện tại, tự hiện lại vào ngày mới, không ẩn vĩnh
   // viễn khiến tính năng mất tác dụng hoàn toàn).
   // ------------------------------------------------------------------
-  const TODAY_ACTION_DISMISSED_KEY = "reading-trainer-today-action-dismissed-date-v1";
+  // "HÔM NAY NÊN HỌC GÌ" — xem comment HTML tại #headerTodayActionItem.
+  // Trước đây đây là 1 CARD luôn hiện đầu trang (#todayActionCard, đã bỏ
+  // theo phản hồi "quá loạn"); giờ chỉ cập nhật 1 DÒNG trong menu header,
+  // giữ NGUYÊN tên hàm renderTodayActionCard() vì rất nhiều nơi khác gọi
+  // hàm này (xem các lệnh gọi rải rác trong file) — đổi tên sẽ phải sửa
+  // lại hết các nơi đó, không cần thiết. Bỏ hẳn tính năng "Ẩn hôm nay"
+  // (TODAY_ACTION_DISMISSED_KEY cũ) vì 1 dòng nằm trong menu đã thu gọn
+  // sẵn, không còn là phiền nhiễu như card to trước đây.
   function renderTodayActionCard() {
-    const card = document.getElementById("todayActionCard");
-    if (!card) return;
-    const todayStr = new Date().toDateString();
-    if (localStorage.getItem(TODAY_ACTION_DISMISSED_KEY) === todayStr) {
-      card.classList.add("hidden");
-      return;
-    }
-    const eyebrowEl = document.getElementById("todayActionEyebrow");
-    const titleEl = document.getElementById("todayActionTitle");
-    const descEl = document.getElementById("todayActionDesc");
-    const startBtn = document.getElementById("todayActionStartBtn");
-    const startLabelEl = document.getElementById("todayActionStartLabel");
+    const labelEl = document.getElementById("headerTodayActionLabel");
+    const itemBtn = document.getElementById("headerTodayActionItem");
+    if (!labelEl || !itemBtn) return;
     const lp = loadLearningPath();
     if (!lp || !lp.level || !lp.genres || !lp.genres.length) {
-      // Chưa có lộ trình — mời tạo, không ép buộc (người chỉ muốn đọc tự
-      // do, không cần lộ trình bài bản, vẫn bấm "Ẩn hôm nay" được bình thường).
-      eyebrowEl.textContent = t("today_action_eyebrow_default");
-      titleEl.textContent = t("today_action_title_default");
-      descEl.textContent = t("today_action_desc_default");
-      startLabelEl.textContent = t("today_action_create_btn");
-      startBtn.classList.remove("hidden");
-      startBtn.onclick = () => {
+      // Chưa có lộ trình — mời tạo ngay trong 1 dòng, bấm mở thẳng tab
+      // "Lộ trình học" trong Hướng dẫn sử dụng.
+      labelEl.textContent = t("today_action_title_default");
+      itemBtn.onclick = () => {
+        headerMoreMenu.classList.add("hidden");
         helpGuideOverlay.classList.remove("hidden");
         setHelpGuideTab("roadmap");
       };
-      card.classList.remove("hidden");
       return;
     }
     const days = buildLearningPathDays(lp.level, lp.genres);
     const doneSet = new Set(lp.doneDays || []);
     const nextDay = days.find(d => !doneSet.has(d.day));
     if (!nextDay) {
-      // Hoàn thành hết lộ trình — chúc mừng, không còn nút "bắt đầu" (không
-      // có việc cụ thể nào để trỏ tới nữa).
-      eyebrowEl.textContent = t("today_action_eyebrow_complete");
-      titleEl.textContent = t("today_action_title_complete");
-      descEl.textContent = t("today_action_desc_complete");
-      startBtn.classList.add("hidden");
-      card.classList.remove("hidden");
+      // Hoàn thành hết lộ trình — chúc mừng, bấm mở Tiến độ để xem lại
+      // tổng kết thay vì không có hành động nào (giữ dòng vẫn hữu ích).
+      labelEl.textContent = t("today_action_title_complete");
+      itemBtn.onclick = () => {
+        headerMoreMenu.classList.add("hidden");
+        if (typeof progressBtn !== "undefined" && progressBtn) progressBtn.click();
+      };
       return;
     }
-    const phaseLabel = LEARNING_PATH_PHASE_LABEL[uiLang][nextDay.phase] || "";
-    eyebrowEl.textContent = `${t("today_action_eyebrow_inprogress")} · ${t("today_action_day_label")} ${nextDay.day} · ${phaseLabel}`;
-    titleEl.textContent = pickByUiLang(nextDay, "title");
-    descEl.textContent = pickByUiLang(nextDay, "desc");
-    startLabelEl.textContent = t("today_action_start_btn");
-    startBtn.classList.remove("hidden");
-    startBtn.onclick = () => runLearningPathAction(nextDay.action);
-    card.classList.remove("hidden");
+    labelEl.textContent = `${t("header_today_action_prefix")} ${t("today_action_day_label")} ${nextDay.day}: ${pickByUiLang(nextDay, "title")}`;
+    itemBtn.onclick = () => {
+      headerMoreMenu.classList.add("hidden");
+      runLearningPathAction(nextDay.action);
+    };
   }
-  document.getElementById("todayActionDismissBtn")?.addEventListener("click", () => {
-    localStorage.setItem(TODAY_ACTION_DISMISSED_KEY, new Date().toDateString());
-    document.getElementById("todayActionCard")?.classList.add("hidden");
-  });
 
   function runLearningPathAction(action) {
     helpGuideOverlay.classList.add("hidden");
