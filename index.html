@@ -2584,15 +2584,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-        <i data-lucide="help-circle" class="w-4 h-4 text-[var(--accent-500)]"></i> Hướng dẫn
+        <i data-lucide="help-circle" class="w-4 h-4 text-[var(--accent-500)]"></i> <span data-i18n="helpguide_title">Hướng dẫn</span>
       </h3>
-      <button id="helpGuideCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+      <button id="helpGuideCloseBtn" aria-label="Đóng" data-i18n-aria="close_btn_aria" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
     <div class="flex gap-1 px-5 pt-3 flex-none border-b border-slate-100 dark:border-slate-800">
-      <button id="helpGuideTabUsageBtn" data-tab="usage" class="help-guide-tab-btn active">Cách dùng app</button>
-      <button id="helpGuideTabRoadmapBtn" data-tab="roadmap" class="help-guide-tab-btn">Lộ trình học</button>
+      <button id="helpGuideTabUsageBtn" data-tab="usage" class="help-guide-tab-btn active" data-i18n="helpguide_tab_usage">Cách dùng app</button>
+      <button id="helpGuideTabRoadmapBtn" data-tab="roadmap" class="help-guide-tab-btn" data-i18n="helpguide_tab_roadmap">Lộ trình học</button>
     </div>
     <div class="overflow-y-auto flex-1 px-5 py-4">
       <!-- TAB 1: CÁCH DÙNG APP -->
@@ -2601,116 +2601,116 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
              lần đầu mở app — hữu ích khi người dùng quên mất bắt đầu
              từ đâu sau một thời gian không dùng app. -->
         <button id="replayTourBtn" class="w-full flex items-center justify-center gap-2 bg-[var(--accent-50)] hover:bg-[var(--accent-100)] text-[var(--accent-700)] dark:bg-[var(--bg-subtle)] dark:hover:bg-[var(--bg-subtle-hover)] dark:text-[var(--accent-400)] font-semibold text-sm py-2.5 rounded-xl transition active:scale-95 mb-1">
-          <i data-lucide="sparkles" class="w-4 h-4"></i> Xem lại hướng dẫn từng bước (tour)
+          <i data-lucide="sparkles" class="w-4 h-4"></i> <span data-i18n="helpguide_replay_tour_btn">Xem lại hướng dẫn từng bước (tour)</span>
         </button>
         <details class="help-guide-item" open>
-          <summary>📋 Nhập bài đọc</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u1_summary">📋 Nhập bài đọc</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u1_body">
             <p>Dán trực tiếp đoạn văn tiếng Anh vào ô nhập, hoặc bấm <b>"Bài mẫu"</b> để chọn sẵn cả bài hoặc từng câu có sẵn, hoặc bấm <b>"Nhập từ link"</b> để app tự lấy nội dung từ 1 trang báo/web.</p>
             <p>Xong thì bấm <b>"Xử lý văn bản"</b> — app tách từng từ, tra IPA + nghĩa tiếng Việt cho cả bài.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>🔊 Đọc bài</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u2_summary">🔊 Đọc bài</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u2_body">
             <p><b>"Đọc toàn bộ"</b>: đọc hết từ đầu đến cuối, tự chuyển câu. Nút 🔊 cạnh mỗi câu: chỉ đọc riêng câu đó.</p>
             <p><b>"Lặp lại"</b>: lặp liên tục cả bài. <b>"Dừng ngay"</b>: dừng bất cứ lúc nào. Từ đang đọc tự sáng lên để dễ dõi theo.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>👁️ Ẩn/hiện Anh · IPA · Nghĩa</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u3_summary">👁️ Ẩn/hiện Anh · IPA · Nghĩa</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u3_body">
             <p>3 icon mắt trên thanh công cụ: ẩn/hiện riêng từng dòng. Mẹo tự kiểm tra: ẩn 1 dòng, tự đoán trong đầu, rồi hiện lại để so.</p>
             <p><b>"Dịch cả câu"</b> (trong popover "Thêm"): dịch nguyên câu theo ngữ cảnh, khác với nghĩa từng từ riêng lẻ.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>🎤 Ghi âm & chấm điểm từng câu</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u4_summary">🎤 Ghi âm & chấm điểm từng câu</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u4_body">
             <p>Bấm icon mic cạnh câu để ghi âm giọng mình đọc. App so với câu gốc, tô màu từ sai (đỏ)/gần đúng (vàng). Nghe lại bản ghi bất cứ lúc nào.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>🔁 Luyện Shadowing</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u5_summary">🔁 Luyện Shadowing</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u5_body">
             <p>Mở cài đặt Shadowing (icon vòng lặp) để chỉnh tốc độ, bật/tắt giọng máy đọc mẫu, bật/tắt ghi âm. App tự chuyển qua từng câu, đếm ngược "Chuẩn bị" trước khi tới lượt bạn, highlight từng từ theo nhịp để biết đọc đến đâu.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>🖥️ Chế độ Tập trung</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u6_summary">🖥️ Chế độ Tập trung</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u6_body">
             <p>Toàn màn hình, câu đang đọc phóng to, các câu khác mờ đi để không bị phân tâm. Có icon cài đặt tốc độ/giọng ngay trong màn này, không cần thoát ra mới chỉnh được.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>👂 Luyện âm khó (minimal pairs)</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u7_summary">👂 Luyện âm khó (minimal pairs)</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u7_body">
             <p>17 cặp âm người Việt hay nhầm (th/s, r/l, v/w...). Xem <b>Hướng dẫn phát âm</b> trước (vị trí lưỡi/môi, mẹo phân biệt), rồi luyện từng từ: nghe mẫu, đọc lại, app chấm xem giọng bạn giống từ nào trong cặp.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>🗣️ Nói tự do</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u8_summary">🗣️ Nói tự do</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u8_body">
             <p>Khác với Shadowing (đọc LẠI đúng câu có sẵn), ở đây bạn chọn 1 chủ đề (giới thiệu bản thân, sở thích, gia đình...), đọc vài câu hỏi gợi ý bằng tiếng Việt, rồi tự nghĩ câu trả lời bằng tiếng Anh theo ý mình — không có đáp án đúng/sai. Bấm micro để ghi âm, bấm "Nghe lại" để tự nghe và đánh giá giọng nói/cách diễn đạt của chính mình.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>🎓 Học từ & Mẹo tiếng Anh</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u9_summary">🎓 Học từ & Mẹo tiếng Anh</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u9_body">
             <p>Dành cho người hoàn toàn mới, chưa cần dán bài đọc gì cả: chọn 1 nhóm từ cơ bản (chào hỏi, số đếm, màu sắc...), 1 nhóm CỤM GIAO TIẾP theo tình huống thực tế (nhà hàng, mua sắm, hỏi đường, khẩn cấp...), hoặc 1 nhóm NGỮ PHÁP (động từ thêm -ing/-ed, tính từ so sánh, danh từ số nhiều) — nghe mẫu rồi đọc theo, app chấm điểm, không phải gõ/viết gì. Tab "Mẹo học tiếng Anh" trong cùng modal có cả mẹo phát âm NGẮN GỌN lẫn các mẹo NGỮ PHÁP cơ bản (cấu trúc câu, 3 thì cơ bản, câu hỏi Do/Does/Did, mạo từ a/an/the...) giải thích dễ hiểu kèm ví dụ.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>🎧 Luyện nghe chép chính tả</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u10_summary">🎧 Luyện nghe chép chính tả</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u10_body">
             <p>Khác hẳn mọi tính năng khác (luôn hiện sẵn chữ rồi đọc theo = luyện NÓI), đây là luyện NGHE thật sự: ẨN chữ, chỉ nghe rồi tự gõ lại câu bạn nghe được, app chấm điểm + tô màu từ sai, có nút "Xem đáp án" khi bí. Dùng ngay đoạn văn bản bạn đang dán ở khung nhập chính — không cần tìm nguồn nghe nào khác.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>📝 Câu hỏi hiểu bài (quiz)</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u11_summary">📝 Câu hỏi hiểu bài (quiz)</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u11_body">
             <p>Chỉ xuất hiện khi bài bạn đang đọc TRÙNG KHỚP 1 bài mẫu đã soạn sẵn câu hỏi (hơn 2/3 số bài mẫu có): nút "Câu hỏi hiểu bài" sẽ hiện ở thanh công cụ. Trả lời 4 câu trắc nghiệm (4 lựa chọn, vị trí đáp án đúng XÁO TRỘN mỗi lần — kể cả khi "Làm lại", nên không thể học thuộc vị trí). Làm xong hiện điểm số kèm danh sách CHÍNH XÁC câu nào trả lời sai và đáp án đúng, giúp bạn biết ngay cần đọc lại đoạn nào thay vì đoán mò.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>⚡ Trò chơi phản xạ nhanh</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u12_summary">⚡ Trò chơi phản xạ nhanh</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u12_body">
             <p>Một trò chơi NHẸ NHÀNG để đổi không khí khi học lâu thấy chán: nhìn 1 từ tiếng Anh đã học, chọn đúng nghĩa tiếng Việt trong 4 lựa chọn, càng nhanh càng tốt — mỗi câu có giới hạn thời gian (thanh đếm ngược co lại dần). Chơi 10 câu mỗi lượt, cuối cùng có điểm số + lời động viên. Dùng ngay kho từ bạn đã học trong "Học từ & Mẹo tiếng Anh", không cần học nội dung mới. Có 3 chế độ chọn ở màn giới thiệu: "📖 Đọc & đoán nghĩa" (nhìn chữ, đoán nghĩa — như mặc định), "🎧 Nghe & đoán từ" (ẩn hẳn chữ, chỉ nghe phát âm rồi chọn đúng cách viết — luyện tai nghe thay vì mắt đọc), hoặc "👂 Nghe & đoán nghĩa" (nghe phát âm rồi chọn thẳng nghĩa tiếng Việt, không qua bước nhận mặt chữ — gần với phản xạ nghe hiểu thật khi giao tiếp).</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>🔥 Chuỗi ngày học</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u13_summary">🔥 Chuỗi ngày học</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u13_body">
             <p>Mỗi ngày bạn xử lý ít nhất 1 đoạn văn bản (bấm "Xử lý văn bản"), số bên cạnh biểu tượng lửa trên góc trái sẽ tăng lên 1 — số ngày học LIÊN TIẾP không bị gián đoạn. Nếu bỏ lỡ 1 ngày không học, chuỗi sẽ reset về 1. Mẹo: học mỗi ngày dù chỉ 5-10 phút vẫn giữ được chuỗi, hiệu quả hơn hẳn học dồn 1 buổi dài rồi nghỉ cả tuần.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>🔖 Câu cần luyện thêm</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u14_summary">🔖 Câu cần luyện thêm</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u14_body">
             <p>Mỗi câu trong bài đọc đều có 1 icon bookmark nhỏ cạnh câu đó — bấm vào để LƯU LẠI câu khó/hay cần luyện thêm, bấm lại lần nữa để bỏ lưu. Xem lại toàn bộ câu đã lưu (từ bất kỳ bài nào, lưu từ trước đến giờ) bằng icon 🔖 ở thanh header. Hữu ích khi gặp 1 câu phát âm khó hoặc cấu trúc câu lạ giữa chừng lúc đọc — lưu lại để quay lại luyện riêng sau, không cần nhớ hay tìm lại cả bài.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>📊 Tiến độ học tập</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u15_summary">📊 Tiến độ học tập</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u15_body">
             <p>Bấm icon biểu đồ trên header để xem lại tổng hợp tiến độ: chuỗi ngày học, số ngày đã hoàn thành trong Lộ trình học, số nhóm đã học trong Học từ, số mục đã luyện trong Luyện âm khó — không cần đăng nhập, tiến độ luôn được lưu sẵn trên máy bạn.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>🎧 Nghe trước khi xem chữ</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u16_summary">🎧 Nghe trước khi xem chữ</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u16_body">
             <p>Tick vào ô "🎧 Nghe trước khi xem chữ" ngay phía trên ô nhập văn bản (tuỳ chọn, không bắt buộc). Khi bật: sau khi bấm "Xử lý văn bản", chữ sẽ bị LÀM MỜ ngay, bạn phải bấm "Đọc toàn bộ" để NGHE trước (nghe lại bao nhiêu lần tuỳ ý), rồi mới bấm nút "Hiện chữ ra" để xem lại và kiểm tra mình nghe đúng chưa. Đây là cách luyện NGHE HIỂU thực sự — khác với nghe kèm nhìn chữ cùng lúc như bình thường.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>⚙️ Tuỳ chỉnh khác</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u17_summary">⚙️ Tuỳ chỉnh khác</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u17_body">
             <p>Tốc độ đọc, giọng đọc (đổi được cả lúc đang đọc dở, qua icon cài đặt riêng hoặc trong Tập trung), cỡ chữ, số câu gộp 1 khối, màu giao diện, chế độ tối/sáng — tất cả tự lưu lại cho lần mở app sau.</p>
           </div>
         </details>
         <details class="help-guide-item">
-          <summary>📤 Xuất bài đọc</summary>
-          <div class="help-guide-item-body">
+          <summary data-i18n="hg_u18_summary">📤 Xuất bài đọc</summary>
+          <div class="help-guide-item-body" data-i18n-html="hg_u18_body">
             <p>Copy toàn bộ, tải file .txt, hoặc in ra giấy — trong popover "Thêm" (hoặc icon riêng trên desktop).</p>
           </div>
         </details>
@@ -2718,7 +2718,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
       <!-- TAB 2: LỘ TRÌNH HỌC -->
       <div id="helpGuideRoadmapPanel" class="hidden space-y-3">
-        <p class="text-xs text-slate-500 dark:text-slate-400 italic">Lộ trình chỉ mang tính gợi ý, điều chỉnh theo tốc độ học của riêng bạn — quan trọng nhất là ĐỀU ĐẶN mỗi ngày, hơn là làm dồn 1 lúc rồi nghỉ dài.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 italic" data-i18n="helpguide_roadmap_disclaimer">Lộ trình chỉ mang tính gợi ý, điều chỉnh theo tốc độ học của riêng bạn — quan trọng nhất là ĐỀU ĐẶN mỗi ngày, hơn là làm dồn 1 lúc rồi nghỉ dài.</p>
 
         <!-- MỚI: LỘ TRÌNH THEO NGÀY, CÁ NHÂN HOÁ — người dùng chọn trình độ
              + chủ đề mình thích, app TỰ TẠO danh sách việc cần làm theo
@@ -2728,22 +2728,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
              mức+chủ đề), tick "Đã học" để lưu tiến độ qua localStorage. -->
         <div id="learningPathSetup" class="space-y-4 bg-[var(--bg-subtle)] rounded-xl p-4">
           <div>
-            <p class="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">Bạn đang ở trình độ nào?</p>
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1" data-i18n="lp_setup_level_q">Bạn đang ở trình độ nào?</p>
             <div id="learningPathLevelChoices" class="space-y-1.5"></div>
           </div>
           <div>
-            <p class="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">Bạn thích chủ đề nào? (chọn 1 hoặc nhiều)</p>
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1" data-i18n="lp_setup_genre_q">Bạn thích chủ đề nào? (chọn 1 hoặc nhiều)</p>
             <div id="learningPathGenreChoices" class="flex flex-wrap gap-1.5"></div>
           </div>
           <button id="learningPathCreateBtn" type="button" disabled class="w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 disabled:opacity-50 disabled:pointer-events-none">
-            <i data-lucide="sparkles" class="w-4 h-4"></i> Tạo lộ trình cho tôi
+            <i data-lucide="sparkles" class="w-4 h-4"></i> <span data-i18n="lp_setup_create_btn">Tạo lộ trình cho tôi</span>
           </button>
         </div>
 
         <div id="learningPathView" class="hidden space-y-3">
           <div class="flex items-center justify-between">
-            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Lộ trình của bạn</p>
-            <button id="learningPathChangeBtn" type="button" class="text-xs font-medium text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline">Đổi lựa chọn</button>
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200" data-i18n="lp_my_path_label">Lộ trình của bạn</p>
+            <button id="learningPathChangeBtn" type="button" class="text-xs font-medium text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline" data-i18n="lp_change_choice_btn">Đổi lựa chọn</button>
           </div>
           <div class="flex items-center gap-3 px-1">
             <div class="roadmap-progress-bar-track"><div id="learningPathProgressFill" class="roadmap-progress-bar-fill" style="width:0%"></div></div>
@@ -2756,7 +2756,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
              để tham khảo, nhưng gấp gọn mặc định vì lộ trình cá nhân hoá
              ở trên đã cụ thể hơn hẳn cho phần lớn người dùng. -->
         <details class="help-guide-item">
-          <summary>📋 Lộ trình tổng quát 6 giai đoạn (tham khảo chung)</summary>
+          <summary data-i18n="hg_oldroadmap_summary">📋 Lộ trình tổng quát 6 giai đoạn (tham khảo chung)</summary>
           <div class="help-guide-item-body space-y-3">
             <div class="flex items-center gap-3 px-1">
               <div class="roadmap-progress-bar-track"><div id="roadmapProgressFill" class="roadmap-progress-bar-fill" style="width:0%"></div></div>
@@ -4377,6 +4377,48 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       savedsentences_title: "Câu cần luyện thêm",
       savedsentences_shadow_again_btn: "Luyện Shadowing lại", savedsentences_remove_btn: "Bỏ lưu",
       savedsentences_empty_desc: "Chưa có câu nào được lưu. Khi luyện Shadowing, nếu vấp câu nào hãy bấm \"Lưu câu khó\" trong khung kết quả — câu đó sẽ hiện ở đây để luyện lại bất cứ lúc nào.",
+      helpguide_title: "Hướng dẫn", helpguide_tab_usage: "Cách dùng app", helpguide_tab_roadmap: "Lộ trình học",
+      helpguide_replay_tour_btn: "Xem lại hướng dẫn từng bước (tour)",
+      hg_u1_summary: "📋 Nhập bài đọc",
+      hg_u1_body: "<p>Dán trực tiếp đoạn văn tiếng Anh vào ô nhập, hoặc bấm <b>\"Bài mẫu\"</b> để chọn sẵn cả bài hoặc từng câu có sẵn, hoặc bấm <b>\"Nhập từ link\"</b> để app tự lấy nội dung từ 1 trang báo/web.</p><p>Xong thì bấm <b>\"Xử lý văn bản\"</b> — app tách từng từ, tra IPA + nghĩa tiếng Việt cho cả bài.</p>",
+      hg_u2_summary: "🔊 Đọc bài",
+      hg_u2_body: "<p><b>\"Đọc toàn bộ\"</b>: đọc hết từ đầu đến cuối, tự chuyển câu. Nút 🔊 cạnh mỗi câu: chỉ đọc riêng câu đó.</p><p><b>\"Lặp lại\"</b>: lặp liên tục cả bài. <b>\"Dừng ngay\"</b>: dừng bất cứ lúc nào. Từ đang đọc tự sáng lên để dễ dõi theo.</p>",
+      hg_u3_summary: "👁️ Ẩn/hiện Anh · IPA · Nghĩa",
+      hg_u3_body: "<p>3 icon mắt trên thanh công cụ: ẩn/hiện riêng từng dòng. Mẹo tự kiểm tra: ẩn 1 dòng, tự đoán trong đầu, rồi hiện lại để so.</p><p><b>\"Dịch cả câu\"</b> (trong popover \"Thêm\"): dịch nguyên câu theo ngữ cảnh, khác với nghĩa từng từ riêng lẻ.</p>",
+      hg_u4_summary: "🎤 Ghi âm & chấm điểm từng câu",
+      hg_u4_body: "<p>Bấm icon mic cạnh câu để ghi âm giọng mình đọc. App so với câu gốc, tô màu từ sai (đỏ)/gần đúng (vàng). Nghe lại bản ghi bất cứ lúc nào.</p>",
+      hg_u5_summary: "🔁 Luyện Shadowing",
+      hg_u5_body: "<p>Mở cài đặt Shadowing (icon vòng lặp) để chỉnh tốc độ, bật/tắt giọng máy đọc mẫu, bật/tắt ghi âm. App tự chuyển qua từng câu, đếm ngược \"Chuẩn bị\" trước khi tới lượt bạn, highlight từng từ theo nhịp để biết đọc đến đâu.</p>",
+      hg_u6_summary: "🖥️ Chế độ Tập trung",
+      hg_u6_body: "<p>Toàn màn hình, câu đang đọc phóng to, các câu khác mờ đi để không bị phân tâm. Có icon cài đặt tốc độ/giọng ngay trong màn này, không cần thoát ra mới chỉnh được.</p>",
+      hg_u7_summary: "👂 Luyện âm khó (minimal pairs)",
+      hg_u7_body: "<p>17 cặp âm người Việt hay nhầm (th/s, r/l, v/w...). Xem <b>Hướng dẫn phát âm</b> trước (vị trí lưỡi/môi, mẹo phân biệt), rồi luyện từng từ: nghe mẫu, đọc lại, app chấm xem giọng bạn giống từ nào trong cặp.</p>",
+      hg_u8_summary: "🗣️ Nói tự do",
+      hg_u8_body: "<p>Khác với Shadowing (đọc LẠI đúng câu có sẵn), ở đây bạn chọn 1 chủ đề (giới thiệu bản thân, sở thích, gia đình...), đọc vài câu hỏi gợi ý bằng tiếng Việt, rồi tự nghĩ câu trả lời bằng tiếng Anh theo ý mình — không có đáp án đúng/sai. Bấm micro để ghi âm, bấm \"Nghe lại\" để tự nghe và đánh giá giọng nói/cách diễn đạt của chính mình.</p>",
+      hg_u9_summary: "🎓 Học từ & Mẹo tiếng Anh",
+      hg_u9_body: "<p>Dành cho người hoàn toàn mới, chưa cần dán bài đọc gì cả: chọn 1 nhóm từ cơ bản (chào hỏi, số đếm, màu sắc...), 1 nhóm CỤM GIAO TIẾP theo tình huống thực tế (nhà hàng, mua sắm, hỏi đường, khẩn cấp...), hoặc 1 nhóm NGỮ PHÁP (động từ thêm -ing/-ed, tính từ so sánh, danh từ số nhiều) — nghe mẫu rồi đọc theo, app chấm điểm, không phải gõ/viết gì. Tab \"Mẹo học tiếng Anh\" trong cùng modal có cả mẹo phát âm NGẮN GỌN lẫn các mẹo NGỮ PHÁP cơ bản (cấu trúc câu, 3 thì cơ bản, câu hỏi Do/Does/Did, mạo từ a/an/the...) giải thích dễ hiểu kèm ví dụ.</p>",
+      hg_u10_summary: "🎧 Luyện nghe chép chính tả",
+      hg_u10_body: "<p>Khác hẳn mọi tính năng khác (luôn hiện sẵn chữ rồi đọc theo = luyện NÓI), đây là luyện NGHE thật sự: ẨN chữ, chỉ nghe rồi tự gõ lại câu bạn nghe được, app chấm điểm + tô màu từ sai, có nút \"Xem đáp án\" khi bí. Dùng ngay đoạn văn bản bạn đang dán ở khung nhập chính — không cần tìm nguồn nghe nào khác.</p>",
+      hg_u11_summary: "📝 Câu hỏi hiểu bài (quiz)",
+      hg_u11_body: "<p>Chỉ xuất hiện khi bài bạn đang đọc TRÙNG KHỚP 1 bài mẫu đã soạn sẵn câu hỏi (hơn 2/3 số bài mẫu có): nút \"Câu hỏi hiểu bài\" sẽ hiện ở thanh công cụ. Trả lời 4 câu trắc nghiệm (4 lựa chọn, vị trí đáp án đúng XÁO TRỘN mỗi lần — kể cả khi \"Làm lại\", nên không thể học thuộc vị trí). Làm xong hiện điểm số kèm danh sách CHÍNH XÁC câu nào trả lời sai và đáp án đúng, giúp bạn biết ngay cần đọc lại đoạn nào thay vì đoán mò.</p>",
+      hg_u12_summary: "⚡ Trò chơi phản xạ nhanh",
+      hg_u12_body: "<p>Một trò chơi NHẸ NHÀNG để đổi không khí khi học lâu thấy chán: nhìn 1 từ tiếng Anh đã học, chọn đúng nghĩa tiếng Việt trong 4 lựa chọn, càng nhanh càng tốt — mỗi câu có giới hạn thời gian (thanh đếm ngược co lại dần). Chơi 10 câu mỗi lượt, cuối cùng có điểm số + lời động viên. Dùng ngay kho từ bạn đã học trong \"Học từ & Mẹo tiếng Anh\", không cần học nội dung mới. Có 3 chế độ chọn ở màn giới thiệu: \"📖 Đọc & đoán nghĩa\" (nhìn chữ, đoán nghĩa — như mặc định), \"🎧 Nghe & đoán từ\" (ẩn hẳn chữ, chỉ nghe phát âm rồi chọn đúng cách viết — luyện tai nghe thay vì mắt đọc), hoặc \"👂 Nghe & đoán nghĩa\" (nghe phát âm rồi chọn thẳng nghĩa tiếng Việt, không qua bước nhận mặt chữ — gần với phản xạ nghe hiểu thật khi giao tiếp).</p>",
+      hg_u13_summary: "🔥 Chuỗi ngày học",
+      hg_u13_body: "<p>Mỗi ngày bạn xử lý ít nhất 1 đoạn văn bản (bấm \"Xử lý văn bản\"), số bên cạnh biểu tượng lửa trên góc trái sẽ tăng lên 1 — số ngày học LIÊN TIẾP không bị gián đoạn. Nếu bỏ lỡ 1 ngày không học, chuỗi sẽ reset về 1. Mẹo: học mỗi ngày dù chỉ 5-10 phút vẫn giữ được chuỗi, hiệu quả hơn hẳn học dồn 1 buổi dài rồi nghỉ cả tuần.</p>",
+      hg_u14_summary: "🔖 Câu cần luyện thêm",
+      hg_u14_body: "<p>Mỗi câu trong bài đọc đều có 1 icon bookmark nhỏ cạnh câu đó — bấm vào để LƯU LẠI câu khó/hay cần luyện thêm, bấm lại lần nữa để bỏ lưu. Xem lại toàn bộ câu đã lưu (từ bất kỳ bài nào, lưu từ trước đến giờ) bằng icon 🔖 ở thanh header. Hữu ích khi gặp 1 câu phát âm khó hoặc cấu trúc câu lạ giữa chừng lúc đọc — lưu lại để quay lại luyện riêng sau, không cần nhớ hay tìm lại cả bài.</p>",
+      hg_u15_summary: "📊 Tiến độ học tập",
+      hg_u15_body: "<p>Bấm icon biểu đồ trên header để xem lại tổng hợp tiến độ: chuỗi ngày học, số ngày đã hoàn thành trong Lộ trình học, số nhóm đã học trong Học từ, số mục đã luyện trong Luyện âm khó — không cần đăng nhập, tiến độ luôn được lưu sẵn trên máy bạn.</p>",
+      hg_u16_summary: "🎧 Nghe trước khi xem chữ",
+      hg_u16_body: "<p>Tick vào ô \"🎧 Nghe trước khi xem chữ\" ngay phía trên ô nhập văn bản (tuỳ chọn, không bắt buộc). Khi bật: sau khi bấm \"Xử lý văn bản\", chữ sẽ bị LÀM MỜ ngay, bạn phải bấm \"Đọc toàn bộ\" để NGHE trước (nghe lại bao nhiêu lần tuỳ ý), rồi mới bấm nút \"Hiện chữ ra\" để xem lại và kiểm tra mình nghe đúng chưa. Đây là cách luyện NGHE HIỂU thực sự — khác với nghe kèm nhìn chữ cùng lúc như bình thường.</p>",
+      hg_u17_summary: "⚙️ Tuỳ chỉnh khác",
+      hg_u17_body: "<p>Tốc độ đọc, giọng đọc (đổi được cả lúc đang đọc dở, qua icon cài đặt riêng hoặc trong Tập trung), cỡ chữ, số câu gộp 1 khối, màu giao diện, chế độ tối/sáng — tất cả tự lưu lại cho lần mở app sau.</p>",
+      hg_u18_summary: "📤 Xuất bài đọc",
+      hg_u18_body: "<p>Copy toàn bộ, tải file .txt, hoặc in ra giấy — trong popover \"Thêm\" (hoặc icon riêng trên desktop).</p>",
+      hg_oldroadmap_summary: "📋 Lộ trình tổng quát 6 giai đoạn (tham khảo chung)",
+      helpguide_roadmap_disclaimer: "Lộ trình chỉ mang tính gợi ý, điều chỉnh theo tốc độ học của riêng bạn — quan trọng nhất là ĐỀU ĐẶN mỗi ngày, hơn là làm dồn 1 lúc rồi nghỉ dài.",
+      lp_setup_level_q: "Bạn đang ở trình độ nào?", lp_setup_genre_q: "Bạn thích chủ đề nào? (chọn 1 hoặc nhiều)",
+      lp_setup_create_btn: "Tạo lộ trình cho tôi", lp_my_path_label: "Lộ trình của bạn", lp_change_choice_btn: "Đổi lựa chọn",
       lp_day_label: "Ngày", lp_today_badge: "Hôm nay nên học", lp_start_day_btn: "Bắt đầu →", lp_days_suffix: "ngày",
       close_btn_aria: "Đóng",
       reactiongame_title: "Trò chơi phản xạ nhanh",
@@ -4517,6 +4559,48 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       savedsentences_title: "Sentences to practice more",
       savedsentences_shadow_again_btn: "Shadow again", savedsentences_remove_btn: "Remove",
       savedsentences_empty_desc: "No saved sentences yet. While shadowing, if you stumble on a sentence tap \"Save difficult sentence\" in the result panel — it will show up here to practice again anytime.",
+      helpguide_title: "Help", helpguide_tab_usage: "How to use", helpguide_tab_roadmap: "Learning Path",
+      helpguide_replay_tour_btn: "Replay the step-by-step tour",
+      hg_u1_summary: "📋 Enter a passage",
+      hg_u1_body: "<p>Paste an English passage directly into the input box, tap <b>\"Sample\"</b> to pick a ready-made passage or sentences, or tap <b>\"Import from link\"</b> to let the app fetch content from a news/web page.</p><p>Then tap <b>\"Process Text\"</b> — the app splits every word and looks up IPA + Vietnamese meaning for the whole passage.</p>",
+      hg_u2_summary: "🔊 Read the passage",
+      hg_u2_body: "<p><b>\"Read All\"</b>: reads start to finish, auto-advancing sentences. The 🔊 button next to each sentence reads only that one.</p><p><b>\"Repeat\"</b>: loops the whole passage continuously. <b>\"Stop Now\"</b>: stops anytime. The word being read highlights automatically so you can follow along.</p>",
+      hg_u3_summary: "👁️ Show/hide English · IPA · Meaning",
+      hg_u3_body: "<p>3 eye icons on the toolbar: show/hide each line independently. Self-test tip: hide one line, guess it in your head, then show it again to check.</p><p><b>\"Translate whole sentence\"</b> (in the \"More\" popover): translates the full sentence in context, different from individual word meanings.</p>",
+      hg_u4_summary: "🎤 Record & score each sentence",
+      hg_u4_body: "<p>Tap the mic icon next to a sentence to record yourself reading it. The app compares it to the original, highlighting wrong words (red) / close words (yellow). Play back the recording anytime.</p>",
+      hg_u5_summary: "🔁 Shadowing practice",
+      hg_u5_body: "<p>Open Shadowing settings (loop icon) to adjust speed, toggle the sample voice, toggle recording. The app auto-advances through sentences, counts down \"Get Ready\" before your turn, and highlights each word in rhythm so you know where you are.</p>",
+      hg_u6_summary: "🖥️ Focus Mode",
+      hg_u6_body: "<p>Fullscreen, the current sentence enlarged, other sentences dimmed to reduce distraction. A speed/voice settings icon is right in this view — no need to exit to adjust it.</p>",
+      hg_u7_summary: "👂 Minimal Pairs Practice",
+      hg_u7_body: "<p>17 sound pairs Vietnamese speakers often confuse (th/s, r/l, v/w...). Check the <b>Pronunciation Guide</b> first (tongue/mouth position, quick tips), then practice each word: listen to the sample, read it back, and the app scores which word in the pair your voice matches.</p>",
+      hg_u8_summary: "🗣️ Free Speaking",
+      hg_u8_body: "<p>Unlike Shadowing (reading back an existing sentence exactly), here you pick a topic (introducing yourself, hobbies, family...), read a few prompt questions in Vietnamese, then think up your own English answer — there's no right/wrong answer. Tap the mic to record, tap \"Play back\" to listen to and evaluate your own voice/phrasing.</p>",
+      hg_u9_summary: "🎓 Word Learn & English Tips",
+      hg_u9_body: "<p>For complete beginners, no need to paste any passage: pick a basic vocabulary group (greetings, numbers, colors...), a REAL-SITUATION PHRASE group (restaurant, shopping, asking directions, emergencies...), or a GRAMMAR group (verbs with -ing/-ed, comparative adjectives, plural nouns) — listen to the sample then read along, the app scores it, no typing/writing needed. The \"English Tips\" tab in the same modal has both SHORT pronunciation tips and basic GRAMMAR tips (sentence structure, 3 basic tenses, Do/Does/Did questions, articles a/an/the...) explained simply with examples.</p>",
+      hg_u10_summary: "🎧 Listening Dictation",
+      hg_u10_body: "<p>Unlike every other feature (text always shown, then read along = SPEAKING practice), this is real LISTENING practice: text is HIDDEN, you just listen then type the sentence you heard, the app scores it + highlights wrong words, with a \"Show answer\" button when stuck. It uses the exact text you're currently pasting in the main input — no need to find another listening source.</p>",
+      hg_u11_summary: "📝 Comprehension Quiz",
+      hg_u11_body: "<p>Only appears when the passage you're reading MATCHES a sample passage that has prepared questions (over 2/3 of sample passages do): a \"Comprehension Quiz\" button appears on the toolbar. Answer 4 multiple-choice questions (4 options each, correct answer position SHUFFLED every time — even on \"Retry\", so you can't memorize positions). When done it shows your score plus EXACTLY which questions you got wrong and the correct answers, so you know right away which part to re-read instead of guessing.</p>",
+      hg_u12_summary: "⚡ Reaction Game",
+      hg_u12_body: "<p>A LIGHT game to change the pace when studying feels tiring: see a learned English word, pick its correct Vietnamese meaning from 4 options, as fast as possible — each question has a time limit (a shrinking countdown bar). Play 10 questions per round, then get a score + encouragement. Uses the word bank you've already learned in \"Word Learn & English Tips\", no new content to learn. There are 3 modes to pick on the intro screen: \"📖 Read & guess meaning\" (see the word, guess the meaning — default), \"🎧 Listen & guess word\" (text fully hidden, only hear the pronunciation then pick the correct spelling — trains your ear instead of your eyes), or \"👂 Listen & guess meaning\" (hear the pronunciation then pick the Vietnamese meaning directly, skipping the spelling-recognition step — closer to real listening comprehension in conversation).</p>",
+      hg_u13_summary: "🔥 Daily Streak",
+      hg_u13_body: "<p>Every day you process at least one passage (tap \"Process Text\"), the number next to the fire icon in the top-left corner increases by 1 — the number of CONSECUTIVE days studied without a break. Miss one day and the streak resets to 1. Tip: studying every day even just 5-10 minutes keeps the streak better than cramming one long session then resting a whole week.</p>",
+      hg_u14_summary: "🔖 Sentences to practice more",
+      hg_u14_body: "<p>Every sentence in the passage has a small bookmark icon next to it — tap it to SAVE a difficult/worth-repeating sentence, tap again to unsave. Review every saved sentence (from any passage, saved anytime) via the 🔖 icon in the header. Useful when you hit a tricky pronunciation or unusual sentence structure mid-reading — save it to practice separately later, no need to remember or find the whole passage again.</p>",
+      hg_u15_summary: "📊 Learning Progress",
+      hg_u15_body: "<p>Tap the chart icon in the header to review your overall progress: daily streak, days completed in the Learning Path, groups learned in Word Learn, items practiced in Minimal Pairs — no login needed, progress is always saved on your device.</p>",
+      hg_u16_summary: "🎧 Listen before seeing the text",
+      hg_u16_body: "<p>Check the \"🎧 Listen before seeing the text\" box right above the text input (optional, not required). When on: after tapping \"Process Text\", the text is immediately BLURRED, you must tap \"Read All\" to LISTEN first (replay as many times as you like), then tap \"Show text\" to reveal it and check if you heard it correctly. This is real LISTENING COMPREHENSION practice — different from hearing and seeing the text at the same time as usual.</p>",
+      hg_u17_summary: "⚙️ Other settings",
+      hg_u17_body: "<p>Reading speed, voice (changeable even mid-reading, via its own settings icon or inside Focus Mode), font size, number of sentences grouped per block, theme color, dark/light mode — all auto-saved for your next visit.</p>",
+      hg_u18_summary: "📤 Export the passage",
+      hg_u18_body: "<p>Copy everything, download as a .txt file, or print it — in the \"More\" popover (or its own icon on desktop).</p>",
+      hg_oldroadmap_summary: "📋 General 6-stage roadmap (for reference)",
+      helpguide_roadmap_disclaimer: "This roadmap is just a suggestion, adjust it to your own pace — the most important thing is studying CONSISTENTLY every day, rather than cramming once then resting long.",
+      lp_setup_level_q: "What's your current level?", lp_setup_genre_q: "What topics do you like? (pick 1 or more)",
+      lp_setup_create_btn: "Create my path", lp_my_path_label: "Your Learning Path", lp_change_choice_btn: "Change choices",
       lp_day_label: "Day", lp_today_badge: "Recommended for today", lp_start_day_btn: "Start →", lp_days_suffix: "days",
       close_btn_aria: "Close",
       reactiongame_title: "Reaction Game",
@@ -4698,6 +4782,48 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       savedsentences_title: "需要加练的句子",
       savedsentences_shadow_again_btn: "再次跟读练习", savedsentences_remove_btn: "取消保存",
       savedsentences_empty_desc: "还没有保存任何句子。跟读练习时，如果卡在某句，点击结果面板里的「保存难句」——这句话就会出现在这里，随时可以再次练习。",
+      helpguide_title: "使用说明", helpguide_tab_usage: "使用方法", helpguide_tab_roadmap: "学习路线",
+      helpguide_replay_tour_btn: "重新查看分步引导",
+      hg_u1_summary: "📋 输入文章",
+      hg_u1_body: "<p>将英文文章直接粘贴到输入框，或点击<b>「示例文章」</b>选择现成的整篇文章或单句，或点击<b>「从链接导入」</b>让应用自动获取某个新闻/网页的内容。</p><p>完成后点击<b>「处理文本」</b>——应用会拆分每个单词，为整篇文章查找音标和中文释义。</p>",
+      hg_u2_summary: "🔊 朗读文章",
+      hg_u2_body: "<p><b>「朗读全文」</b>：从头读到尾，自动切换句子。每句旁的 🔊 按钮：只读那一句。</p><p><b>「重复朗读」</b>：循环朗读整篇文章。<b>「立即停止」</b>：随时停止。正在朗读的单词会自动高亮，方便跟读。</p>",
+      hg_u3_summary: "👁️ 显示/隐藏 英文 · 音标 · 释义",
+      hg_u3_body: "<p>工具栏上的 3 个眼睛图标：分别显示/隐藏每一行。自测小技巧：先隐藏一行，自己心里猜一遍，再显示出来核对。</p><p><b>「整句翻译」</b>（在「更多」弹出菜单里）：按上下文翻译整句，与单个单词的释义不同。</p>",
+      hg_u4_summary: "🎤 逐句录音与评分",
+      hg_u4_body: "<p>点击句子旁的麦克风图标，录下自己朗读的声音。应用会与原句对比，标红（错误）或标黄（接近正确）相应单词。随时可以回放录音。</p>",
+      hg_u5_summary: "🔁 跟读练习（Shadowing）",
+      hg_u5_body: "<p>打开跟读设置（循环图标）可调整速度、开关示范语音、开关录音。应用会自动切换句子，轮到你之前倒数「准备」，并按节奏高亮每个单词，方便你知道读到哪里了。</p>",
+      hg_u6_summary: "🖥️ 专注模式",
+      hg_u6_body: "<p>全屏显示，当前朗读的句子放大，其他句子变暗以减少干扰。此界面内就有速度/语音设置图标，不用退出就能调整。</p>",
+      hg_u7_summary: "👂 发音难点练习（易混淆音）",
+      hg_u7_body: "<p>17 组越南人常混淆的发音（th/s、r/l、v/w……）。先查看<b>发音指南</b>（舌位/唇位、快速辨别技巧），再逐词练习：听示范、跟读，应用会判断你的发音更接近这对词中的哪一个。</p>",
+      hg_u8_summary: "🗣️ 自由口语",
+      hg_u8_body: "<p>与跟读练习（照原句重复）不同，这里你先选一个话题（自我介绍、爱好、家庭……），阅读几个用越南语写的提示问题，再自己想出英文答案——没有标准答案对错之分。点麦克风录音，点「回放」自己听并评估自己的发音/表达方式。</p>",
+      hg_u9_summary: "🎓 学单词 & 英语小贴士",
+      hg_u9_body: "<p>适合完全零基础的学习者，不需要先粘贴任何文章：选一个基础词汇组（问候、数字、颜色……）、一个真实情境的常用短语组（餐厅、购物、问路、紧急情况……），或一个语法组（动词加 -ing/-ed、形容词比较级、名词复数）——听示范再跟读，应用自动评分，不需要打字/书写。同一弹窗里的「英语小贴士」标签页既有简短的发音技巧，也有基础语法讲解（句子结构、3 种基本时态、Do/Does/Did 疑问句、冠词 a/an/the……），讲解简单易懂并配有例句。</p>",
+      hg_u10_summary: "🎧 听写练习",
+      hg_u10_body: "<p>与其他所有功能都不同（通常是先显示文字再跟读 = 练习「说」），这才是真正的「听」力练习：文字被隐藏，你只能听然后自己打出听到的句子，应用会评分并标出错误单词，卡住时可点「查看答案」。直接使用你当前粘贴在主输入框里的那段文本——不需要另找听力材料。</p>",
+      hg_u11_summary: "📝 理解测验",
+      hg_u11_body: "<p>仅当你阅读的文章与某篇已预设好题目的示例文章完全匹配时才会出现（超过三分之二的示例文章都有题目）：工具栏会出现「理解测验」按钮。回答 4 道选择题（每题 4 个选项，正确答案的位置每次都会打乱——即使点「重做」也一样，所以无法靠记位置作答）。做完后会显示分数，并准确列出哪几题答错以及正确答案，让你立刻知道该重读哪一段，而不是瞎猜。</p>",
+      hg_u12_summary: "⚡ 反应力小游戏",
+      hg_u12_body: "<p>一个轻松的小游戏，学久了觉得枯燥时换换心情：看一个已学过的英文单词，从 4 个选项里选出正确的越南语释义，越快越好——每题都有时间限制（倒计时条逐渐缩短）。每轮玩 10 题，结束后显示分数和鼓励的话。直接使用你在「学单词 & 英语小贴士」里学过的词库，不需要学新内容。介绍页面可选 3 种模式：「📖 阅读猜词义」（看文字猜词义——默认模式）、「🎧 听音猜拼写」（完全隐藏文字，只听发音再选出正确拼写——锻炼耳朵而不是眼睛），或「👂 听音猜词义」（听发音后直接选越南语词义，跳过认字这一步——更接近真实交流中的听力理解反应）。</p>",
+      hg_u13_summary: "🔥 连续学习天数",
+      hg_u13_body: "<p>每天只要处理至少一段文本（点「处理文本」），左上角火焰图标旁边的数字就会加 1——代表连续不间断学习的天数。如果漏学一天，连续天数会重置为 1。小提示：每天哪怕只学 5-10 分钟也能保持连续记录，比集中学一次长时间然后休息一整周更有效。</p>",
+      hg_u14_summary: "🔖 需要加练的句子",
+      hg_u14_body: "<p>文章里每个句子旁都有一个小书签图标——点击即可保存需要多练习的难句/好句，再点一次取消保存。通过顶部 🔖 图标可查看所有已保存的句子（来自任意文章，随时保存过的都在）。阅读中遇到发音难或句型奇怪的句子时很有用——先保存下来，之后单独再练，不用记住或重新找整篇文章。</p>",
+      hg_u15_summary: "📊 学习进度",
+      hg_u15_body: "<p>点击顶部的图表图标即可查看整体进度汇总：连续学习天数、学习路线已完成的天数、学单词已学过的组数、发音难点练习过的项目数——不需要登录，进度始终保存在你的设备上。</p>",
+      hg_u16_summary: "🎧 先听后看文字",
+      hg_u16_body: "<p>勾选文本输入框上方的「🎧 先听后看文字」选项（可选，非必须）。开启后：点击「处理文本」后文字会立即被模糊处理，你必须先点「朗读全文」来听（可反复听任意次数），然后再点「显示文字」按钮查看并核对自己听得对不对。这是真正的听力理解练习——不同于平常边听边看文字的方式。</p>",
+      hg_u17_summary: "⚙️ 其他设置",
+      hg_u17_body: "<p>朗读速度、朗读发音（即使正在朗读也能更改，通过专属设置图标或在专注模式内）、字号大小、每块合并的句子数量、界面主题色、深色/浅色模式——全部自动保存，下次打开时生效。</p>",
+      hg_u18_summary: "📤 导出文章",
+      hg_u18_body: "<p>复制全文、下载 .txt 文件，或打印出来——在「更多」弹出菜单里（桌面端也有独立图标）。</p>",
+      hg_oldroadmap_summary: "📋 通用 6 阶段路线图（通用参考）",
+      helpguide_roadmap_disclaimer: "此路线图仅供参考，请根据自己的学习节奏调整——最重要的是每天坚持学习，而不是集中学一次然后长时间休息。",
+      lp_setup_level_q: "你目前是什么水平？", lp_setup_genre_q: "你喜欢哪些主题？（可多选）",
+      lp_setup_create_btn: "为我生成路线", lp_my_path_label: "你的学习路线", lp_change_choice_btn: "更改选择",
       lp_day_label: "第",
       lp_today_badge: "今日推荐",
       lp_start_day_btn: "开始 →",
