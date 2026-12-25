@@ -1436,27 +1436,31 @@
           <i data-lucide="languages" class="w-[18px] h-[18px]"></i>
           <span id="langBtnBadge" class="hidden absolute -bottom-0.5 -right-0.5 text-[8px] font-bold leading-none bg-[var(--accent-600)] text-white rounded-full min-w-[15px] h-[15px] px-0.5 flex items-center justify-center ring-2 ring-[var(--bg-card)]"></span>
         </button>
-        <div id="langMenu" class="hidden absolute right-0 top-full mt-2 w-52 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-1.5 z-30 max-h-[80vh] overflow-y-auto">
-          <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 mb-1 px-2 pt-1" data-i18n="tip_uilang">Giao diện</p>
-          <div class="grid grid-cols-2 gap-1 px-1 mb-1.5">
-            <button type="button" class="ui-lang-option text-center px-2 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-center gap-1" data-uilang="vi">
-              Tiếng Việt <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
-            </button>
-            <button type="button" class="ui-lang-option text-center px-2 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-center gap-1" data-uilang="en">
-              English <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
-            </button>
-          </div>
-          <div class="h-px bg-slate-200 dark:bg-slate-700 my-1.5"></div>
-          <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 mb-1 px-2" data-i18n="tip_native_lang">Ngôn ngữ xem nghĩa</p>
-          <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="vi">
+        <div id="langMenu" class="hidden absolute right-0 top-full mt-2 w-56 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-1.5 z-30 max-h-[80vh] overflow-y-auto">
+          <!-- GỘP 1 DANH SÁCH DUY NHẤT cho 3 ngôn ngữ CHÍNH (Việt/Anh/Trung)
+               — trước đây tách 2 khu riêng (Giao diện vs Ngôn ngữ xem nghĩa)
+               khiến "Tiếng Việt"/"English" bị lặp lại 2 lần trong cùng 1
+               popover, gây rối. Giờ bấm 1 lựa chọn ở đây = đổi CẢ 2 CÙNG
+               LÚC (giao diện VÀ nghĩa) — đơn giản, đúng kỳ vọng đa số người
+               dùng "chọn ngôn ngữ của tôi" 1 lần là xong, không cần hiểu 2
+               khái niệm khác nhau. Dùng class "lang-combined-option". -->
+          <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 mb-1 px-2 pt-1" data-i18n="tip_lang_combined">Ngôn ngữ</p>
+          <button type="button" class="lang-combined-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="vi">
             Tiếng Việt <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
           </button>
-          <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="en">
+          <button type="button" class="lang-combined-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="en">
             English <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
           </button>
-          <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="zh-CN">
+          <button type="button" class="lang-combined-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="zh-CN">
             中文 <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
           </button>
+          <div class="h-px bg-slate-200 dark:bg-slate-700 my-1.5"></div>
+          <!-- Hàn/Nhật: CHỈ đổi nghĩa từ/câu (giao diện vẫn giữ nguyên Việt/
+               Anh/Trung đang chọn ở trên) — vì giao diện ứng dụng CHƯA dịch
+               sang Hàn/Nhật, gộp chung sẽ gây hiểu lầm là đã có giao diện
+               Hàn/Nhật trong khi thực tế chỉ phần nghĩa từ đổi. Dùng class
+               "native-lang-option" như cũ. -->
+          <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 mb-1 px-2" data-i18n="tip_native_lang">Ngôn ngữ xem nghĩa</p>
           <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="ko">
             한국어 <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
           </button>
@@ -3514,7 +3518,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // kiến trúc cho phép thêm ngôn ngữ khác sau (xem UI_STRINGS, t(),
   // applyUiLang()). Mặc định "vi" — không ảnh hưởng người dùng hiện tại.
   let uiLang = "vi";
-  const UI_LANG_VALUES = ["vi", "en"];
+  const UI_LANG_VALUES = ["vi", "en", "zh-CN"];
   let showEn = true;                   // có hiện dòng tiếng Anh gốc không
   let showIpa = true;                  // có hiện dòng IPA trong văn bản không
   let showVi = true;                   // có hiện dòng nghĩa tiếng Việt không
@@ -4210,17 +4214,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const NATIVE_LANG_NAMES = {
     vi: { vi: "tiếng Việt", en: "tiếng Anh", "zh-CN": "tiếng Trung", ko: "tiếng Hàn", ja: "tiếng Nhật" },
     en: { vi: "Vietnamese", en: "English", "zh-CN": "Chinese", ko: "Korean", ja: "Japanese" },
+    "zh-CN": { vi: "越南语", en: "英语", "zh-CN": "中文", ko: "韩语", ja: "日语" },
   };
   function nativeLangName() {
     return (NATIVE_LANG_NAMES[uiLang] && NATIVE_LANG_NAMES[uiLang][nativeLang]) || NATIVE_LANG_NAMES.vi[nativeLang] || nativeLang;
   }
-  // Nhãn ngắn "nghĩa X" / "X meaning" — thứ tự từ KHÁC NHAU giữa 2 ngôn
-  // ngữ (Việt: "nghĩa" đứng TRƯỚC tên ngôn ngữ; Anh: tên ngôn ngữ đứng
-  // TRƯỚC "meaning") nên không thể chỉ nối chuỗi UI_STRINGS đơn thuần,
-  // phải viết riêng theo từng uiLang.
+  // Nhãn ngắn "nghĩa X" / "X meaning" / "X释义" — thứ tự từ KHÁC NHAU giữa
+  // các ngôn ngữ (Việt: "nghĩa" đứng TRƯỚC tên ngôn ngữ; Anh/Trung: tên
+  // ngôn ngữ đứng TRƯỚC) nên không thể chỉ nối chuỗi UI_STRINGS đơn
+  // thuần, phải viết riêng theo từng uiLang.
   function meaningLabel() {
     const name = nativeLangName();
-    return uiLang === "en" ? `${name} meaning` : `nghĩa ${name}`;
+    return uiLang === "en" ? `${name} meaning` : uiLang === "zh-CN" ? `${name}释义` : `nghĩa ${name}`;
   }
   // Mã ngắn hiện trên huy hiệu DUY NHẤT (#langBtnBadge, dùng chung cho cả
   // uiLang lẫn nativeLang sau khi gộp 2 menu) — khác NATIVE_LANG_LABELS
@@ -4232,7 +4237,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // vào (vd "中") để vẫn báo được có cài đặt khác mặc định. KHÔNG hiện cả
   // 2 cùng lúc vì icon quá nhỏ (chỉ ~15px). Gọi lại mỗi khi 1 trong 2 đổi.
   function updateLangBadge() {
-    const badgeCode = uiLang !== "vi" ? uiLang.toUpperCase() : (NATIVE_LANG_BADGE_CODES[nativeLang] || "");
+    const badgeCode = uiLang !== "vi" ? (NATIVE_LANG_BADGE_CODES[uiLang] || uiLang.toUpperCase()) : (NATIVE_LANG_BADGE_CODES[nativeLang] || "");
     langBtnBadge.textContent = badgeCode;
     langBtnBadge.classList.toggle("hidden", !badgeCode);
   }
@@ -4484,6 +4489,170 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       translate_network_down: "Couldn't translate (connection to translation service lost).",
       translate_failed: "Couldn't translate this sentence.",
     },
+    "zh-CN": {
+      tagline: "练习朗读英语 · 音标 · 释义",
+      tip_help: "使用指南",
+      aria_help: "使用指南和学习路线",
+      tip_minimalpairs: "易混音练习",
+      aria_minimalpairs: "易混音练习（Minimal Pairs）",
+      tip_wordlearn: "单词与技巧",
+      aria_wordlearn: "英语单词与学习技巧",
+      tip_dictation: "听写练习",
+      aria_dictation: "听力听写练习",
+      tip_reactiongame: "反应游戏",
+      aria_reactiongame: "快速反应游戏——猜词义",
+      tip_freespeaking: "自由口语",
+      aria_freespeaking: "自由口语——按主题练习说话",
+      tip_progress: "学习进度",
+      aria_progress: "查看你的学习进度",
+      tip_savedsentences: "待练句子",
+      aria_savedsentences: "需要加强练习的句子",
+      tip_theme: "主题颜色",
+      tip_darkmode: "明暗模式",
+      tip_login: "登录",
+      login_label: "登录",
+      logout_label: "退出登录",
+      tip_uilang: "界面语言",
+      tip_native_lang: "释义语言",
+      tip_native_lang_aria: "选择释义语言",
+      tip_lang_combined: "语言",
+      process_btn: "处理文本",
+      process_btn_reprocess: "重新处理",
+      input_placeholder: "例如：\nThe quick brown fox jumps over the lazy dog. It was a sunny day.\n\nMany people enjoy reading in their free time. It helps them relax and learn new things.\n\n（小提示：段落之间空一行，朗读全文时会停顿更久。）",
+      edit_text_btn: "编辑文本",
+      input_hint_html: '请在下方输入框粘贴或输入文章，然后点击上方 <b>"处理文本"</b> 开始。',
+      input_label: "粘贴或输入一段英文文本",
+      sample_btn: "示例文章",
+      sample_btn_aria: "选择示例文章或单句插入输入框",
+      url_import_btn: "从链接导入",
+      url_import_aria: "从网页链接导入文章",
+      clear_btn: "清空",
+      listen_first_label: "🎧 先听后看文字",
+      listen_first_sub: "（听力练习，非必须）",
+      play_all_short: "朗读",
+      play_all_long: "朗读全文",
+      repeat_all_short: "重复",
+      repeat_all_long: "重复朗读",
+      repeat_all_aria: "连续重复朗读全部文本",
+      stop_all_short: "停止",
+      stop_all_long: "立即停止",
+      focus_short: "专注",
+      focus_long: "专注模式",
+      focus_exit_short: "退出",
+      focus_exit_long: "退出专注模式",
+      focus_exit_aria: "退出专注朗读模式",
+      focus_enter_aria: "打开全屏专注朗读模式",
+      quiz_short: "问答",
+      quiz_long: "理解问答题",
+      more_actions_tip: "更多",
+      menu_copy: "复制",
+      menu_download: "下载 .txt",
+      menu_print: "打印",
+      menu_shadowing: "跟读练习 Shadowing",
+      menu_rate_voice: "语速与发音",
+      text_ipa_meaning_short: "文本 · 音标 · 释义",
+      text_ipa_meaning_long: "文本 · 音标 · 逐词释义",
+      tour_skip: "跳过",
+      tour_done: "完成",
+      tour_next: "下一步",
+      today_action_eyebrow_default: "学习路线",
+      today_action_title_default: "想系统地学到能流利说英语吗？",
+      today_action_desc_default: "免费创建专属学习路线（只需1分钟）——应用会根据你的水平和喜欢的主题，每天推荐具体该做什么。",
+      today_action_create_btn: "为我创建路线",
+      today_action_eyebrow_complete: "学习路线 · 已完成！",
+      today_action_title_complete: "🎉 你已完成整个学习路线！",
+      today_action_desc_complete: "继续每天练习以保持水平——试试一篇难度较高的示例文章，或自选文本进行跟读练习。",
+      today_action_eyebrow_inprogress: "学习路线",
+      today_action_day_label: "第",
+      today_action_start_btn: "立即开始",
+      today_action_dismiss_btn: "今天先不用",
+      rate_label: "朗读速度",
+      slow_label: "慢",
+      fast_label: "快",
+      sentence_pause_label: "句间停顿",
+      paragraph_pause_label: "段间停顿",
+      short_label: "短",
+      long_label: "长",
+      voice_label: "朗读发音",
+      voice_default: "系统默认",
+      footer_made_by: "开发者",
+      footer_contact: "联系方式：",
+      footer_coffee: "觉得这个应用有用吗？请我喝杯咖啡 ☕ — Techcombank",
+      mp_choose_other_pair: "选择其他易混音对",
+      alphabet_picker_desc: "选择想练习的字母——可以只选几个，不必一次学完26个。",
+      select_all_btn: "全选",
+      clear_selection_btn: "清除选择",
+      start_practice_btn: "开始练习",
+      resume_practice_btn: "继续练习",
+      selected_count_prefix: "已选：",
+      selected_count_suffix_letters: " 个字母",
+      alphabet_group_label: "🔤 字母表 A-Z（新手请先学这个）",
+      mp_done_label: "已练习",
+      mp_done_once_title: "已练习过至少一次",
+      lp_day_label: "第",
+      lp_today_badge: "今日推荐",
+      lp_start_day_btn: "开始 →",
+      lp_days_suffix: "天",
+      close_btn_aria: "关闭",
+      reactiongame_title: "快速反应游戏",
+      reactiongame_mode_meaning: "📖 阅读猜词义",
+      reactiongame_mode_listen: "🎧 听音猜单词",
+      reactiongame_mode_listenmeaning: "👂 听音猜词义",
+      reactiongame_mode_read_label: "阅读模式",
+      reactiongame_mode_listen_label: "听音猜单词模式",
+      reactiongame_mode_listenmeaning_label: "听音猜词义模式",
+      reactiongame_desc_listen: "听一个已学单词的发音（点🔊可重听），在4个选项中选出正确拼写——答得越快分数越高。共10题，每题有时间限制！",
+      reactiongame_desc_listenmeaning: "听一个已学单词的发音（点🔊可重听），在4个选项中选出正确的{lang}释义——不显示英文，直接练习听力理解。共10题，每题有时间限制！",
+      reactiongame_desc_meaning: "看一个你学过的英文单词，在4个选项中选出正确的{lang}释义——答得越快分数越高。共10题，每题有时间限制！",
+      reactiongame_high_score_prefix: "你的最高分",
+      reactiongame_round_prefix: "第",
+      reactiongame_score_prefix: "得分：",
+      reactiongame_points_suffix: "分",
+      start_playing_btn: "开始游戏",
+      play_again_btn: "再玩一次",
+      new_high_score: "🎉 刷新最高分！",
+      reactiongame_msg_perfect: "反应超快！你的单词记得很牢。",
+      reactiongame_msg_good: "还不错！再练几轮会更快。",
+      reactiongame_msg_ok: "凑合——多玩几轮能记得更牢。",
+      reactiongame_msg_lowkeep: "别灰心——多玩几次，你会明显记得更快。",
+      wordlearn_title: "单词与英语技巧",
+      wordlearn_tab_words: "学习基础单词",
+      wordlearn_tab_tips: "英语学习技巧",
+      wordlearn_tab_ipa: "音标表",
+      wordlearn_group_desc: "选择一个单词组来学习——不用打字，只需听和跟读。请先学完“新手入门”组再进入较难的组。",
+      wordlearn_review_label: "复习已学单词",
+      wordlearn_due_suffix: "个单词今天到期需复习（优先显示）",
+      wordlearn_notdue_suffix: "个已学单词——暂无到期复习，自由复习也不错",
+      wordlearn_choose_other_group: "选择其他单词组",
+      wordlearn_listen_and_repeat: "听后跟读这个单词：",
+      wordlearn_next_word: "下一个单词",
+      wordlearn_ipa_desc: "文章中每个 /.../ 符号代表一个具体的英语音素——在这里查询它的发音，点击喇叭听示例单词。",
+      wordlearn_read_and_score_btn: "跟读并评分",
+      wordlearn_read_again_btn: "重新跟读",
+      wl_done_title: "已学完这组",
+      wl_words_suffix: "个词",
+      alphabet_quick_tip: "请读出字母的“名称”（例如字母 \"W\" 读作 \"double-you\"），而不是它在单词中发的音。",
+      mp_show_full_guide: "查看完整发音指南",
+      mp_read_aloud_label: "大声读出这个词：",
+      listen_sample_btn: "听示范",
+      record_and_score_btn: "录音并评分",
+      listening_label: "正在聆听...",
+      record_again_btn: "重新录音",
+      toggle_en_hide_tip: "隐藏原文英语行",
+      toggle_en_show_tip: "英语已隐藏——点击重新显示",
+      toggle_ipa_hide_tip: "隐藏音标行",
+      toggle_ipa_show_tip: "音标已隐藏——点击重新显示",
+      toggle_vi_show_tip: "释义已隐藏——点击重新显示",
+      toggle_sentencevi_hide_tip: "正在显示整句翻译——点击隐藏",
+      toggle_sentencevi_show_tip: "显示整句翻译（按上下文）",
+      menu_hide_prefix: "隐藏",
+      menu_show_prefix: "显示",
+      menu_en_name: "英语原文",
+      menu_sentencevi_name: "整句翻译",
+      translating_sentence: "正在翻译句子…",
+      translate_network_down: "翻译失败（无法连接翻译服务）。",
+      translate_failed: "这句无法翻译。",
+    },
   };
   // Trả về chuỗi dịch theo uiLang hiện tại — rơi về "vi" rồi về chính key
   // nếu thiếu, KHÔNG BAO GIỜ hiện rỗng/undefined dù thiếu bản dịch.
@@ -4504,14 +4673,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
   function setUiLang(lang) {
     uiLang = UI_LANG_VALUES.includes(lang) ? lang : "vi";
-    document.querySelectorAll(".ui-lang-option").forEach(btn => {
-      const active = btn.dataset.uilang === uiLang;
+    // Danh sách GỘP (vi/en/zh-CN) — đổi uiLang thì checkmark ở đây cũng tự
+    // đổi theo, kể cả khi hàm này được gọi riêng (không qua setLangCombined()).
+    document.querySelectorAll(".lang-combined-option").forEach(btn => {
+      const active = btn.dataset.lang === uiLang;
       btn.classList.toggle("bg-[var(--bg-subtle)]", active);
       const check = btn.querySelector(".lucide-check");
       if (check) check.classList.toggle("hidden", !active);
     });
-    const badge = document.getElementById("uiLangBtnLabel"); // phần tử cũ đã gộp vào #langBtnBadge, giữ "if" để không lỗi nếu còn tham chiếu đâu đó
-    if (badge) badge.textContent = uiLang.toUpperCase();
     updateLangBadge(); // huy hiệu DUY NHẤT trên icon gộp — ưu tiên uiLang, xem comment updateLangBadge()
     applyUiLang();
     // Vài nhãn SINH ĐỘNG bằng JS (không nằm trong data-i18n tĩnh) cần gọi
@@ -4560,6 +4729,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // chữ cái — refresh lại NẾU đang xem đúng màn luyện nhóm đó.
     if (minimalPairsCurrentGroupId === "alphabet" && minimalPairsQuickTip && !minimalPairsPracticeView.classList.contains("hidden")) {
       minimalPairsQuickTip.textContent = t("alphabet_quick_tip");
+    }
+    // Tour hướng dẫn đang mở (dù intro hay after-process) — refresh lại
+    // đúng bước đang xem theo uiLang mới, tránh bug "đổi ngôn ngữ giữa
+    // lúc tour đang hiện thì chữ bị kẹt ngôn ngữ cũ" (cùng loại bug đã
+    // gặp ở nút Ghi âm Luyện âm khó/Học từ, phát hiện lúc tự test kỹ).
+    if (typeof tourOverlay !== "undefined" && tourOverlay && !tourOverlay.classList.contains("hidden") && typeof positionTourStep === "function") {
+      positionTourStep();
     }
     // Nhãn nút Ghi âm có 3 trạng thái (idle/listening/redo) — refresh theo
     // ĐÚNG trạng thái hiện tại (xem minimalPairsRecordState), không phải
@@ -9582,6 +9758,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const WORD_LEARN_LEVEL_LABEL = {
     vi: { de: "🟢 Mới bắt đầu", tb: "🟡 Cơ bản", kho: "🔴 Nâng cao" },
     en: { de: "🟢 Getting Started", tb: "🟡 Basic", kho: "🔴 Advanced" },
+    "zh-CN": { de: "🟢 新手入门", tb: "🟡 基础", kho: "🔴 进阶" },
   };
 
   function renderWordLearnGroupList() {
@@ -10423,6 +10600,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const LEARNING_PATH_PHASE_LABEL = {
     vi: { A: "🟢 Làm quen", B: "🟡 Cơ bản", C: "🟠 Nâng cao phát âm", D: "🔴 Thử thách & duy trì" },
     en: { A: "🟢 Getting Started", B: "🟡 Basics", C: "🟠 Advanced Pronunciation", D: "🔴 Challenge & Maintain" },
+    "zh-CN": { A: "🟢 入门熟悉", B: "🟡 基础", C: "🟠 进阶发音", D: "🔴 挑战与保持" },
   };
 
   // Danh sách việc CỐ ĐỊNH cho từng giai đoạn — "genre" trong action kiểu
@@ -10827,18 +11005,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     });
   });
 
-  // Menu header "Ngôn ngữ" (GỘP CHUNG uiLang + nativeLang vào 1 popover
-  // #langMenu, mở/đóng bằng 1 nút #langBtn duy nhất) — mỗi lựa chọn (dù
-  // thuộc nhóm "Giao diện" hay "Ngôn ngữ xem nghĩa") xử lý xong tự ĐÓNG
-  // LUÔN popover (không cần giữ mở để bấm thêm). Cùng pattern đóng khi
-  // click ra ngoài như themePickerMenu.
+  // Menu header "Ngôn ngữ" (1 popover #langMenu, 1 nút #langBtn) — chia 2
+  // phần: "lang-combined-option" (Việt/Anh/Trung) đổi CẢ uiLang LẪN
+  // nativeLang CÙNG LÚC (đơn giản cho đa số người dùng); "native-lang-
+  // option" (Hàn/Nhật) CHỈ đổi nativeLang vì giao diện chưa dịch sang 2
+  // ngôn ngữ này (xem comment HTML #langMenu). Mỗi lựa chọn xử lý xong tự
+  // ĐÓNG LUÔN popover. Cùng pattern đóng khi click ra ngoài như themePickerMenu.
   langBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     langMenu.classList.toggle("hidden");
   });
-  langMenu.querySelectorAll(".ui-lang-option").forEach(btn => {
+  langMenu.querySelectorAll(".lang-combined-option").forEach(btn => {
     btn.addEventListener("click", () => {
-      setUiLang(btn.dataset.uilang);
+      setUiLang(btn.dataset.lang);
+      setNativeLang(btn.dataset.lang);
       saveState();
       langMenu.classList.add("hidden");
     });
@@ -11432,21 +11612,25 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // ================================================================
   const TOUR_STEPS_INTRO = [
     { selector: "#samplePickerBtn",
-      title: { vi: "Bước 1: Chọn bài mẫu có sẵn", en: "Step 1: Choose a sample passage" },
+      title: { vi: "Bước 1: Chọn bài mẫu có sẵn", en: "Step 1: Choose a sample passage", "zh-CN": "第1步：选择现成的示例文章" },
       text: { vi: "Chưa biết viết gì? Bấm vào đây để chọn 1 bài mẫu (hoặc từng câu) có sẵn — không cần tự gõ tiếng Anh.",
-              en: "Not sure what to write? Tap here to pick a ready-made sample passage (or individual sentences) — no need to type English yourself." } },
+              en: "Not sure what to write? Tap here to pick a ready-made sample passage (or individual sentences) — no need to type English yourself.",
+              "zh-CN": "不知道写什么？点这里选择一篇现成的示例文章（或单句）——不用自己打英文。" } },
     { selector: "#inputText",
-      title: { vi: "Bước 2: Văn bản của bạn", en: "Step 2: Your text" },
+      title: { vi: "Bước 2: Văn bản của bạn", en: "Step 2: Your text", "zh-CN": "第2步：你的文本" },
       text: { vi: "Nội dung bạn vừa chọn (hoặc tự gõ/dán vào) sẽ hiện ở khung này. Sửa lại thoải mái trước khi xử lý.",
-              en: "The content you just picked (or typed/pasted) will appear in this box. Feel free to edit it before processing." } },
+              en: "The content you just picked (or typed/pasted) will appear in this box. Feel free to edit it before processing.",
+              "zh-CN": "你刚选的内容（或自己打字/粘贴的）会显示在这个框里。处理前可以随意修改。" } },
     { selector: "#processBtn",
-      title: { vi: "Bước 3: Xử lý văn bản", en: "Step 3: Process Text" },
+      title: { vi: "Bước 3: Xử lý văn bản", en: "Step 3: Process Text", "zh-CN": "第3步：处理文本" },
       text: { vi: "Bấm nút này — app tự tách từng từ, hiện phiên âm IPA và nghĩa tiếng Việt, sẵn sàng để nghe và luyện nói theo.",
-              en: "Tap this button — the app splits every word, shows IPA pronunciation and the meaning, ready for you to listen and practice speaking." } },
+              en: "Tap this button — the app splits every word, shows IPA pronunciation and the meaning, ready for you to listen and practice speaking.",
+              "zh-CN": "点这个按钮——应用会自动拆分每个单词，显示音标和释义，准备好供你听和跟读练习。" } },
     { selector: "#wordLearnBtn",
-      title: { vi: "Bước 4: Hoặc học từ vựng ngay", en: "Step 4: Or start learning vocabulary now" },
+      title: { vi: "Bước 4: Hoặc học từ vựng ngay", en: "Step 4: Or start learning vocabulary now", "zh-CN": "第4步：或立即学习单词" },
       text: { vi: "Không có bài đọc cũng học được: bấm icon này để luyện từ vựng/cụm câu có sẵn — nghe mẫu, đọc theo, app tự chấm điểm.",
-              en: "You can learn even without a passage: tap this icon to practice ready-made vocabulary/phrases — listen to a sample, repeat it, and the app scores you automatically." } },
+              en: "You can learn even without a passage: tap this icon to practice ready-made vocabulary/phrases — listen to a sample, repeat it, and the app scores you automatically.",
+              "zh-CN": "没有文章也能学：点这个图标练习现成的单词/短语——听示范、跟读，应用会自动评分。" } },
   ];
   // Bộ bước THỨ 2 — chỉ hiện NGAY SAU LẦN ĐẦU xử lý văn bản thành công
   // (xem POST_PROCESS_TOUR_SEEN_KEY cuối file): lúc này bài đọc đã hiện
@@ -11455,13 +11639,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // bài, chưa kịp chỉ cách dùng nút Nghe/Luyện Shadowing thật).
   const TOUR_STEPS_AFTER_PROCESS = [
     { selector: "#playAllBtn",
-      title: { vi: "Bước 1: Bắt đầu NGHE", en: "Step 1: Start LISTENING" },
+      title: { vi: "Bước 1: Bắt đầu NGHE", en: "Step 1: Start LISTENING", "zh-CN": "第1步：开始听" },
       text: { vi: "Bấm đây để app đọc to toàn bộ bài, tự chuyển từng câu — từ đang đọc sẽ tự sáng lên để bạn dễ dõi theo.",
-              en: "Tap here for the app to read the whole passage aloud, moving through each sentence automatically — the word being read lights up so you can follow along." } },
+              en: "Tap here for the app to read the whole passage aloud, moving through each sentence automatically — the word being read lights up so you can follow along.",
+              "zh-CN": "点这里让应用朗读整篇文章，自动逐句播放——正在朗读的单词会高亮，方便你跟着看。" } },
     { selector: ".sentence-shadow-btn",
-      title: { vi: "Bước 2: Luyện NÓI theo từng câu", en: "Step 2: Practice SPEAKING, sentence by sentence" },
+      title: { vi: "Bước 2: Luyện NÓI theo từng câu", en: "Step 2: Practice SPEAKING, sentence by sentence", "zh-CN": "第2步：逐句练习说话" },
       text: { vi: "Bấm icon loa nhỏ cạnh BẤT KỲ câu nào để tự đọc theo đúng câu đó — app ghi âm giọng bạn và chấm điểm luôn, không cần lo sai vì chỉ có mình bạn nghe.",
-              en: "Tap the small speaker icon next to ANY sentence to repeat that exact sentence — the app records your voice and scores it right away; don't worry about mistakes, only you can hear it." } },
+              en: "Tap the small speaker icon next to ANY sentence to repeat that exact sentence — the app records your voice and scores it right away; don't worry about mistakes, only you can hear it.",
+              "zh-CN": "点任意句子旁边的小喇叭图标即可跟读那句话——应用会录下你的声音并立即评分；不用担心说错，只有你自己能听到。" } },
   ];
   let TOUR_STEPS = TOUR_STEPS_INTRO;
   const tourOverlay = document.getElementById("tourOverlay");
