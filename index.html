@@ -2384,9 +2384,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-        <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> Trò chơi phản xạ nhanh
+        <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> <span data-i18n="reactiongame_title">Trò chơi phản xạ nhanh</span>
       </h3>
-      <button id="reactionGameCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+      <button id="reactionGameCloseBtn" aria-label="Đóng" data-i18n-aria="close_btn_aria" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
@@ -2404,12 +2404,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
              bước "nhận mặt chữ" trung gian như chế độ Nghe & đoán từ). Xem
              reactionGameMode, showReactionRound() branch theo mode. -->
         <div class="flex gap-2" role="radiogroup" aria-label="Chọn chế độ chơi">
-          <button type="button" id="reactionGameModeMeaningBtn" data-mode="meaning" role="radio" aria-checked="true" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition">📖 Đọc & đoán nghĩa</button>
-          <button type="button" id="reactionGameModeListenBtn" data-mode="listen" role="radio" aria-checked="false" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition">🎧 Nghe & đoán từ</button>
-          <button type="button" id="reactionGameModeListenMeaningBtn" data-mode="listen-meaning" role="radio" aria-checked="false" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition">👂 Nghe & đoán nghĩa</button>
+          <button type="button" id="reactionGameModeMeaningBtn" data-mode="meaning" role="radio" aria-checked="true" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition" data-i18n="reactiongame_mode_meaning">📖 Đọc & đoán nghĩa</button>
+          <button type="button" id="reactionGameModeListenBtn" data-mode="listen" role="radio" aria-checked="false" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition" data-i18n="reactiongame_mode_listen">🎧 Nghe & đoán từ</button>
+          <button type="button" id="reactionGameModeListenMeaningBtn" data-mode="listen-meaning" role="radio" aria-checked="false" class="reaction-mode-btn flex-1 text-xs font-semibold px-2 py-2 rounded-lg border-2 transition" data-i18n="reactiongame_mode_listenmeaning">👂 Nghe & đoán nghĩa</button>
         </div>
         <p id="reactionGameHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400">🏆 Điểm cao nhất của bạn: 0/10</p>
-        <button id="reactionGameStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95">Bắt đầu chơi</button>
+        <button id="reactionGameStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
       </div>
       <!-- MÀN CHƠI -->
       <div id="reactionGamePlayView" class="hidden space-y-4">
@@ -2433,9 +2433,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div id="reactionGameResultView" class="hidden text-center space-y-2 py-4">
         <div class="text-4xl" id="reactionGameResultEmoji"></div>
         <p id="reactionGameResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
-        <p id="reactionGameResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400">🎉 Kỷ lục mới!</p>
+        <p id="reactionGameResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
         <p id="reactionGameResultMsg" class="text-sm text-slate-500 dark:text-slate-400"></p>
-        <button id="reactionGameRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2">Chơi lại</button>
+        <button id="reactionGameRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
       </div>
     </div>
   </div>
@@ -4348,6 +4348,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       alphabet_group_label: "🔤 Bảng chữ cái A-Z (học trước tiên nếu mới bắt đầu)",
       mp_done_label: "Đã luyện", mp_done_once_title: "Đã luyện qua 1 lượt",
       lp_day_label: "Ngày", lp_today_badge: "Hôm nay nên học", lp_start_day_btn: "Bắt đầu →", lp_days_suffix: "ngày",
+      close_btn_aria: "Đóng",
+      reactiongame_title: "Trò chơi phản xạ nhanh",
+      reactiongame_mode_meaning: "📖 Đọc & đoán nghĩa", reactiongame_mode_listen: "🎧 Nghe & đoán từ", reactiongame_mode_listenmeaning: "👂 Nghe & đoán nghĩa",
+      reactiongame_mode_read_label: "chế độ Đọc", reactiongame_mode_listen_label: "chế độ Nghe & đoán từ", reactiongame_mode_listenmeaning_label: "chế độ Nghe & đoán nghĩa",
+      reactiongame_desc_listen: "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!",
+      reactiongame_desc_listenmeaning: "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG nghĩa {lang} trong 4 lựa chọn — không hiện chữ tiếng Anh, luyện phản xạ nghe hiểu trực tiếp. 10 câu, mỗi câu có giới hạn thời gian!",
+      reactiongame_desc_meaning: "Nhìn 1 từ tiếng Anh đã học, chọn ĐÚNG nghĩa {lang} trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!",
+      reactiongame_high_score_prefix: "Điểm cao nhất của bạn", reactiongame_round_prefix: "Câu", reactiongame_score_prefix: "Điểm:", reactiongame_points_suffix: "điểm",
+      start_playing_btn: "Bắt đầu chơi", play_again_btn: "Chơi lại", new_high_score: "🎉 Kỷ lục mới!",
+      reactiongame_msg_perfect: "Phản xạ cực nhanh! Bạn nhớ từ rất tốt.",
+      reactiongame_msg_good: "Khá tốt! Luyện thêm vài lượt nữa cho nhanh tay hơn.",
+      reactiongame_msg_ok: "Tạm ổn — chơi thêm vài lượt để nhớ từ chắc hơn.",
+      reactiongame_msg_lowkeep: "Đừng nản — chơi lại vài lần, bạn sẽ nhớ từ nhanh hơn thấy rõ.",
       alphabet_quick_tip: "Đọc TÊN GỌI của chữ cái (vd chữ \"W\" đọc là \"đắp-bồ-liu\"), không phải âm nó tạo ra trong 1 từ.",
       mp_show_full_guide: "Xem hướng dẫn phát âm đầy đủ", mp_read_aloud_label: "Đọc to từ này:",
       listen_sample_btn: "Nghe mẫu", record_and_score_btn: "Ghi âm & chấm",
@@ -4424,6 +4437,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       alphabet_group_label: "🔤 Alphabet A-Z (learn this first if you're a beginner)",
       mp_done_label: "Practiced", mp_done_once_title: "Practiced at least once",
       lp_day_label: "Day", lp_today_badge: "Recommended for today", lp_start_day_btn: "Start →", lp_days_suffix: "days",
+      close_btn_aria: "Close",
+      reactiongame_title: "Reaction Game",
+      reactiongame_mode_meaning: "📖 Read & Guess Meaning", reactiongame_mode_listen: "🎧 Listen & Guess Word", reactiongame_mode_listenmeaning: "👂 Listen & Guess Meaning",
+      reactiongame_mode_read_label: "Reading mode", reactiongame_mode_listen_label: "Listen & Guess Word mode", reactiongame_mode_listenmeaning_label: "Listen & Guess Meaning mode",
+      reactiongame_desc_listen: "Listen to a learned word's pronunciation (tap 🔊 to replay), pick the CORRECT spelling out of 4 choices — the faster you answer, the higher your score. 10 questions, each with a time limit!",
+      reactiongame_desc_listenmeaning: "Listen to a learned word's pronunciation (tap 🔊 to replay), pick the CORRECT {lang} meaning out of 4 choices — no English text shown, practice direct listening comprehension. 10 questions, each with a time limit!",
+      reactiongame_desc_meaning: "Look at an English word you've learned, pick the CORRECT {lang} meaning out of 4 choices — the faster you answer, the higher your score. 10 questions, each with a time limit!",
+      reactiongame_high_score_prefix: "Your best score", reactiongame_round_prefix: "Question", reactiongame_score_prefix: "Score:", reactiongame_points_suffix: "points",
+      start_playing_btn: "Start Playing", play_again_btn: "Play Again", new_high_score: "🎉 New high score!",
+      reactiongame_msg_perfect: "Lightning-fast reflexes! You remember words really well.",
+      reactiongame_msg_good: "Pretty good! Practice a few more rounds to get even faster.",
+      reactiongame_msg_ok: "Not bad — play a few more rounds to remember words better.",
+      reactiongame_msg_lowkeep: "Don't give up — play again a few times, you'll remember words noticeably faster.",
       alphabet_quick_tip: "Say the letter's NAME (e.g. the letter \"W\" is said as \"double-you\"), not the sound it makes in a word.",
       mp_show_full_guide: "See the full pronunciation guide", mp_read_aloud_label: "Say this out loud:",
       listen_sample_btn: "Listen", record_and_score_btn: "Record & Score",
@@ -4484,6 +4510,28 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // Lộ trình học (Hướng dẫn > tab Lộ trình): danh sách 49 ngày refresh lại
     // NẾU đang mở (learningPathDayList rỗng = chưa từng render, bỏ qua).
     if (typeof renderLearningPathView === "function" && learningPathDayList && learningPathDayList.children.length) renderLearningPathView();
+    // Trò chơi phản xạ nhanh: nếu đang mở, refresh lại đúng màn đang hiện
+    // (giới thiệu/đang chơi/kết quả) theo uiLang mới.
+    if (typeof reactionGameOverlay !== "undefined" && reactionGameOverlay && !reactionGameOverlay.classList.contains("hidden")) {
+      if (!reactionGameIntroView.classList.contains("hidden")) {
+        updateReactionGameModeUI();
+        refreshReactionGameHighScoreDisplay();
+      }
+      if (!reactionGamePlayView.classList.contains("hidden")) {
+        reactionGameProgressText.textContent = `${t("reactiongame_round_prefix")} ${reactionGameRoundIndex + 1}/${reactionGameWords.length}`;
+        reactionGameScoreText.textContent = `${t("reactiongame_score_prefix")} ${reactionGameScore}`;
+      }
+      if (!reactionGameResultView.classList.contains("hidden")) {
+        const total = reactionGameWords.length;
+        const pct = Math.round((reactionGameScore / total) * 100);
+        reactionGameResultScore.textContent = `${reactionGameScore}/${total} ${t("reactiongame_points_suffix")}`;
+        reactionGameResultMsg.textContent = pct === 100
+          ? t("reactiongame_msg_perfect")
+          : pct >= 70 ? t("reactiongame_msg_good")
+          : pct >= 40 ? t("reactiongame_msg_ok")
+          : t("reactiongame_msg_lowkeep");
+      }
+    }
     // Gợi ý nhanh "Đọc TÊN GỌI của chữ cái..." chỉ áp dụng cho nhóm Bảng
     // chữ cái — refresh lại NẾU đang xem đúng màn luyện nhóm đó.
     if (minimalPairsCurrentGroupId === "alphabet" && minimalPairsQuickTip && !minimalPairsPracticeView.classList.contains("hidden")) {
@@ -11726,16 +11774,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // ghi chú phạm vi trong UI_STRINGS.
     const langLabel = nativeLangName();
     reactionGameIntroDesc.textContent = reactionGameMode === "listen"
-      ? "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!"
+      ? t("reactiongame_desc_listen")
       : reactionGameMode === "listen-meaning"
-      ? `Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG nghĩa ${langLabel} trong 4 lựa chọn — không hiện chữ tiếng Anh, luyện phản xạ nghe hiểu trực tiếp. 10 câu, mỗi câu có giới hạn thời gian!`
-      : `Nhìn 1 từ tiếng Anh đã học, chọn ĐÚNG nghĩa ${langLabel} trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!`;
+      ? t("reactiongame_desc_listenmeaning").replace("{lang}", langLabel)
+      : t("reactiongame_desc_meaning").replace("{lang}", langLabel);
   }
   function refreshReactionGameHighScoreDisplay() {
     const high = parseInt(localStorage.getItem(reactionGameHighScoreKeyForMode(reactionGameMode)) || "0", 10);
     if (high > 0) {
-      const modeLabel = reactionGameMode === "listen" ? "chế độ Nghe & đoán từ" : reactionGameMode === "listen-meaning" ? "chế độ Nghe & đoán nghĩa" : "chế độ Đọc";
-      reactionGameHighScoreIntro.textContent = `🏆 Điểm cao nhất của bạn (${modeLabel}): ${high}/${REACTION_GAME_ROUNDS}`;
+      const modeLabel = reactionGameMode === "listen" ? t("reactiongame_mode_listen_label") : reactionGameMode === "listen-meaning" ? t("reactiongame_mode_listenmeaning_label") : t("reactiongame_mode_read_label");
+      reactionGameHighScoreIntro.textContent = `🏆 ${t("reactiongame_high_score_prefix")} (${modeLabel}): ${high}/${REACTION_GAME_ROUNDS}`;
       reactionGameHighScoreIntro.classList.remove("hidden");
     } else {
       reactionGameHighScoreIntro.classList.add("hidden");
@@ -11816,8 +11864,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const distractorPool = shuffleArray(REACTION_GAME_POOL.filter((w) => w !== word));
     const distractors = distractorPool.slice(0, 3);
     const allWords = shuffleArray([word, ...distractors]);
-    reactionGameProgressText.textContent = `Câu ${reactionGameRoundIndex + 1}/${reactionGameWords.length}`;
-    reactionGameScoreText.textContent = `Điểm: ${reactionGameScore}`;
+    reactionGameProgressText.textContent = `${t("reactiongame_round_prefix")} ${reactionGameRoundIndex + 1}/${reactionGameWords.length}`;
+    reactionGameScoreText.textContent = `${t("reactiongame_score_prefix")} ${reactionGameScore}`;
     if (reactionGameMode === "listen") {
       // CHẾ ĐỘ NGHE: ẩn chữ hẳn, chỉ phát âm thanh — lựa chọn là CÁCH VIẾT
       // của từ (không phải nghĩa), không cần tra từ điển nên hiện ngay,
@@ -11912,7 +11960,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       if (btn.dataset.word === correctWord) btn.classList.add("quiz-option-correct");
       else if (btn.dataset.word === chosenWord) btn.classList.add("quiz-option-wrong");
     });
-    reactionGameScoreText.textContent = `Điểm: ${reactionGameScore}`;
+    reactionGameScoreText.textContent = `${t("reactiongame_score_prefix")} ${reactionGameScore}`;
     setTimeout(() => {
       reactionGameRoundIndex++;
       if (reactionGameRoundIndex >= reactionGameWords.length) showReactionResult();
@@ -11926,7 +11974,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const total = reactionGameWords.length;
     const pct = Math.round((reactionGameScore / total) * 100);
     reactionGameResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "⚡" : pct >= 40 ? "🙂" : "💪";
-    reactionGameResultScore.textContent = `${reactionGameScore}/${total} điểm`;
+    reactionGameResultScore.textContent = `${reactionGameScore}/${total} ${t("reactiongame_points_suffix")}`;
     const prevHigh = parseInt(localStorage.getItem(reactionGameHighScoreKeyForMode(reactionGameMode)) || "0", 10);
     if (reactionGameScore > prevHigh) {
       localStorage.setItem(reactionGameHighScoreKeyForMode(reactionGameMode), String(reactionGameScore));
@@ -11935,10 +11983,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       reactionGameResultNewHigh.classList.add("hidden");
     }
     reactionGameResultMsg.textContent = pct === 100
-      ? "Phản xạ cực nhanh! Bạn nhớ từ rất tốt."
-      : pct >= 70 ? "Khá tốt! Luyện thêm vài lượt nữa cho nhanh tay hơn."
-      : pct >= 40 ? "Tạm ổn — chơi thêm vài lượt để nhớ từ chắc hơn."
-      : "Đừng nản — chơi lại vài lần, bạn sẽ nhớ từ nhanh hơn thấy rõ.";
+      ? t("reactiongame_msg_perfect")
+      : pct >= 70 ? t("reactiongame_msg_good")
+      : pct >= 40 ? t("reactiongame_msg_ok")
+      : t("reactiongame_msg_lowkeep");
   }
 
   reactionGameBtn.addEventListener("click", openReactionGame);
