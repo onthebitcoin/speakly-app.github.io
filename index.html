@@ -8212,17 +8212,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           (i === samplePickerActiveTab ? " sample-level-dot-on-accent" : "");
         btn.appendChild(dot);
         btn.appendChild(document.createTextNode(meta.titleVi));
-        // Đánh dấu nhỏ ❓ cho bài ĐÃ có soạn sẵn Câu hỏi hiểu bài — giúp
-        // người dùng biết ngay bài nào có thể luyện kiểm tra hiểu bài
-        // ngay sau khi đọc, không phải mở từng bài ra mới biết.
-        if (COMPREHENSION_QUIZZES.some((quiz) => quiz.text === SAMPLE_TEXTS[i])) {
+        // Đánh dấu nhỏ cho bài ĐÃ có soạn sẵn Câu hỏi hiểu bài — giúp người
+        // dùng biết ngay bài nào có thể luyện kiểm tra hiểu bài ngay sau
+        // khi đọc, không phải mở từng bài ra mới biết. Đổi ❓ -> ✅ khi đã
+        // LÀM XONG quiz đó rồi (xem QUIZ_DONE_KEY/loadQuizDoneSet() ở phần
+        // Quiz) — giúp người dùng phân biệt "chưa thử" và "đã làm rồi,
+        // muốn ôn lại thì bấm Làm lại trong quiz" khi lướt nhanh qua danh
+        // sách dài, không cần mở từng bài ra mới biết đã làm chưa.
+        const hasQuiz = COMPREHENSION_QUIZZES.some((quiz) => quiz.text === SAMPLE_TEXTS[i]);
+        if (hasQuiz) {
+          const quizDone = loadQuizDoneSet().has(SAMPLE_TEXTS[i].split("\n")[0]);
           const quizMark = document.createElement("span");
-          quizMark.textContent = "❓";
+          quizMark.textContent = quizDone ? "✅" : "❓";
           quizMark.className = "text-[10px]";
           btn.appendChild(quizMark);
         }
         btn.setAttribute("data-tip", meta.levelLabel + " · " + meta.genreLabel + " — " + meta.titleVi +
-          (COMPREHENSION_QUIZZES.some((quiz) => quiz.text === SAMPLE_TEXTS[i]) ? " (có Câu hỏi hiểu bài)" : ""));
+          (hasQuiz ? " (có Câu hỏi hiểu bài" + (loadQuizDoneSet().has(SAMPLE_TEXTS[i].split("\n")[0]) ? " — đã làm" : "") + ")" : ""));
       } else {
         btn.textContent = "Bài mẫu " + (i + 1);
       }
