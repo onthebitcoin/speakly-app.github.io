@@ -4435,6 +4435,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       freespeaking_status_mic_error: "Không mở được micro — kiểm tra lại quyền truy cập micro của trình duyệt.",
       freespeaking_listen_again_btn: "Nghe lại", freespeaking_record_again_btn: "Ghi âm lại",
       freespeaking_done_tag: "Đã luyện",
+      mp_quick_tip_label: "Mẹo phân biệt nhanh:",
+      mp_alphabet_guide_note: "Nghe kỹ TÊN GỌI từng chữ cái (không phải âm trong từ, ví dụ chữ \"W\" đọc là \"đắp-bồ-liu\" chứ không phải \"guờ\"), rồi đọc theo và ghi âm để app chấm. Đây là bước ĐẦU TIÊN nên học trước khi học từ/câu, vì các bước sau đều giả định bạn đã quen tên gọi 26 chữ cái.",
       text_ipa_meaning_short: "Văn bản · IPA · Nghĩa", text_ipa_meaning_long: "Văn bản · IPA · Dịch nghĩa (theo từng từ)",
       tour_skip: "Bỏ qua", tour_done: "Xong", tour_next: "Tiếp theo",
       today_action_eyebrow_default: "Lộ trình học",
@@ -4659,6 +4661,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       freespeaking_status_mic_error: "Couldn't open the microphone — check your browser's mic permission.",
       freespeaking_listen_again_btn: "Listen again", freespeaking_record_again_btn: "Record again",
       freespeaking_done_tag: "Practiced",
+      mp_quick_tip_label: "Quick tip to tell them apart:",
+      mp_alphabet_guide_note: "Listen carefully to the NAME of each letter (not its sound in a word — e.g. the letter \"W\" is said as \"double-u\", not \"wuh\"), then repeat and record for the app to score. This is the FIRST step you should learn before words/sentences, since later steps all assume you already know the names of the 26 letters.",
       text_ipa_meaning_short: "Text · IPA · Meaning", text_ipa_meaning_long: "Text · IPA · Meaning Translation (per word)",
       tour_skip: "Skip", tour_done: "Done", tour_next: "Next",
       today_action_eyebrow_default: "Learning Path",
@@ -4908,6 +4912,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       freespeaking_status_mic_error: "无法打开麦克风——请检查浏览器的麦克风权限。",
       freespeaking_listen_again_btn: "再听一次", freespeaking_record_again_btn: "重新录音",
       freespeaking_done_tag: "已练习",
+      mp_quick_tip_label: "快速区分小技巧:",
+      mp_alphabet_guide_note: "仔细听每个字母的「名称」(不是单词里的发音,比如字母「W」读作「double-u」,不是「wuh」),然后跟读并录音让app打分。这是最先要学的第一步,因为之后的步骤都假设你已经熟悉26个字母的名称。",
       text_ipa_meaning_short: "文本 · 音标 · 释义",
       text_ipa_meaning_long: "文本 · 音标 · 逐词释义",
       tour_skip: "跳过",
@@ -5218,6 +5224,17 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // chữ cái — refresh lại NẾU đang xem đúng màn luyện nhóm đó.
     if (minimalPairsCurrentGroupId === "alphabet" && minimalPairsQuickTip && !minimalPairsPracticeView.classList.contains("hidden")) {
       minimalPairsQuickTip.textContent = t("alphabet_quick_tip");
+    }
+    // Luyện âm khó: tên cặp âm (MINIMAL_PAIR_GROUPS_I18N) + nội dung hướng
+    // dẫn phát âm (guide.a/b/tip) đổi theo uiLang qua getMinimalPairLabel()/
+    // getMinimalPairGuide() — refresh NẾU đang xem đúng màn danh sách
+    // hoặc màn hướng dẫn (không phải data-i18n tĩnh).
+    if (typeof minimalPairsGroupView !== "undefined" && minimalPairsGroupView && !minimalPairsGroupView.classList.contains("hidden") && typeof renderMinimalPairsGroupList === "function") {
+      renderMinimalPairsGroupList();
+    }
+    if (typeof minimalPairsGuideView !== "undefined" && minimalPairsGuideView && !minimalPairsGuideView.classList.contains("hidden") && typeof showMinimalPairsGuide === "function") {
+      const curGuideGroupId = (typeof minimalPairsGuideStartBtn !== "undefined" && minimalPairsGuideStartBtn && minimalPairsGuideStartBtn.dataset.groupId) || minimalPairsCurrentGroupId;
+      if (curGuideGroupId) showMinimalPairsGuide(curGuideGroupId);
     }
     // Tour hướng dẫn đang mở (dù intro hay after-process) — refresh lại
     // đúng bước đang xem theo uiLang mới, tránh bug "đổi ngôn ngữ giữa
@@ -7467,6 +7484,477 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         tip: "Người Việt hay lẫn 2 âm cuối này vì cả hai đều thoát hơi qua mũi — điểm khác biệt DUY NHẤT là vị trí lưỡi: N dùng ĐẦU lưỡi (phía trước), NG dùng GỐC lưỡi (phía sau, gần họng)."
       } },
   ];
+
+const MINIMAL_PAIR_GROUPS_I18N = {
+  "en": {
+    "th-s": {
+      "label": "TH (θ) ↔ S — \"think\" often mispronounced as \"sink\"",
+      "guide": {
+        "a": {
+          "sound": "TH /θ/ (think)",
+          "desc": "Place the TIP OF THE TONGUE lightly against the back of the upper front teeth (or stick it slightly out between the upper and lower teeth), and push air out through that gap. Vocal cords do NOT vibrate."
+        },
+        "b": {
+          "sound": "S /s/ (sink)",
+          "desc": "The tongue tip comes CLOSE to (without touching) the ridge behind the upper teeth, and air escapes through a very narrow gap, sounding like a hiss. Vocal cords do not vibrate."
+        },
+        "tip": "Speak slowly in front of a mirror: for TH you should SEE the tongue tip poke out between the teeth; for S the tongue stays hidden inside the mouth, not poking out."
+      }
+    },
+    "r-l": {
+      "label": "R ↔ L — \"right\" often mispronounced as \"light\"",
+      "guide": {
+        "a": {
+          "sound": "R /r/ (right)",
+          "desc": "Curl the tongue tip up but do NOT let it touch the roof of the mouth — keep it floating in the middle of the mouth, with lips slightly rounded as if about to whistle."
+        },
+        "b": {
+          "sound": "L /l/ (light)",
+          "desc": "The tongue tip TOUCHES firmly right behind the upper front teeth; the sides of the tongue drop down so air escapes along both sides."
+        },
+        "tip": "Touching or not touching is the key difference: L has the tongue clearly TOUCHING the upper ridge; R's tongue floats, touching nothing at all."
+      }
+    },
+    "v-w": {
+      "label": "V ↔ W — \"vet\" often mispronounced as \"wet\"",
+      "guide": {
+        "a": {
+          "sound": "V /v/ (vet)",
+          "desc": "The UPPER TEETH lightly touch the LOWER LIP, and air flows continuously through that gap. The vocal cords DO vibrate (put a hand on your throat and you'll feel it)."
+        },
+        "b": {
+          "sound": "W /w/ (wet)",
+          "desc": "The TWO LIPS round up as if about to whistle or blow out a candle, with no teeth touching the lips, then pop open."
+        },
+        "tip": "V always has the TEETH touching the LOWER LIP; W uses only the two LIPS rounded together, no teeth involved at all."
+      }
+    },
+    "b-p": {
+      "label": "B ↔ P — \"big\" often mispronounced as \"pig\"",
+      "guide": {
+        "a": {
+          "sound": "B /b/ (big)",
+          "desc": "The lips press together tightly then pop open. The vocal cords DO vibrate — put a hand on your throat and you'll feel it right as the sound releases."
+        },
+        "b": {
+          "sound": "P /p/ (pig)",
+          "desc": "The lips press together and pop open just like B, but WITHOUT vibrating the vocal cords, usually with a stronger burst of air (hold a hand in front of your mouth and you'll feel a clear puff)."
+        },
+        "tip": "Put a hand on your throat as you make the sound — vibration means B, no vibration means P."
+      }
+    },
+    "s-z": {
+      "label": "S ↔ Z — \"sue\" often mispronounced as \"zoo\"",
+      "guide": {
+        "a": {
+          "sound": "S /s/ (sue)",
+          "desc": "Air escapes through a narrow gap between the tongue and the upper ridge. The vocal cords do NOT vibrate — it sounds like a hiss."
+        },
+        "b": {
+          "sound": "Z /z/ (zoo)",
+          "desc": "The tongue position is exactly the same as S, but the vocal cords DO vibrate — it sounds like a buzzing insect."
+        },
+        "tip": "Keep the tongue in the same position as when saying S, just add vibration in the throat, and you get Z."
+      }
+    },
+    "sh-s": {
+      "label": "SH ↔ S — \"ship\" often mispronounced as \"sip\"",
+      "guide": {
+        "a": {
+          "sound": "SH /ʃ/ (ship)",
+          "desc": "The tongue pulls back slightly compared to S, the lips round and push forward a bit, and air escapes through a WIDER gap."
+        },
+        "b": {
+          "sound": "S /s/ (sip)",
+          "desc": "The tongue moves closer to the upper ridge than for SH, the lips stretch sideways (as if smiling slightly), and the gap is narrower."
+        },
+        "tip": "Watch your lips in the mirror: for SH the lips are ROUNDED/pushed forward; for S the lips are STRETCHED sideways."
+      }
+    },
+    "short-long-i": {
+      "label": "Short I (ɪ) ↔ Long I (iː) — \"ship\" ↔ \"sheep\"",
+      "guide": {
+        "a": {
+          "sound": "Short I /ɪ/ (ship)",
+          "desc": "The mouth opens a bit wider, the tongue is LOWER and more RELAXED, and the sound is VERY SHORT."
+        },
+        "b": {
+          "sound": "Long I /iː/ (sheep)",
+          "desc": "The mouth narrows, the tongue is TENSE and HIGHER, and the sound is clearly STRETCHED OUT — about twice as long as the short I."
+        },
+        "tip": "Measure by LENGTH when you say it: the long I must be held noticeably longer than the short I, not just differ in mouth opening."
+      }
+    },
+    "ch-sh": {
+      "label": "CH (tʃ) ↔ SH (ʃ) — \"chip\" often mispronounced as \"ship\"",
+      "guide": {
+        "a": {
+          "sound": "CH /tʃ/ (chip)",
+          "desc": "This is a COMBINED sound: it starts by fully BLOCKING the airflow (like a T sound) and then releases into a hiss — sounding like a quick burst."
+        },
+        "b": {
+          "sound": "SH /ʃ/ (ship)",
+          "desc": "There is only a continuous hiss right from the start, with NO blocking stage beforehand."
+        },
+        "tip": "CH has a \"stop\" sound at the start (like the letter T); SH hisses continuously right from the beginning, with no stop at all."
+      }
+    },
+    "j-y": {
+      "label": "J (dʒ) ↔ Y (j) — \"jet\" often mispronounced as \"yet\"",
+      "guide": {
+        "a": {
+          "sound": "J /dʒ/ (jet)",
+          "desc": "Similar to CH but WITH vocal cord vibration — the airflow is blocked then released into a buzzing \"dz\"-like sound."
+        },
+        "b": {
+          "sound": "Y /j/ (yet)",
+          "desc": "The tongue rises close to the roof of the mouth, air flows continuously right from the start, with NO blocking stage."
+        },
+        "tip": "Put a hand on your throat: J vibrates strongly and has a \"stop\" sound at the start; Y just glides lightly, with no stop and much less vibration."
+      }
+    },
+    "f-p": {
+      "label": "F ↔ P — \"fit\" often mispronounced as \"pit\"",
+      "guide": {
+        "a": {
+          "sound": "F /f/ (fit)",
+          "desc": "The UPPER TEETH touch the LOWER LIP (like V but without vibration), and air flows continuously through that gap."
+        },
+        "b": {
+          "sound": "P /p/ (pit)",
+          "desc": "The TWO LIPS press together then pop open, without using the teeth, and without vocal cord vibration."
+        },
+        "tip": "F always has the TEETH touching the LOWER LIP; P uses only the two lips, with no teeth contact at all."
+      }
+    },
+    "l-n": {
+      "label": "L ↔ N — \"light\" often mispronounced as \"night\" (common among Vietnamese speakers)",
+      "guide": {
+        "a": {
+          "sound": "L /l/ (light)",
+          "desc": "The tongue tip touches the upper ridge, and the SIDES of the tongue drop down so air escapes through the MOUTH."
+        },
+        "b": {
+          "sound": "N /n/ (night)",
+          "desc": "The tongue tip touches the upper ridge in EXACTLY THE SAME position as L, but air escapes through the NOSE instead of the mouth."
+        },
+        "tip": "Try pinching your nose while saying it: N will sound muffled/distorted because N needs air to escape through the nose; L is unaffected because it doesn't use the nose at all."
+      }
+    },
+    "t-d": {
+      "label": "T ↔ D (word-final) — \"bet\" often mispronounced as \"bed\"",
+      "guide": {
+        "a": {
+          "sound": "T /t/ (bet)",
+          "desc": "The tongue touches the upper ridge then releases, WITHOUT vocal cord vibration, usually with a light puff of air at the end."
+        },
+        "b": {
+          "sound": "D /d/ (bed)",
+          "desc": "The tongue position is exactly the same as T, but WITH vocal cord vibration."
+        },
+        "tip": "Put a hand on your throat right at the end of the word — vibration means D, no vibration means T."
+      }
+    },
+    "k-g": {
+      "label": "K ↔ G — \"back\" often mispronounced as \"bag\"",
+      "guide": {
+        "a": {
+          "sound": "K /k/ (back)",
+          "desc": "The back of the tongue touches the soft palate (near the throat) then releases, WITHOUT vocal cord vibration."
+        },
+        "b": {
+          "sound": "G /ɡ/ (bag)",
+          "desc": "The tongue position is exactly the same as K, but WITH vocal cord vibration."
+        },
+        "tip": "Put a hand on your throat — vibration means G, no vibration means K."
+      }
+    },
+    "ae-uh": {
+      "label": "Vowel A ↔ U (æ ↔ ʌ) — \"cat\" often mispronounced as \"cut\"",
+      "guide": {
+        "a": {
+          "sound": "/æ/ (cat)",
+          "desc": "The mouth opens fairly wide, the tongue is low and pushed slightly forward, the sound comes out with a wide \"grinning\" shape, held slightly longer."
+        },
+        "b": {
+          "sound": "/ʌ/ (cut)",
+          "desc": "The mouth opens a moderate amount, the tongue stays in the MIDDLE of the mouth, and the sound is short and clipped — similar to the Vietnamese \"ă\" but with the mouth more open."
+        },
+        "tip": "For CAT, open the mouth wide with the tongue pushed forward; for CUT, the mouth is more closed, the tongue stays in the middle, and the sound is noticeably shorter and more clipped."
+      }
+    },
+    "e-ae": {
+      "label": "Vowel E ↔ A (ɛ ↔ æ) — \"bed\" often mispronounced as \"bad\"",
+      "guide": {
+        "a": {
+          "sound": "/ɛ/ (bed)",
+          "desc": "The mouth opens a moderate amount, the tongue stays in a middle position, close to the Vietnamese \"e\" sound."
+        },
+        "b": {
+          "sound": "/æ/ (bad)",
+          "desc": "The mouth opens CLEARLY WIDER than for E, the tongue is lower, almost baring the teeth as you say it."
+        },
+        "tip": "Check in a mirror as you speak: BAD should open the mouth noticeably wider than BED, almost baring both rows of teeth."
+      }
+    },
+    "n-ng": {
+      "label": "N ↔ NG (word-final) — \"sun\" often mispronounced as \"sung\"",
+      "guide": {
+        "a": {
+          "sound": "N /n/ (sun)",
+          "desc": "The TIP of the tongue touches the upper ridge (right behind the front teeth), air escapes through the nose — similar to the Vietnamese \"n\" sound."
+        },
+        "b": {
+          "sound": "NG /ŋ/ (sung)",
+          "desc": "The ROOT of the tongue (the back part, near the throat) touches the soft palate at the back — the tongue tip touches NOTHING, which is completely different from N."
+        },
+        "tip": "Vietnamese speakers often mix up these two final sounds because both release air through the nose — the ONLY difference is tongue position: N uses the FRONT of the tongue, NG uses the BACK of the tongue (near the throat)."
+      }
+    },
+    "alphabet": {
+      "label": "🔤 A-Z Alphabet (learn this first if you are a beginner)"
+    }
+  },
+  "zh-CN": {
+    "th-s": {
+      "label": "TH (θ) ↔ S ——「think」常被读成「sink」",
+      "guide": {
+        "a": {
+          "sound": "TH /θ/ (think)",
+          "desc": "把舌尖轻轻抵住上排牙齿的背面(或略微伸出到上下牙齿之间),让气流从这个缝隙中送出。声带不振动。"
+        },
+        "b": {
+          "sound": "S /s/ (sink)",
+          "desc": "舌尖靠近(但不接触)上齿龈,气流从非常窄的缝隙中挤出,听起来像「嘶」的声音。声带不振动。"
+        },
+        "tip": "对着镜子慢慢发音:发TH时应该能看到舌尖伸到牙齿之间;发S时舌头完全藏在口腔内,不会伸出来。"
+      }
+    },
+    "r-l": {
+      "label": "R ↔ L ——「right」常被读成「light」",
+      "guide": {
+        "a": {
+          "sound": "R /r/ (right)",
+          "desc": "舌尖向上卷但不要碰到上颚,让舌头悬空在口腔中间,嘴唇略微收圆,像要吹口哨一样。"
+        },
+        "b": {
+          "sound": "L /l/ (light)",
+          "desc": "舌尖牢牢抵住上门齿后方的位置,舌头两侧下沉,让气流从两侧流出。"
+        },
+        "tip": "「碰到」还是「不碰到」是关键区别:发L时舌尖明显碰到上齿龈;发R时舌头悬空,完全不接触任何部位。"
+      }
+    },
+    "v-w": {
+      "label": "V ↔ W ——「vet」常被读成「wet」",
+      "guide": {
+        "a": {
+          "sound": "V /v/ (vet)",
+          "desc": "上排牙齿轻轻咬住下嘴唇,气流持续从缝隙中送出。声带会振动(把手放在喉咙上能感觉到)。"
+        },
+        "b": {
+          "sound": "W /w/ (wet)",
+          "desc": "双唇收圆,像要吹口哨或吹蜡烛一样,不用牙齿接触嘴唇,然后张开弹出。"
+        },
+        "tip": "发V时始终是牙齿咬住下嘴唇;发W只用双唇收圆,完全不用牙齿。"
+      }
+    },
+    "b-p": {
+      "label": "B ↔ P ——「big」常被读成「pig」",
+      "guide": {
+        "a": {
+          "sound": "B /b/ (big)",
+          "desc": "双唇紧闭后弹开。声带会振动——把手放在喉咙上,弹音的瞬间就能感觉到振动。"
+        },
+        "b": {
+          "sound": "P /p/ (pig)",
+          "desc": "双唇紧闭后弹开,动作和B一样,但声带不振动,通常伴随更强的气流爆发(把手放在嘴前能明显感觉到气流)。"
+        },
+        "tip": "发音时把手放在喉咙上——有振动是B,没有振动是P。"
+      }
+    },
+    "s-z": {
+      "label": "S ↔ Z ——「sue」常被读成「zoo」",
+      "guide": {
+        "a": {
+          "sound": "S /s/ (sue)",
+          "desc": "气流从舌头与上齿龈之间的窄缝中挤出。声带不振动——听起来像「嘶」的声音。"
+        },
+        "b": {
+          "sound": "Z /z/ (zoo)",
+          "desc": "舌头位置和S完全相同,但声带会振动——听起来像昆虫嗡嗡的声音。"
+        },
+        "tip": "保持发S时的舌头位置不变,只在喉咙处加入振动,就能发出Z。"
+      }
+    },
+    "sh-s": {
+      "label": "SH ↔ S ——「ship」常被读成「sip」",
+      "guide": {
+        "a": {
+          "sound": "SH /ʃ/ (ship)",
+          "desc": "舌头比发S时稍微往后缩,嘴唇略微收圆并向前突出,气流从更宽的缝隙中送出。"
+        },
+        "b": {
+          "sound": "S /s/ (sip)",
+          "desc": "舌头比发SH时更靠近上齿龈,嘴唇向两侧拉开(像轻轻微笑),缝隙更窄。"
+        },
+        "tip": "对着镜子看嘴唇:发SH时嘴唇是圆的、向前突出;发S时嘴唇是向两侧拉开的。"
+      }
+    },
+    "short-long-i": {
+      "label": "短音I (ɪ) ↔ 长音I (iː) ——「ship」↔「sheep」",
+      "guide": {
+        "a": {
+          "sound": "短音I /ɪ/ (ship)",
+          "desc": "嘴巴张得稍大一些,舌头位置较低、较放松,发音非常短促。"
+        },
+        "b": {
+          "sound": "长音I /iː/ (sheep)",
+          "desc": "嘴巴收窄,舌头绷紧且位置更高,发音明显拉长——大约是短音I的两倍长。"
+        },
+        "tip": "用「发音长度」来判断:长音I必须比短音I明显拖长,而不只是嘴巴张开程度不同。"
+      }
+    },
+    "ch-sh": {
+      "label": "CH (tʃ) ↔ SH (ʃ) ——「chip」常被读成「ship」",
+      "guide": {
+        "a": {
+          "sound": "CH /tʃ/ (chip)",
+          "desc": "这是一个复合音:先完全阻断气流(类似发T音),然后再突然释放成「嘶」的声音——听起来像快速的爆破音。"
+        },
+        "b": {
+          "sound": "SH /ʃ/ (ship)",
+          "desc": "从一开始就是连续的「嘶」声,没有前面阻断气流的阶段。"
+        },
+        "tip": "CH在开头有一个「阻塞」的感觉(类似字母T);SH从一开始就连续发出嘶声,没有任何阻塞。"
+      }
+    },
+    "j-y": {
+      "label": "J (dʒ) ↔ Y (j) ——「jet」常被读成「yet」",
+      "guide": {
+        "a": {
+          "sound": "J /dʒ/ (jet)",
+          "desc": "和CH类似,但声带会振动——先阻断气流,再释放成类似「dz」的振动音。"
+        },
+        "b": {
+          "sound": "Y /j/ (yet)",
+          "desc": "舌头抬高靠近上颚,气流从一开始就连续送出,没有阻断气流的阶段。"
+        },
+        "tip": "把手放在喉咙上:J振动明显,开头有「阻塞」的感觉;Y只是轻轻滑过,没有阻塞,振动也弱得多。"
+      }
+    },
+    "f-p": {
+      "label": "F ↔ P ——「fit」常被读成「pit」",
+      "guide": {
+        "a": {
+          "sound": "F /f/ (fit)",
+          "desc": "上排牙齿接触下嘴唇(类似V但不振动声带),气流持续从缝隙中送出。"
+        },
+        "b": {
+          "sound": "P /p/ (pit)",
+          "desc": "双唇闭合后弹开,不用牙齿,声带也不振动。"
+        },
+        "tip": "F始终是牙齿接触下嘴唇;P只用双唇,完全不接触牙齿。"
+      }
+    },
+    "l-n": {
+      "label": "L ↔ N ——「light」常被读成「night」(越南学习者常见的混淆)",
+      "guide": {
+        "a": {
+          "sound": "L /l/ (light)",
+          "desc": "舌尖接触上齿龈,舌头两侧下沉,让气流从嘴巴中流出。"
+        },
+        "b": {
+          "sound": "N /n/ (night)",
+          "desc": "舌尖接触上齿龈的位置和L完全相同,但气流是从鼻子而不是嘴巴流出。"
+        },
+        "tip": "试着捏住鼻子发音:N会变得闷住或变调,因为N需要通过鼻子送气;L则完全不受影响,因为L不需要用到鼻子。"
+      }
+    },
+    "t-d": {
+      "label": "T ↔ D(词尾)——「bet」常被读成「bed」",
+      "guide": {
+        "a": {
+          "sound": "T /t/ (bet)",
+          "desc": "舌头接触上齿龈后释放,声带不振动,结尾通常伴有轻微的气流爆破。"
+        },
+        "b": {
+          "sound": "D /d/ (bed)",
+          "desc": "舌头位置和T完全相同,但声带会振动。"
+        },
+        "tip": "在词尾发音的瞬间把手放在喉咙上——有振动是D,没有振动是T。"
+      }
+    },
+    "k-g": {
+      "label": "K ↔ G ——「back」常被读成「bag」",
+      "guide": {
+        "a": {
+          "sound": "K /k/ (back)",
+          "desc": "舌头后部接触软腭(靠近喉咙的位置)后释放,声带不振动。"
+        },
+        "b": {
+          "sound": "G /ɡ/ (bag)",
+          "desc": "舌头位置和K完全相同,但声带会振动。"
+        },
+        "tip": "把手放在喉咙上——有振动是G,没有振动是K。"
+      }
+    },
+    "ae-uh": {
+      "label": "元音 A ↔ U(æ ↔ ʌ)——「cat」常被读成「cut」",
+      "guide": {
+        "a": {
+          "sound": "/æ/ (cat)",
+          "desc": "嘴巴张得比较大,舌头放低并略微前伸,发音时嘴型像咧嘴一样,略微拖长。"
+        },
+        "b": {
+          "sound": "/ʌ/ (cut)",
+          "desc": "嘴巴张开程度适中,舌头停在口腔中间,发音短促——有点像越南语的「ă」,但嘴巴张得更开。"
+        },
+        "tip": "发CAT时嘴巴要大张,舌头往前伸;发CUT时嘴巴相对闭合,舌头停在中间,发音明显更短促。"
+      }
+    },
+    "e-ae": {
+      "label": "元音 E ↔ A(ɛ ↔ æ)——「bed」常被读成「bad」",
+      "guide": {
+        "a": {
+          "sound": "/ɛ/ (bed)",
+          "desc": "嘴巴张开程度适中,舌头位置居中,接近越南语的「e」音。"
+        },
+        "b": {
+          "sound": "/æ/ (bad)",
+          "desc": "嘴巴张开程度明显比E更大,舌头位置更低,发音时几乎像是咧开牙齿。"
+        },
+        "tip": "对着镜子发音:BAD的嘴巴要比BED张得明显更大,几乎露出整排牙齿。"
+      }
+    },
+    "n-ng": {
+      "label": "N ↔ NG(词尾)——「sun」常被读成「sung」",
+      "guide": {
+        "a": {
+          "sound": "N /n/ (sun)",
+          "desc": "舌尖接触上齿龈(紧挨门齿后方),气流从鼻子流出——类似越南语的「n」音。"
+        },
+        "b": {
+          "sound": "NG /ŋ/ (sung)",
+          "desc": "舌根(靠近喉咙的后部)接触后方的软腭——舌尖完全不接触任何地方,这和N完全不同。"
+        },
+        "tip": "越南学习者常混淆这两个词尾音,因为它们都是通过鼻子送气——唯一的区别在于舌头的位置:N用舌头的前部,NG用舌头的后部(靠近喉咙)。"
+      }
+    },
+    "alphabet": {
+      "label": "🔤 A-Z 字母表(初学者请先学这个)"
+    }
+  }
+};
+  // Lookup label/guide theo uiLang (en/zh-CN), fallback về bản tiếng Việt
+  // gốc trong MINIMAL_PAIR_GROUPS nếu thiếu bản dịch hoặc đang ở "vi".
+  function getMinimalPairLabel(group) {
+    const i18n = MINIMAL_PAIR_GROUPS_I18N[uiLang] && MINIMAL_PAIR_GROUPS_I18N[uiLang][group.id];
+    return (i18n && i18n.label) || group.label;
+  }
+  function getMinimalPairGuide(group) {
+    const i18n = MINIMAL_PAIR_GROUPS_I18N[uiLang] && MINIMAL_PAIR_GROUPS_I18N[uiLang][group.id];
+    return (i18n && i18n.guide) || group.guide;
+  }
 
   const HOMOPHONE_GROUPS = [
     ["to", "too", "two"], ["their", "there", "theyre"], ["your", "youre"],
@@ -9795,7 +10283,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const doneSet = loadMinimalPairsDoneSet();
     minimalPairsGroupList.innerHTML = MINIMAL_PAIR_GROUPS.map(g => `
       <button type="button" class="minimal-pairs-group-btn w-full text-left px-4 py-3 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2" data-group-id="${g.id}">
-        <span class="flex-1">${g.id === "alphabet" ? t("alphabet_group_label") : g.label}</span>
+        <span class="flex-1">${g.id === "alphabet" ? t("alphabet_group_label") : getMinimalPairLabel(g)}</span>
         ${doneSet.has(g.id) ? `<span class="flex-none text-emerald-500 text-xs font-bold" title="${t("mp_done_once_title")}">✓ ${t("mp_done_label")}</span>` : ""}
       </button>
     `).join("");
@@ -9924,29 +10412,30 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   function showMinimalPairsGuide(groupId) {
     const group = MINIMAL_PAIR_GROUPS.find(g => g.id === groupId);
     if (!group) return;
-    minimalPairsGuideTitle.textContent = group.label;
+    minimalPairsGuideTitle.textContent = group.id === "alphabet" ? t("alphabet_group_label") : getMinimalPairLabel(group);
     // Bảng chữ cái: không có cặp âm để so sánh, chỉ cần 1 ghi chú ngắn
     // thay vì khung "âm A / âm B" (không áp dụng được cho 26 chữ riêng lẻ).
     if (group.type === "alphabet") {
       minimalPairsGuideBody.innerHTML = `
         <div class="accent-tip-box rounded-xl px-3 py-2.5 flex items-start gap-2">
           <i data-lucide="lightbulb" class="w-4 h-4 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex-none mt-0.5"></i>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Nghe kỹ TÊN GỌI từng chữ cái (không phải âm trong từ, ví dụ chữ "W" đọc là "đắp-bồ-liu" chứ không phải "guờ"), rồi đọc theo và ghi âm để app chấm. Đây là bước ĐẦU TIÊN nên học trước khi học từ/câu, vì các bước sau đều giả định bạn đã quen tên gọi 26 chữ cái.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${t("mp_alphabet_guide_note")}</p>
         </div>
       `;
     } else {
+      const guide = getMinimalPairGuide(group);
       minimalPairsGuideBody.innerHTML = `
       <div class="rounded-xl ring-1 ring-slate-200 dark:ring-slate-700 p-3">
-        <p class="text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] mb-1">${group.guide.a.sound}</p>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${group.guide.a.desc}</p>
+        <p class="text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] mb-1">${guide.a.sound}</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${guide.a.desc}</p>
       </div>
       <div class="rounded-xl ring-1 ring-slate-200 dark:ring-slate-700 p-3">
-        <p class="text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] mb-1">${group.guide.b.sound}</p>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${group.guide.b.desc}</p>
+        <p class="text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] mb-1">${guide.b.sound}</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${guide.b.desc}</p>
       </div>
       <div class="accent-tip-box rounded-xl px-3 py-2.5 flex items-start gap-2">
         <i data-lucide="lightbulb" class="w-4 h-4 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex-none mt-0.5"></i>
-        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><span class="font-bold">Mẹo phân biệt nhanh:</span> ${group.guide.tip}</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><span class="font-bold">${t("mp_quick_tip_label")}</span> ${guide.tip}</p>
       </div>
     `;
     }
