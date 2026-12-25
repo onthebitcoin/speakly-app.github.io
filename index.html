@@ -1577,9 +1577,15 @@
                nhưng logic xử lý giống hệt (gọi setUiLang+setNativeLang). -->
           <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 px-2.5 pt-1.5 pb-0.5" data-i18n="tip_lang_combined">Ngôn ngữ</p>
           <div class="flex gap-1 px-1 pb-1">
-            <button type="button" class="header-menu-lang-option flex-1 text-center px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="vi">Tiếng Việt</button>
-            <button type="button" class="header-menu-lang-option flex-1 text-center px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="en">English</button>
-            <button type="button" class="header-menu-lang-option flex-1 text-center px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="zh-CN">中文</button>
+            <button type="button" class="header-menu-lang-option flex-1 flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="vi">
+              <span>Tiếng Việt</span> <i data-lucide="check" class="w-3 h-3 text-[var(--accent-600)] hidden flex-none"></i>
+            </button>
+            <button type="button" class="header-menu-lang-option flex-1 flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="en">
+              <span>English</span> <i data-lucide="check" class="w-3 h-3 text-[var(--accent-600)] hidden flex-none"></i>
+            </button>
+            <button type="button" class="header-menu-lang-option flex-1 flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="zh-CN">
+              <span>中文</span> <i data-lucide="check" class="w-3 h-3 text-[var(--accent-600)] hidden flex-none"></i>
+            </button>
           </div>
           <!-- Màu chủ đề — tương tự, nhúng thẳng swatches (tái dùng
                THEME_OPTIONS qua renderHeaderMenuThemeSwatches(), xem JS). -->
@@ -5052,6 +5058,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     document.querySelectorAll(".lang-combined-option").forEach(btn => {
       const active = btn.dataset.lang === uiLang;
       btn.classList.toggle("bg-[var(--bg-subtle)]", active);
+      const check = btn.querySelector(".lucide-check");
+      if (check) check.classList.toggle("hidden", !active);
+    });
+    // Bản sao trong headerMoreMenu (hamburger) — CÙNG LOGIC active/checkmark
+    // như trên, áp dụng riêng vì class khác (".header-menu-lang-option").
+    document.querySelectorAll(".header-menu-lang-option").forEach(btn => {
+      const active = btn.dataset.lang === uiLang;
+      btn.classList.toggle("bg-[var(--bg-subtle)]", active);
+      btn.classList.toggle("font-bold", active);
       const check = btn.querySelector(".lucide-check");
       if (check) check.classList.toggle("hidden", !active);
     });
