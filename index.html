@@ -1229,6 +1229,21 @@
   .dark .sample-picker-row.active { background: color-mix(in srgb, var(--accent-600) 15%, transparent); }
   .sample-picker-row.active .truncate { color: var(--accent-700); font-weight: 700; }
   .dark .sample-picker-row.active .truncate { color: var(--accent-400); }
+  /* FIX BUG "chữ và nền cùng màu trắng" (chip chủ đề Lộ trình học + nút
+     ngôn ngữ Tập trung) — JS CŨ chỉ TOGGLE THÊM bg-[var(--accent-600)]/
+     text-white mà KHÔNG gỡ class nền/chữ mặc định có sẵn (bg-[var(--bg-
+     card)] hoặc bg-[var(--bg-subtle)] + text-slate-600...). Tailwind Play
+     CDN sinh CSS theo thứ tự PHÁT HIỆN class trên trang, không đảm bảo
+     class thêm SAU luôn thắng — có lúc nền cũ (sáng) đè lên nền mới
+     (accent), trong khi CHỮ đã đổi trắng -> chữ trắng trên nền trắng =
+     MẤT CHỮ HẲN. Fix TRIỆT ĐỂ: dùng 1 class CSS duy nhất với !important,
+     không phụ thuộc thứ tự sinh CSS của Tailwind nữa. */
+  .learning-path-genre-chip.lp-genre-selected,
+  .native-lang-option-focus.lp-genre-selected {
+    background-color: var(--accent-600) !important;
+    color: #fff !important;
+    border-color: var(--accent-600) !important;
+  }
   .sample-level-badge {
     flex: none; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     line-height: 1.4;
@@ -4493,10 +4508,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     });
     document.querySelectorAll(".native-lang-option-focus").forEach(btn => {
       const active = btn.dataset.lang === nativeLang;
-      btn.classList.toggle("bg-[var(--accent-600)]", active);
-      btn.classList.toggle("text-white", active);
-      btn.classList.toggle("text-slate-600", !active);
-      btn.classList.toggle("dark:text-slate-300", !active);
+      // FIX BUG "chữ+nền cùng màu trắng": dùng 1 class CSS duy nhất
+      // (lp-genre-selected, xem CSS !important ở style tag) thay vì
+      // toggle rời rạc nhiều class Tailwind — xem giải thích đầy đủ tại
+      // định nghĩa CSS class này.
+      btn.classList.toggle("lp-genre-selected", active);
     });
     if (typeof updateReactionGameModeUI === "function") { try { updateReactionGameModeUI(); } catch (e) { /* có thể chưa khởi tạo xong (TDZ) lúc gọi rất sớm từ loadState() khi khởi động trang — bỏ qua, không ảnh hưởng các dòng sau trong hàm này */ } } // câu mô tả Trò chơi phản xạ nhắc đúng tên ngôn ngữ mới
     if (typeof setShowVi === "function") setShowVi(showVi); // làm mới tooltip + nhãn menu "Ẩn/Hiện nghĩa ..." cho khớp ngôn ngữ mới (giữ nguyên trạng thái hiện/ẩn hiện tại)
@@ -11967,11 +11983,12 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     [...learningPathLevelChoices.querySelectorAll("input[name=learningPathLevel]")].forEach(r => r.addEventListener("change", updateLearningPathCreateBtnState));
     [...learningPathGenreChoices.querySelectorAll(".learning-path-genre-chip")].forEach(chip => {
       chip.addEventListener("click", () => {
+        // FIX BUG "chữ+nền cùng màu trắng" (xem giải thích đầy đủ tại định
+        // nghĩa CSS .lp-genre-selected): dùng 1 class CSS duy nhất với
+        // !important thay vì toggle rời rạc 3 class Tailwind cũ mà KHÔNG
+        // gỡ nền/chữ mặc định ban đầu (bg-[var(--bg-card)]/text-slate-600).
         const selected = !chip.classList.contains("lp-genre-selected");
         chip.classList.toggle("lp-genre-selected", selected);
-        chip.classList.toggle("bg-[var(--accent-600)]", selected);
-        chip.classList.toggle("text-white", selected);
-        chip.classList.toggle("ring-[var(--accent-600)]", selected);
         updateLearningPathCreateBtnState();
       });
     });
