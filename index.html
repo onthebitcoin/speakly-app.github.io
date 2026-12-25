@@ -3043,7 +3043,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
      bài mẫu (Set toàn cục, xem samplePickerSelections trong JS).
      ================================================================ -->
 <div id="samplePickerOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+  <!-- ================================================================
+       THIẾT KẾ LẠI TOÀN BỘ (lần 3, viết mới hoàn toàn — không vá tiếp
+       bản cũ) theo phản hồi "thiết kế tất cả nội dung chưa hợp lý, làm
+       lại cho đẹp và dễ dùng hơn". Chuyển từ cơ chế "thu gọn 1 khối +
+       hiện dòng tóm tắt" (bản trước) sang mẫu hình ĐIỀU HƯỚNG DANH SÁCH
+       -> CHI TIẾT (master-detail) quen thuộc, rõ ràng hơn hẳn: ĐÚNG 1
+       trong 2 màn hình luôn hiện trọn vẹn 1 lúc, không còn trạng thái
+       lưng chừng khó đoán:
+         - #samplePickerListView: duyệt/tìm/lọc trong 61 bài mẫu.
+         - #samplePickerDetailView: xem 1 bài + tick chọn câu, có nút
+           "‹ Danh sách bài mẫu" quay lại rõ ràng ở trên cùng.
+       Footer cũng gọn lại — 3 hành động phụ (Xoá ô nhập/Ngẫu nhiên/Bỏ
+       chọn hết) gom vào 1 nút "⋯" duy nhất thay vì chiếm riêng 3 chỗ,
+       chỉ còn ĐÚNG 1 CTA chính ("Chèn vào ô nhập") nổi bật rõ ràng.
+       ================================================================ -->
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
         <i data-lucide="list-checks" class="w-4 h-4 text-[var(--accent-500)]"></i> Chọn câu từ bài mẫu
@@ -3052,131 +3067,103 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
-    <!-- GOM TOÀN BỘ phần "duyệt/tìm bài mẫu" (tìm kiếm + 2 dropdown lọc +
-         chú thích màu + danh sách 61 bài) vào 1 khối CÓ THỂ THU GỌN —
-         theo phản hồi thực tế "phần chọn câu bị đẩy xuống nên không thấy":
-         khối này khá cao (search+filter+legend+list), cộng dồn với mô
-         tả/nút Quiz/"Chọn cả bài" phía dưới dễ ĐẨY PHẦN CHỌN CÂU
-         (#samplePickerList, quan trọng NHẤT vì là mục đích chính của
-         modal) ra khỏi vùng nhìn thấy trên màn hình thấp. Giải pháp: khi
-         NGƯỜI DÙNG BẤM CHỌN 1 BÀI (đã xác định muốn xem bài nào), tự động
-         THU GỌN khối duyệt bài lại thành 1 dòng tóm tắt ngắn (ẩn search/
-         filter/legend/list), GIẢI PHÓNG phần lớn chiều cao cho khung chọn
-         câu bên dưới. Bấm "Đổi bài khác" ở dòng tóm tắt để MỞ LẠI full khi
-         cần xem bài khác — xem setSamplePickerBrowseCollapsed() ở JS. Mặc
-         định LUÔN MỞ khi vừa mở modal (openSamplePicker() gọi expand). -->
-    <div id="samplePickerBrowseSection">
-      <!-- Ô TÌM KIẾM — gõ để lọc nhanh trong 61 bài mẫu theo tiêu đề/mô
-           tả, kết hợp với 2 dropdown mức độ/thể loại bên dưới (lọc AND với
-           nhau). Giúp người ĐÃ BIẾT tên bài muốn tìm khỏi phải cuộn qua hết
-           danh sách — xem samplePickerSearchQuery, sampleMatchesFilters(). -->
-      <div class="px-5 pt-3 flex-none relative">
-        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-[1.625rem] top-1/2 -translate-y-1/2 pointer-events-none"></i>
-        <input type="text" id="samplePickerSearchInput" data-i18n-placeholder="sample_search_placeholder" placeholder="Tìm bài mẫu theo tên..." class="w-full rounded-lg bg-[var(--bg-subtle)] ring-1 ring-slate-200 dark:ring-slate-700 text-sm pl-9 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)] transition">
-      </div>
-      <!-- Bộ lọc mức độ + thể loại — 2 nút DROPDOWN gọn như nút "Giọng đọc"
-           đã quen thuộc (xem #voiceSelectBtn) — chỉ chiếm đúng phần rộng
-           bằng giá trị đang chọn, bấm ra mới xổ xuống danh sách đầy đủ. -->
-      <div class="flex items-center gap-2 px-5 pt-2 pb-2 flex-none flex-wrap">
+
+    <!-- ===== MÀN 1: DANH SÁCH/TÌM/LỌC — mở modal luôn bắt đầu ở đây ===== -->
+    <div id="samplePickerListView" class="flex flex-col flex-1 min-h-0">
+      <!-- Tìm kiếm + 2 dropdown lọc gộp thành 1 khối TOOLBAR cố định, luôn
+           hiện sẵn (không cần mở/đóng gì) — gõ là lọc NGAY trong 61 bài. -->
+      <div class="px-5 pt-3 pb-2.5 flex-none space-y-2 border-b border-slate-100 dark:border-slate-800">
         <div class="relative">
-          <button id="samplePickerLevelBtn" type="button" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg pl-3 pr-2 py-2 transition">
-            <span id="samplePickerLevelBtnLabel">Mức độ: Tất cả</span>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
-          </button>
-          <div id="samplePickerLevelMenu" class="hidden absolute left-0 top-full mt-1.5 w-[min(15rem,calc(100vw-2.5rem))] bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30"></div>
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input type="text" id="samplePickerSearchInput" data-i18n-placeholder="sample_search_placeholder" placeholder="Tìm bài mẫu theo tên..." class="w-full rounded-lg bg-[var(--bg-subtle)] ring-1 ring-slate-200 dark:ring-slate-700 text-sm pl-9 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)] transition">
         </div>
-        <div class="relative">
-          <button id="samplePickerGenreBtn" type="button" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg pl-3 pr-2 py-2 transition">
-            <span id="samplePickerGenreBtnLabel">Thể loại: Tất cả</span>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
-          </button>
-          <div id="samplePickerGenreMenu" class="hidden absolute right-0 top-full mt-1.5 w-[min(16rem,calc(100vw-2.5rem))] bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30 max-h-72 overflow-y-auto"></div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="relative">
+            <button id="samplePickerLevelBtn" type="button" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg pl-3 pr-2 py-1.5 transition">
+              <span id="samplePickerLevelBtnLabel">Mức độ: Tất cả</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
+            </button>
+            <div id="samplePickerLevelMenu" class="hidden absolute left-0 top-full mt-1.5 w-[min(15rem,calc(100vw-2.5rem))] bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30"></div>
+          </div>
+          <div class="relative">
+            <button id="samplePickerGenreBtn" type="button" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg pl-3 pr-2 py-1.5 transition">
+              <span id="samplePickerGenreBtnLabel">Thể loại: Tất cả</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
+            </button>
+            <div id="samplePickerGenreMenu" class="hidden absolute left-0 sm:right-0 sm:left-auto top-full mt-1.5 w-[min(16rem,calc(100vw-2.5rem))] bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30 max-h-72 overflow-y-auto"></div>
+          </div>
+          <!-- Chú thích màu chấm + dấu quiz — gộp VÀO CUỐI cùng 1 hàng với 2
+               dropdown (đỡ tốn thêm 1 hàng riêng như bản trước), tự xuống
+               dòng khi hẹp nhờ flex-wrap ở hàng cha. -->
+          <span class="ml-auto flex items-center gap-2.5 text-[11px] text-slate-400 dark:text-slate-500 flex-none">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span>Dễ</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>TB</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span>Khó</span>
+            <span>❓Quiz</span>
+          </span>
         </div>
       </div>
-      <!-- Chú thích màu chấm tròn trước tên bài — 1 dòng ngắn gọn giúp
-           hiểu NGAY xanh/vàng/đỏ = Dễ/Trung bình/Khó mà không cần bấm vào
-           đâu cả. -->
-      <div class="flex items-center gap-3 px-5 pb-2 flex-none text-[11px] text-slate-500 dark:text-slate-400">
-        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span> Dễ</span>
-        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Trung bình</span>
-        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span> Khó</span>
-        <span class="flex items-center gap-1">❓ có Câu hỏi hiểu bài</span>
-      </div>
-      <!-- Danh sách bài mẫu (61 bài) — bọc trong vùng CUỘN RIÊNG có chiều
-           cao giới hạn (không để tự do phình to). -->
-      <div id="samplePickerTabs" class="flex flex-col gap-1 px-5 py-2 border-b border-slate-100 dark:border-slate-800 flex-none max-h-40 overflow-y-auto"></div>
+      <!-- Danh sách 61 bài — CHIẾM TRỌN phần còn lại của màn (flex-1), tự
+           cuộn riêng, không còn bị giới hạn chiều cao cố định nhỏ hẹp như
+           bản trước (khi đó nó phải chia sẻ chỗ với mô tả/quiz/chọn câu
+           TRONG CÙNG 1 màn hình — giờ mỗi màn làm ĐÚNG 1 việc nên rộng
+           rãi hơn hẳn). -->
+      <div id="samplePickerTabs" class="flex-1 min-h-0 overflow-y-auto px-5 py-2 space-y-1"></div>
     </div>
-    <!-- DÒNG TÓM TẮT khi đã thu gọn khối duyệt bài phía trên — chỉ hiện
-         ĐÚNG 1 trong 2 (hoặc khối #samplePickerBrowseSection HOẶC dòng
-         này), KHÔNG BAO GIỜ cả 2 cùng lúc, xem setSamplePickerBrowseCollapsed(). -->
-    <button type="button" id="samplePickerBrowseSummaryBtn" class="hidden w-full flex items-center gap-2 px-5 py-2.5 border-b border-slate-100 dark:border-slate-800 flex-none text-left transition hover:bg-[var(--bg-subtle)]">
-      <span id="samplePickerBrowseSummaryDot" class="sample-level-dot flex-none"></span>
-      <span class="flex-1 min-w-0 truncate text-sm"><span class="text-slate-400 dark:text-slate-500" data-i18n="sample_viewing_prefix">Đang xem:</span> <span id="samplePickerBrowseSummaryTitle" class="font-semibold text-slate-700 dark:text-slate-200"></span></span>
-      <span class="flex-none text-xs font-semibold text-[var(--accent-600)] dark:text-[var(--accent-400)] inline-flex items-center gap-1"><span data-i18n="sample_change_btn">Đổi bài khác</span> <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></span>
-    </button>
-    <!-- Mô tả tiếng Việt ngắn cho bài mẫu ĐANG XEM — để người CHƯA BIẾT
-         TIẾNG ANH chọn được bài vừa sức mà không cần đọc hiểu tiêu đề Anh
-         trước (xem SAMPLE_META, renderSamplePickerDesc()). -->
-    <div id="samplePickerDesc" class="px-5 py-2.5 text-xs text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] border-b border-slate-100 dark:border-slate-800 flex-none space-y-1.5"></div>
-    <!-- "Làm Quiz ngay" — rút gọn luồng "chọn cả bài -> chèn vào ô nhập ->
-         đóng popup -> Xử lý văn bản -> bấm Câu hỏi hiểu bài" (5 bước) còn
-         ĐÚNG 1 BƯỚC cho bài ĐANG XEM nếu bài đó đã có sẵn Câu hỏi hiểu bài.
-         THIẾT KẾ LẠI (theo phản hồi "nút làm quiz đang không hợp lý"): TRƯỚC
-         đây là 1 nút liền khối to, cùng màu xanh ĐẬM như nút CTA chính
-         ("Chèn vào ô nhập"), nằm chình ình thành 1 HÀNG RIÊNG ngay giữa mô
-         tả và khung chọn câu — cạnh tranh thị giác với mục đích CHÍNH của
-         modal (chọn câu để luyện đọc), dễ hiểu lầm đây là hành động bắt
-         buộc. Đổi sang 1 CHIP NHỎ dạng VIỀN (không tô đặc, không cùng màu
-         với CTA chính) và GẮN LUÔN vào cuối hàng badge (Dễ/Trung bình/Khó +
-         Thể loại) trong renderSamplePickerDesc() — đọc như 1 "thẻ thông
-         tin phụ" của bài đang xem (giống kiểu "bài này có quiz, bấm thử
-         luôn nếu muốn"), không phải 1 bước bắt buộc nữa. Nút VẪN LÀ CÙNG 1
-         <button> gốc (không tạo mới) — renderSamplePickerDesc() dùng
-         appendChild() để DI CHUYỂN nó vào đúng chỗ mỗi lần render (di
-         chuyển DOM node giữ nguyên toàn bộ event listener, không mất click
-         handler). Chỉ hiện khi bài có quiz, ẩn hẳn khi chưa có (đỡ rối). -->
-    <button type="button" id="samplePickerQuickQuizBtn" data-tip="Làm Quiz ngay — bỏ qua các bước chọn câu, đi thẳng vào bài kiểm tra hiểu bài" data-tip-below class="hidden inline-flex items-center gap-1 bg-transparent ring-1 ring-[var(--accent-600)] dark:ring-[var(--accent-400)] text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:bg-[var(--accent-50)] dark:hover:bg-white/5 font-semibold text-[11px] px-2 py-1 rounded-full transition active:scale-95">
-      <i data-lucide="zap" class="w-3 h-3"></i> Làm quiz
-    </button>
-    <!-- "Chọn cả bài mẫu này" — tick 1 lần là chọn HẾT câu của bài đang
-         xem, không cần tick từng câu. Chuyển qua tab khác rồi tick tiếp ở
-         đó -> chọn được NHIỀU bài mẫu nguyên vẹn cùng lúc (vd cả bài 2 VÀ
-         bài 3) trước khi bấm "Chèn vào ô nhập" MỘT LẦN duy nhất. Làm TO +
-         có nền riêng để nổi bật rõ như 1 nút hành động quan trọng, không
-         còn là 1 dòng chữ nhỏ dễ lướt qua (phản hồi thực tế: "nhỏ khó xem"). -->
-    <label class="flex items-center gap-3 px-5 py-3.5 text-sm font-bold text-slate-700 dark:text-slate-200 border-b border-slate-100 dark:border-slate-800 flex-none cursor-pointer bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
-      <input type="checkbox" id="samplePickerSelectAllCb" class="w-5 h-5 flex-none accent-[var(--accent-600)]">
-      <span id="samplePickerSelectAllLabel">Chọn cả bài mẫu này</span>
-    </label>
-    <div id="samplePickerList" class="flex-1 overflow-y-auto px-5 py-3 space-y-1.5 text-[0.95rem]"></div>
-    <!-- Footer: trên mobile hẹp, chữ "Đã chọn"/"Bỏ chọn hết"/"Chèn vào ô
-         nhập" to hơn (theo yêu cầu "dễ chọn hơn") dễ bị vỡ dòng xấu nếu ép
-         cùng 1 hàng ngang — xếp dọc (flex-col) trên màn hình hẹp, quay lại
-         1 hàng ngang bình thường từ breakpoint sm trở lên. -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-5 py-4 border-t border-slate-100 dark:border-slate-800 flex-none">
-      <span id="samplePickerCount" class="text-sm font-semibold text-slate-500 dark:text-slate-400 flex-none whitespace-nowrap">Đã chọn: 0 câu</span>
-      <div class="flex items-center flex-wrap gap-2">
-        <!-- "Chèn vào ô nhập" LUÔN NỐI THÊM (không thay thế) vào nội dung
-             đang có sẵn trong ô nhập — nếu ô nhập còn bài cũ, bài mới sẽ bị
-             DÍNH LIỀN vào sau, rối. Thêm nút xoá NGAY TẠI ĐÂY để xoá nội
-             dung đang nhập trước khi chọn/chèn bài mới, không cần đóng
-             khung này rồi mở nút "Xoá hết" ở ngoài rồi mở lại từ đầu -
-             tiện hơn hẳn khi muốn thay hẳn bài đang đọc bằng 1 bài mẫu mới. -->
-        <button id="samplePickerClearInputBtn" type="button" title="Xoá sạch nội dung đang có trong ô nhập (không phải bỏ tick chọn)"
-          class="flex-none whitespace-nowrap inline-flex items-center gap-1 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition px-2.5 py-2 rounded-lg">
-          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xoá ô nhập
-        </button>
-        <!-- NGẪU NHIÊN — người mới (59 bài mẫu) dễ bị "tê liệt lựa chọn"
-             (choice paralysis), không biết chọn bài nào. Nút này tự chọn 1
-             bài BẤT KỲ (ưu tiên mức Dễ nếu người dùng chưa đổi bộ lọc) và
-             chèn luôn vào ô nhập — 1 bấm là xong, không cần duyệt qua 59
-             tab. Xem randomSampleInsert(). -->
-        <button id="samplePickerRandomBtn" type="button" title="Chọn ngẫu nhiên 1 bài mẫu và chèn luôn" aria-label="Chọn ngẫu nhiên 1 bài mẫu và chèn luôn vào ô nhập"
-          class="flex-none whitespace-nowrap inline-flex items-center gap-1 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-[var(--accent-600)] dark:hover:text-[var(--accent-400)] transition px-2.5 py-2 rounded-lg">
-          🎲 Ngẫu nhiên
-        </button>
-        <button id="samplePickerClearBtn" class="flex-none whitespace-nowrap text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition px-2.5 py-2 rounded-lg">Bỏ chọn hết</button>
-        <button id="samplePickerInsertBtn" class="flex-1 sm:flex-none justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition active:scale-95">
+
+    <!-- ===== MÀN 2: CHI TIẾT 1 BÀI — hiện sau khi bấm chọn ở Màn 1 ===== -->
+    <div id="samplePickerDetailView" class="hidden flex-col flex-1 min-h-0">
+      <button type="button" id="samplePickerBackBtn" class="flex-none flex items-center gap-1 px-5 py-2.5 text-sm font-semibold text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:bg-[var(--bg-subtle)] transition border-b border-slate-100 dark:border-slate-800 text-left">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i> Danh sách bài mẫu
+      </button>
+      <!-- Mô tả tiếng Việt ngắn cho bài đang xem — giúp người CHƯA BIẾT
+           TIẾNG ANH chọn được bài vừa sức TRƯỚC khi tick câu. -->
+      <div id="samplePickerDesc" class="flex-none px-5 py-3 text-xs text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] border-b border-slate-100 dark:border-slate-800 space-y-1.5"></div>
+      <!-- "Làm quiz" — chip nhỏ VIỀN (không cùng màu CTA chính), được GẮN
+           vào cuối hàng badge trong renderSamplePickerDesc() bằng
+           appendChild() (di chuyển DOM node, giữ nguyên listener), chỉ
+           hiện khi bài đang xem có sẵn Câu hỏi hiểu bài. -->
+      <button type="button" id="samplePickerQuickQuizBtn" data-tip="Làm Quiz ngay — bỏ qua các bước chọn câu, đi thẳng vào bài kiểm tra hiểu bài" data-tip-below class="hidden inline-flex items-center gap-1 bg-transparent ring-1 ring-[var(--accent-600)] dark:ring-[var(--accent-400)] text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:bg-[var(--accent-50)] dark:hover:bg-white/5 font-semibold text-[11px] px-2 py-1 rounded-full transition active:scale-95">
+        <i data-lucide="zap" class="w-3 h-3"></i> Làm quiz
+      </button>
+      <!-- "Chọn cả bài mẫu này" — tick 1 lần chọn HẾT câu của bài đang xem.
+           Giữ nổi bật (nền riêng + chữ đậm) theo đúng góp ý trước "nhỏ khó
+           xem", vẫn là thao tác quan trọng nhất của màn chi tiết. -->
+      <label class="flex-none flex items-center gap-3 px-5 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 border-b border-slate-100 dark:border-slate-800 cursor-pointer bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
+        <input type="checkbox" id="samplePickerSelectAllCb" class="w-5 h-5 flex-none accent-[var(--accent-600)]">
+        <span id="samplePickerSelectAllLabel">Chọn cả bài mẫu này</span>
+      </label>
+      <div id="samplePickerList" class="flex-1 min-h-0 overflow-y-auto px-5 py-3 space-y-1.5 text-[0.95rem]"></div>
+    </div>
+
+    <!-- Footer — GỌN LẠI: chỉ còn ĐÚNG 1 CTA chính nổi bật ("Chèn vào ô
+         nhập") + 1 nút "⋯" duy nhất gom 3 hành động phụ ít dùng hơn (Xoá ô
+         nhập/Ngẫu nhiên/Bỏ chọn hết) — thay vì 4 nút chen chúc ngang hàng
+         như bản trước, đỡ rối + đỡ phải cân nhắc "bấm cái nào trước". -->
+    <div class="flex items-center justify-between gap-2.5 px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex-none">
+      <span id="samplePickerCount" class="text-sm font-semibold text-slate-500 dark:text-slate-400 flex-none truncate">Đã chọn: 0 câu</span>
+      <div class="flex items-center gap-2 flex-none">
+        <div class="relative">
+          <button id="samplePickerMoreBtn" type="button" aria-label="Thêm tuỳ chọn" data-tip="Thêm" data-tip-below class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 dark:text-slate-400 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
+            <i data-lucide="more-horizontal" class="w-[18px] h-[18px]"></i>
+          </button>
+          <div id="samplePickerMoreMenu" class="hidden absolute right-0 bottom-full mb-1.5 w-56 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30">
+            <!-- NGẪU NHIÊN — người mới (61 bài mẫu) dễ bị "tê liệt lựa
+                 chọn", không biết chọn bài nào. 1 bấm tự chọn + chèn luôn. -->
+            <button id="samplePickerRandomBtn" type="button" class="w-full flex items-center gap-2 px-3.5 py-2 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition">
+              🎲 Chọn ngẫu nhiên &amp; chèn luôn
+            </button>
+            <!-- Xoá sạch ô nhập NGAY TẠI ĐÂY — tiện khi muốn thay hẳn bài
+                 đang đọc bằng 1 bài mẫu mới mà không cần ra ngoài. -->
+            <button id="samplePickerClearInputBtn" type="button" class="w-full flex items-center gap-2 px-3.5 py-2 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5 flex-none"></i> Xoá ô nhập
+            </button>
+            <button id="samplePickerClearBtn" type="button" class="w-full flex items-center gap-2 px-3.5 py-2 text-sm text-left text-rose-600 dark:text-rose-400 hover:bg-[var(--bg-subtle)] transition">
+              <i data-lucide="x-circle" class="w-3.5 h-3.5 flex-none"></i> Bỏ chọn hết
+            </button>
+          </div>
+        </div>
+        <button id="samplePickerInsertBtn" class="justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition active:scale-95">
           <i data-lucide="plus" class="w-4 h-4"></i> Chèn vào ô nhập
         </button>
       </div>
@@ -3393,12 +3380,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerBtn        = document.getElementById("samplePickerBtn");
   const samplePickerOverlay    = document.getElementById("samplePickerOverlay");
   const samplePickerCloseBtn   = document.getElementById("samplePickerCloseBtn");
+  const samplePickerListView   = document.getElementById("samplePickerListView");
+  const samplePickerDetailView = document.getElementById("samplePickerDetailView");
+  const samplePickerBackBtn    = document.getElementById("samplePickerBackBtn");
   const samplePickerTabs       = document.getElementById("samplePickerTabs");
   const samplePickerSearchInput = document.getElementById("samplePickerSearchInput");
-  const samplePickerBrowseSection = document.getElementById("samplePickerBrowseSection");
-  const samplePickerBrowseSummaryBtn = document.getElementById("samplePickerBrowseSummaryBtn");
-  const samplePickerBrowseSummaryDot = document.getElementById("samplePickerBrowseSummaryDot");
-  const samplePickerBrowseSummaryTitle = document.getElementById("samplePickerBrowseSummaryTitle");
   const samplePickerLevelBtn      = document.getElementById("samplePickerLevelBtn");
   const samplePickerLevelBtnLabel = document.getElementById("samplePickerLevelBtnLabel");
   const samplePickerLevelMenu     = document.getElementById("samplePickerLevelMenu");
@@ -3409,6 +3395,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerQuickQuizBtn = document.getElementById("samplePickerQuickQuizBtn");
   const samplePickerList       = document.getElementById("samplePickerList");
   const samplePickerCount      = document.getElementById("samplePickerCount");
+  const samplePickerMoreBtn    = document.getElementById("samplePickerMoreBtn");
+  const samplePickerMoreMenu   = document.getElementById("samplePickerMoreMenu");
   const samplePickerClearBtn   = document.getElementById("samplePickerClearBtn");
   const samplePickerClearInputBtn = document.getElementById("samplePickerClearInputBtn");
   const samplePickerRandomBtn = document.getElementById("samplePickerRandomBtn");
@@ -4492,8 +4480,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       clear_btn_aria: "Xoá hết nội dung đã nhập",
       input_settings_btn: "Cài đặt", input_settings_btn_aria: "Cài đặt đọc & hiển thị",
       sample_search_placeholder: "Tìm bài mẫu theo tên...",
-      sample_viewing_prefix: "Đang xem:",
-      sample_change_btn: "Đổi bài khác",
       input_hint_html: 'Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.',
       listen_first_label: "🎧 Nghe trước khi xem chữ",
       listen_first_sub: "(luyện nghe hiểu, không bắt buộc)",
@@ -4724,8 +4710,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       clear_btn_aria: "Clear all entered content",
       input_settings_btn: "Settings", input_settings_btn_aria: "Reading & display settings",
       sample_search_placeholder: "Search samples by title...",
-      sample_viewing_prefix: "Viewing:",
-      sample_change_btn: "Change passage",
       input_hint_html: 'Type or paste your passage in the box below, then click <b>"Process Text"</b> above to start.',
       listen_first_label: "🎧 Listen before seeing the text",
       listen_first_sub: "(listening practice, optional)",
@@ -4971,8 +4955,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       clear_btn_aria: "清空已输入的内容",
       input_settings_btn: "设置", input_settings_btn_aria: "朗读与显示设置",
       sample_search_placeholder: "按标题搜索范文...",
-      sample_viewing_prefix: "正在查看:",
-      sample_change_btn: "换一篇",
       listen_first_label: "🎧 先听后看文字",
       listen_first_sub: "（听力练习，非必须）",
       play_all_short: "朗读",
@@ -9833,10 +9815,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   });
 
   // Đếm số bài KHỚP nếu chọn 1 mức/thể loại cụ thể, tính CHÉO với bộ lọc
-  // còn lại đang chọn (vd đang lọc "Bài hát", hiện số (N) cạnh "Dễ" là số
-  // bài hát mức Dễ, không phải tổng số bài Dễ toàn bộ) — giống kiểu đếm
-  // facet quen thuộc trên các trang thương mại điện tử, giúp người dùng
-  // biết trước đổi bộ lọc sẽ còn lại bao nhiêu bài trước khi bấm thử.
+  // còn lại đang chọn — giống kiểu đếm facet quen thuộc trên trang TMĐT.
   function countForLevel(levelKey) {
     return SAMPLE_META.filter(m =>
       (levelKey === "all" || m.level === levelKey) &&
@@ -9850,9 +9829,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     ).length;
   }
 
-  // 1 bài mẫu có hiện ra trong danh sách tab hay không — phải khớp CẢ 2 bộ
-  // lọc (mức độ VÀ thể loại) cùng lúc, "all" ở bộ nào thì bỏ qua điều kiện
-  // đó. Dùng chung cho cả lúc lọc hiển thị LẪN lúc tự nhảy sang tab hợp lệ.
+  // 1 bài mẫu có hiện ra trong danh sách hay không — phải khớp CẢ 3 điều
+  // kiện (mức độ, thể loại, từ khoá tìm kiếm) cùng lúc.
   function sampleMatchesFilters(i) {
     const meta = SAMPLE_META[i];
     if (!meta) return true;
@@ -9866,19 +9844,39 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     return true;
   }
 
-  // Nếu tab đang xem không còn khớp bộ lọc hiện tại, tự nhảy sang tab đầu
-  // tiên còn hợp lệ — tránh hiện mô tả/danh sách câu của 1 tab đã bị ẩn.
+  // Nếu bài đang chọn không còn khớp bộ lọc hiện tại, tự nhảy sang bài đầu
+  // tiên còn hợp lệ — tránh hiện mô tả/danh sách câu của 1 bài đã bị ẩn.
   function ensureSamplePickerActiveTabVisible() {
     if (sampleMatchesFilters(samplePickerActiveTab)) return;
     const visibleIdx = SAMPLE_TEXTS.map((_, i) => i).filter(sampleMatchesFilters);
     if (visibleIdx.length) samplePickerActiveTab = visibleIdx[0];
   }
 
-  // Dropdown MỨC ĐỘ — thay cho hàng chip cuộn ngang cũ: nút gọn hiện giá
-  // trị đang chọn, bấm vào mới xổ ra danh sách đầy đủ (giống hệt cơ chế
-  // nút "Giọng đọc" đã có ở #voiceSelectBtn). Tốn RẤT ít chiều ngang so
-  // với chip, đặc biệt dễ thấy khi có nhiều lựa chọn (phản hồi thực tế:
-  // "chiếm width" của bộ chip cũ, nhất là trên mobile).
+  // ================================================================
+  // ĐIỀU HƯỚNG MÀN 1 (DANH SÁCH) <-> MÀN 2 (CHI TIẾT) — thay thế hẳn cơ
+  // chế "thu gọn 1 khối + dòng tóm tắt" trước đây bằng 2 màn RÕ RÀNG,
+  // luôn chỉ 1 trong 2 hiện trọn vẹn 1 lúc. Đơn giản hơn để hiểu + để
+  // bảo trì: không còn trạng thái lưng chừng (nửa thu nửa mở).
+  // ================================================================
+  function showSamplePickerListView() {
+    samplePickerDetailView.classList.add("hidden");
+    samplePickerDetailView.classList.remove("flex");
+    samplePickerListView.classList.remove("hidden");
+    samplePickerListView.classList.add("flex");
+    renderSamplePickerTabs(); // vẽ lại để cập nhật đúng hàng đang active
+  }
+  function showSamplePickerDetailView() {
+    samplePickerListView.classList.add("hidden");
+    samplePickerListView.classList.remove("flex");
+    samplePickerDetailView.classList.remove("hidden");
+    samplePickerDetailView.classList.add("flex");
+    renderSamplePickerDesc();
+    renderSamplePickerList();
+  }
+  samplePickerBackBtn.addEventListener("click", showSamplePickerListView);
+
+  // Dropdown MỨC ĐỘ — nút gọn hiện giá trị đang chọn, bấm vào mới xổ ra
+  // danh sách đầy đủ kèm số đếm (giống cơ chế nút "Giọng đọc" quen thuộc).
   function renderSamplePickerLevelMenu() {
     const current = SAMPLE_LEVEL_FILTERS.find(f => f.key === samplePickerLevelFilter);
     samplePickerLevelBtnLabel.textContent = "Mức độ: " + (current ? current.short : "Tất cả");
@@ -9902,15 +9900,12 @@ const MINIMAL_PAIR_GROUPS_I18N = {
         renderSamplePickerLevelMenu();
         renderSamplePickerGenreMenu(); // số đếm bên genre phụ thuộc cả mức đang chọn, cần vẽ lại theo
         renderSamplePickerTabs();
-        renderSamplePickerDesc();
-        renderSamplePickerList();
       });
       samplePickerLevelMenu.appendChild(row);
     });
   }
 
-  // Dropdown THỂ LOẠI — cùng cơ chế như dropdown mức độ, kết hợp AND với
-  // nhau (vd chọn "Dễ" + "Bài hát" cùng lúc để chỉ còn bài hát dễ).
+  // Dropdown THỂ LOẠI — cùng cơ chế như dropdown mức độ, kết hợp AND với nhau.
   function renderSamplePickerGenreMenu() {
     const current = SAMPLE_GENRE_FILTERS.find(f => f.key === samplePickerGenreFilter);
     samplePickerGenreBtnLabel.textContent = "Thể loại: " + (current ? current.short : "Tất cả");
@@ -9934,8 +9929,6 @@ const MINIMAL_PAIR_GROUPS_I18N = {
         renderSamplePickerGenreMenu();
         renderSamplePickerLevelMenu(); // số đếm bên mức độ phụ thuộc cả thể loại đang chọn, cần vẽ lại theo
         renderSamplePickerTabs();
-        renderSamplePickerDesc();
-        renderSamplePickerList();
       });
       samplePickerGenreMenu.appendChild(row);
     });
@@ -9951,6 +9944,10 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     samplePickerLevelMenu.classList.add("hidden");
     samplePickerGenreMenu.classList.toggle("hidden");
   });
+  samplePickerMoreBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    samplePickerMoreMenu.classList.toggle("hidden");
+  });
   document.addEventListener("click", (e) => {
     if (!samplePickerLevelMenu.classList.contains("hidden") && !samplePickerLevelMenu.contains(e.target) && !samplePickerLevelBtn.contains(e.target)) {
       samplePickerLevelMenu.classList.add("hidden");
@@ -9958,19 +9955,18 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (!samplePickerGenreMenu.classList.contains("hidden") && !samplePickerGenreMenu.contains(e.target) && !samplePickerGenreBtn.contains(e.target)) {
       samplePickerGenreMenu.classList.add("hidden");
     }
+    if (!samplePickerMoreMenu.classList.contains("hidden") && !samplePickerMoreMenu.contains(e.target) && !samplePickerMoreBtn.contains(e.target)) {
+      samplePickerMoreMenu.classList.add("hidden");
+    }
   });
 
+  // Danh sách 61 bài mẫu — mỗi bài 1 hàng dọc riêng (dễ quét mắt hơn hẳn
+  // dạng "đám mây" pill cũ), kết hợp ô tìm kiếm để thu hẹp nhanh.
   function renderSamplePickerTabs() {
     samplePickerTabs.innerHTML = "";
     SAMPLE_TEXTS.forEach((_, i) => {
       const meta = SAMPLE_META[i];
       if (!sampleMatchesFilters(i)) return;
-      // THIẾT KẾ LẠI: trước đây là 1 "đám mây" nút pill tự xuống hàng —
-      // với 61 bài mẫu, lọc "Tất cả/Tất cả" hiện HẾT 1 lúc trông rất rối
-      // (phản hồi thực tế). Đổi sang DANH SÁCH DỌC, mỗi bài CHIẾM TRỌN 1
-      // hàng riêng (dễ quét mắt hơn hẳn so với tag rời rạc), kết hợp với ô
-      // tìm kiếm mới (#samplePickerSearchInput) để thu hẹp nhanh khi đã
-      // biết tên bài muốn tìm, đỡ phải cuộn qua hết.
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "sample-picker-row w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition" +
@@ -9987,13 +9983,9 @@ const MINIMAL_PAIR_GROUPS_I18N = {
         genreSpan.className = "flex-none text-[11px] text-slate-400 dark:text-slate-500 hidden sm:inline";
         genreSpan.textContent = meta.genreLabel;
         btn.appendChild(genreSpan);
-        // Đánh dấu nhỏ cho bài ĐÃ có soạn sẵn Câu hỏi hiểu bài — giúp người
-        // dùng biết ngay bài nào có thể luyện kiểm tra hiểu bài ngay sau
-        // khi đọc, không phải mở từng bài ra mới biết. Đổi ❓ -> ✅ khi đã
-        // LÀM XONG quiz đó rồi (xem QUIZ_DONE_KEY/loadQuizDoneSet() ở phần
-        // Quiz) — giúp người dùng phân biệt "chưa thử" và "đã làm rồi,
-        // muốn ôn lại thì bấm Làm lại trong quiz" khi lướt nhanh qua danh
-        // sách dài, không cần mở từng bài ra mới biết đã làm chưa.
+        // Đánh dấu nhỏ cho bài ĐÃ có soạn sẵn Câu hỏi hiểu bài — ❓ chưa làm,
+        // ✅ đã làm rồi (xem loadQuizDoneSet()) — giúp quét nhanh qua danh
+        // sách dài mà không cần mở từng bài.
         const hasQuiz = COMPREHENSION_QUIZZES.some((quiz) => quiz.text === SAMPLE_TEXTS[i]);
         if (hasQuiz) {
           const quizDone = loadQuizDoneSet().has(SAMPLE_TEXTS[i].split("\n")[0]);
@@ -10009,10 +10001,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       }
       btn.addEventListener("click", () => {
         samplePickerActiveTab = i;
-        renderSamplePickerTabs();
-        renderSamplePickerDesc();
-        renderSamplePickerList();
-        setSamplePickerBrowseCollapsed(true); // đã chọn bài -> thu gọn khối duyệt, nhường chỗ cho chọn câu
+        showSamplePickerDetailView(); // chuyển hẳn sang màn chi tiết, rõ ràng hơn kiểu "thu gọn tại chỗ" trước đây
       });
       samplePickerTabs.appendChild(btn);
     });
@@ -10028,44 +10017,18 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     }
   }
 
-  // Thu gọn/mở lại khối "duyệt bài" (tìm kiếm + 2 dropdown + chú thích +
-  // danh sách 61 bài) — xem comment giải thích ở #samplePickerBrowseSection.
-  // collapsed=true: ẩn khối duyệt, hiện 1 dòng tóm tắt "Đang xem: <tên bài>"
-  // để nhường diện tích cho khung chọn câu bên dưới (mục đích chính của
-  // modal). collapsed=false: hiện lại đầy đủ để chọn bài khác.
-  function setSamplePickerBrowseCollapsed(collapsed) {
-    samplePickerBrowseSection.classList.toggle("hidden", collapsed);
-    samplePickerBrowseSummaryBtn.classList.toggle("hidden", !collapsed);
-    if (collapsed) {
-      const meta = SAMPLE_META[samplePickerActiveTab];
-      samplePickerBrowseSummaryDot.className = "sample-level-dot flex-none" + (meta ? " sample-level-dot-" + meta.level : "");
-      samplePickerBrowseSummaryTitle.textContent = meta ? meta.titleVi : "Bài mẫu " + (samplePickerActiveTab + 1);
-    }
-  }
-  samplePickerBrowseSummaryBtn.addEventListener("click", () => {
-    setSamplePickerBrowseCollapsed(false);
-    if (samplePickerSearchInput) samplePickerSearchInput.focus();
-  });
-
   // Ô tìm kiếm bài mẫu — gõ là lọc NGAY (không cần nhấn Enter), kết hợp
-  // AND với 2 dropdown mức độ/thể loại. Reset selection tab đang xem nếu
-  // không còn khớp (ensureSamplePickerActiveTabVisible()).
+  // AND với 2 dropdown mức độ/thể loại.
   if (samplePickerSearchInput) {
     samplePickerSearchInput.addEventListener("input", () => {
       samplePickerSearchQuery = samplePickerSearchInput.value.trim();
       ensureSamplePickerActiveTabVisible();
       renderSamplePickerTabs();
-      renderSamplePickerDesc();
-      renderSamplePickerList();
     });
   }
 
-  // Dòng mô tả tiếng Việt ngắn cho bài mẫu ĐANG XEM — giúp người chưa biết
-  // tiếng Anh biết bài này nói về gì và vừa sức hay chưa TRƯỚC khi chọn câu.
-  // Badge xếp RIÊNG 1 hàng phía trên, chữ mô tả xuống hàng dưới làm khối
-  // riêng — tránh trường hợp 2 badge (nhất là genre dài như "Phỏng vấn
-  // ngành nghề") chiếm hết chỗ ngang, ép phần chữ mô tả bị bóp vào 1 cột
-  // dọc rất hẹp, khó đọc trên màn hình nhỏ (lỗi thực tế đã gặp ở mobile).
+  // Mô tả tiếng Việt ngắn cho bài ĐANG XEM (màn chi tiết) — giúp người
+  // chưa biết tiếng Anh biết bài này nói về gì, vừa sức hay chưa.
   function renderSamplePickerDesc() {
     const meta = SAMPLE_META[samplePickerActiveTab];
     if (!meta) { samplePickerDesc.innerHTML = ""; samplePickerQuickQuizBtn.classList.add("hidden"); return; }
@@ -10078,9 +10041,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     const hasQuiz = COMPREHENSION_QUIZZES.some((quiz) => quiz.text === SAMPLE_TEXTS[samplePickerActiveTab]);
     samplePickerQuickQuizBtn.classList.toggle("hidden", !hasQuiz);
     if (hasQuiz) {
-      // Gắn nút "Làm quiz" (chip nhỏ) vào CUỐI hàng badge thay vì để thành
-      // khối riêng — di chuyển DOM node (không clone) nên giữ nguyên click
-      // handler đã gắn sẵn ở nơi khác trong file.
+      // Gắn nút "Làm quiz" (chip nhỏ) vào CUỐI hàng badge — di chuyển DOM
+      // node (không clone) nên giữ nguyên click handler.
       document.getElementById("samplePickerBadgeRow").appendChild(samplePickerQuickQuizBtn);
       if (window.lucide) lucide.createIcons({ root: samplePickerQuickQuizBtn });
     }
@@ -10112,9 +10074,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     syncSamplePickerSelectAllCb();
   }
 
-  // Đồng bộ trạng thái checkbox "Chọn cả bài mẫu này" theo tab ĐANG XEM —
-  // tick sẵn nếu TẤT CẢ câu của tab đó đã được chọn, để người dùng luôn
-  // biết rõ bài này đã chọn trọn vẹn hay chưa, không cần đếm tay.
+  // Đồng bộ trạng thái checkbox "Chọn cả bài mẫu này" theo bài ĐANG XEM.
   function syncSamplePickerSelectAllCb() {
     const sentences = getSampleSentences(samplePickerActiveTab);
     const allSelected = sentences.length > 0 && sentences.every((_, sIdx) => samplePickerSelections.has(samplePickerActiveTab + "|" + sIdx));
@@ -10122,10 +10082,9 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     samplePickerSelectAllLabel.textContent = "Chọn cả bài mẫu này (" + sentences.length + " câu)";
   }
 
-  // Tick "Chọn cả bài mẫu này" = thêm HẾT câu của tab đang xem vào lựa
-  // chọn trong 1 lần — bỏ tick = bỏ hết câu của tab đó. Chuyển sang tab
-  // khác rồi tick tiếp -> chọn được NHIỀU bài mẫu nguyên vẹn CÙNG LÚC
-  // (vd cả Bài mẫu 2 VÀ Bài mẫu 3) trước khi bấm "Chèn vào ô nhập" 1 lần.
+  // Tick "Chọn cả bài mẫu này" = thêm HẾT câu của bài đang xem vào lựa
+  // chọn trong 1 lần. Quay lại danh sách, chọn bài khác, tick tiếp -> chọn
+  // được NHIỀU bài mẫu nguyên vẹn CÙNG LÚC trước khi bấm "Chèn vào ô nhập".
   samplePickerSelectAllCb.addEventListener("change", () => {
     const sentences = getSampleSentences(samplePickerActiveTab);
     sentences.forEach((_, sIdx) => {
@@ -10148,13 +10107,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   function openSamplePicker(levelFilter, genreFilter) {
     if (levelFilter === "all" || levelFilter === "de" || levelFilter === "tb" || levelFilter === "kho") {
       samplePickerLevelFilter = levelFilter;
-      // Nếu có chỉ định sẵn thể loại (vd từ Lộ trình theo ngày) thì áp luôn,
-      // ngược lại reset về "all" để chắc chắn mức vừa chọn có bài hiện ra.
       samplePickerGenreFilter = (genreFilter && SAMPLE_GENRE_FILTERS.some(f => f.key === genreFilter)) ? genreFilter : "all";
       let visibleIdx = SAMPLE_TEXTS.map((_, i) => i).filter(sampleMatchesFilters);
-      // Phòng trường hợp mức+thể loại chỉ định sẵn KHÔNG có bài nào (vd
-      // thể loại đó chưa có bài ở mức này) — rơi về chỉ lọc theo mức thôi
-      // để vẫn có bài hiện ra, không để trống trơn khó hiểu.
       if (!visibleIdx.length && samplePickerGenreFilter !== "all") {
         samplePickerGenreFilter = "all";
         visibleIdx = SAMPLE_TEXTS.map((_, i) => i).filter(sampleMatchesFilters);
@@ -10163,12 +10117,11 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     }
     samplePickerSearchQuery = ""; // mở modal mới -> xoá tìm kiếm cũ, tránh gây nhầm lẫn khi reopen
     if (samplePickerSearchInput) samplePickerSearchInput.value = "";
-    setSamplePickerBrowseCollapsed(false); // luôn mở sẵn khối duyệt khi vừa mở modal, để người dùng thấy ngay có gì để chọn
+    samplePickerMoreMenu.classList.add("hidden");
+    showSamplePickerListView(); // luôn mở sẵn màn danh sách khi vừa mở modal
     renderSamplePickerLevelMenu();
     renderSamplePickerGenreMenu();
     renderSamplePickerTabs();
-    renderSamplePickerDesc();
-    renderSamplePickerList();
     updateSamplePickerCount();
     closeOtherHeaderOverlays("samplePickerOverlay");
     samplePickerOverlay.classList.remove("hidden");
@@ -10182,7 +10135,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   samplePickerBtn.addEventListener("click", () => openSamplePicker());
   samplePickerCloseBtn.addEventListener("click", closeSamplePicker);
   // Bấm ra ngoài khung (vào lớp phủ mờ) cũng đóng — KHÔNG đóng khi bấm vào
-  // chính khung popup (kiểm tra target === overlay, không phải con bên trong).
+  // chính khung popup.
   samplePickerOverlay.addEventListener("click", (e) => {
     if (e.target === samplePickerOverlay) closeSamplePicker();
   });
@@ -10190,14 +10143,12 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     samplePickerSelections.clear();
     renderSamplePickerList();
     updateSamplePickerCount();
+    samplePickerMoreMenu.classList.add("hidden");
   });
   samplePickerInsertBtn.addEventListener("click", () => {
     if (samplePickerSelections.size === 0) {
-      // BUG đã phát hiện khi tự kiểm tra: bấm "Chèn vào ô nhập" lúc CHƯA
-      // tick câu/bài nào trước đó im lặng không phản ứng gì (return thẳng),
-      // giống hệt lỗi "Xử lý văn bản" lúc ô nhập trống đã sửa trước đây -
-      // dễ khiến người mới tưởng nút bị hỏng. Nhắc rõ + nháy đỏ dòng đếm
-      // "Đã chọn: 0 câu" để chỉ đúng chỗ cần tick trước.
+      // Bấm "Chèn vào ô nhập" lúc CHƯA tick câu/bài nào -> nhắc rõ + nháy
+      // đỏ dòng đếm thay vì im lặng không phản ứng gì (dễ tưởng nút hỏng).
       if (samplePickerCount) {
         samplePickerCount.classList.add("text-rose-600", "dark:text-rose-400", "font-extrabold");
         samplePickerCount.textContent = "Hãy tick ít nhất 1 câu (hoặc \"Chọn cả bài mẫu này\") trước đã nhé";
@@ -10208,15 +10159,10 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       }
       return;
     }
-    // Nhóm các câu đã chọn theo ĐÚNG bài mẫu (sampleIdx), xử lý TỪNG bài
-    // riêng rồi mới ghép lại — để phân biệt 2 trường hợp:
-    //  1) Chọn TRỌN VẸN cả bài (qua "Chọn cả bài mẫu này") -> dùng LUÔN
-    //     nguyên văn SAMPLE_TEXTS[sampleIdx], giữ cấu trúc đoạn/nhịp nghỉ
-    //     gốc của bài — giống hệt như chọn qua dropdown "Bài mẫu...".
-    //  2) Chỉ chọn LẺ vài câu trong bài -> mỗi câu lẻ vẫn tách thành 1
-    //     "đoạn" riêng (ngăn dòng trống) như trước, vì chúng là các câu
-    //     rời rạc được cố ý trộn ra, không còn giữ mạch văn gốc nữa.
-    const bySample = new Map(); // sampleIdx -> Set(sentenceIdx đã chọn)
+    // Nhóm các câu đã chọn theo ĐÚNG bài mẫu (sampleIdx) rồi ghép lại:
+    //  1) Chọn TRỌN VẸN cả bài -> dùng nguyên văn SAMPLE_TEXTS[sampleIdx].
+    //  2) Chỉ chọn LẺ vài câu -> mỗi câu tách thành 1 "đoạn" riêng.
+    const bySample = new Map();
     samplePickerSelections.forEach(key => {
       const [sIdx, iIdx] = key.split("|").map(Number);
       if (!bySample.has(sIdx)) bySample.set(sIdx, new Set());
@@ -10227,7 +10173,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       const chosenSet = bySample.get(sIdx);
       const allSentences = getSampleSentences(sIdx);
       const isWholeSample = allSentences.length > 0 && allSentences.every((_, i) => chosenSet.has(i));
-      if (isWholeSample) return SAMPLE_TEXTS[sIdx]; // giữ nguyên cấu trúc gốc
+      if (isWholeSample) return SAMPLE_TEXTS[sIdx];
       const chosenIdxsSorted = Array.from(chosenSet).sort((a, b) => a - b);
       return chosenIdxsSorted.map(i => allSentences[i]).join("\n\n");
     });
@@ -10236,11 +10182,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     samplePickerSelections.clear();
     closeSamplePicker();
   });
-  // "Làm Quiz ngay" — THAY HẲN nội dung ô nhập bằng ĐÚNG bài đang xem (khác
-  // samplePickerInsertBtn ở trên vốn CỘNG DỒN/append, sẽ làm văn bản không
-  // còn khớp NGUYÊN VĂN với quiz nữa) rồi tự xử lý + mở quiz luôn — gộp 5
-  // bước (chọn cả bài, chèn vào ô nhập, đóng popup, Xử lý văn bản, bấm Câu
-  // hỏi hiểu bài) thành 1 thao tác duy nhất.
+  // "Làm Quiz ngay" — THAY HẲN nội dung ô nhập bằng ĐÚNG bài đang xem rồi
+  // tự xử lý + mở quiz luôn — gộp nhiều bước thành 1 thao tác duy nhất.
   samplePickerQuickQuizBtn.addEventListener("click", async () => {
     const idx = samplePickerActiveTab;
     const text = SAMPLE_TEXTS[idx];
@@ -10253,15 +10196,10 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     samplePickerSelections.clear();
     closeSamplePicker();
     await processText();
-    // processText() đã tự gọi maybeShowQuizBtn() ở cuối — currentQuiz giờ
-    // chắc chắn khớp đúng bài này nên mở quiz thẳng, không cần người dùng
-    // tự tìm nút "Câu hỏi hiểu bài" nữa.
     if (currentQuiz) startQuiz();
   });
   samplePickerRandomBtn.addEventListener("click", () => {
-    // Ưu tiên chọn trong các bài ĐANG được bộ lọc hiện tại cho phép hiện
-    // (nếu người dùng đã lọc theo mức độ/thể loại) — tôn trọng lựa chọn
-    // đó thay vì bỏ qua hoàn toàn khi bấm Ngẫu nhiên.
+    // Ưu tiên chọn trong các bài ĐANG được bộ lọc hiện tại cho phép hiện.
     const candidates = [];
     SAMPLE_TEXTS.forEach((_, i) => { if (sampleMatchesFilters(i)) candidates.push(i); });
     const pool = candidates.length > 0 ? candidates : SAMPLE_TEXTS.map((_, i) => i);
@@ -10273,6 +10211,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     inputText.value = SAMPLE_TEXTS[randomIdx];
     saveState();
     samplePickerSelections.clear();
+    samplePickerMoreMenu.classList.add("hidden");
     closeSamplePicker();
   });
 
@@ -10320,6 +10259,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       return;
     }
     clearInputAndResults();
+    samplePickerMoreMenu.classList.add("hidden");
     if (samplePickerCount) {
       // Phản hồi ngắn gọn ngay tại chỗ, giống mẫu đã làm cho lỗi "chưa
       // tick câu nào" — xác nhận đã xoá xong, khỏi phải nhìn ra ngoài
