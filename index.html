@@ -2236,9 +2236,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-        <i data-lucide="headphones" class="w-4 h-4 text-[var(--accent-500)]"></i> Luyện nghe chép chính tả
+        <i data-lucide="headphones" class="w-4 h-4 text-[var(--accent-500)]"></i> <span data-i18n="dictation_title">Luyện nghe chép chính tả</span>
       </h3>
-      <button id="dictationCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+      <button id="dictationCloseBtn" aria-label="Đóng" data-i18n-aria="close_btn_aria" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
@@ -2247,12 +2247,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
          không để màn trống khó hiểu. -->
     <div id="dictationEmptyState" class="hidden px-5 py-8 text-center space-y-3">
       <i data-lucide="file-text" class="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto"></i>
-      <p class="text-sm text-slate-500 dark:text-slate-400">Tính năng này dùng chính đoạn văn bản bạn đang đọc trong app để luyện nghe — hãy chọn 1 bài mẫu có sẵn hoặc tự dán văn bản của bạn trước đã nhé.</p>
+      <p class="text-sm text-slate-500 dark:text-slate-400" data-i18n="dictation_empty_desc">Tính năng này dùng chính đoạn văn bản bạn đang đọc trong app để luyện nghe — hãy chọn 1 bài mẫu có sẵn hoặc tự dán văn bản của bạn trước đã nhé.</p>
       <div class="flex flex-col gap-2 items-center">
-        <button id="dictationGoProcessBtn" class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
+        <button id="dictationGoProcessBtn" class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95" data-i18n="dictation_go_sample_btn">
           Chọn 1 bài mẫu có sẵn
         </button>
-        <button id="dictationGoInputBtn" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline">
+        <button id="dictationGoInputBtn" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline" data-i18n="dictation_go_input_btn">
           Hoặc tự dán văn bản của bạn
         </button>
       </div>
@@ -2260,30 +2260,30 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
     <div id="dictationPracticeView" class="hidden px-5 py-4 space-y-4 overflow-y-auto flex-1">
       <div class="flex items-center justify-between">
-        <p class="text-xs text-slate-500 dark:text-slate-400">Nghe rồi gõ lại ĐÚNG những gì bạn nghe được (không cần hoa/thường, dấu câu).</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="dictation_instruction">Nghe rồi gõ lại ĐÚNG những gì bạn nghe được (không cần hoa/thường, dấu câu).</p>
         <span id="dictationProgress" class="text-xs font-semibold text-slate-400 dark:text-slate-500 flex-none whitespace-nowrap ml-2"></span>
       </div>
       <div class="flex gap-2">
         <button id="dictationListenBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
-          <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe câu này
+          <i data-lucide="volume-2" class="w-4 h-4"></i> <span data-i18n="dictation_listen_this_btn">Nghe câu này</span>
         </button>
-        <button id="dictationListenSlowBtn" aria-label="Nghe chậm lại" data-tip="Nghe chậm" class="flex-none inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
+        <button id="dictationListenSlowBtn" aria-label="Nghe chậm lại" data-i18n-aria="dictation_listen_slow_aria" data-tip="Nghe chậm" data-i18n-tip="dictation_listen_slow_tip" class="flex-none inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
           <i data-lucide="turtle" class="w-4 h-4"></i>
         </button>
       </div>
-      <textarea id="dictationInput" rows="3" placeholder="Gõ lại những gì bạn vừa nghe..." class="w-full rounded-xl px-3.5 py-3 text-base leading-relaxed bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border-0 focus:ring-2 focus:ring-[var(--accent-500)] resize-none"></textarea>
+      <textarea id="dictationInput" rows="3" placeholder="Gõ lại những gì bạn vừa nghe..." data-i18n-placeholder="dictation_input_placeholder" class="w-full rounded-xl px-3.5 py-3 text-base leading-relaxed bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border-0 focus:ring-2 focus:ring-[var(--accent-500)] resize-none"></textarea>
       <div class="flex gap-2">
         <button id="dictationCheckBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
-          <i data-lucide="check" class="w-4 h-4"></i> Kiểm tra
+          <i data-lucide="check" class="w-4 h-4"></i> <span data-i18n="dictation_check_btn">Kiểm tra</span>
         </button>
-        <button id="dictationRevealBtn" class="flex-none inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
+        <button id="dictationRevealBtn" class="flex-none inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95" data-i18n="dictation_reveal_btn">
           Xem đáp án
         </button>
       </div>
       <div id="dictationResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed space-y-2" aria-live="polite"></div>
       <div class="flex gap-2 pt-1">
         <button id="dictationPrevBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none">
-          <i data-lucide="chevron-left" class="w-4 h-4"></i> Câu trước
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> <span data-i18n="dictation_prev_btn">Câu trước</span>
         </button>
         <button id="dictationNextBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
           <span id="dictationNextLabel">Câu tiếp</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
@@ -2302,15 +2302,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-        <i data-lucide="bookmark" class="w-4 h-4 text-[var(--accent-500)]"></i> Câu cần luyện thêm
+        <i data-lucide="bookmark" class="w-4 h-4 text-[var(--accent-500)]"></i> <span data-i18n="savedsentences_title">Câu cần luyện thêm</span>
       </h3>
-      <button id="savedSentencesCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+      <button id="savedSentencesCloseBtn" aria-label="Đóng" data-i18n-aria="close_btn_aria" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
     <div id="savedSentencesEmptyState" class="hidden px-5 py-8 text-center space-y-2">
       <i data-lucide="bookmark" class="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto"></i>
-      <p class="text-sm text-slate-500 dark:text-slate-400">Chưa có câu nào được lưu. Khi luyện Shadowing, nếu vấp câu nào hãy bấm "Lưu câu khó" trong khung kết quả — câu đó sẽ hiện ở đây để luyện lại bất cứ lúc nào.</p>
+      <p class="text-sm text-slate-500 dark:text-slate-400" data-i18n="savedsentences_empty_desc">Chưa có câu nào được lưu. Khi luyện Shadowing, nếu vấp câu nào hãy bấm "Lưu câu khó" trong khung kết quả — câu đó sẽ hiện ở đây để luyện lại bất cứ lúc nào.</p>
     </div>
     <div id="savedSentencesList" class="overflow-y-auto flex-1 px-5 py-4 space-y-2"></div>
   </div>
@@ -4339,6 +4339,44 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       focus_header_label: "Chế độ tập trung đọc",
       focus_edit_content_aria: "Thoát Tập trung và sửa nội dung bài đọc", focus_edit_content_tip: "Sửa nội dung",
       focus_exit_fullscreen_aria: "Thoát toàn màn hình (hoặc bấm Esc)", focus_exit_fullscreen_tip: "Thoát (Esc)",
+      feedback_excellent: "Xuất sắc! Giọng đọc rất khớp với câu gốc.",
+      feedback_good: "Tốt — đạt mức ổn rồi, không cần đọc lại cho thật hoàn hảo.",
+      feedback_ok: "Tạm được — thử nói chậm, rõ từng từ hơn để nhận diện bắt đúng hơn.",
+      feedback_bad: "Cần luyện thêm — nghe lại câu mẫu (nút Nghe) rồi đọc theo từng cụm nhỏ, cứ từ từ không cần áp lực.",
+      feedback_missing_words_prefix: "Các từ có thể chưa thật chuẩn (hoặc mic chưa nghe rõ):",
+      score_match_suffix: "khớp",
+      shadow_hint_explain: "Từ bôi ĐỎ/VÀNG ngay trên câu kèm dòng chữ giải thích CỤ THỂ ngay dưới từ đó (vd \"thiếu âm s cuối từ\") — còn lại không màu = đã khớp.",
+      score_disclaimer_shadowing: "(% và màu tô ước lượng theo nhận diện giọng nói của trình duyệt, không phải máy chấm ngữ âm chuyên sâu)",
+      no_recognition_shadowing_note: "Trình duyệt này không hỗ trợ tự nhận diện để chấm điểm từng từ, nhưng vẫn ghi âm được (nếu có) — nghe lại hoặc tải xuống để tự so với bản mẫu.",
+      recorded_done_note: "Đã ghi âm xong lượt này — bấm nghe lại bên dưới để tự so sánh với giọng mẫu.",
+      audio_duration_prefix: "Thời lượng", download_btn: "Tải xuống", re_record_btn: "Ghi âm lại",
+      bookmark_saved_label: "Đã lưu để luyện lại", bookmark_save_label: "Lưu câu khó",
+      transcript_recognized_prefix: "Nhận diện được:", transcript_not_recognized: "Không nhận diện được giọng nói (thử nói to/rõ hơn, kiểm tra mic).",
+      score_disclaimer_ondemand: "(% ước lượng theo nhận diện giọng nói của trình duyệt, không phải máy chấm ngữ âm chuyên sâu)",
+      no_recognition_ondemand_note: "Trình duyệt này không hỗ trợ tự nhận diện để chấm %, nhưng vẫn ghi âm được — nghe lại hoặc tải xuống để tự so với bản mẫu.",
+      shadow_no_speech_hint: "Chưa nhận ra giọng nói lượt này.",
+      browser_no_recognition_msg: "Trình duyệt này không hỗ trợ nhận diện giọng nói — hãy dùng Chrome hoặc Edge để luyện phần này.",
+      no_speech_recognized_msg: "Chưa nhận ra giọng nói — thử đọc to và rõ hơn, gần micro hơn.",
+      app_heard_correct_prefix: "Đúng rồi! App nghe ra", app_heard_prefix: "App nghe ra",
+      app_heard_match_label: "khớp với tên chữ", app_heard_nomatch_label: "chưa khớp với tên chữ",
+      app_heard_like_label: "giống", app_heard_morethan_label: "hơn là",
+      mp_listen_retry_hint: "nghe mẫu rồi thử lại nhé.",
+      mp_confused_sound_hint: "Có thể bạn đang lẫn âm, thử đọc chậm và rõ hơn, nhấn mạnh đúng âm cần luyện.",
+      mp_neither_match_hint: "chưa khớp rõ với từ nào trong 2 từ, thử đọc lại.",
+      dictation_title: "Luyện nghe chép chính tả",
+      dictation_empty_desc: "Tính năng này dùng chính đoạn văn bản bạn đang đọc trong app để luyện nghe — hãy chọn 1 bài mẫu có sẵn hoặc tự dán văn bản của bạn trước đã nhé.",
+      dictation_go_sample_btn: "Chọn 1 bài mẫu có sẵn", dictation_go_input_btn: "Hoặc tự dán văn bản của bạn",
+      dictation_instruction: "Nghe rồi gõ lại ĐÚNG những gì bạn nghe được (không cần hoa/thường, dấu câu).",
+      dictation_listen_this_btn: "Nghe câu này", dictation_listen_slow_aria: "Nghe chậm lại", dictation_listen_slow_tip: "Nghe chậm",
+      dictation_input_placeholder: "Gõ lại những gì bạn vừa nghe...",
+      dictation_check_btn: "Kiểm tra", dictation_reveal_btn: "Xem đáp án", dictation_prev_btn: "Câu trước",
+      dictation_next_btn: "Câu tiếp", dictation_finish_btn: "Xong, đóng lại",
+      dictation_empty_input_msg: "Hãy gõ lại những gì bạn nghe được trước đã nhé.",
+      dictation_accuracy_prefix: "Đúng khoảng", dictation_answer_prefix: "Đáp án:",
+      dictation_result_hint: "Từ gạch chân là từ bạn nghe/gõ chưa đúng — bấm vào từ đó để nghe lại riêng, hoặc bấm \"Xem đáp án\" nếu muốn xem nguyên câu.",
+      savedsentences_title: "Câu cần luyện thêm",
+      savedsentences_shadow_again_btn: "Luyện Shadowing lại", savedsentences_remove_btn: "Bỏ lưu",
+      savedsentences_empty_desc: "Chưa có câu nào được lưu. Khi luyện Shadowing, nếu vấp câu nào hãy bấm \"Lưu câu khó\" trong khung kết quả — câu đó sẽ hiện ở đây để luyện lại bất cứ lúc nào.",
       lp_day_label: "Ngày", lp_today_badge: "Hôm nay nên học", lp_start_day_btn: "Bắt đầu →", lp_days_suffix: "ngày",
       close_btn_aria: "Đóng",
       reactiongame_title: "Trò chơi phản xạ nhanh",
@@ -4441,6 +4479,44 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       focus_header_label: "Focus Reading Mode",
       focus_edit_content_aria: "Exit Focus Mode and edit the passage", focus_edit_content_tip: "Edit Content",
       focus_exit_fullscreen_aria: "Exit fullscreen (or press Esc)", focus_exit_fullscreen_tip: "Exit (Esc)",
+      feedback_excellent: "Excellent! Your reading matches the original sentence closely.",
+      feedback_good: "Good — that's a solid level, no need to repeat for perfection.",
+      feedback_ok: "Not bad — try speaking slower and more clearly so recognition picks it up better.",
+      feedback_bad: "Needs more practice — listen to the sample again (Listen button) then read it in small chunks, no pressure, take your time.",
+      feedback_missing_words_prefix: "Words that may not be quite right (or the mic didn't catch clearly):",
+      score_match_suffix: "match",
+      shadow_hint_explain: "Words highlighted RED/YELLOW on the sentence come with a SPECIFIC explanation right below the word (e.g. \"missing final s sound\") — words with no color already match.",
+      score_disclaimer_shadowing: "(% and color highlighting are estimated by the browser's speech recognition, not a professional phonetic scoring engine)",
+      no_recognition_shadowing_note: "This browser doesn't support automatic word-level scoring, but recording still works (if available) — play it back or download it to compare yourself with the sample.",
+      recorded_done_note: "Recording finished for this round — tap play below to compare it with the sample voice yourself.",
+      audio_duration_prefix: "Duration", download_btn: "Download", re_record_btn: "Re-record",
+      bookmark_saved_label: "Saved for practice", bookmark_save_label: "Save difficult sentence",
+      transcript_recognized_prefix: "Recognized:", transcript_not_recognized: "Speech not recognized (try speaking louder/clearer, check your mic).",
+      score_disclaimer_ondemand: "(% is estimated by the browser's speech recognition, not a professional phonetic scoring engine)",
+      no_recognition_ondemand_note: "This browser doesn't support automatic scoring, but recording still works — play it back or download it to compare yourself with the sample.",
+      shadow_no_speech_hint: "No speech recognized this round.",
+      browser_no_recognition_msg: "This browser doesn't support speech recognition — use Chrome or Edge to practice this.",
+      no_speech_recognized_msg: "No speech recognized — try reading louder and clearer, closer to the mic.",
+      app_heard_correct_prefix: "Correct! The app heard", app_heard_prefix: "The app heard",
+      app_heard_match_label: "which matches the letter name", app_heard_nomatch_label: "which doesn't match the letter name",
+      app_heard_like_label: "sounding like", app_heard_morethan_label: "more than",
+      mp_listen_retry_hint: "listen to the sample and try again.",
+      mp_confused_sound_hint: "You may be mixing up the sounds — try reading slower and clearer, emphasizing the sound you're practicing.",
+      mp_neither_match_hint: "doesn't clearly match either word, try reading it again.",
+      dictation_title: "Listening Dictation Practice",
+      dictation_empty_desc: "This feature uses the same text you're currently reading in the app to practice listening — please pick a sample passage or paste your own text first.",
+      dictation_go_sample_btn: "Pick a sample passage", dictation_go_input_btn: "Or paste your own text",
+      dictation_instruction: "Listen and type EXACTLY what you heard (capitalization/punctuation doesn't matter).",
+      dictation_listen_this_btn: "Listen to this sentence", dictation_listen_slow_aria: "Listen slower", dictation_listen_slow_tip: "Listen slower",
+      dictation_input_placeholder: "Type what you just heard...",
+      dictation_check_btn: "Check", dictation_reveal_btn: "Show answer", dictation_prev_btn: "Previous",
+      dictation_next_btn: "Next", dictation_finish_btn: "Done, close",
+      dictation_empty_input_msg: "Please type what you heard first.",
+      dictation_accuracy_prefix: "About", dictation_answer_prefix: "Answer:",
+      dictation_result_hint: "Underlined words are ones you heard/typed incorrectly — tap a word to hear it again, or tap \"Show answer\" to see the full sentence.",
+      savedsentences_title: "Sentences to practice more",
+      savedsentences_shadow_again_btn: "Shadow again", savedsentences_remove_btn: "Remove",
+      savedsentences_empty_desc: "No saved sentences yet. While shadowing, if you stumble on a sentence tap \"Save difficult sentence\" in the result panel — it will show up here to practice again anytime.",
       lp_day_label: "Day", lp_today_badge: "Recommended for today", lp_start_day_btn: "Start →", lp_days_suffix: "days",
       close_btn_aria: "Close",
       reactiongame_title: "Reaction Game",
@@ -4584,6 +4660,44 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       focus_edit_content_tip: "编辑内容",
       focus_exit_fullscreen_aria: "退出全屏（或按 Esc）",
       focus_exit_fullscreen_tip: "退出 (Esc)",
+      feedback_excellent: "太棒了！你的朗读与原句非常吻合。",
+      feedback_good: "不错——已经达到稳定水平，不必追求完美。",
+      feedback_ok: "还可以——试着说得慢一点、更清楚一点，识别效果会更好。",
+      feedback_bad: "需要多练习——再听一次示范（点听）然后分小段跟读，慢慢来，不用有压力。",
+      feedback_missing_words_prefix: "可能不太准确的单词（或麦克风没听清）：",
+      score_match_suffix: "匹配",
+      shadow_hint_explain: "句子上标红/黄的单词下方会有具体说明（例如「缺少词尾 s 音」）——没有颜色的词已经匹配。",
+      score_disclaimer_shadowing: "（百分比和颜色标记是浏览器语音识别的估算，不是专业语音评分引擎）",
+      no_recognition_shadowing_note: "此浏览器不支持逐词自动评分，但仍可录音（如果支持）——可以回放或下载后自行与示范对比。",
+      recorded_done_note: "本轮录音已完成——点下方播放，自行与示范语音对比。",
+      audio_duration_prefix: "时长", download_btn: "下载", re_record_btn: "重新录音",
+      bookmark_saved_label: "已保存待练习", bookmark_save_label: "保存难句",
+      transcript_recognized_prefix: "识别结果：", transcript_not_recognized: "未识别到语音（试着说大声/清楚一点，检查麦克风）。",
+      score_disclaimer_ondemand: "（百分比是浏览器语音识别的估算，不是专业语音评分引擎）",
+      no_recognition_ondemand_note: "此浏览器不支持自动评分，但仍可录音——可以回放或下载后自行与示范对比。",
+      shadow_no_speech_hint: "本轮未识别到语音。",
+      browser_no_recognition_msg: "此浏览器不支持语音识别——请使用 Chrome 或 Edge 练习此功能。",
+      no_speech_recognized_msg: "未识别到语音——试着读得更大声、更清楚，靠近麦克风一点。",
+      app_heard_correct_prefix: "答对了！应用听到的是", app_heard_prefix: "应用听到的是",
+      app_heard_match_label: "与字母名称匹配", app_heard_nomatch_label: "与字母名称不匹配",
+      app_heard_like_label: "更像", app_heard_morethan_label: "而不是",
+      mp_listen_retry_hint: "再听一次示范然后重试。",
+      mp_confused_sound_hint: "你可能混淆了这两个音，试着读慢一点、更清楚一点，强调你正在练习的那个音。",
+      mp_neither_match_hint: "与这两个词都不太匹配，再读一次试试。",
+      dictation_title: "听写练习",
+      dictation_empty_desc: "此功能使用你当前在应用中阅读的文章来练习听力——请先选择一篇示例文章或粘贴自己的文本。",
+      dictation_go_sample_btn: "选择一篇示例文章", dictation_go_input_btn: "或粘贴自己的文本",
+      dictation_instruction: "听录音，然后准确输入你听到的内容（大小写、标点不重要）。",
+      dictation_listen_this_btn: "听这句话", dictation_listen_slow_aria: "放慢速度听", dictation_listen_slow_tip: "慢速听",
+      dictation_input_placeholder: "输入你刚听到的内容……",
+      dictation_check_btn: "检查", dictation_reveal_btn: "查看答案", dictation_prev_btn: "上一句",
+      dictation_next_btn: "下一句", dictation_finish_btn: "完成，关闭",
+      dictation_empty_input_msg: "请先输入你听到的内容。",
+      dictation_accuracy_prefix: "准确率约", dictation_answer_prefix: "答案：",
+      dictation_result_hint: "下划线的单词是你听错/打错的——点击该词可单独重听，或点击「查看答案」查看完整句子。",
+      savedsentences_title: "需要加练的句子",
+      savedsentences_shadow_again_btn: "再次跟读练习", savedsentences_remove_btn: "取消保存",
+      savedsentences_empty_desc: "还没有保存任何句子。跟读练习时，如果卡在某句，点击结果面板里的「保存难句」——这句话就会出现在这里，随时可以再次练习。",
       lp_day_label: "第",
       lp_today_badge: "今日推荐",
       lp_start_day_btn: "开始 →",
@@ -6440,12 +6554,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
   function feedbackTextForScore(percent, missingWords) {
     let base;
-    if (percent >= 90) base = "Xuất sắc! Giọng đọc rất khớp với câu gốc.";
-    else if (percent >= SCORE_GOOD_THRESHOLD) base = "Tốt — đạt mức ổn rồi, không cần đọc lại cho thật hoàn hảo.";
-    else if (percent >= SCORE_OK_THRESHOLD) base = "Tạm được — thử nói chậm, rõ từng từ hơn để nhận diện bắt đúng hơn.";
-    else base = "Cần luyện thêm — nghe lại câu mẫu (nút Nghe) rồi đọc theo từng cụm nhỏ, cứ từ từ không cần áp lực.";
+    if (percent >= 90) base = t("feedback_excellent");
+    else if (percent >= SCORE_GOOD_THRESHOLD) base = t("feedback_good");
+    else if (percent >= SCORE_OK_THRESHOLD) base = t("feedback_ok");
+    else base = t("feedback_bad");
     if (missingWords.length > 0 && percent < 100) {
-      base += ` Các từ có thể chưa thật chuẩn (hoặc mic chưa nghe rõ): ${missingWords.slice(0, 8).join(", ")}${missingWords.length > 8 ? "…" : ""}.`;
+      base += ` ${t("feedback_missing_words_prefix")} ${missingWords.slice(0, 8).join(", ")}${missingWords.length > 8 ? "…" : ""}.`;
     }
     return base;
   }
@@ -7099,7 +7213,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (saidWords.length === 0) {
       cells.forEach(c => c.classList.add("shadow-word-wrong"));
       (item.wordCellData || []).forEach(e => {
-        if (e.shadowHintEl) { e.shadowHintEl.textContent = "Chưa nhận ra giọng nói lượt này."; e.shadowHintEl.classList.remove("hidden"); }
+        if (e.shadowHintEl) { e.shadowHintEl.textContent = t("shadow_no_speech_hint"); e.shadowHintEl.classList.remove("hidden"); }
       });
       return { percent: 0, missingWords: item.wordCellData.map(e => e.rawWord) };
     }
@@ -7285,8 +7399,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       bookmarkBtn.className = "sentence-record-bookmark-btn";
       const renderBookmarkState = (saved) => {
         bookmarkBtn.innerHTML = saved
-          ? `<i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i> Đã lưu để luyện lại`
-          : `<i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Lưu câu khó`;
+          ? `<i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i> ${t("bookmark_saved_label")}`
+          : `<i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> ${t("bookmark_save_label")}`;
         bookmarkBtn.classList.toggle("is-saved", saved);
         if (window.lucide) lucide.createIcons({ root: bookmarkBtn });
       };
@@ -7301,7 +7415,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
       const badge = document.createElement("div");
       badge.className = "sentence-record-score-badge";
-      badge.innerHTML = `<i data-lucide="target" class="w-3.5 h-3.5"></i> ${percent}% khớp`;
+      badge.innerHTML = `<i data-lucide="target" class="w-3.5 h-3.5"></i> ${percent}% ${t("score_match_suffix")}`;
 
       const feedback = document.createElement("div");
       feedback.className = "sentence-record-feedback";
@@ -7309,12 +7423,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
       const hint = document.createElement("div");
       hint.className = "sentence-record-transcript";
-      hint.innerHTML = `<i data-lucide="paintbrush" class="w-3 h-3 inline"></i> Từ bôi ĐỎ/VÀNG ngay trên câu kèm dòng chữ giải thích CỤ THỂ ngay dưới từ đó (vd "thiếu âm s cuối từ") — còn lại không màu = đã khớp.`;
+      hint.innerHTML = `<i data-lucide="paintbrush" class="w-3 h-3 inline"></i> ${t("shadow_hint_explain")}`;
 
       const disclaimer = document.createElement("div");
       disclaimer.className = "sentence-record-transcript";
       disclaimer.style.marginTop = "4px";
-      disclaimer.textContent = "(% và màu tô ước lượng theo nhận diện giọng nói của trình duyệt, không phải máy chấm ngữ âm chuyên sâu)";
+      disclaimer.textContent = t("score_disclaimer_shadowing");
 
       panel.appendChild(badge);
       panel.appendChild(buildBookmarkBtn());
@@ -7325,7 +7439,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       panel.classList.add("score-ok");
       const note = document.createElement("div");
       note.className = "sentence-record-feedback";
-      note.textContent = "Trình duyệt này không hỗ trợ tự nhận diện để chấm điểm từng từ, nhưng vẫn ghi âm được (nếu có) — nghe lại hoặc tải xuống để tự so với bản mẫu.";
+      note.textContent = t("no_recognition_shadowing_note");
       panel.appendChild(note);
       panel.appendChild(buildBookmarkBtn());
     } else {
@@ -7336,7 +7450,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       panel.classList.add("score-ok");
       const note = document.createElement("div");
       note.className = "sentence-record-feedback";
-      note.textContent = "Đã ghi âm xong lượt này — bấm nghe lại bên dưới để tự so sánh với giọng mẫu.";
+      note.textContent = t("recorded_done_note");
       panel.appendChild(note);
       panel.appendChild(buildBookmarkBtn());
     }
@@ -7344,7 +7458,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (hasAudio) {
       const detail = document.createElement("div");
       detail.className = "text-xs text-slate-400 dark:text-slate-500 mt-1 mb-1";
-      detail.innerHTML = `<i data-lucide="clock" class="w-3 h-3 inline"></i> Thời lượng ${formatAudioDuration(item.recordedDurationMs)} · ${formatFileSize(item.recordedBlob ? item.recordedBlob.size : 0)}`;
+      detail.innerHTML = `<i data-lucide="clock" class="w-3 h-3 inline"></i> ${t("audio_duration_prefix")} ${formatAudioDuration(item.recordedDurationMs)} · ${formatFileSize(item.recordedBlob ? item.recordedBlob.size : 0)}`;
       panel.appendChild(detail);
 
       const actions = document.createElement("div");
@@ -7356,7 +7470,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
       const downloadRecBtn = document.createElement("button");
       downloadRecBtn.className = "sentence-record-action-btn";
-      downloadRecBtn.innerHTML = `<i data-lucide="download" class="w-3 h-3"></i> Tải xuống`;
+      downloadRecBtn.innerHTML = `<i data-lucide="download" class="w-3 h-3"></i> ${t("download_btn")}`;
       downloadRecBtn.addEventListener("click", () => {
         if (!item.recordedUrl) return;
         const ext = (item.recordedBlob.type || "").includes("mp4") ? "m4a" : (item.recordedBlob.type || "").includes("ogg") ? "ogg" : "webm";
@@ -7390,7 +7504,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
       const badge = document.createElement("div");
       badge.className = "sentence-record-score-badge";
-      badge.innerHTML = `<i data-lucide="target" class="w-3.5 h-3.5"></i> ${percent}% khớp`;
+      badge.innerHTML = `<i data-lucide="target" class="w-3.5 h-3.5"></i> ${percent}% ${t("score_match_suffix")}`;
 
       const feedback = document.createElement("div");
       feedback.className = "sentence-record-feedback";
@@ -7398,12 +7512,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
       const transcriptEl = document.createElement("div");
       transcriptEl.className = "sentence-record-transcript";
-      transcriptEl.textContent = transcript ? `Nhận diện được: "${transcript}"` : "Không nhận diện được giọng nói (thử nói to/rõ hơn, kiểm tra mic).";
+      transcriptEl.textContent = transcript ? `${t("transcript_recognized_prefix")} "${transcript}"` : t("transcript_not_recognized");
 
       const disclaimer = document.createElement("div");
       disclaimer.className = "sentence-record-transcript";
       disclaimer.style.marginTop = "4px";
-      disclaimer.textContent = "(% ước lượng theo nhận diện giọng nói của trình duyệt, không phải máy chấm ngữ âm chuyên sâu)";
+      disclaimer.textContent = t("score_disclaimer_ondemand");
 
       panel.appendChild(badge);
       panel.appendChild(feedback);
@@ -7413,13 +7527,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       panel.classList.add("score-ok");
       const note = document.createElement("div");
       note.className = "sentence-record-feedback";
-      note.textContent = "Trình duyệt này không hỗ trợ tự nhận diện để chấm %, nhưng vẫn ghi âm được — nghe lại hoặc tải xuống để tự so với bản mẫu.";
+      note.textContent = t("no_recognition_ondemand_note");
       panel.appendChild(note);
     }
 
     const detail = document.createElement("div");
     detail.className = "text-xs text-slate-400 dark:text-slate-500 mt-1 mb-1";
-    detail.innerHTML = `<i data-lucide="clock" class="w-3 h-3 inline"></i> Thời lượng ${formatAudioDuration(item.recordedDurationMs)} · ${formatFileSize(item.recordedBlob ? item.recordedBlob.size : 0)}`;
+    detail.innerHTML = `<i data-lucide="clock" class="w-3 h-3 inline"></i> ${t("audio_duration_prefix")} ${formatAudioDuration(item.recordedDurationMs)} · ${formatFileSize(item.recordedBlob ? item.recordedBlob.size : 0)}`;
     panel.appendChild(detail);
 
     const actions = document.createElement("div");
@@ -7431,7 +7545,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
     const downloadRecBtn = document.createElement("button");
     downloadRecBtn.className = "sentence-record-action-btn";
-    downloadRecBtn.innerHTML = `<i data-lucide="download" class="w-3 h-3"></i> Tải xuống`;
+    downloadRecBtn.innerHTML = `<i data-lucide="download" class="w-3 h-3"></i> ${t("download_btn")}`;
     downloadRecBtn.addEventListener("click", () => {
       if (!item.recordedUrl) return;
       const ext = (item.recordedBlob.type || "").includes("mp4") ? "m4a" : (item.recordedBlob.type || "").includes("ogg") ? "ogg" : "webm";
@@ -7445,7 +7559,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
     const reRecordBtn = document.createElement("button");
     reRecordBtn.className = "sentence-record-action-btn";
-    reRecordBtn.innerHTML = `<i data-lucide="mic" class="w-3 h-3"></i> Ghi âm lại`;
+    reRecordBtn.innerHTML = `<i data-lucide="mic" class="w-3 h-3"></i> ${t("re_record_btn")}`;
     reRecordBtn.addEventListener("click", () => startRecordingForItem(item));
 
     actions.appendChild(playRecBtn);
@@ -9563,7 +9677,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (!SpeechRecognitionCtor) {
       minimalPairsResultBox.classList.remove("hidden");
       minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300";
-      minimalPairsResultBox.textContent = "Trình duyệt này không hỗ trợ nhận diện giọng nói — hãy dùng Chrome hoặc Edge để luyện phần này.";
+      minimalPairsResultBox.textContent = t("browser_no_recognition_msg");
       return;
     }
     minimalPairsRecordBtn.disabled = true;
@@ -9583,7 +9697,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     minimalPairsNextBtn.classList.remove("hidden");
     if (!said) {
       minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-slate-100 dark:bg-slate-700/40 text-slate-600 dark:text-slate-300";
-      minimalPairsResultBox.textContent = "Chưa nhận ra giọng nói — thử đọc to và rõ hơn, gần micro hơn.";
+      minimalPairsResultBox.textContent = t("no_speech_recognized_msg");
       return;
     }
     const simTarget = wordSimilarity(said, cur.spokenTarget || cur.target);
@@ -9592,23 +9706,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (!cur.confusable) {
       if (simTarget >= 0.6) {
         minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
-        minimalPairsResultBox.textContent = `Đúng rồi! App nghe ra "${said}" — khớp với tên chữ "${cur.target}". 👍`;
+        minimalPairsResultBox.textContent = `${t("app_heard_correct_prefix")} "${said}" — ${t("app_heard_match_label")} "${cur.target}". 👍`;
       } else {
         minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300";
-        minimalPairsResultBox.textContent = `App nghe ra "${said}" — chưa khớp với tên chữ "${cur.target}", nghe mẫu rồi thử lại nhé.`;
+        minimalPairsResultBox.textContent = `${t("app_heard_prefix")} "${said}" — ${t("app_heard_nomatch_label")} "${cur.target}", ${t("mp_listen_retry_hint")}`;
       }
       return;
     }
     const simConfusable = wordSimilarity(said, cur.confusable);
     if (simTarget >= 0.75 && simTarget >= simConfusable) {
       minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
-      minimalPairsResultBox.textContent = `Đúng rồi! App nghe ra "${said}" — giống "${cur.target}". 👍`;
+      minimalPairsResultBox.textContent = `${t("app_heard_correct_prefix")} "${said}" — ${t("app_heard_like_label")} "${cur.target}". 👍`;
     } else if (simConfusable > simTarget) {
       minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300";
-      minimalPairsResultBox.textContent = `App nghe ra "${said}" — giống "${cur.confusable}" hơn là "${cur.target}". Có thể bạn đang lẫn âm, thử đọc chậm và rõ hơn, nhấn mạnh đúng âm cần luyện.`;
+      minimalPairsResultBox.textContent = `${t("app_heard_prefix")} "${said}" — ${t("app_heard_like_label")} "${cur.confusable}" ${t("app_heard_morethan_label")} "${cur.target}". ${t("mp_confused_sound_hint")}`;
     } else {
       minimalPairsResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-slate-100 dark:bg-slate-700/40 text-slate-600 dark:text-slate-300";
-      minimalPairsResultBox.textContent = `App nghe ra "${said}" — chưa khớp rõ với từ nào trong 2 từ, thử đọc lại.`;
+      minimalPairsResultBox.textContent = `${t("app_heard_prefix")} "${said}" — ${t("mp_neither_match_hint")}`;
     }
   }
 
@@ -9991,7 +10105,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (!SpeechRecognitionCtor) {
       wordLearnResultBox.classList.remove("hidden");
       wordLearnResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300";
-      wordLearnResultBox.textContent = "Trình duyệt này không hỗ trợ nhận diện giọng nói — hãy dùng Chrome hoặc Edge để luyện phần này.";
+      wordLearnResultBox.textContent = t("browser_no_recognition_msg");
       return;
     }
     wordLearnRecordBtn.disabled = true;
@@ -10015,15 +10129,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     wordLearnNextBtn.classList.remove("hidden");
     if (!transcript || !transcript.trim()) {
       wordLearnResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-slate-100 dark:bg-slate-700/40 text-slate-600 dark:text-slate-300";
-      wordLearnResultBox.textContent = "Chưa nhận ra giọng nói — thử đọc to và rõ hơn, gần micro hơn.";
+      wordLearnResultBox.textContent = t("no_speech_recognized_msg");
       return;
     }
     if (percent >= SCORE_GOOD_THRESHOLD) {
       wordLearnResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
-      wordLearnResultBox.textContent = `Đúng khoảng ${percent}%! App nghe ra "${transcript.trim()}". 👍`;
+      wordLearnResultBox.textContent = `${t("dictation_accuracy_prefix")} ${percent}%! ${t("wordlearn_heard_prefix")} "${transcript.trim()}". 👍`;
     } else {
       wordLearnResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300";
-      wordLearnResultBox.textContent = `Đúng khoảng ${percent}% — App nghe ra "${transcript.trim()}", chưa khớp hẳn với "${word}". Bấm "Nghe mẫu" nghe lại rồi thử đọc chậm, rõ từng âm hơn.`;
+      wordLearnResultBox.textContent = `${t("dictation_accuracy_prefix")} ${percent}% — ${t("wordlearn_heard_prefix")} "${transcript.trim()}", ${t("wordlearn_mismatch_suffix")} "${word}". ${t("wordlearn_try_again_hint")}`;
     }
     // Cập nhật lịch ôn tập giãn cách (spaced repetition) cho từ này dựa
     // trên % đọc đúng vừa chấm — chỉ cập nhật khi CÓ tín hiệu thật (đã
@@ -10296,7 +10410,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     dictationInput.value = "";
     dictationResultBox.classList.add("hidden");
     dictationPrevBtn.disabled = dictationIndex === 0;
-    dictationNextLabel.textContent = dictationIndex < currentItems.length - 1 ? "Câu tiếp" : "Xong, đóng lại";
+    dictationNextLabel.textContent = dictationIndex < currentItems.length - 1 ? t("dictation_next_btn") : t("dictation_finish_btn");
     // Nghe mẫu NGAY khi hiện câu mới — nhất quán với Học từ (nghe ngay,
     // không bắt bấm thêm 1 lần mới nghe được câu đầu tiên).
     speakDictationSentence(item.sentence, false);
@@ -10309,7 +10423,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (!typed) {
       dictationResultBox.classList.remove("hidden");
       dictationResultBox.className = "rounded-xl p-3 text-sm leading-relaxed space-y-2 bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300";
-      dictationResultBox.textContent = "Hãy gõ lại những gì bạn nghe được trước đã nhé.";
+      dictationResultBox.textContent = t("dictation_empty_input_msg");
       return;
     }
     const { percent, items } = buildDictationDiff(item.sentence, typed);
@@ -10330,9 +10444,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         : `<button type="button" class="dict-word-replay inline-flex flex-col items-center mx-0.5 align-top bg-transparent border-0 p-0 m-0 cursor-pointer" style="color:inherit;font:inherit;" data-word="${escapeHtml(it.word)}"><span class="font-semibold underline decoration-2 decoration-rose-400">${escapeHtml(it.word)}</span><span id="dictWordIpa${idx}" class="block text-[10px] font-normal opacity-70"></span></button>`
     ).join(" ");
     dictationResultBox.innerHTML =
-      `<p class="font-bold">Đúng khoảng ${percent}%</p>` +
+      `<p class="font-bold">${t("dictation_accuracy_prefix")} ${percent}%</p>` +
       `<p>${wordsHtml}</p>` +
-      `<p class="text-xs opacity-80">Từ gạch chân là từ bạn nghe/gõ chưa đúng — bấm vào từ đó để nghe lại riêng, hoặc bấm "Xem đáp án" nếu muốn xem nguyên câu.</p>`;
+      `<p class="text-xs opacity-80">${t("dictation_result_hint")}</p>`;
     const dictationIndexAtFetch = dictationIndex;
     items.forEach((it, idx) => {
       fetchWordIPA(it.word).then((ipa) => {
@@ -10354,7 +10468,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const wordsHtml = rawWords.map((raw, idx) =>
       `<span class="inline-flex flex-col items-center mx-0.5 align-top"><span class="font-semibold">${escapeHtml(raw)}</span><span id="dictRevealIpa${idx}" class="block text-[10px] font-normal opacity-60"></span></span>`
     ).join(" ");
-    dictationResultBox.innerHTML = `<p class="font-bold">Đáp án:</p><p>${wordsHtml}</p>`;
+    dictationResultBox.innerHTML = `<p class="font-bold">${t("dictation_answer_prefix")}</p><p>${wordsHtml}</p>`;
     const dictationIndexAtFetch = dictationIndex;
     rawWords.forEach((raw, idx) => {
       const clean = raw.replace(/^[.,!?;:"“”'’()]+|[.,!?;:"“”'’()]+$/g, "");
@@ -10465,13 +10579,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <p class="text-sm text-slate-700 dark:text-slate-200">${escapeHtml(text)}</p>
           <div class="flex items-center gap-1.5 mt-2 flex-wrap">
             <button type="button" class="saved-sentence-listen-btn text-xs font-semibold text-slate-600 dark:text-slate-300 bg-[var(--bg-card)] hover:bg-[var(--bg-subtle-hover)] px-2.5 py-1.5 rounded-lg transition inline-flex items-center gap-1" data-i="${i}">
-              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe mẫu
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> ${t("listen_sample_btn")}
             </button>
             <button type="button" class="saved-sentence-shadow-btn text-xs font-semibold text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] px-2.5 py-1.5 rounded-lg transition inline-flex items-center gap-1" data-i="${i}">
-              <i data-lucide="repeat-2" class="w-3.5 h-3.5"></i> Luyện Shadowing lại
+              <i data-lucide="repeat-2" class="w-3.5 h-3.5"></i> ${t("savedsentences_shadow_again_btn")}
             </button>
             <button type="button" class="saved-sentence-remove-btn text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-1.5 py-1.5 ml-auto" data-i="${i}">
-              Bỏ lưu
+              ${t("savedsentences_remove_btn")}
             </button>
           </div>
         </div>
