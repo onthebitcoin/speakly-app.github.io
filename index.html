@@ -215,6 +215,11 @@
   .header-menu-lang-option.active { border-color: var(--accent-600); background: var(--accent-50); color: var(--accent-700); font-weight: 700; }
   .dark .header-menu-lang-option.active { background: color-mix(in srgb, var(--accent-600) 15%, transparent); color: var(--accent-400); }
 
+  /* Nút "Cài đặt" (gear) mở khung #inputSettingsPanel — cùng quy ước
+     active = border/nền/màu chữ (không icon riêng) như trên. */
+  .input-settings-btn.active { border-color: transparent; background: var(--accent-50); color: var(--accent-700); box-shadow: inset 0 0 0 1px var(--accent-600); }
+  .dark .input-settings-btn.active { background: color-mix(in srgb, var(--accent-600) 15%, transparent); color: var(--accent-400); }
+
   /* ============================================================
      THẺ TỪNG TỪ — xếp chồng dọc: Anh (trên) → IPA (giữa) → Việt (dưới).
      Mỗi từ có nền nhạt riêng để 3 dòng rõ ràng là "1 khối", đỡ bị rối mắt
@@ -1785,53 +1790,60 @@
          nhiều mới gặp). Giờ đưa lên NGAY CẠNH nhãn, phía bên phải — nhìn
          thấy ngay, dễ hiểu luồng "đọc nhãn → có 4 nút hành động ngay
          đó → gõ/dán bên dưới → bấm Xử lý văn bản". -->
+    <!-- ============================================================
+         THIẾT KẾ LẠI ĐƠN GIẢN HÓA (theo phản hồi "quá loạn cho cả desktop
+         và mobile"): header row CHỈ còn 1 nhãn + 1 nút CHÍNH có chữ "Xử lý
+         văn bản" + 3 nút phụ icon-only (Bài mẫu/Nhập từ link/Xoá hết, có
+         tooltip qua data-tip, không chiếm chỗ bằng chữ nữa) + 1 nút "Cài
+         đặt" (gear) duy nhất gộp TẤT CẢ tuỳ chọn ít dùng (nghe trước, tốc
+         độ đọc, nghỉ câu/đoạn, giọng đọc, số câu/khối, cỡ chữ) vào 1 khung
+         thu gọn #inputSettingsPanel — ẩn mặc định, bấm gear để mở/đóng
+         (xem JS gần cuối file). Giữ NGUYÊN mọi id phần tử bên trong (kể cả
+         rateSettingGroup/voiceSettingGroup — 2 khối này còn bị JS DI
+         CHUYỂN TẠM sang modal #resultsSettingsOverlay lúc đọc bài, xem
+         comment tại đó) để không phá JS wiring đã có. -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
       <label for="inputText" class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
         <i data-lucide="file-text" class="w-4 h-4 text-[var(--accent-500)]"></i>
         <span data-i18n="input_label">Dán hoặc gõ đoạn văn tiếng Anh</span>
       </label>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
         <button id="processBtn" class="relative inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm shadow-[var(--accent-600)]/25 transition active:scale-95">
           <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="processBtnLabel" data-i18n="process_btn">Xử lý văn bản</span>
         </button>
-        <!-- 1 nút DUY NHẤT cho mọi việc liên quan "bài mẫu" — trước đây có 2
-             chỗ riêng (dropdown nạp nguyên 1 bài + nút popup chọn từng câu)
-             gây rối, dễ nhầm. Giờ gộp lại: bấm vào đây mở popup, trong đó
-             vừa chọn NGUYÊN 1 (hoặc nhiều) bài mẫu qua tick "Chọn cả bài mẫu
-             này", vừa chọn lẻ TỪNG CÂU theo ý, trộn tuỳ ý giữa các bài —
-             xem #samplePickerOverlay. -->
-        <button id="samplePickerBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Chọn bài mẫu hoặc từng câu để chèn vào ô nhập" data-tip="Bài mẫu" data-i18n-aria="sample_btn_aria" data-i18n-tip="sample_btn">
-          <i data-lucide="file-plus-2" class="w-4 h-4"></i> <span class="hidden sm:inline" data-i18n="sample_btn">Bài mẫu</span>
+        <!-- 1 nút DUY NHẤT cho mọi việc liên quan "bài mẫu" — bấm vào đây
+             mở popup, trong đó vừa chọn NGUYÊN 1 (hoặc nhiều) bài mẫu qua
+             tick "Chọn cả bài mẫu này", vừa chọn lẻ TỪNG CÂU theo ý, trộn
+             tuỳ ý giữa các bài — xem #samplePickerOverlay. Icon-only (bỏ
+             chữ) + tooltip qua data-tip để gọn gàng hơn trên cả 2 nền tảng. -->
+        <button id="samplePickerBtn" class="inline-flex items-center justify-center w-10 h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition active:scale-95" aria-label="Chọn bài mẫu hoặc từng câu để chèn vào ô nhập" data-tip="Bài mẫu" data-i18n-aria="sample_btn_aria" data-i18n-tip="sample_btn">
+          <i data-lucide="file-plus-2" class="w-4 h-4"></i>
         </button>
         <!-- NHẬP TỪ LINK — dán URL 1 bài báo/trang web, app tự lấy phần nội
              dung chính (bỏ menu/quảng cáo) điền vào ô nhập, đỡ phải copy tay
              từng đoạn. Dùng dịch vụ đọc nội dung công khai r.jina.ai (miễn
              phí, không cần tài khoản) — xem hàm importFromUrl(). -->
-        <button id="urlImportBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Nhập bài đọc từ link web" data-tip="Nhập từ link" data-i18n-aria="url_import_aria" data-i18n-tip="url_import_btn">
-          <i data-lucide="link-2" class="w-4 h-4"></i> <span class="hidden sm:inline" data-i18n="url_import_btn">Nhập từ link</span>
+        <button id="urlImportBtn" class="inline-flex items-center justify-center w-10 h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition active:scale-95" aria-label="Nhập bài đọc từ link web" data-tip="Nhập từ link" data-i18n-aria="url_import_aria" data-i18n-tip="url_import_btn">
+          <i data-lucide="link-2" class="w-4 h-4"></i>
         </button>
-        <button id="clearBtn" class="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95">
-          <i data-lucide="trash-2" class="w-4 h-4"></i> <span data-i18n="clear_btn">Xoá hết</span>
+        <button id="clearBtn" class="inline-flex items-center justify-center w-10 h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-rose-600 dark:text-rose-400 rounded-xl transition active:scale-95" aria-label="Xoá hết nội dung đã nhập" data-tip="Xoá hết" data-i18n-aria="clear_btn_aria" data-i18n-tip="clear_btn">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+        </button>
+        <!-- NÚT "CÀI ĐẶT" DUY NHẤT — gộp nghe trước/tốc độ/nghỉ câu/nghỉ
+             đoạn/giọng đọc/số câu mỗi khối/cỡ chữ vào #inputSettingsPanel
+             bên dưới, ẩn mặc định. Trạng thái mở/đóng đổi border+nền (theo
+             quy ước active = border/bg/text, KHÔNG dùng icon riêng) qua
+             class .active, xem JS. -->
+        <button id="inputSettingsBtn" type="button" aria-expanded="false" class="input-settings-btn inline-flex items-center justify-center w-10 h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition active:scale-95" aria-label="Cài đặt đọc & hiển thị" data-tip="Cài đặt" data-i18n-aria="input_settings_btn_aria" data-i18n-tip="input_settings_btn">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
-    <!-- Gợi ý ngắn gọn thứ tự thao tác — vì nút "Xử lý văn bản" giờ nằm
-         NGAY TRÊN ô nhập (trước khi có chữ gì), không còn tự nhiên theo
-         sau văn bản như trước, nên cần 1 dòng nhắc nhỏ để không ai hiểu
-         lầm phải bấm nút đó trước khi gõ. -->
+    <!-- Gợi ý ngắn gọn thứ tự thao tác — vì nút "Xử lý văn bản" nằm NGAY
+         TRÊN ô nhập (trước khi có chữ gì), không còn tự nhiên theo sau văn
+         bản như trước, nên cần 1 dòng nhắc nhỏ để không ai hiểu lầm phải
+         bấm nút đó trước khi gõ. -->
     <p class="text-xs text-slate-400 dark:text-slate-500 mb-3" data-i18n-html="input_hint_html">Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.</p>
-    <!-- NGHE TRƯỚC KHI XEM CHỮ (tuỳ chọn, mặc định TẮT) — luyện kỹ năng
-         NGHE HIỂU thực sự: nếu bật, sau khi xử lý xong văn bản sẽ bị làm
-         mờ (blur) ngay, người dùng phải bấm "Đọc toàn bộ" ở thanh công cụ
-         để NGHE trước, rồi mới bấm nút lộ chữ ra để đọc/kiểm tra lại. Nếu
-         tắt (mặc định) thì hành vi y hệt trước giờ — chữ hiện ngay, không
-         ảnh hưởng ai không dùng tính năng này. Xem activateListenFirstMode()/
-         revealListenFirstText() ở phần JS, và maybeActivateListenFirstMode()
-         được gọi cuối processText(). -->
-    <label class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-3 cursor-pointer select-none w-fit">
-      <input type="checkbox" id="listenFirstToggle" class="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--accent-600)] focus:ring-[var(--accent-500)]">
-      <span><span data-i18n="listen_first_label">🎧 Nghe trước khi xem chữ</span> <span class="text-slate-400 dark:text-slate-500" data-i18n="listen_first_sub">(luyện nghe hiểu, không bắt buộc)</span></span>
-    </label>
     <textarea id="inputText" rows="7"
       class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-4 py-3.5 text-[1.05rem] leading-relaxed focus-ring-fix focus:outline-none focus:border-[var(--accent-400)] transition resize-y"
       data-i18n-placeholder="input_placeholder"
@@ -1843,79 +1855,89 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 (Mẹo: để trống 1 dòng giữa các đoạn để app nghỉ lâu hơn khi đọc toàn bộ.)"></textarea>
 
     <!-- ============================================================
-         CẤU HÌNH ĐỌC: tốc độ + pause — đặt NGAY DƯỚI ô nhập văn bản vì
-         đây là thiết lập liên quan trực tiếp đến nội dung vừa dán vào,
-         người dùng nên thấy và chỉnh trước khi bấm xử lý/nghe đọc.
+         KHUNG CÀI ĐẶT THU GỌN — gộp TẤT CẢ tuỳ chọn trước đây hiện sẵn
+         (nghe trước/tốc độ/nghỉ câu/nghỉ đoạn/giọng đọc/số câu mỗi khối/
+         cỡ chữ) vào 1 chỗ, ẨN MẶC ĐỊNH, mở ra khi bấm nút "Cài đặt" (gear)
+         phía trên — xem toggleInputSettingsPanel() ở JS. Giữ nguyên MỌI id
+         bên trong (rateSettingGroup/voiceSettingGroup vẫn bị JS di chuyển
+         tạm sang modal #resultsSettingsOverlay lúc đọc bài — không đổi gì
+         ở cơ chế đó, chỉ đổi NƠI nó nằm lúc KHÔNG bị di chuyển).
          ============================================================ -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
-      <div id="rateSettingGroup">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-          <span class="flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5"></i> <span data-i18n="rate_label">Tốc độ đọc</span></span>
-          <span id="rateValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.0×</span>
+    <div id="inputSettingsPanel" class="hidden mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
+      <!-- NGHE TRƯỚC KHI XEM CHỮ (tuỳ chọn, mặc định TẮT) — luyện kỹ năng
+           NGHE HIỂU thực sự: nếu bật, sau khi xử lý xong văn bản sẽ bị làm
+           mờ (blur) ngay, người dùng phải bấm "Đọc toàn bộ" ở thanh công cụ
+           để NGHE trước, rồi mới bấm nút lộ chữ ra để đọc/kiểm tra lại. Nếu
+           tắt (mặc định) thì hành vi y hệt trước giờ. Xem
+           activateListenFirstMode()/revealListenFirstText() ở phần JS, và
+           maybeActivateListenFirstMode() được gọi cuối processText(). -->
+      <label class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 cursor-pointer select-none w-fit">
+        <input type="checkbox" id="listenFirstToggle" class="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--accent-600)] focus:ring-[var(--accent-500)]">
+        <span><span data-i18n="listen_first_label">🎧 Nghe trước khi xem chữ</span> <span class="text-slate-400 dark:text-slate-500" data-i18n="listen_first_sub">(luyện nghe hiểu, không bắt buộc)</span></span>
+      </label>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div id="rateSettingGroup">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+            <span class="flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5"></i> <span data-i18n="rate_label">Tốc độ đọc</span></span>
+            <span id="rateValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.0×</span>
+          </div>
+          <input type="range" id="rateInput" min="0.3" max="2.5" step="0.1" value="1.0" class="w-full">
+          <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span data-i18n="slow_label">Chậm</span><span data-i18n="fast_label">Nhanh</span></div>
         </div>
-        <input type="range" id="rateInput" min="0.3" max="2.5" step="0.1" value="1.0" class="w-full">
-        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span data-i18n="slow_label">Chậm</span><span data-i18n="fast_label">Nhanh</span></div>
-      </div>
-      <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-          <span class="flex items-center gap-1.5"><i data-lucide="pause" class="w-3.5 h-3.5"></i> <span data-i18n="sentence_pause_label">Nghỉ giữa câu</span></span>
-          <span id="sentencePauseValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">0.4s</span>
+        <div>
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+            <span class="flex items-center gap-1.5"><i data-lucide="pause" class="w-3.5 h-3.5"></i> <span data-i18n="sentence_pause_label">Nghỉ giữa câu</span></span>
+            <span id="sentencePauseValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">0.4s</span>
+          </div>
+          <input type="range" id="sentencePauseInput" min="0" max="5" step="0.1" value="0.4" class="w-full">
+          <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span data-i18n="short_label">Ngắn</span><span data-i18n="long_label">Dài</span></div>
         </div>
-        <input type="range" id="sentencePauseInput" min="0" max="5" step="0.1" value="0.4" class="w-full">
-        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span data-i18n="short_label">Ngắn</span><span data-i18n="long_label">Dài</span></div>
-      </div>
-      <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-          <span class="flex items-center gap-1.5"><i data-lucide="pause-octagon" class="w-3.5 h-3.5"></i> <span data-i18n="paragraph_pause_label">Nghỉ giữa đoạn</span></span>
-          <span id="paragraphPauseValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.2s</span>
+        <div>
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+            <span class="flex items-center gap-1.5"><i data-lucide="pause-octagon" class="w-3.5 h-3.5"></i> <span data-i18n="paragraph_pause_label">Nghỉ giữa đoạn</span></span>
+            <span id="paragraphPauseValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.2s</span>
+          </div>
+          <input type="range" id="paragraphPauseInput" min="0" max="8" step="0.1" value="1.2" class="w-full">
+          <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span data-i18n="short_label">Ngắn</span><span data-i18n="long_label">Dài</span></div>
         </div>
-        <input type="range" id="paragraphPauseInput" min="0" max="8" step="0.1" value="1.2" class="w-full">
-        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span data-i18n="short_label">Ngắn</span><span data-i18n="long_label">Dài</span></div>
-      </div>
-      <div id="voiceSettingGroup">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-          <span class="flex items-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5"></i> <span data-i18n="voice_label">Giọng đọc</span></span>
-        </div>
-        <!-- Dropdown TUỲ CHỈNH thay cho <select> gốc của trình duyệt (danh
-             sách giọng hệ thống dài, giao diện native xấu/không style được)
-             — mỗi giọng hiện thành 1 dòng đẹp có dấu tick khi đang chọn +
-             nút 🔊 nghe thử nhanh ngay trong danh sách, không cần chọn rồi
-             mới biết giọng đó nghe thế nào. -->
-        <div class="relative">
-          <button id="voiceSelectBtn" type="button" class="w-full flex items-center justify-between gap-2 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-lg pl-3 pr-2.5 py-1.5 transition focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]">
-            <span id="voiceSelectLabel" class="truncate" data-i18n="voice_default">Mặc định hệ thống</span>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
-          </button>
-          <div id="voiceSelectMenu" class="hidden absolute left-0 right-0 sm:w-80 top-full mt-1.5 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30 max-h-72 overflow-y-auto"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============================================================
-         TUỲ CHỈNH HIỂN THỊ PHỤ — số câu/khối + cỡ chữ (các nút hành động
-         chính Xử lý/Bài mẫu/Nhập link/Xoá đã chuyển lên CẠNH nhãn phía
-         trên, xem khối ngay trên ô nhập). Căn PHẢI vì đây là tuỳ chọn ít
-         dùng, không cần chiếm chú ý.
-         ============================================================ -->
-    <div class="flex flex-wrap items-center justify-end gap-2 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-      <!-- "Số câu/khối" + "Cỡ chữ" — thu nhỏ lại, chỉ icon + segmented control
-           ngắn gọn (bỏ nhãn chữ dài), vì đây là tuỳ chọn phụ ít dùng. -->
-      <div class="flex items-center gap-1 bg-[var(--bg-subtle)] rounded-lg px-1.5 py-1" aria-label="Số câu gộp mỗi khối hiển thị">
-        <i data-lucide="split" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
-        <div id="groupSizeToggle" class="inline-flex rounded-md bg-[var(--bg-card)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
-          <button type="button" class="group-size-btn" data-size="1" aria-label="1 câu mỗi khối" data-tip="1 câu/khối">1</button>
-          <button type="button" class="group-size-btn" data-size="2" aria-label="2 câu mỗi khối" data-tip="2 câu/khối">2</button>
-          <button type="button" class="group-size-btn" data-size="3" aria-label="3 câu mỗi khối" data-tip="3 câu/khối">3</button>
-          <button type="button" class="group-size-btn" data-size="4" aria-label="4 câu mỗi khối" data-tip="4 câu/khối">4</button>
+        <div id="voiceSettingGroup">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+            <span class="flex items-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5"></i> <span data-i18n="voice_label">Giọng đọc</span></span>
+          </div>
+          <!-- Dropdown TUỲ CHỈNH thay cho <select> gốc của trình duyệt (danh
+               sách giọng hệ thống dài, giao diện native xấu/không style được)
+               — mỗi giọng hiện thành 1 dòng đẹp có dấu tick khi đang chọn +
+               nút 🔊 nghe thử nhanh ngay trong danh sách, không cần chọn rồi
+               mới biết giọng đó nghe thế nào. -->
+          <div class="relative">
+            <button id="voiceSelectBtn" type="button" class="w-full flex items-center justify-between gap-2 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-lg pl-3 pr-2.5 py-1.5 transition focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]">
+              <span id="voiceSelectLabel" class="truncate" data-i18n="voice_default">Mặc định hệ thống</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
+            </button>
+            <div id="voiceSelectMenu" class="hidden absolute left-0 right-0 sm:w-80 top-full mt-1.5 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30 max-h-72 overflow-y-auto"></div>
+          </div>
         </div>
       </div>
-      <div class="flex items-center gap-1 bg-[var(--bg-subtle)] rounded-lg px-1.5 py-1" aria-label="Cỡ chữ hiển thị">
-        <i data-lucide="case-sensitive" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
-        <div id="fontScaleToggle" class="inline-flex rounded-md bg-[var(--bg-card)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
-          <button type="button" class="font-scale-btn" data-scale="0.9" style="font-size:.68rem" aria-label="Nhỏ" data-tip="Nhỏ">A</button>
-          <button type="button" class="font-scale-btn" data-scale="1" style="font-size:.8rem" aria-label="Vừa" data-tip="Vừa">A</button>
-          <button type="button" class="font-scale-btn" data-scale="1.2" style="font-size:.94rem" aria-label="Lớn" data-tip="Lớn">A</button>
-          <button type="button" class="font-scale-btn" data-scale="1.4" style="font-size:1.08rem" aria-label="Rất lớn" data-tip="Rất lớn">A</button>
+      <!-- "Số câu/khối" + "Cỡ chữ" — tuỳ chọn hiển thị phụ, giữ gọn chỉ
+           icon + segmented control ngắn gọn. -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <div class="flex items-center gap-1 bg-[var(--bg-card)] rounded-lg px-1.5 py-1" aria-label="Số câu gộp mỗi khối hiển thị">
+          <i data-lucide="split" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
+          <div id="groupSizeToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
+            <button type="button" class="group-size-btn" data-size="1" aria-label="1 câu mỗi khối" data-tip="1 câu/khối">1</button>
+            <button type="button" class="group-size-btn" data-size="2" aria-label="2 câu mỗi khối" data-tip="2 câu/khối">2</button>
+            <button type="button" class="group-size-btn" data-size="3" aria-label="3 câu mỗi khối" data-tip="3 câu/khối">3</button>
+            <button type="button" class="group-size-btn" data-size="4" aria-label="4 câu mỗi khối" data-tip="4 câu/khối">4</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--bg-card)] rounded-lg px-1.5 py-1" aria-label="Cỡ chữ hiển thị">
+          <i data-lucide="case-sensitive" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
+          <div id="fontScaleToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
+            <button type="button" class="font-scale-btn" data-scale="0.9" style="font-size:.68rem" aria-label="Nhỏ" data-tip="Nhỏ">A</button>
+            <button type="button" class="font-scale-btn" data-scale="1" style="font-size:.8rem" aria-label="Vừa" data-tip="Vừa">A</button>
+            <button type="button" class="font-scale-btn" data-scale="1.2" style="font-size:.94rem" aria-label="Lớn" data-tip="Lớn">A</button>
+            <button type="button" class="font-scale-btn" data-scale="1.4" style="font-size:1.08rem" aria-label="Rất lớn" data-tip="Rất lớn">A</button>
+          </div>
         </div>
       </div>
     </div>
@@ -3500,6 +3522,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
   const fullTextBlock       = document.getElementById("fullTextBlock");
 
+  // NÚT "CÀI ĐẶT" (gear) ở khung nhập — mở/đóng #inputSettingsPanel gộp
+  // nghe trước/tốc độ/nghỉ câu/nghỉ đoạn/giọng đọc/số câu mỗi khối/cỡ chữ.
+  // Theo yêu cầu đơn giản hoá: ẩn mặc định, không chiếm chỗ khi không cần.
+  const inputSettingsBtn   = document.getElementById("inputSettingsBtn");
+  const inputSettingsPanel = document.getElementById("inputSettingsPanel");
+  if (inputSettingsBtn && inputSettingsPanel) {
+    inputSettingsBtn.addEventListener("click", () => {
+      const nowOpen = inputSettingsPanel.classList.toggle("hidden") === false;
+      inputSettingsBtn.classList.toggle("active", nowOpen);
+      inputSettingsBtn.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+      if (nowOpen && window.lucide) lucide.createIcons({ root: inputSettingsPanel });
+    });
+  }
+
   // NGHE TRƯỚC KHI XEM CHỮ — xem comment HTML tại #listenFirstToggle.
   const listenFirstToggle    = document.getElementById("listenFirstToggle");
   const listenFirstPanel     = document.getElementById("listenFirstPanel");
@@ -4401,6 +4437,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       sample_btn: "Bài mẫu", sample_btn_aria: "Chọn bài mẫu hoặc từng câu để chèn vào ô nhập",
       url_import_btn: "Nhập từ link", url_import_aria: "Nhập bài đọc từ link web",
       clear_btn: "Xoá hết",
+      clear_btn_aria: "Xoá hết nội dung đã nhập",
+      input_settings_btn: "Cài đặt", input_settings_btn_aria: "Cài đặt đọc & hiển thị",
       input_hint_html: 'Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.',
       listen_first_label: "🎧 Nghe trước khi xem chữ",
       listen_first_sub: "(luyện nghe hiểu, không bắt buộc)",
@@ -4627,6 +4665,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       sample_btn: "Samples", sample_btn_aria: "Choose a sample passage or individual sentences to insert",
       url_import_btn: "Import from Link", url_import_aria: "Import a reading passage from a web link",
       clear_btn: "Clear All",
+      clear_btn_aria: "Clear all entered content",
+      input_settings_btn: "Settings", input_settings_btn_aria: "Reading & display settings",
       input_hint_html: 'Type or paste your passage in the box below, then click <b>"Process Text"</b> above to start.',
       listen_first_label: "🎧 Listen before seeing the text",
       listen_first_sub: "(listening practice, optional)",
@@ -4868,6 +4908,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       url_import_btn: "从链接导入",
       url_import_aria: "从网页链接导入文章",
       clear_btn: "清空",
+      clear_btn_aria: "清空已输入的内容",
+      input_settings_btn: "设置", input_settings_btn_aria: "朗读与显示设置",
       listen_first_label: "🎧 先听后看文字",
       listen_first_sub: "（听力练习，非必须）",
       play_all_short: "朗读",
