@@ -2411,9 +2411,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-        <i data-lucide="list-checks" class="w-4 h-4 text-[var(--accent-500)]"></i> Câu hỏi hiểu bài
+        <i data-lucide="list-checks" class="w-4 h-4 text-[var(--accent-500)]"></i> <span data-i18n="quiz_title">Câu hỏi hiểu bài</span>
       </h3>
-      <button id="quizCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+      <button id="quizCloseBtn" aria-label="Đóng" data-i18n-aria="close_btn_aria" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
@@ -2437,10 +2437,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       </div>
     </div>
     <div class="flex items-center justify-between gap-2 px-5 py-4 border-t border-slate-100 dark:border-slate-800 flex-none">
-      <button id="quizRetryBtn" class="hidden text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition px-2.5 py-2 rounded-lg">Làm lại</button>
+      <button id="quizRetryBtn" class="hidden text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition px-2.5 py-2 rounded-lg" data-i18n="quiz_retry_btn">Làm lại</button>
       <div class="flex-1"></div>
       <button id="quizNextBtn" disabled class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm px-5 py-2.5 rounded-xl transition active:scale-95">
-        Câu tiếp theo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        <span data-i18n="quiz_next_btn">Câu tiếp theo</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
     </div>
   </div>
@@ -4417,6 +4417,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       shadowing_intro: "Đọc toàn bộ từ trên xuống dưới — mỗi câu tự \"sáng\" (active) để bạn tự đọc theo, có highlight từ + tự đợi đủ thời gian rồi mới chuyển câu kế, không cần bấm tay từng câu. Mặc định MÁY KHÔNG ĐỌC MẪU. Chỉnh xong thì bấm nút \"Bắt đầu Shadowing\" ở dưới để chạy ngay.",
       shadowing_tip_summary: "💡 Mẹo luyện Shadowing hiệu quả",
       shadowing_tip_body: "<p>Cách luyện hiệu quả theo phương pháp \"3 lượt\" được nhiều app Shadowing khác dùng:</p><p><b>Lượt 1 — Nghe trước, chưa đọc:</b> bật \"Kèm giọng đọc máy\", chạy hết cả đoạn 1 lần chỉ để NGHE, chưa cần đọc theo — quen nhịp điệu, chỗ ngắt câu, lên xuống giọng.</p><p><b>Lượt 2 — Đọc nhỏ/lẩm nhẩm:</b> tắt giọng máy, chạy lại, đọc theo nhưng chỉ cần lẩm nhẩm nhỏ tiếng — tập trung vào TỐC ĐỘ và NHỊP, chưa cần rõ từng âm.</p><p><b>Lượt 3 — Đọc to, rõ ràng:</b> chạy lại lần nữa, lần này đọc THẬT TO và rõ ràng như nói chuyện bình thường (không thì thầm) — bật thêm \"Ghi âm + chấm điểm\" ở lượt này để biết mình đọc đúng tới đâu.</p><p>Mẹo nhỏ: nếu thấy nhịp \"chờ đến lượt bạn\" quá nhanh/chậm so với tốc độ đọc của mình, chỉnh lại ở mục \"Nhịp Shadowing\" bên dưới — không cần ép mình theo đúng 1 tốc độ cố định.</p>",
+      quiz_title: "Câu hỏi hiểu bài", quiz_retry_btn: "Làm lại", quiz_next_btn: "Câu tiếp theo",
+      quiz_progress_prefix: "Câu", quiz_see_result_btn: "Xem kết quả",
+      quiz_feedback_correct: "✅ Chính xác!", quiz_feedback_wrong_prefix: "❌ Chưa đúng — đáp án đúng là",
+      quiz_result_score_prefix: "Đúng", quiz_result_score_suffix: "câu",
+      quiz_result_msg_excellent: "Xuất sắc! Bạn hiểu bài rất tốt.",
+      quiz_result_msg_good: "Khá tốt! Nghe/đọc lại vài chỗ chưa chắc là ổn ngay.",
+      quiz_result_msg_ok: "Tạm ổn — nên nghe/đọc lại bài 1 lần nữa rồi làm lại.",
+      quiz_result_msg_bad: "Nên nghe/đọc lại kỹ bài này rồi quay lại làm lại nhé, đừng nản!",
+      quiz_review_wrong_prefix: "Xem lại", quiz_review_wrong_suffix: "câu chưa đúng:",
       text_ipa_meaning_short: "Văn bản · IPA · Nghĩa", text_ipa_meaning_long: "Văn bản · IPA · Dịch nghĩa (theo từng từ)",
       tour_skip: "Bỏ qua", tour_done: "Xong", tour_next: "Tiếp theo",
       today_action_eyebrow_default: "Lộ trình học",
@@ -4623,6 +4632,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       shadowing_intro: "Read through top to bottom — each sentence lights up (active) for you to echo along, with word highlighting + an automatic wait before moving to the next line, no manual tapping needed. By default NO sample voice reads first. When ready, tap \"Start Shadowing\" below to begin.",
       shadowing_tip_summary: "💡 Tips for effective Shadowing practice",
       shadowing_tip_body: "<p>A \"3-pass\" method used by many other Shadowing apps:</p><p><b>Pass 1 — Listen first, don't speak yet:</b> turn on \"Include machine voice\", run through the whole passage just to LISTEN — get used to the rhythm, pauses, and intonation.</p><p><b>Pass 2 — Mumble quietly:</b> turn the voice off, run it again and echo along but just mumble quietly — focus on SPEED and RHYTHM, not perfect pronunciation yet.</p><p><b>Pass 3 — Speak out loud, clearly:</b> run it one more time, this time speak LOUD and CLEAR like normal conversation (not a whisper) — turn on \"Record + Score\" this time to see how accurate you are.</p><p>Tip: if the \"wait for your turn\" pace feels too fast or slow for you, adjust it in the \"Shadowing Pace\" setting below — no need to force yourself into one fixed speed.</p>",
+      quiz_title: "Comprehension Quiz", quiz_retry_btn: "Retry", quiz_next_btn: "Next question",
+      quiz_progress_prefix: "Question", quiz_see_result_btn: "See results",
+      quiz_feedback_correct: "✅ Correct!", quiz_feedback_wrong_prefix: "❌ Not quite — the correct answer is",
+      quiz_result_score_prefix: "You got", quiz_result_score_suffix: "correct",
+      quiz_result_msg_excellent: "Excellent! You understood the text really well.",
+      quiz_result_msg_good: "Pretty good! Review a few spots you weren't sure about.",
+      quiz_result_msg_ok: "Not bad — try listening/reading through the text once more, then retry.",
+      quiz_result_msg_bad: "Listen/read through this text carefully again, then come back and retry — don't give up!",
+      quiz_review_wrong_prefix: "Review", quiz_review_wrong_suffix: "question(s) you missed:",
       text_ipa_meaning_short: "Text · IPA · Meaning", text_ipa_meaning_long: "Text · IPA · Meaning Translation (per word)",
       tour_skip: "Skip", tour_done: "Done", tour_next: "Next",
       today_action_eyebrow_default: "Learning Path",
@@ -4854,6 +4872,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       shadowing_intro: "从头到尾通读——每句自动高亮(active)供你跟读,有逐词高亮+自动等待后再切换到下一句,无需手动点击。默认不播放示范语音。设置好后点击下方「开始跟读」即可开始。",
       shadowing_tip_summary: "💡 高效跟读练习小技巧",
       shadowing_tip_body: "<p>很多跟读App常用的「三遍」练习法:</p><p><b>第一遍——先听不读:</b>打开「加入机器示范语音」,整段只听一遍——熟悉语调、停顿和节奏。</p><p><b>第二遍——小声跟读:</b>关掉示范语音,再跟读一遍,只需小声嘟囔——专注在速度和节奏上,先不用咬字很准。</p><p><b>第三遍——大声清晰朗读:</b>再跟读一遍,这次要大声清晰地读,像正常说话一样(不是小声)——这一遍可以打开「录音+打分」看看自己读得准不准。</p><p>小提示:如果觉得「等待你跟读」的节奏太快或太慢,可以在下方「跟读节奏」里自行调整——不必强迫自己固定一种速度。</p>",
+      quiz_title: "理解测验", quiz_retry_btn: "重做", quiz_next_btn: "下一题",
+      quiz_progress_prefix: "第", quiz_see_result_btn: "查看结果",
+      quiz_feedback_correct: "✅ 回答正确!", quiz_feedback_wrong_prefix: "❌ 不太对——正确答案是",
+      quiz_result_score_prefix: "答对", quiz_result_score_suffix: "题",
+      quiz_result_msg_excellent: "太棒了!你对这篇文章理解得很好。",
+      quiz_result_msg_good: "还不错!再回顾一下没把握的地方就更稳了。",
+      quiz_result_msg_ok: "还可以——建议再听/读一遍这篇文章,然后重新做一次。",
+      quiz_result_msg_bad: "建议仔细再听/读一遍这篇文章,再回来重做,别灰心!",
+      quiz_review_wrong_prefix: "回顾", quiz_review_wrong_suffix: "道答错的题:",
       text_ipa_meaning_short: "文本 · 音标 · 释义",
       text_ipa_meaning_long: "文本 · 音标 · 逐词释义",
       tour_skip: "跳过",
@@ -12365,7 +12392,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     quizAnswered = false;
     const total = currentQuiz.questions.length;
     const item = currentQuiz.questions[quizIndex];
-    quizProgressText.textContent = `Câu ${quizIndex + 1}/${total}`;
+    quizProgressText.textContent = `${t("quiz_progress_prefix")} ${quizIndex + 1}/${total}`;
     quizQuestionText.textContent = item.q;
     quizFeedbackText.textContent = "";
     // Xáo trộn vị trí 4 đáp án MỖI LẦN hiện câu hỏi (kể cả khi "Làm lại" cùng
@@ -12382,8 +12409,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     `).join("");
     quizNextBtn.disabled = true;
     quizNextBtn.innerHTML = quizIndex === total - 1
-      ? `Xem kết quả <i data-lucide="flag" class="w-4 h-4"></i>`
-      : `Câu tiếp theo <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+      ? `${t("quiz_see_result_btn")} <i data-lucide="flag" class="w-4 h-4"></i>`
+      : `${t("quiz_next_btn")} <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
     if (window.lucide) lucide.createIcons({ root: quizNextBtn });
   }
 
@@ -12405,7 +12432,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       if (bi === quizCorrectDisplayIndex) b.classList.add("quiz-option-correct");
       else if (bi === i) b.classList.add("quiz-option-wrong");
     });
-    quizFeedbackText.textContent = correct ? "✅ Chính xác!" : `❌ Chưa đúng — đáp án đúng là ${String.fromCharCode(65 + quizCorrectDisplayIndex)}.`;
+    quizFeedbackText.textContent = correct ? t("quiz_feedback_correct") : `${t("quiz_feedback_wrong_prefix")} ${String.fromCharCode(65 + quizCorrectDisplayIndex)}.`;
     quizFeedbackText.className = "text-sm font-semibold mt-3 " + (correct ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400");
     quizNextBtn.disabled = false;
   }
@@ -12423,12 +12450,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     markQuizDone(currentQuiz.text.split("\n")[0]);
     const pct = Math.round((quizCorrectCount / total) * 100);
     quizResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 75 ? "🎉" : pct >= 50 ? "🙂" : "💪";
-    quizResultScoreText.textContent = `Đúng ${quizCorrectCount}/${total} câu (${pct}%)`;
+    quizResultScoreText.textContent = `${t("quiz_result_score_prefix")} ${quizCorrectCount}/${total} ${t("quiz_result_score_suffix")} (${pct}%)`;
     quizResultMsg.textContent = pct === 100
-      ? "Xuất sắc! Bạn hiểu bài rất tốt."
-      : pct >= 75 ? "Khá tốt! Nghe/đọc lại vài chỗ chưa chắc là ổn ngay."
-      : pct >= 50 ? "Tạm ổn — nên nghe/đọc lại bài 1 lần nữa rồi làm lại."
-      : "Nên nghe/đọc lại kỹ bài này rồi quay lại làm lại nhé, đừng nản!";
+      ? t("quiz_result_msg_excellent")
+      : pct >= 75 ? t("quiz_result_msg_good")
+      : pct >= 50 ? t("quiz_result_msg_ok")
+      : t("quiz_result_msg_bad");
     renderQuizWrongReview();
   }
 
@@ -12443,7 +12470,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     }
     quizWrongReviewList.classList.remove("hidden");
     quizWrongReviewList.innerHTML = `
-      <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">📋 Xem lại ${quizWrongAnswers.length} câu chưa đúng:</p>
+      <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">📋 ${t("quiz_review_wrong_prefix")} ${quizWrongAnswers.length} ${t("quiz_review_wrong_suffix")}</p>
       ${quizWrongAnswers.map((w) => `
         <div class="rounded-lg bg-[var(--bg-subtle)] px-3 py-2 text-xs">
           <p class="font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(w.q)}</p>
