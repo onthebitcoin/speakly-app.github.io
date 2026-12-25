@@ -1424,8 +1424,15 @@
            setNativeLang() + wiring #nativeLangMenu trong phần JS). -->
       <div class="relative">
         <button id="nativeLangBtn" aria-label="Ngôn ngữ xem nghĩa" data-tip="Ngôn ngữ nghĩa" data-tip-below
-          class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+          class="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
           <i data-lucide="languages" class="w-[18px] h-[18px]"></i>
+          <!-- Huy hiệu nhỏ hiện NGAY TRÊN icon — cho biết đang chọn ngôn
+               ngữ nào MÀ KHÔNG CẦN mở popover ra xem (người dùng phản hồi
+               muốn thấy rõ ngôn ngữ "đang active"). Mặc định ẨN khi đang
+               chọn Tiếng Việt (hành vi gốc của hầu hết người dùng, đỡ rối
+               mắt) — chỉ hiện khi đã đổi sang ngôn ngữ khác, xem
+               setNativeLang() cập nhật text + ẩn/hiện. -->
+          <span id="nativeLangBadge" class="hidden absolute -bottom-0.5 -right-0.5 text-[8px] font-bold leading-none bg-[var(--accent-600)] text-white rounded-full min-w-[15px] h-[15px] px-0.5 flex items-center justify-center ring-2 ring-[var(--bg-card)]"></span>
         </button>
         <div id="nativeLangMenu" class="hidden absolute right-0 top-full mt-2 w-48 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-1.5 z-30">
           <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 px-2 pt-1">Ngôn ngữ xem nghĩa</p>
@@ -1839,7 +1846,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <span class="flex items-center gap-2 min-w-0">
         <i data-lucide="align-left" class="w-3.5 h-3.5 flex-none"></i>
         <span class="truncate">
-          <span class="sm:hidden">Văn bản · IPA · Việt</span>
+          <span class="sm:hidden">Văn bản · IPA · Nghĩa</span>
           <span class="hidden sm:inline">Văn bản · IPA · Dịch nghĩa (theo từng từ)</span>
         </span>
       </span>
@@ -4172,12 +4179,25 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // Trò chơi phản xạ nói "chọn nghĩa tiếng Việt" dù đã đổi sang tiếng
   // Hàn/Nhật/Trung/Anh — tuỳ chọn trong game thì đúng, chỉ câu MÔ TẢ sai).
   const NATIVE_LANG_LABELS = { vi: "tiếng Việt", en: "tiếng Anh", "zh-CN": "tiếng Trung", ko: "tiếng Hàn", ja: "tiếng Nhật" };
+  // Mã ngắn hiện trên huy hiệu (#nativeLangBadge) — khác NATIVE_LANG_LABELS
+  // (dùng trong câu văn dài) vì huy hiệu rất nhỏ, chỉ đủ chỗ 1-2 ký tự.
+  const NATIVE_LANG_BADGE_CODES = { vi: "", en: "EN", "zh-CN": "中", ko: "한", ja: "日" };
+  const nativeLangBadge = document.getElementById("nativeLangBadge");
   function setNativeLang(lang) {
     nativeLang = NATIVE_LANG_VALUES.includes(lang) ? lang : "vi";
+    const badgeCode = NATIVE_LANG_BADGE_CODES[nativeLang] || "";
+    nativeLangBadge.textContent = badgeCode;
+    nativeLangBadge.classList.toggle("hidden", !badgeCode);
     document.querySelectorAll(".native-lang-option").forEach(btn => {
       const active = btn.dataset.lang === nativeLang;
       btn.classList.toggle("bg-[var(--bg-subtle)]", active);
-      const check = btn.querySelector("i");
+      // FIX phát hiện lúc tự kiểm tra: lucide.createIcons() đã THAY THẾ
+      // <i data-lucide="check"> bằng 1 <svg class="lucide lucide-check">
+      // ngay từ lúc tải trang — querySelector("i") sau đó LUÔN trả về null
+      // (không còn thẻ <i> nào nữa) nên dấu tick KHÔNG BAO GIỜ hiện được,
+      // dù code không báo lỗi (có "if (check)" nên lặng lẽ bỏ qua). Phải
+      // query đúng theo class mà Lucide gắn vào SVG kết quả.
+      const check = btn.querySelector(".lucide-check");
       if (check) check.classList.toggle("hidden", !active);
     });
     document.querySelectorAll(".native-lang-option-focus").forEach(btn => {
