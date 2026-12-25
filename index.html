@@ -2525,20 +2525,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-        <i data-lucide="mic-2" class="w-4 h-4 text-[var(--accent-500)]"></i> Nói tự do
+        <i data-lucide="mic-2" class="w-4 h-4 text-[var(--accent-500)]"></i> <span data-i18n="freespeaking_title">Nói tự do</span>
       </h3>
-      <button id="freeSpeakingCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+      <button id="freeSpeakingCloseBtn" aria-label="Đóng" data-i18n-aria="close_btn_aria" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
     <div class="p-5 overflow-y-auto">
       <div id="freeSpeakingTopicListView">
-        <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">Chọn 1 chủ đề, đọc gợi ý bằng tiếng Việt, rồi tự do trả lời bằng tiếng Anh theo ý của bạn — không có đáp án đúng/sai, chỉ ghi âm để bạn tự nghe lại và đánh giá.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-3" data-i18n="freespeaking_intro">Chọn 1 chủ đề, đọc gợi ý bằng tiếng Việt, rồi tự do trả lời bằng tiếng Anh theo ý của bạn — không có đáp án đúng/sai, chỉ ghi âm để bạn tự nghe lại và đánh giá.</p>
         <div id="freeSpeakingTopicList" class="space-y-2"></div>
       </div>
       <div id="freeSpeakingPracticeView" class="hidden">
         <button id="freeSpeakingBackBtn" class="text-xs text-[var(--accent-600)] font-semibold mb-3 flex items-center gap-1">
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Chọn chủ đề khác
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="freespeaking_back_btn">Chọn chủ đề khác</span>
         </button>
         <h4 id="freeSpeakingTopicTitle" class="font-bold text-slate-800 dark:text-slate-100 mb-2"></h4>
         <div id="freeSpeakingHints" class="bg-[var(--bg-subtle)] rounded-xl p-3 text-sm text-slate-600 dark:text-slate-300 space-y-1 mb-4"></div>
@@ -2546,12 +2546,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <button id="freeSpeakingRecordBtn" class="w-16 h-16 rounded-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white flex items-center justify-center transition active:scale-95">
             <i data-lucide="mic" class="w-6 h-6"></i>
           </button>
-          <p id="freeSpeakingStatus" class="text-xs text-slate-500 dark:text-slate-400">Bấm micro để bắt đầu ghi âm</p>
+          <p id="freeSpeakingStatus" class="text-xs text-slate-500 dark:text-slate-400" data-i18n="freespeaking_status_idle">Bấm micro để bắt đầu ghi âm</p>
           <div id="freeSpeakingPlaybackRow" class="hidden w-full flex items-center gap-2">
             <button id="freeSpeakingPlayBtn" class="flex-1 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
-              <i data-lucide="play" class="w-4 h-4"></i> Nghe lại
+              <i data-lucide="play" class="w-4 h-4"></i> <span data-i18n="freespeaking_listen_again_btn">Nghe lại</span>
             </button>
-            <button id="freeSpeakingRetryBtn" class="flex-1 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm py-2.5 rounded-xl transition">
+            <button id="freeSpeakingRetryBtn" class="flex-1 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm py-2.5 rounded-xl transition" data-i18n="freespeaking_record_again_btn">
               Ghi âm lại
             </button>
           </div>
@@ -4426,6 +4426,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       quiz_result_msg_ok: "Tạm ổn — nên nghe/đọc lại bài 1 lần nữa rồi làm lại.",
       quiz_result_msg_bad: "Nên nghe/đọc lại kỹ bài này rồi quay lại làm lại nhé, đừng nản!",
       quiz_review_wrong_prefix: "Xem lại", quiz_review_wrong_suffix: "câu chưa đúng:",
+      freespeaking_title: "Nói tự do",
+      freespeaking_intro: "Chọn 1 chủ đề, đọc gợi ý bằng tiếng Việt, rồi tự do trả lời bằng tiếng Anh theo ý của bạn — không có đáp án đúng/sai, chỉ ghi âm để bạn tự nghe lại và đánh giá.",
+      freespeaking_back_btn: "Chọn chủ đề khác",
+      freespeaking_status_idle: "Bấm micro để bắt đầu ghi âm",
+      freespeaking_status_recording: "Đang ghi âm... bấm lại để dừng.",
+      freespeaking_status_done: "Đã ghi âm xong! Nghe lại để tự đánh giá.",
+      freespeaking_status_mic_error: "Không mở được micro — kiểm tra lại quyền truy cập micro của trình duyệt.",
+      freespeaking_listen_again_btn: "Nghe lại", freespeaking_record_again_btn: "Ghi âm lại",
+      freespeaking_done_tag: "Đã luyện",
       text_ipa_meaning_short: "Văn bản · IPA · Nghĩa", text_ipa_meaning_long: "Văn bản · IPA · Dịch nghĩa (theo từng từ)",
       tour_skip: "Bỏ qua", tour_done: "Xong", tour_next: "Tiếp theo",
       today_action_eyebrow_default: "Lộ trình học",
@@ -4641,6 +4650,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       quiz_result_msg_ok: "Not bad — try listening/reading through the text once more, then retry.",
       quiz_result_msg_bad: "Listen/read through this text carefully again, then come back and retry — don't give up!",
       quiz_review_wrong_prefix: "Review", quiz_review_wrong_suffix: "question(s) you missed:",
+      freespeaking_title: "Free Speaking",
+      freespeaking_intro: "Pick a topic, read the Vietnamese prompts, then freely answer in English your own way — there's no right/wrong answer, just record and listen back to self-assess.",
+      freespeaking_back_btn: "Choose another topic",
+      freespeaking_status_idle: "Tap the mic to start recording",
+      freespeaking_status_recording: "Recording... tap again to stop.",
+      freespeaking_status_done: "Recording done! Listen back to self-assess.",
+      freespeaking_status_mic_error: "Couldn't open the microphone — check your browser's mic permission.",
+      freespeaking_listen_again_btn: "Listen again", freespeaking_record_again_btn: "Record again",
+      freespeaking_done_tag: "Practiced",
       text_ipa_meaning_short: "Text · IPA · Meaning", text_ipa_meaning_long: "Text · IPA · Meaning Translation (per word)",
       tour_skip: "Skip", tour_done: "Done", tour_next: "Next",
       today_action_eyebrow_default: "Learning Path",
@@ -4881,6 +4899,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       quiz_result_msg_ok: "还可以——建议再听/读一遍这篇文章,然后重新做一次。",
       quiz_result_msg_bad: "建议仔细再听/读一遍这篇文章,再回来重做,别灰心!",
       quiz_review_wrong_prefix: "回顾", quiz_review_wrong_suffix: "道答错的题:",
+      freespeaking_title: "自由口语",
+      freespeaking_intro: "选择一个话题,阅读越南语提示,然后用自己的方式自由地用英语回答——没有对错之分,只需录音后自己回听评估。",
+      freespeaking_back_btn: "选择其他话题",
+      freespeaking_status_idle: "点击麦克风开始录音",
+      freespeaking_status_recording: "正在录音……再次点击可停止。",
+      freespeaking_status_done: "录音完成!回听一下自己评估。",
+      freespeaking_status_mic_error: "无法打开麦克风——请检查浏览器的麦克风权限。",
+      freespeaking_listen_again_btn: "再听一次", freespeaking_record_again_btn: "重新录音",
+      freespeaking_done_tag: "已练习",
       text_ipa_meaning_short: "文本 · 音标 · 释义",
       text_ipa_meaning_long: "文本 · 音标 · 逐词释义",
       tour_skip: "跳过",
@@ -5156,6 +5183,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // Màn thiết lập Lộ trình (chọn trình độ) — refresh NẾU đang hiện (chưa
     // tạo lộ trình), để nhãn trình độ đổi ngôn ngữ ngay cả khi đang xem dở.
     if (typeof renderLearningPathSetup === "function" && typeof learningPathSetup !== "undefined" && learningPathSetup && !learningPathSetup.classList.contains("hidden") && learningPathLevelChoices && learningPathLevelChoices.children.length) renderLearningPathSetup();
+    // Nói tự do: tiêu đề chủ đề (titleEn/titleZh) đổi theo uiLang qua
+    // getFreeSpeakingTopicTitle(), không phải data-i18n thuần -> refresh
+    // NẾU overlay đang mở, ở MÀN nào (danh sách chủ đề hay đang luyện 1 chủ đề).
+    if (typeof freeSpeakingOverlay !== "undefined" && freeSpeakingOverlay && !freeSpeakingOverlay.classList.contains("hidden")) {
+      if (typeof renderFreeSpeakingTopicList === "function" && freeSpeakingTopicListView && !freeSpeakingTopicListView.classList.contains("hidden")) renderFreeSpeakingTopicList();
+      if (freeSpeakingCurTopic && freeSpeakingPracticeView && !freeSpeakingPracticeView.classList.contains("hidden")) {
+        freeSpeakingTopicTitle.textContent = `${freeSpeakingCurTopic.icon} ${getFreeSpeakingTopicTitle(freeSpeakingCurTopic)}`;
+      }
+    }
     // Trò chơi phản xạ nhanh: nếu đang mở, refresh lại đúng màn đang hiện
     // (giới thiệu/đang chơi/kết quả) theo uiLang mới.
     if (typeof reactionGameOverlay !== "undefined" && reactionGameOverlay && !reactionGameOverlay.classList.contains("hidden")) {
@@ -12814,37 +12850,46 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // để người học tự nghe và tự đánh giá, giống 1 cuốn nhật ký nói.
   // ================================================================
   const FREE_SPEAKING_TOPICS = [
-    { id: "gioi-thieu", icon: "👋", titleVi: "Giới thiệu bản thân",
+    { id: "gioi-thieu", icon: "👋", titleVi: "Giới thiệu bản thân", titleEn: "Introduce yourself", titleZh: "自我介绍",
       hints: ["Tên bạn là gì, bao nhiêu tuổi?", "Bạn đang làm công việc gì / học gì?", "Bạn sống ở đâu?", "1 điều thú vị về bản thân bạn"],
       starters: ["My name is ___. I am ___ years old.", "I am a/an ___. / I study ___.", "I live in ___.", "One interesting thing about me is ___."] },
-    { id: "so-thich", icon: "🎨", titleVi: "Sở thích",
+    { id: "so-thich", icon: "🎨", titleVi: "Sở thích", titleEn: "Hobbies", titleZh: "爱好",
       hints: ["Sở thích của bạn là gì?", "Bạn bắt đầu thích nó từ khi nào?", "Bạn thường làm việc đó vào lúc nào?", "Vì sao bạn thích nó?"],
       starters: ["My hobby is ___.", "I started liking it when I was ___.", "I usually do it ___.", "I like it because ___."] },
-    { id: "gia-dinh", icon: "👨‍👩‍👧", titleVi: "Gia đình",
+    { id: "gia-dinh", icon: "👨‍👩‍👧", titleVi: "Gia đình", titleEn: "Family", titleZh: "家庭",
       hints: ["Gia đình bạn có mấy người?", "Mỗi người làm nghề gì?", "Ai là người bạn thân thiết nhất trong nhà?", "Gia đình bạn thường làm gì cùng nhau?"],
       starters: ["There are ___ people in my family.", "My father/mother is a ___.", "I am closest to my ___.", "We often ___ together."] },
-    { id: "cong-viec-mo-uoc", icon: "💼", titleVi: "Công việc mơ ước",
+    { id: "cong-viec-mo-uoc", icon: "💼", titleVi: "Công việc mơ ước", titleEn: "Dream job", titleZh: "理想的工作",
       hints: ["Công việc mơ ước của bạn là gì?", "Vì sao bạn muốn làm công việc đó?", "Bạn cần học gì để làm được việc đó?", "Bạn nghĩ công việc đó khó ở điểm nào?"],
       starters: ["My dream job is to be a/an ___.", "I want this job because ___.", "I need to learn ___ to do this job.", "I think the hardest part is ___."] },
-    { id: "ngay-binh-thuong", icon: "☀️", titleVi: "Một ngày bình thường của bạn",
+    { id: "ngay-binh-thuong", icon: "☀️", titleVi: "Một ngày bình thường của bạn", titleEn: "Your typical day", titleZh: "你平常的一天",
       hints: ["Bạn thức dậy lúc mấy giờ?", "Buổi sáng bạn thường làm gì?", "Bạn làm gì vào buổi chiều/tối?", "Phần nào trong ngày bạn thích nhất?"],
       starters: ["I wake up at ___ o'clock.", "In the morning, I ___.", "In the afternoon/evening, I ___.", "My favorite part of the day is ___."] },
-    { id: "ky-nghi", icon: "🏖️", titleVi: "Kỳ nghỉ đáng nhớ",
+    { id: "ky-nghi", icon: "🏖️", titleVi: "Kỳ nghỉ đáng nhớ", titleEn: "A memorable vacation", titleZh: "难忘的假期",
       hints: ["Bạn đã đi đâu trong kỳ nghỉ đó?", "Bạn đi cùng ai?", "Điều gì làm bạn nhớ nhất?", "Bạn có muốn quay lại đó không? Vì sao?"],
       starters: ["I went to ___.", "I went with my ___.", "The thing I remember most is ___.", "I would/would not like to go back because ___."] },
-    { id: "thanh-pho-que-huong", icon: "🏙️", titleVi: "Thành phố/quê hương của bạn",
+    { id: "thanh-pho-que-huong", icon: "🏙️", titleVi: "Thành phố/quê hương của bạn", titleEn: "Your city/hometown", titleZh: "你的城市/家乡",
       hints: ["Bạn sống ở thành phố/vùng nào?", "Nơi đó có gì đặc biệt?", "Món ăn đặc sản ở đó là gì?", "Bạn thích điều gì nhất ở nơi đó?"],
       starters: ["I live in ___.", "It is famous for ___.", "The special food there is ___.", "What I like most about it is ___."] },
-    { id: "mon-an-yeu-thich", icon: "🍜", titleVi: "Món ăn yêu thích",
+    { id: "mon-an-yeu-thich", icon: "🍜", titleVi: "Món ăn yêu thích", titleEn: "Favorite food", titleZh: "最喜欢的食物",
       hints: ["Món ăn yêu thích của bạn là gì?", "Món đó có vị như thế nào?", "Bạn thường ăn nó ở đâu / ai nấu?", "Vì sao bạn thích món đó?"],
       starters: ["My favorite food is ___.", "It tastes ___.", "I usually eat it at ___ / My ___ cooks it.", "I like it because ___."] },
-    { id: "ke-hoach-cuoi-tuan", icon: "📅", titleVi: "Kế hoạch cuối tuần",
+    { id: "ke-hoach-cuoi-tuan", icon: "📅", titleVi: "Kế hoạch cuối tuần", titleEn: "Weekend plans", titleZh: "周末计划",
       hints: ["Cuối tuần này bạn định làm gì?", "Bạn sẽ đi đâu, với ai?", "Vì sao bạn chọn làm việc đó?", "Bạn mong chờ điều gì nhất?"],
       starters: ["This weekend, I am going to ___.", "I will go to ___ with ___.", "I chose to do this because ___.", "I am most looking forward to ___."] },
-    { id: "muc-tieu-tuong-lai", icon: "🎯", titleVi: "Mục tiêu trong tương lai",
+    { id: "muc-tieu-tuong-lai", icon: "🎯", titleVi: "Mục tiêu trong tương lai", titleEn: "Future goals", titleZh: "未来目标",
       hints: ["1 mục tiêu quan trọng của bạn trong năm tới là gì?", "Vì sao mục tiêu đó quan trọng với bạn?", "Bạn sẽ làm gì để đạt được nó?", "Điều gì khó nhất khi theo đuổi mục tiêu đó?"],
       starters: ["One important goal for me next year is to ___.", "This goal is important to me because ___.", "I will ___ to achieve it.", "The hardest part is ___."] },
   ];
+  // Tiêu đề chủ đề đổi theo uiLang (titleEn/titleZh); CÁC GỢI Ý (hints) GIỮ
+  // NGUYÊN tiếng Việt dù UI đang ở ngôn ngữ nào — vì hints là câu hỏi
+  // TIẾNG VIỆT giúp người mới hiểu PHẢI nói gì bằng tiếng Anh (xem comment
+  // openFreeSpeakingTopic() bên dưới), không phải chrome giao diện cần dịch.
+  function getFreeSpeakingTopicTitle(topic) {
+    if (uiLang === "en") return topic.titleEn || topic.titleVi;
+    if (uiLang === "zh-CN") return topic.titleZh || topic.titleVi;
+    return topic.titleVi;
+  }
   const FREE_SPEAKING_DONE_KEY = "reading-trainer-free-speaking-done-v1";
   function loadFreeSpeakingDoneSet() {
     try { return new Set(JSON.parse(localStorage.getItem(FREE_SPEAKING_DONE_KEY) || "[]")); }
@@ -12891,11 +12936,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
   function renderFreeSpeakingTopicList() {
     const done = loadFreeSpeakingDoneSet();
-    freeSpeakingTopicList.innerHTML = FREE_SPEAKING_TOPICS.map((t) => `
-      <button type="button" data-topic-id="${t.id}" class="free-speaking-topic-btn w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
-        <span class="text-xl flex-none">${t.icon}</span>
-        <span class="flex-1 text-sm font-medium text-slate-700 dark:text-slate-200">${escapeHtml(t.titleVi)}</span>
-        ${done.has(t.id) ? '<span class="text-emerald-600 dark:text-emerald-400 text-xs font-bold flex-none">✓ Đã luyện</span>' : ""}
+    freeSpeakingTopicList.innerHTML = FREE_SPEAKING_TOPICS.map((topic) => `
+      <button type="button" data-topic-id="${topic.id}" class="free-speaking-topic-btn w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
+        <span class="text-xl flex-none">${topic.icon}</span>
+        <span class="flex-1 text-sm font-medium text-slate-700 dark:text-slate-200">${escapeHtml(getFreeSpeakingTopicTitle(topic))}</span>
+        ${done.has(topic.id) ? `<span class="text-emerald-600 dark:text-emerald-400 text-xs font-bold flex-none">✓ ${t("freespeaking_done_tag")}</span>` : ""}
       </button>`).join("");
   }
   function openFreeSpeakingTopic(topicId) {
@@ -12904,7 +12949,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     freeSpeakingCurTopic = topic;
     freeSpeakingTopicListView.classList.add("hidden");
     freeSpeakingPracticeView.classList.remove("hidden");
-    freeSpeakingTopicTitle.textContent = `${topic.icon} ${topic.titleVi}`;
+    freeSpeakingTopicTitle.textContent = `${topic.icon} ${getFreeSpeakingTopicTitle(topic)}`;
     // Mỗi gợi ý tiếng Việt kèm 1 MẪU CÂU TIẾNG ANH đơn giản (điền chỗ trống)
     // ngay bên dưới — người HOÀN TOÀN chưa biết tiếng Anh trước đây chỉ có
     // câu hỏi tiếng Việt, không biết BẮT ĐẦU nói bằng tiếng Anh thế nào.
@@ -12931,7 +12976,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     freeSpeakingChunks = [];
     if (freeSpeakingAudioUrl) { URL.revokeObjectURL(freeSpeakingAudioUrl); freeSpeakingAudioUrl = null; }
     freeSpeakingPlaybackRow.classList.add("hidden");
-    freeSpeakingStatus.textContent = "Bấm micro để bắt đầu ghi âm";
+    freeSpeakingStatus.textContent = t("freespeaking_status_idle");
     freeSpeakingRecordBtn.classList.remove("bg-rose-600", "hover:bg-rose-700", "animate-pulse");
     freeSpeakingRecordBtn.classList.add("bg-[var(--accent-600)]", "hover:bg-[var(--accent-700)]");
     freeSpeakingRecordBtn.innerHTML = '<i data-lucide="mic" class="w-6 h-6"></i>';
@@ -12955,7 +13000,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           if (freeSpeakingAudioUrl) URL.revokeObjectURL(freeSpeakingAudioUrl);
           freeSpeakingAudioUrl = URL.createObjectURL(blob);
           freeSpeakingPlaybackRow.classList.remove("hidden");
-          freeSpeakingStatus.textContent = "Đã ghi âm xong! Nghe lại để tự đánh giá.";
+          freeSpeakingStatus.textContent = t("freespeaking_status_done");
           if (freeSpeakingCurTopic) markFreeSpeakingDone(freeSpeakingCurTopic.id);
         }
         freeSpeakingRecordBtn.classList.remove("bg-rose-600", "hover:bg-rose-700", "animate-pulse");
@@ -12966,13 +13011,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       freeSpeakingRecorder.start();
       freeSpeakingIsRecording = true;
       freeSpeakingPlaybackRow.classList.add("hidden");
-      freeSpeakingStatus.textContent = "Đang ghi âm... bấm lại để dừng.";
+      freeSpeakingStatus.textContent = t("freespeaking_status_recording");
       freeSpeakingRecordBtn.classList.remove("bg-[var(--accent-600)]", "hover:bg-[var(--accent-700)]");
       freeSpeakingRecordBtn.classList.add("bg-rose-600", "hover:bg-rose-700", "animate-pulse");
       freeSpeakingRecordBtn.innerHTML = '<i data-lucide="square" class="w-5 h-5"></i>';
       if (typeof lucide !== "undefined") lucide.createIcons({ root: freeSpeakingRecordBtn });
     } catch (e) {
-      freeSpeakingStatus.textContent = "Không mở được micro — kiểm tra lại quyền truy cập micro của trình duyệt.";
+      freeSpeakingStatus.textContent = t("freespeaking_status_mic_error");
     }
   }
   freeSpeakingBtn.addEventListener("click", () => {
