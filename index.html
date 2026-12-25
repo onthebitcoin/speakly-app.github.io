@@ -9002,8 +9002,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // Nút "Ôn tập từ đã học" chỉ hiện khi có ít nhất 1 nhóm hoàn thành —
     // trước đó không có gì để ôn, hiện nút ra sẽ chỉ gây khó hiểu.
     if (doneSet.size > 0) {
-      const totalReviewWords = WORD_LEARN_GROUPS.filter(g => doneSet.has(g.id)).reduce((sum, g) => sum + g.words.length, 0);
-      wordLearnReviewDesc.textContent = `${doneSet.size} nhóm đã học — ${totalReviewWords} từ, xáo trộn ngẫu nhiên`;
+      const allReviewWords = WORD_LEARN_GROUPS.filter(g => doneSet.has(g.id)).flatMap(g => g.words);
+      const dueCount = countWordsDueForReview(allReviewWords);
+      // Ưu tiên nói rõ số từ ĐẾN HẠN ôn hôm nay (tín hiệu rõ ràng, có hành
+      // động cụ thể) thay vì chỉ nói chung chung "xáo trộn ngẫu nhiên" —
+      // nếu chưa có từ nào đến hạn (mọi từ đều mới ôn gần đây, còn lâu
+      // mới quên) thì vẫn cho ôn tự do, nói rõ KHÔNG BẮT BUỘC hôm nay.
+      wordLearnReviewDesc.textContent = dueCount > 0
+        ? `${dueCount}/${allReviewWords.length} từ ĐẾN HẠN ôn hôm nay (ưu tiên hiện trước)`
+        : `${allReviewWords.length} từ đã học — chưa từ nào đến hạn ôn, ôn tự do vẫn tốt`;
       wordLearnReviewBtn.classList.remove("hidden");
     } else {
       wordLearnReviewBtn.classList.add("hidden");
@@ -9044,6 +9051,65 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     scheduleAutoSync();
   }
 
+  // ----------------------------------------------------------------------
+  // ÔN TẬP CÓ KHOẢNG CÁCH (spaced repetition) CHO TỪ VỰNG — trước đây
+  // "Ôn tập từ đã học" chỉ XÁO TRỘN NGẪU NHIÊN toàn bộ từ đã học, không
+  // phân biệt từ đã THUỘC NẰM LÒNG với từ còn HAY QUÊN — học xong 1 lần
+  // không có nghĩa nhớ mãi, nhưng ôn lại TẤT CẢ như nhau mỗi lần là lãng
+  // phí thời gian (đã nhớ rồi vẫn phải ôn lại y hệt từ còn yếu).
+  // Dùng % điểm đọc theo đã có sẵn (scorePronunciation trong
+  // recordAndScoreWordLearn) làm TÍN HIỆU TỰ NHIÊN — không cần thêm nút
+  // "Nhớ rồi/Chưa nhớ" riêng gây rối giao diện luyện từ đơn giản:
+  //  - Đọc ĐÚNG (>=70%) -> tăng "box" (hệ thống Leitner đơn giản 0-4 hộp),
+  //    hẹn ôn lại XA HƠN (từ đã thuộc không cần ôn ngay).
+  //  - Đọc SAI/không nhận diện được -> về lại box 0, hẹn ôn lại NGAY (từ
+  //    còn yếu cần gặp lại sớm để không quên hẳn).
+  // Chỉ cập nhật khi THỰC SỰ có lượt ghi âm/chấm điểm trong phiên đó —
+  // nếu người dùng chỉ nghe + bấm "Từ tiếp theo" không ghi âm, giữ nguyên
+  // lịch ôn cũ (không có tín hiệu gì để đổi).
+  // ----------------------------------------------------------------------
+  const WORD_SRS_KEY = "reading-trainer-word-srs-v1";
+  const WORD_SRS_BOX_INTERVAL_DAYS = [0, 1, 3, 7, 16]; // box 0..4 -> số ngày tới lần ôn tiếp theo
+  function loadWordSrsData() {
+    try { return JSON.parse(localStorage.getItem(WORD_SRS_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveWordSrsData(data) {
+    safeLocalStorageSet(WORD_SRS_KEY, JSON.stringify(data));
+  }
+  function updateWordSrs(word, percent) {
+    const key = word.toLowerCase();
+    const data = loadWordSrsData();
+    const prevBox = (data[key] && typeof data[key].box === "number") ? data[key].box : 0;
+    const newBox = percent >= SCORE_GOOD_THRESHOLD ? Math.min(prevBox + 1, WORD_SRS_BOX_INTERVAL_DAYS.length - 1) : 0;
+    const intervalDays = WORD_SRS_BOX_INTERVAL_DAYS[newBox];
+    data[key] = { box: newBox, nextReview: Date.now() + intervalDays * 86400000 };
+    saveWordSrsData(data);
+  }
+  // Số từ ĐẾN HẠN ôn (chưa từng ôn HOẶC đã quá hạn nextReview) trong danh
+  // sách từ đã học — dùng để ưu tiên hiển thị + hiện số liệu rõ ràng thay
+  // vì chỉ nói chung chung "xáo trộn ngẫu nhiên".
+  function countWordsDueForReview(words) {
+    const data = loadWordSrsData();
+    const now = Date.now();
+    return words.filter(w => {
+      const entry = data[w.toLowerCase()];
+      return !entry || entry.nextReview <= now;
+    }).length;
+  }
+  // Xếp từ ĐẾN HẠN lên TRƯỚC (random trong nhóm đó), từ CHƯA ĐẾN HẠN xếp
+  // sau (cũng random) — không bao giờ để phiên ôn tập TRỐNG dù mọi từ đều
+  // đang được hẹn ôn xa (vẫn có việc để làm, chỉ là đúng thứ tự ưu tiên).
+  function sortWordsBySrsPriority(words) {
+    const data = loadWordSrsData();
+    const now = Date.now();
+    const due = [], notDue = [];
+    words.forEach(w => {
+      const entry = data[w.toLowerCase()];
+      if (!entry || entry.nextReview <= now) due.push(w); else notDue.push(w);
+    });
+    return shuffleArray(due).concat(shuffleArray(notDue));
+  }
+
   let wordLearnPracticeWords = []; // mảng từ (string) của nhóm đang học
   let wordLearnIndex = 0;
   let wordLearnCurrentGroupId = null;
@@ -9079,9 +9145,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // (xem chỗ gọi markWordLearnGroupDone() chỉ chạy khi có groupId thật).
   // Tái dùng shuffleArray() đã có sẵn (định nghĩa ở phần Trò chơi phản xạ
   // phía dưới — function declaration được hoisted nên gọi được từ đây).
+  // Dùng sortWordsBySrsPriority() thay vì chỉ shuffleArray() thuần — từ
+  // ĐẾN HẠN ôn (quên lâu rồi / chưa từng ôn) được ưu tiên lên đầu danh
+  // sách, từ đã thuộc kỹ (còn lâu mới đến hạn) xếp sau, xem comment đầy
+  // đủ ở sortWordsBySrsPriority().
   function startWordLearnReview() {
     const doneSet = loadWordLearnDoneSet();
-    const words = shuffleArray(WORD_LEARN_GROUPS.filter(g => doneSet.has(g.id)).flatMap(g => g.words));
+    const words = sortWordsBySrsPriority(WORD_LEARN_GROUPS.filter(g => doneSet.has(g.id)).flatMap(g => g.words));
     if (!words.length) return;
     wordLearnPracticeWords = words;
     wordLearnCurrentGroupId = null;
@@ -9169,6 +9239,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       wordLearnResultBox.className = "rounded-xl p-3 text-sm leading-relaxed bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300";
       wordLearnResultBox.textContent = `Đúng khoảng ${percent}% — App nghe ra "${transcript.trim()}", chưa khớp hẳn với "${word}". Bấm "Nghe mẫu" nghe lại rồi thử đọc chậm, rõ từng âm hơn.`;
     }
+    // Cập nhật lịch ôn tập giãn cách (spaced repetition) cho từ này dựa
+    // trên % đọc đúng vừa chấm — chỉ cập nhật khi CÓ tín hiệu thật (đã
+    // nhận diện được giọng nói), xem comment đầy đủ ở updateWordSrs().
+    updateWordSrs(word, percent);
   }
 
   // ------------------------------------------------------------------
@@ -9278,6 +9352,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     wordLearnPracticeView.classList.add("hidden");
     wordLearnGroupView.classList.remove("hidden");
     wordLearnPracticeWords = [];
+    // Làm mới lại số liệu "X từ đến hạn ôn" — có thể vừa thay đổi do
+    // vừa ghi âm/chấm điểm xong trong lượt luyện/ôn tập này.
+    renderWordLearnGroupList();
   });
   wordLearnListenBtn.addEventListener("click", () => speakWordLearnWord(wordLearnPracticeWords[wordLearnIndex]));
   wordLearnRecordBtn.addEventListener("click", recordAndScoreWordLearn);
