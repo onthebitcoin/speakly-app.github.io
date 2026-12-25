@@ -196,6 +196,17 @@
   .theme-swatch.active { border-color: #0f172a; }
   .dark .theme-swatch.active { border-color: #fff; }
 
+  /* Nút gọn header "headerMoreBtn" — các mục gom vào menu (xem comment HTML
+     tại #headerMoreMenu). Mini swatch tròn nhỏ hơn bản popover Màu chủ đề
+     gốc (28px thay vì 34px) để vừa lưới 6 cột trong menu hẹp. */
+  .header-more-item { width: 100%; text-align: left; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--text-body, #475569); transition: background .12s; }
+  .header-more-item:hover { background: var(--bg-subtle-hover); }
+  .dark .header-more-item { color: #e2e8f0; }
+  .header-menu-theme-swatch { width: 26px; height: 26px; border-radius: 9999px; cursor: pointer; transition: transform .12s; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(100,116,139,.25); }
+  .header-menu-theme-swatch:hover { transform: scale(1.12); }
+  .header-menu-theme-swatch.active { border-color: #0f172a; }
+  .dark .header-menu-theme-swatch.active { border-color: #fff; }
+
   /* ============================================================
      THẺ TỪNG TỪ — xếp chồng dọc: Anh (trên) → IPA (giữa) → Việt (dưới).
      Mỗi từ có nền nhạt riêng để 3 dòng rõ ràng là "1 khối", đỡ bị rối mắt
@@ -1327,21 +1338,34 @@
          ngoài màn hình; justify-center để hàng icon khi xuống dòng riêng
          vẫn nằm giữa cân đối, không lệch trái dính logo. -->
     <div class="flex items-center gap-2 flex-wrap justify-center">
+      <!-- MỚI: gọn header — chỉ còn Hướng dẫn/Học từ/Sáng-Tối/Tài khoản hiện
+           TRỰC TIẾP trên desktop (xem class "hidden sm:flex" bên dưới),
+           CÒN LẠI (Luyện âm khó/Luyện nghe/Trò chơi/Nói tự do/Tiến độ/
+           Câu cần luyện/Ngôn ngữ/Màu) gom hết vào 1 nút "headerMoreBtn"
+           (3 chấm) để đỡ loạn — xem #headerMoreMenu cuối hàng icon. Trên
+           mobile, class "hidden sm:flex" ẩn LUÔN 4 icon hiện trực tiếp
+           trên desktop, nên mobile CHỈ còn đúng 1 nút headerMoreBtn, bên
+           trong có ĐỦ cả 12 mục (4 mục desktop cũng có hiện thêm bản sao
+           trong menu, dùng class "sm:hidden" để chỉ hiện ở mobile — xem
+           comment tại #headerMoreMenu). Các nút gốc (helpGuideBtn...)
+           VẪN giữ nguyên trong DOM dù bị ẩn — các dòng trong menu chỉ gọi
+           .click() lên đúng nút gốc, TÁI DÙNG 100% logic mở overlay đã
+           có sẵn, không viết lại gì. -->
       <!-- HƯỚNG DẪN SỬ DỤNG + LỘ TRÌNH HỌC — đặt NGAY ĐẦU hàng icon phụ
            (luôn thấy đầu tiên) vì đây là nơi người mới vào app nên xem
            trước tiên để biết dùng gì, theo thứ tự nào. Xem #helpGuideOverlay. -->
       <button id="helpGuideBtn" aria-label="Hướng dẫn sử dụng & lộ trình học" data-tip="Hướng dẫn" data-tip-below
         data-i18n-aria="aria_help" data-i18n-tip="tip_help"
-        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        class="hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="help-circle" class="w-[18px] h-[18px]"></i>
       </button>
-      <!-- LUYỆN ÂM KHÓ (minimal pairs) — tính năng luyện phát âm ĐỘC LẬP
-           với bài đọc đang dán (không cần dán văn bản trước mới dùng
-           được), nên đặt ở HEADER (luôn thấy, luôn bấm được) thay vì
-           trong khung nhập/thanh công cụ kết quả. Xem #minimalPairsOverlay. -->
+      <!-- LUYỆN ÂM KHÓ (minimal pairs) — gom vào headerMoreMenu (nút
+           "ít quan trọng hơn" theo đánh giá, không cần luôn hiện trực
+           tiếp). Nút gốc vẫn giữ nguyên, chỉ ẩn khỏi hàng icon chính.
+           Xem #minimalPairsOverlay. -->
       <button id="minimalPairsBtn" aria-label="Luyện âm khó (minimal pairs)" data-tip="Luyện âm khó" data-tip-below
         data-i18n-aria="aria_minimalpairs" data-i18n-tip="tip_minimalpairs"
-        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        class="hidden w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="ear" class="w-[18px] h-[18px]"></i>
       </button>
       <!-- HỌC TỪ & MẸO TIẾNG ANH — dành cho người hoàn toàn mới, CHƯA CẦN
@@ -1353,84 +1377,54 @@
            hàn lâm. Xem #wordLearnOverlay. -->
       <button id="wordLearnBtn" aria-label="Học từ & mẹo tiếng Anh" data-tip="Học từ & mẹo" data-tip-below
         data-i18n-aria="aria_wordlearn" data-i18n-tip="tip_wordlearn"
-        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        class="hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="graduation-cap" class="w-[18px] h-[18px]"></i>
       </button>
-      <!-- LUYỆN NGHE CHÉP CHÍNH TẢ (dictation) — khác với mọi tính năng
-           khác (luôn hiện SẴN chữ tiếng Anh + đọc theo = luyện NÓI/đọc),
-           đây là tính năng luyện NGHE THUẦN TUÝ: ẩn chữ, chỉ nghe rồi tự
-           gõ lại — bắt buộc tai phải hiểu được câu, không "đọc theo" ăn
-           gian được. Dùng CHÍNH đoạn văn bản người dùng đang xử lý trong
-           app (không cần tìm nguồn nghe nào khác ở ngoài) — hoàn thiện bộ
-           đôi NGHE (tính năng này) + NÓI (Shadowing/Học từ/Luyện âm) ngay
-           trong 1 app, đúng mục tiêu "nghe nói fluent không cần đi đâu
-           khác". Xem #dictationOverlay. -->
+      <!-- LUYỆN NGHE CHÉP CHÍNH TẢ (dictation) — gom vào headerMoreMenu.
+           Xem #dictationOverlay. -->
       <button id="dictationBtn" aria-label="Luyện nghe chép chính tả" data-tip="Luyện nghe" data-tip-below
         data-i18n-aria="aria_dictation" data-i18n-tip="tip_dictation"
-        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        class="hidden w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="headphones" class="w-[18px] h-[18px]"></i>
       </button>
-      <!-- TRÒ CHƠI PHẢN XẠ NHANH (reaction game) — khác hẳn các tính năng
-           luyện tập có hệ thống khác (đều ĐỌC/NGHE nghiêm túc theo thứ tự),
-           đây là 1 trò chơi NHẸ NHÀNG, có giới hạn thời gian từng câu, tạo
-           cảm giác "chơi" thay vì "học" — giúp đổi không khí, ôn lại từ
-           vựng đã học theo kiểu phản xạ nhanh (nhìn từ -> chọn nghĩa đúng
-           trong vài giây) thay vì đọc chậm rãi như các tính năng khác.
-           Dùng lại CHÍNH kho từ vựng đã có (WORD_LEARN_GROUPS), không cần
-           soạn nội dung riêng. Xem #reactionGameOverlay. -->
+      <!-- TRÒ CHƠI PHẢN XẠ NHANH (reaction game) — gom vào headerMoreMenu.
+           Xem #reactionGameOverlay. -->
       <button id="reactionGameBtn" aria-label="Trò chơi phản xạ nhanh — đoán nghĩa từ" data-tip="Trò chơi" data-tip-below
         data-i18n-aria="aria_reactiongame" data-i18n-tip="tip_reactiongame"
-        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        class="hidden w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="zap" class="w-[18px] h-[18px]"></i>
       </button>
-      <!-- NÓI TỰ DO — xem comment HTML đầy đủ tại #freeSpeakingOverlay. -->
+      <!-- NÓI TỰ DO — gom vào headerMoreMenu. Xem #freeSpeakingOverlay. -->
       <button id="freeSpeakingBtn" aria-label="Nói tự do — luyện nói theo chủ đề gợi ý" data-tip="Nói tự do" data-tip-below
         data-i18n-aria="aria_freespeaking" data-i18n-tip="tip_freespeaking"
-        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        class="hidden w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="mic-2" class="w-[18px] h-[18px]"></i>
       </button>
-      <!-- TIẾN ĐỘ HỌC TẬP — phần tổng hợp tiến độ (Chuỗi ngày học/Lộ
-           trình/Học từ/Luyện âm khó) ĐÃ CÓ SẴN nhưng chỉ hiện trong menu
-           Tài khoản (#accountMenu), mà menu Tài khoản lại tự ẩn hoàn toàn
-           khi chưa cấu hình Supabase thật (xem SUPABASE_URL ở đầu script)
-           — nghĩa là HẦU HẾT người dùng hiện tại KHÔNG BAO GIỜ thấy được
-           tiến độ của chính mình dù app vẫn âm thầm lưu đầy đủ vào
-           localStorage. Nút này mở 1 overlay riêng, KHÔNG phụ thuộc đăng
-           nhập, tái dùng lại CHÍNH các hàm tính đã có (computeStudyStreak,
-           loadLearningPath, loadWordLearnDoneSet, loadMinimalPairsDoneSet)
-           — chỉ thêm 1 nơi HIỂN THỊ mới, không tính toán lại gì cả. Xem
-           #progressOverlay, renderProgressOverlay(). -->
+      <!-- TIẾN ĐỘ HỌC TẬP — gom vào headerMoreMenu. Xem #progressOverlay,
+           renderProgressOverlay(). -->
       <button id="progressBtn" aria-label="Xem tiến độ học tập của bạn" data-tip="Tiến độ" data-tip-below
         data-i18n-aria="aria_progress" data-i18n-tip="tip_progress"
-        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        class="hidden w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="bar-chart-3" class="w-[18px] h-[18px]"></i>
       </button>
-      <!-- CÂU CẦN LUYỆN THÊM — danh sách câu người dùng tự lưu lại lúc
-           đang Shadowing (nút "Lưu câu khó" trong khung kết quả mỗi câu,
-           xem renderShadowResultPanel). Theo đúng khuyến nghị thực tế khi
-           luyện Shadowing: kéo riêng câu hay vấp ra luyện cho mượt rồi
-           mới sang câu khác, thay vì đọc lướt 1 lần rồi quên câu khó.
+      <!-- CÂU CẦN LUYỆN THÊM — gom vào headerMoreMenu (badge số câu đã lưu
+           mirror lên headerMoreBtn, xem updateSavedSentencesBadge()).
            Xem #savedSentencesOverlay. -->
       <button id="savedSentencesBtn" aria-label="Câu cần luyện thêm" data-tip="Câu cần luyện" data-tip-below
         data-i18n-aria="aria_savedsentences" data-i18n-tip="tip_savedsentences"
-        class="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        class="hidden relative w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="bookmark" class="w-[18px] h-[18px]"></i>
         <!-- Số câu đã lưu — giúp biết ngay có bao nhiêu câu cần luyện mà
              không cần mở modal ra xem (xem updateSavedSentencesBadge()). -->
         <span id="savedSentencesBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center leading-none"></span>
       </button>
-      <!-- NGÔN NGỮ (GỘP CHUNG) — trước đây có 2 icon riêng (Ngôn ngữ giao
-           diện + Ngôn ngữ xem nghĩa), người dùng phản hồi header quá
-           nhiều/loạn. Gộp vào 1 nút "languages" DUY NHẤT, mở popover chia
-           2 phần rõ ràng: "Giao diện" (vi/en, đổi chữ trên toàn bộ nút/
-           nhãn) và "Ngôn ngữ xem nghĩa" (vi/en/zh-CN/ko/ja, chỉ đổi nghĩa
-           từ/câu trong bài đọc — KHÔNG đổi ngôn ngữ đang HỌC, luôn tiếng
-           Anh). 2 khái niệm VẪN khác nhau hoàn toàn, chỉ gộp UI cho gọn —
-           xem setUiLang()/setNativeLang() (không đổi logic, chỉ đổi nơi
-           đặt nút bấm). Huy hiệu trên icon ưu tiên hiện uiLang trước (vd
-           "EN"), nếu uiLang đang "vi" thì hiện mã nativeLang thay vào (vd
-           "中") — không hiện cả 2 cùng lúc vì icon quá nhỏ. -->
-      <div class="relative">
+      <!-- NGÔN NGỮ (GỘP CHUNG) — gom vào headerMoreMenu (nhúng thẳng 3 lựa
+           chọn ngay trong menu, không mở popover lồng riêng, để hoạt động
+           đúng cả khi header icon bị ẩn hoàn toàn trên mobile). Nút gốc +
+           popover riêng (#langMenu) vẫn giữ trong DOM để tái dùng hàm
+           setUiLang()/updateLangBadge(), nhưng ẩn vĩnh viễn khỏi hàng
+           icon — xem .header-menu-lang-option trong #headerMoreMenu. -->
+      <div class="relative hidden">
         <button id="langBtn" aria-label="Ngôn ngữ" data-tip="Ngôn ngữ" data-tip-below data-i18n-tip="tip_lang_combined" data-i18n-aria="tip_lang_combined"
           class="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
           <i data-lucide="languages" class="w-[18px] h-[18px]"></i>
@@ -1454,11 +1448,9 @@
           </button>
         </div>
       </div>
-      <!-- Chọn màu chủ đề website: popover 8 lựa chọn (Indigo mặc định +
-           Hồng/Xanh lá/Xanh dương/Cam/Đỏ/Tím/Pastel) — đổi TOÀN BỘ màu
-           nhấn (nút, viền active, highlight...) qua biến CSS --accent-*,
-           không cần soạn lại từng thành phần riêng. -->
-      <div class="relative">
+      <!-- Chọn màu chủ đề website — cùng lý do gom vào headerMoreMenu như
+           Ngôn ngữ ở trên (nhúng thẳng swatches trong menu). -->
+      <div class="relative hidden">
         <button id="themePickerBtn" aria-label="Chọn màu chủ đề" data-i18n-aria="theme_picker_aria" data-tip="Màu chủ đề" data-tip-below
           data-i18n-tip="tip_theme"
           class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
@@ -1470,7 +1462,7 @@
         </div>
       </div>
       <button id="themeToggle" aria-label="Chuyển sáng / tối" data-tip="Sáng/Tối" data-tip-below data-i18n-tip="tip_darkmode"
-        class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+        class="hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="moon" class="w-[18px] h-[18px]" id="themeIconMoon"></i>
         <i data-lucide="sun" class="w-[18px] h-[18px] hidden" id="themeIconSun"></i>
       </button>
@@ -1481,6 +1473,16 @@
            nhập (xem onAuthStateChange trong script). Đăng nhập CHỈ để
            đồng bộ tiến độ học giữa nhiều thiết bị — không đăng nhập vẫn
            dùng được toàn bộ app bình thường như trước (lưu localStorage). -->
+      <!-- LƯU Ý: KHÔNG thêm class responsive "hidden sm:..." ở đây như 3
+           nút quan trọng khác phía trên — nút này đã có logic ẩn/hiện
+           RIÊNG do JS kiểm soát hoàn toàn theo trạng thái đăng nhập/cấu
+           hình Supabase (xem setAccountUIFromUser()/initAuth()). Nếu
+           thêm "sm:inline-flex" ở đây, quy tắc CSS responsive (luôn nằm
+           SAU trong stylesheet đã biên dịch) sẽ THẮNG class "hidden" JS
+           gán — khiến nút hiện SAI ngay cả khi chưa cấu hình Supabase.
+           Mục "Đăng nhập" trong headerMoreMenu (mobile) vẫn delegate
+           .click() bình thường, an toàn vì không đụng tới class hiển thị
+           của chính nút này. -->
       <button id="authOpenBtn" aria-label="Đăng nhập / Đăng ký" data-tip="Đăng nhập" data-tip-below data-i18n-tip="tip_login"
         class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-sm font-semibold text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] transition">
         <i data-lucide="log-in" class="w-4 h-4"></i> <span class="hidden sm:inline" data-i18n="login_label">Đăng nhập</span>
@@ -1512,8 +1514,82 @@
           </button>
         </div>
       </div>
+      <!-- NÚT GOM GỌN "headerMoreBtn" — chứa TẤT CẢ tính năng "ít quan
+           trọng hơn" (Luyện âm khó/Luyện nghe/Trò chơi/Nói tự do/Tiến độ/
+           Câu cần luyện/Ngôn ngữ/Màu chủ đề) để đỡ loạn, LUÔN hiện cả
+           desktop lẫn mobile. Trên mobile, 4 mục "quan trọng" phía trên
+           (Hướng dẫn/Học từ/Sáng-Tối/Tài khoản) cũng bị ẩn hết (class
+           "hidden sm:flex"/"hidden sm:inline-flex"), nên 4 mục đó được
+           LẶP LẠI bên trong menu này với class "sm:hidden" (chỉ hiện ở
+           mobile, vì desktop đã có icon riêng rồi, tránh trùng lặp). -->
+      <div class="relative">
+        <button id="headerMoreBtn" aria-label="Thêm tính năng" data-i18n-aria="header_more_aria" data-tip="Thêm" data-tip-below data-i18n-tip="header_more_tip"
+          class="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+          <i data-lucide="menu" class="w-[18px] h-[18px]"></i>
+          <span id="headerMoreBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center leading-none"></span>
+        </button>
+        <div id="headerMoreMenu" class="hidden absolute right-0 top-full mt-2 w-64 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-1.5 z-30 max-h-[80vh] overflow-y-auto">
+          <!-- 4 mục mobile-only — delegate .click() lên đúng nút gốc đã
+               ẩn phía trên (helpGuideBtn/wordLearnBtn/themeToggle/
+               authOpenBtn), tái dùng 100% logic mở overlay có sẵn. -->
+          <button type="button" class="header-more-item sm:hidden" data-target="helpGuideBtn">
+            <i data-lucide="help-circle" class="w-4 h-4"></i> <span data-i18n="tip_help">Hướng dẫn</span>
+          </button>
+          <button type="button" class="header-more-item sm:hidden" data-target="wordLearnBtn">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i> <span data-i18n="tip_wordlearn">Học từ & mẹo</span>
+          </button>
+          <button type="button" class="header-more-item sm:hidden" data-target="themeToggle">
+            <i data-lucide="sun-moon" class="w-4 h-4"></i> <span data-i18n="tip_darkmode">Sáng/Tối</span>
+          </button>
+          <button type="button" class="header-more-item sm:hidden" data-target="authOpenBtnOrAccount">
+            <i data-lucide="log-in" class="w-4 h-4"></i> <span data-i18n="tip_login">Đăng nhập</span>
+          </button>
+          <div class="h-px bg-slate-100 dark:bg-slate-800 my-1 sm:hidden"></div>
+          <!-- 8 mục LUÔN hiện trong menu (cả desktop lẫn mobile) — đây là
+               nhóm "ít quan trọng hơn" theo đánh giá, không cần icon riêng
+               thường trực nữa. -->
+          <button type="button" class="header-more-item" data-target="minimalPairsBtn">
+            <i data-lucide="ear" class="w-4 h-4"></i> <span data-i18n="tip_minimalpairs">Luyện âm khó</span>
+          </button>
+          <button type="button" class="header-more-item" data-target="dictationBtn">
+            <i data-lucide="headphones" class="w-4 h-4"></i> <span data-i18n="tip_dictation">Luyện nghe</span>
+          </button>
+          <button type="button" class="header-more-item" data-target="reactionGameBtn">
+            <i data-lucide="zap" class="w-4 h-4"></i> <span data-i18n="tip_reactiongame">Trò chơi</span>
+          </button>
+          <button type="button" class="header-more-item" data-target="freeSpeakingBtn">
+            <i data-lucide="mic-2" class="w-4 h-4"></i> <span data-i18n="tip_freespeaking">Nói tự do</span>
+          </button>
+          <button type="button" class="header-more-item" data-target="progressBtn">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i> <span data-i18n="tip_progress">Tiến độ</span>
+          </button>
+          <button type="button" class="header-more-item" data-target="savedSentencesBtn">
+            <i data-lucide="bookmark" class="w-4 h-4"></i> <span data-i18n="tip_savedsentences">Câu cần luyện</span>
+            <span id="headerMoreSavedCount" class="hidden ml-auto text-[10px] font-bold bg-rose-600 text-white rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center"></span>
+          </button>
+          <div class="h-px bg-slate-100 dark:bg-slate-800 my-1"></div>
+          <!-- Ngôn ngữ — NHÚNG THẲNG 3 lựa chọn ngay trong menu (không mở
+               popover lồng #langMenu riêng, vì #langMenu nằm trong 1
+               wrapper bị ẩn vĩnh viễn — mở trực tiếp ở đây mới chắc chắn
+               hiển thị đúng trên MỌI kích thước màn hình). Class riêng
+               "header-menu-lang-option" (KHÁC "lang-combined-option" để
+               tránh bị đếm trùng 2 lần ở mọi chỗ query theo class cũ),
+               nhưng logic xử lý giống hệt (gọi setUiLang+setNativeLang). -->
+          <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 px-2.5 pt-1.5 pb-0.5" data-i18n="tip_lang_combined">Ngôn ngữ</p>
+          <div class="flex gap-1 px-1 pb-1">
+            <button type="button" class="header-menu-lang-option flex-1 text-center px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="vi">Tiếng Việt</button>
+            <button type="button" class="header-menu-lang-option flex-1 text-center px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="en">English</button>
+            <button type="button" class="header-menu-lang-option flex-1 text-center px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="zh-CN">中文</button>
+          </div>
+          <!-- Màu chủ đề — tương tự, nhúng thẳng swatches (tái dùng
+               THEME_OPTIONS qua renderHeaderMenuThemeSwatches(), xem JS). -->
+          <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 px-2.5 pt-1.5 pb-0.5" data-i18n="tip_theme">Màu chủ đề</p>
+          <div id="headerMoreThemeSwatches" class="grid grid-cols-6 gap-1.5 px-1 pb-1.5"></div>
+        </div>
+      </div>
     </div>
   </div>
+
 
   <!-- ============================================================
        THANH ĐIỀU KHIỂN ĐỌC — HÀNG RIÊNG (row 2) ngay dưới hàng logo+theme,
@@ -4420,6 +4496,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       lp_setup_level_q: "Bạn đang ở trình độ nào?", lp_setup_genre_q: "Bạn thích chủ đề nào? (chọn 1 hoặc nhiều)",
       lp_setup_create_btn: "Tạo lộ trình cho tôi", lp_my_path_label: "Lộ trình của bạn", lp_change_choice_btn: "Đổi lựa chọn",
       theme_picker_aria: "Chọn màu chủ đề",
+      header_more_aria: "Thêm tính năng", header_more_tip: "Thêm",
       minimalpairs_title: "Luyện âm khó", minimalpairs_choose_pair_desc: "Chọn 1 cặp âm người Việt hay nhầm khi nói tiếng Anh để luyện riêng:",
       progress_title: "Tiến độ học tập của bạn",
       progress_sync_note: "Tiến độ được lưu trên chính máy/trình duyệt này. Đăng nhập (nếu có) sẽ đồng bộ tiến độ giữa nhiều thiết bị.",
@@ -4622,6 +4699,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       lp_setup_level_q: "What's your current level?", lp_setup_genre_q: "What topics do you like? (pick 1 or more)",
       lp_setup_create_btn: "Create my path", lp_my_path_label: "Your Learning Path", lp_change_choice_btn: "Change choices",
       theme_picker_aria: "Choose theme color",
+      header_more_aria: "More features", header_more_tip: "More",
       minimalpairs_title: "Minimal Pairs Practice", minimalpairs_choose_pair_desc: "Pick a sound pair Vietnamese speakers often confuse to practice separately:",
       progress_title: "Your Learning Progress",
       progress_sync_note: "Progress is saved on this device/browser. Logging in (if available) will sync progress across devices.",
@@ -4865,6 +4943,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       lp_setup_level_q: "你目前是什么水平？", lp_setup_genre_q: "你喜欢哪些主题？（可多选）",
       lp_setup_create_btn: "为我生成路线", lp_my_path_label: "你的学习路线", lp_change_choice_btn: "更改选择",
       theme_picker_aria: "选择主题颜色",
+      header_more_aria: "更多功能", header_more_tip: "更多",
       minimalpairs_title: "发音难点练习", minimalpairs_choose_pair_desc: "选择一组越南人常混淆的发音单独练习：",
       progress_title: "你的学习进度",
       progress_sync_note: "进度保存在本设备/浏览器上。登录（如支持）后可在多台设备间同步进度。",
@@ -11321,6 +11400,119 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     }
   });
 
+  // ------------------------------------------------------------------
+  // NÚT GOM GỌN "headerMoreBtn" — theo phản hồi người dùng "chỉ chừa icon
+  // quan trọng, ít quan trọng gom vào menu hamburger, mobile gom hết vào
+  // hamburger cho đỡ loạn". Các mục đơn giản (mở overlay riêng) chỉ cần
+  // gọi .click() lên đúng nút gốc đã ẩn — tái dùng 100% handler có sẵn,
+  // an toàn vì overlay đích là phần tử TOP-LEVEL riêng, không phụ thuộc
+  // vị trí/kích thước của nút gốc dù nút đó đang bị "hidden". Riêng
+  // Ngôn ngữ + Màu chủ đề KHÔNG delegate kiểu này (popover gốc #langMenu/
+  // #themePickerMenu lồng ngay trong nút đã ẩn -> không có chỗ hiện ra),
+  // nên nhúng thẳng lựa chọn ngay trong #headerMoreMenu (xem bên dưới).
+  // ------------------------------------------------------------------
+  const headerMoreBtn = document.getElementById("headerMoreBtn");
+  const headerMoreMenu = document.getElementById("headerMoreMenu");
+  headerMoreBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willOpen = headerMoreMenu.classList.contains("hidden");
+    headerMoreMenu.classList.toggle("hidden");
+    if (willOpen) {
+      // Định vị bằng "fixed" + toạ độ tính tay từ headerMoreBtn, KHÔNG dùng
+      // "absolute right-0" thuần CSS — vì hàng icon cha (div bọc các icon
+      // header) có thể co lại chỉ còn đúng 36px (khi mọi icon khác đã ẩn
+      // hết trên mobile), khiến "right-0" neo theo đúng cái hàng đã co
+      // nhỏ đó (lệch hẳn sang trái, tràn ra ngoài màn hình bên trái) thay
+      // vì neo theo rìa phải MÀN HÌNH THẬT như ý muốn. Tính lại mỗi lần mở
+      // để luôn đúng dù xoay màn hình/đổi kích thước cửa sổ.
+      const rect = headerMoreBtn.getBoundingClientRect();
+      headerMoreMenu.style.position = "fixed";
+      headerMoreMenu.style.top = (rect.bottom + 8) + "px";
+      headerMoreMenu.style.right = (window.innerWidth - rect.right) + "px";
+      headerMoreMenu.style.left = "auto";
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (!headerMoreMenu.classList.contains("hidden") && !headerMoreMenu.contains(e.target) && e.target !== headerMoreBtn && !headerMoreBtn.contains(e.target)) {
+      headerMoreMenu.classList.add("hidden");
+    }
+  });
+  headerMoreMenu.querySelectorAll(".header-more-item[data-target]").forEach(item => {
+    item.addEventListener("click", () => {
+      headerMoreMenu.classList.add("hidden");
+      const targetId = item.dataset.target;
+      // "authOpenBtnOrAccount" = bấm đúng nút Đăng nhập HOẶC Tài khoản tuỳ
+      // trạng thái đăng nhập hiện tại (chỉ 1 trong 2 đang thật sự hiển thị
+      // tại 1 thời điểm, xem toggleAuthUI()).
+      if (targetId === "authOpenBtnOrAccount") {
+        const openBtn = document.getElementById("authOpenBtn");
+        const acctBtn = document.getElementById("accountMenuBtn");
+        if (openBtn && !openBtn.classList.contains("hidden")) openBtn.click();
+        else if (acctBtn) acctBtn.click();
+        return;
+      }
+      const target = document.getElementById(targetId);
+      if (target) target.click();
+    });
+  });
+  // Ngôn ngữ nhúng thẳng trong headerMoreMenu — logic giống hệt
+  // .lang-combined-option (xem setUiLang()), chỉ khác class để không bị
+  // đếm trùng ở querySelectorAll(".lang-combined-option") chỗ khác.
+  headerMoreMenu.querySelectorAll(".header-menu-lang-option").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const lang = btn.dataset.lang;
+      setUiLang(lang);
+      setNativeLang(lang);
+      saveState();
+      headerMoreMenu.classList.add("hidden");
+    });
+  });
+  // Màu chủ đề nhúng thẳng trong headerMoreMenu — render 6 swatch nhỏ,
+  // tái dùng THEME_OPTIONS + themeLabel() giống renderThemeSwatches().
+  function renderHeaderMenuThemeSwatches() {
+    const menu = document.getElementById("headerMoreThemeSwatches");
+    if (!menu) return;
+    menu.innerHTML = "";
+    const current = document.documentElement.getAttribute("data-accent") || "indigo";
+    THEME_OPTIONS.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.title = themeLabel(opt.key);
+      btn.setAttribute("aria-label", t("tip_theme") + " " + themeLabel(opt.key));
+      btn.dataset.themeKey = opt.key;
+      btn.className = "header-menu-theme-swatch" + (opt.key === current ? " active" : "");
+      btn.style.background = opt.bgSwatch;
+      btn.innerHTML = `<span style="display:block;width:10px;height:10px;border-radius:999px;margin:auto;background:${opt.accentSwatch};"></span>`;
+      btn.addEventListener("click", () => {
+        applyColorTheme(opt.key);
+        saveState();
+        renderThemeSwatches();
+        renderHeaderMenuThemeSwatches();
+      });
+      menu.appendChild(btn);
+    });
+  }
+  renderHeaderMenuThemeSwatches();
+  // Mirror số câu đã lưu lên headerMoreBtn + dòng "Câu cần luyện" trong
+  // menu — vì icon gốc (savedSentencesBtn) giờ bị ẩn vĩnh viễn, không còn
+  // chỗ nào khác hiện số này cho người dùng thấy ngay mà không cần mở menu.
+  const _origUpdateSavedSentencesBadge = updateSavedSentencesBadge;
+  updateSavedSentencesBadge = function () {
+    _origUpdateSavedSentencesBadge();
+    const n = loadSavedSentences().length;
+    const headerBadge = document.getElementById("headerMoreBadge");
+    const menuCount = document.getElementById("headerMoreSavedCount");
+    if (headerBadge) {
+      headerBadge.textContent = n > 99 ? "99+" : String(n);
+      headerBadge.classList.toggle("hidden", n === 0);
+    }
+    if (menuCount) {
+      menuCount.textContent = String(n);
+      menuCount.classList.toggle("hidden", n === 0);
+    }
+  };
+  updateSavedSentencesBadge();
+
   fontScaleToggleEl.querySelectorAll(".font-scale-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       setFontScale(btn.dataset.scale);
@@ -13313,6 +13505,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // đây là tính năng tuỳ chọn, app vẫn dùng bình thường không cần nó.
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY || typeof window.supabase === "undefined") {
       authOpenBtn.classList.add("hidden");
+      // Ẩn luôn dòng "Đăng nhập" trong headerMoreMenu (mobile) — tránh
+      // click chết (không mở được gì) khi tính năng đăng nhập hoàn toàn
+      // chưa cấu hình, xem comment tại khối delegate click headerMoreMenu.
+      const loginMenuItem = document.querySelector('.header-more-item[data-target="authOpenBtnOrAccount"]');
+      if (loginMenuItem) loginMenuItem.classList.add("hidden");
       return;
     }
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
