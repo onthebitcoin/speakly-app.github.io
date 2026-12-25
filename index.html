@@ -1331,14 +1331,14 @@
        thay vì mép dưới MÀN HÌNH THẬT) — lỗi CSS kinh điển khi filter trên
        ancestor phá vỡ fixed-positioning bình thường của descendant. -->
   <div id="headerBar" class="border-b border-slate-200/80 dark:border-slate-800 bg-[var(--bg-page)]/90 backdrop-blur-md">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 flex-wrap">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-[var(--accent-600)] dark:bg-[var(--accent-500)] flex items-center justify-center text-white shadow-sm shadow-[var(--accent-600)]/30">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+      <div class="w-9 h-9 rounded-xl bg-[var(--accent-600)] dark:bg-[var(--accent-500)] flex items-center justify-center text-white shadow-sm shadow-[var(--accent-600)]/30 flex-none">
         <i data-lucide="book-open-text" class="w-5 h-5"></i>
       </div>
-      <div class="leading-tight">
+      <div class="leading-tight min-w-0">
         <p class="font-bold text-[15px] text-slate-900 dark:text-white tracking-tight">ReadFluent</p>
-        <p class="text-[11px] text-slate-500 dark:text-slate-400 -mt-0.5" data-i18n="tagline">Luyện đọc tiếng Anh · IPA · Dịch nghĩa</p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 -mt-0.5 truncate max-w-[9.5rem] sm:max-w-none" data-i18n="tagline">Luyện đọc · IPA · Nghĩa</p>
       </div>
       <!-- CHUỖI NGÀY HỌC (streak) — chỉ hiện SAU KHI có ít nhất 1 ngày đã
            học (ẩn hoàn toàn với người dùng hoàn toàn mới, tránh rối mắt).
@@ -1351,15 +1351,14 @@
       </div>
     </div>
 
-    <!-- BUG đã phát hiện khi tự kiểm tra: ở màn hình hẹp (~375px), 6 icon
-         (Hướng dẫn/Luyện âm khó/Học từ/Màu/Sáng-Tối/Tài khoản) CỘNG logo
-         rộng hơn cả viewport (409-432px > 375px) -> hàng icon bị TRÀN ra
-         ngoài, icon cuối + menu xổ xuống từ nó bị CẮT MẤT 1 phần, chữ
-         trong menu đọc không trọn vẹn. Thêm flex-wrap ở hàng cha (trên) để
-         hàng icon tự XUỐNG DÒNG RIÊNG khi không đủ chỗ, thay vì tràn ra
-         ngoài màn hình; justify-center để hàng icon khi xuống dòng riêng
-         vẫn nằm giữa cân đối, không lệch trái dính logo. -->
-    <div class="flex items-center gap-2 flex-wrap justify-center">
+    <!-- BUG đã phát hiện khi tự kiểm tra (CŨ): ở màn hình rất hẹp (~320px),
+         logo+tagline dài đẩy hàng icon phụ (chỉ còn headerMoreBtn trên
+         mobile, các icon khác đã gom vào menu từ trước) XUỐNG DÒNG RIÊNG,
+         trông như lỗi layout — ĐÃ SỬA TẬN GỐC bằng cách giới hạn max-width +
+         truncate cho tagline (xem "leading-tight min-w-0" phía trên) để
+         logo luôn gọn, không còn cần flex-wrap tràn dòng ở đây nữa. Giữ
+         flex-none để cụm icon phải không bị co lại bất thường. -->
+    <div class="flex items-center gap-2 flex-none">
       <!-- MỚI: gọn header — chỉ còn Hướng dẫn/Học từ/Sáng-Tối/Tài khoản hiện
            TRỰC TIẾP trên desktop (xem class "hidden sm:flex" bên dưới),
            CÒN LẠI (Luyện âm khó/Luyện nghe/Trò chơi/Nói tự do/Tiến độ/
@@ -4459,7 +4458,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // ========================================================================
   const UI_STRINGS = {
     vi: {
-      tagline: "Luyện đọc tiếng Anh · IPA · Dịch nghĩa",
+      tagline: "Luyện đọc · IPA · Nghĩa",
       tip_help: "Hướng dẫn", aria_help: "Hướng dẫn sử dụng & lộ trình học",
       tip_minimalpairs: "Luyện âm khó", aria_minimalpairs: "Luyện âm khó (minimal pairs)",
       tip_wordlearn: "Học từ & mẹo", aria_wordlearn: "Học từ & mẹo tiếng Anh",
@@ -4691,7 +4690,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       translate_failed: "Không dịch được câu này.",
     },
     en: {
-      tagline: "English Reading, Pronunciation & Meaning Practice",
+      tagline: "Reading · IPA · Meaning",
       tip_help: "Guide", aria_help: "User guide & learning roadmap",
       tip_minimalpairs: "Hard Sounds", aria_minimalpairs: "Practice hard sounds (minimal pairs)",
       tip_wordlearn: "Vocabulary & Tips", aria_wordlearn: "English vocabulary & tips",
@@ -4923,7 +4922,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       translate_failed: "Couldn't translate this sentence.",
     },
     "zh-CN": {
-      tagline: "练习朗读英语 · 音标 · 释义",
+      tagline: "朗读 · 音标 · 释义",
       tip_help: "使用指南",
       aria_help: "使用指南和学习路线",
       tip_minimalpairs: "易混音练习",
