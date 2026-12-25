@@ -1577,15 +1577,9 @@
                nhưng logic xử lý giống hệt (gọi setUiLang+setNativeLang). -->
           <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 px-2.5 pt-1.5 pb-0.5" data-i18n="tip_lang_combined">Ngôn ngữ</p>
           <div class="flex gap-1 px-1 pb-1">
-            <button type="button" class="header-menu-lang-option flex-1 flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="vi">
-              <span>Tiếng Việt</span> <i data-lucide="check" class="w-3 h-3 text-[var(--accent-600)] hidden flex-none"></i>
-            </button>
-            <button type="button" class="header-menu-lang-option flex-1 flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="en">
-              <span>English</span> <i data-lucide="check" class="w-3 h-3 text-[var(--accent-600)] hidden flex-none"></i>
-            </button>
-            <button type="button" class="header-menu-lang-option flex-1 flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="zh-CN">
-              <span>中文</span> <i data-lucide="check" class="w-3 h-3 text-[var(--accent-600)] hidden flex-none"></i>
-            </button>
+            <button type="button" class="header-menu-lang-option flex-1 text-center px-1.5 py-1.5 rounded-lg text-xs font-medium border-2 border-transparent text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="vi">Tiếng Việt</button>
+            <button type="button" class="header-menu-lang-option flex-1 text-center px-1.5 py-1.5 rounded-lg text-xs font-medium border-2 border-transparent text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="en">English</button>
+            <button type="button" class="header-menu-lang-option flex-1 text-center px-1.5 py-1.5 rounded-lg text-xs font-medium border-2 border-transparent text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition" data-lang="zh-CN">中文</button>
           </div>
           <!-- Màu chủ đề — tương tự, nhúng thẳng swatches (tái dùng
                THEME_OPTIONS qua renderHeaderMenuThemeSwatches(), xem JS). -->
@@ -5061,14 +5055,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       const check = btn.querySelector(".lucide-check");
       if (check) check.classList.toggle("hidden", !active);
     });
-    // Bản sao trong headerMoreMenu (hamburger) — CÙNG LOGIC active/checkmark
-    // như trên, áp dụng riêng vì class khác (".header-menu-lang-option").
+    // Bản sao trong headerMoreMenu (hamburger) — hiện đang DÙNG, active
+    // thể hiện bằng border + nền + màu chữ khác nhau (THEO YÊU CẦU: không
+    // dùng icon check, dùng border/màu nút/màu chữ để phân biệt).
     document.querySelectorAll(".header-menu-lang-option").forEach(btn => {
       const active = btn.dataset.lang === uiLang;
-      btn.classList.toggle("bg-[var(--bg-subtle)]", active);
+      btn.classList.toggle("border-[var(--accent-600)]", active);
+      btn.classList.toggle("border-transparent", !active);
+      btn.classList.toggle("bg-[var(--accent-50)]", active);
+      btn.classList.toggle("dark:bg-[var(--accent-600)]/15", active);
+      btn.classList.toggle("text-[var(--accent-700)]", active);
+      btn.classList.toggle("dark:text-[var(--accent-400)]", active);
+      btn.classList.toggle("text-slate-700", !active);
+      btn.classList.toggle("dark:text-slate-200", !active);
       btn.classList.toggle("font-bold", active);
-      const check = btn.querySelector(".lucide-check");
-      if (check) check.classList.toggle("hidden", !active);
     });
     updateLangBadge(); // huy hiệu DUY NHẤT trên icon gộp — ưu tiên uiLang, xem comment updateLangBadge()
     applyUiLang();
