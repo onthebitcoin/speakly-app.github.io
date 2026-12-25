@@ -4347,6 +4347,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       selected_count_prefix: "Đã chọn: ", selected_count_suffix_letters: " chữ",
       alphabet_group_label: "🔤 Bảng chữ cái A-Z (học trước tiên nếu mới bắt đầu)",
       mp_done_label: "Đã luyện", mp_done_once_title: "Đã luyện qua 1 lượt",
+      lp_day_label: "Ngày", lp_today_badge: "Hôm nay nên học", lp_start_day_btn: "Bắt đầu →", lp_days_suffix: "ngày",
       alphabet_quick_tip: "Đọc TÊN GỌI của chữ cái (vd chữ \"W\" đọc là \"đắp-bồ-liu\"), không phải âm nó tạo ra trong 1 từ.",
       mp_show_full_guide: "Xem hướng dẫn phát âm đầy đủ", mp_read_aloud_label: "Đọc to từ này:",
       listen_sample_btn: "Nghe mẫu", record_and_score_btn: "Ghi âm & chấm",
@@ -4422,6 +4423,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       selected_count_prefix: "Selected: ", selected_count_suffix_letters: " letters",
       alphabet_group_label: "🔤 Alphabet A-Z (learn this first if you're a beginner)",
       mp_done_label: "Practiced", mp_done_once_title: "Practiced at least once",
+      lp_day_label: "Day", lp_today_badge: "Recommended for today", lp_start_day_btn: "Start →", lp_days_suffix: "days",
       alphabet_quick_tip: "Say the letter's NAME (e.g. the letter \"W\" is said as \"double-you\"), not the sound it makes in a word.",
       mp_show_full_guide: "See the full pronunciation guide", mp_read_aloud_label: "Say this out loud:",
       listen_sample_btn: "Listen", record_and_score_btn: "Record & Score",
@@ -4479,6 +4481,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // đang mở (minimalPairsGroupList rỗng nghĩa là chưa từng mở, bỏ qua).
     if (typeof renderMinimalPairsGroupList === "function" && minimalPairsGroupList && minimalPairsGroupList.children.length) renderMinimalPairsGroupList();
     if (typeof updateAlphabetPickerCount === "function" && alphabetPickerGrid && alphabetPickerGrid.children.length) updateAlphabetPickerCount();
+    // Lộ trình học (Hướng dẫn > tab Lộ trình): danh sách 49 ngày refresh lại
+    // NẾU đang mở (learningPathDayList rỗng = chưa từng render, bỏ qua).
+    if (typeof renderLearningPathView === "function" && learningPathDayList && learningPathDayList.children.length) renderLearningPathView();
     // Gợi ý nhanh "Đọc TÊN GỌI của chữ cái..." chỉ áp dụng cho nhóm Bảng
     // chữ cái — refresh lại NẾU đang xem đúng màn luyện nhóm đó.
     if (minimalPairsCurrentGroupId === "alphabet" && minimalPairsQuickTip && !minimalPairsPracticeView.classList.contains("hidden")) {
@@ -10335,7 +10340,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     { key: "co-ban", label: "Biết chút ít — đọc được từ đơn giản" },
     { key: "nen-tang", label: "Có nền tảng — muốn luyện sâu hơn" },
   ];
-  const LEARNING_PATH_PHASE_LABEL = { A: "🟢 Làm quen", B: "🟡 Cơ bản", C: "🟠 Nâng cao phát âm", D: "🔴 Thử thách & duy trì" };
+  const LEARNING_PATH_PHASE_LABEL = {
+    vi: { A: "🟢 Làm quen", B: "🟡 Cơ bản", C: "🟠 Nâng cao phát âm", D: "🔴 Thử thách & duy trì" },
+    en: { A: "🟢 Getting Started", B: "🟡 Basics", C: "🟠 Advanced Pronunciation", D: "🔴 Challenge & Maintain" },
+  };
 
   // Danh sách việc CỐ ĐỊNH cho từng giai đoạn — "genre" trong action kiểu
   // "sample" được thay bằng chủ đề NGƯỜI DÙNG CHỌN qua hàm g() bên dưới
@@ -10343,55 +10351,55 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   function buildLearningPathDays(level, genres) {
     const g = (i) => genres[i % genres.length];
     const ALL_DAYS = [
-      { phase: "A", title: "Luyện Bảng chữ cái A-Z", desc: "Học tên gọi 26 chữ cái trước khi học từ/câu — bước nền tảng đầu tiên nếu bạn hoàn toàn mới bắt đầu.", action: { type: "minimalpairs", id: "alphabet" } },
-      { phase: "A", title: "Học từ: Chào hỏi cơ bản", desc: "Nghe và đọc theo 8 từ chào hỏi cơ bản, không cần gõ gì.", action: { type: "word", id: "chao-hoi" } },
-      { phase: "A", title: "Học từ: Số đếm 1-10", desc: "Nghe và đọc theo các số đếm cơ bản.", action: { type: "word", id: "so-dem" } },
-      { phase: "A", title: "Học từ: Số đếm 20-1000", desc: "Học thêm số lớn hơn: chục, trăm, nghìn — cần cho giá cả, ngày tháng.", action: { type: "word", id: "so-dem-lon" } },
-      { phase: "A", title: "Học từ: Màu sắc", desc: "Nghe và đọc theo tên các màu sắc thông dụng.", action: { type: "word", id: "mau-sac" } },
-      { phase: "A", title: "Học từ: Ngày trong tuần", desc: "Nghe và đọc theo tên các ngày trong tuần, và hôm nay/mai/hôm qua.", action: { type: "word", id: "ngay-trong-tuan" } },
-      { phase: "A", title: "Học từ: Cảm xúc cơ bản", desc: "Nghe và đọc theo các từ diễn tả cảm xúc hay dùng nhất.", action: { type: "word", id: "cam-xuc" } },
-      { phase: "A", title: "Học từ: Nghề nghiệp", desc: "Nghe và đọc theo tên các nghề nghiệp thông dụng.", action: { type: "word", id: "nghe-nghiep" } },
-      { phase: "A", title: "Học từ: Phương tiện giao thông", desc: "Nghe và đọc theo tên các phương tiện đi lại thường gặp.", action: { type: "word", id: "phuong-tien" } },
-      { phase: "A", title: "Học từ: Thời tiết", desc: "Nghe và đọc theo các từ miêu tả thời tiết hay dùng nhất.", action: { type: "word", id: "thoi-tiet" } },
-      { phase: "A", title: "Học từ: Bộ phận cơ thể", desc: "Nghe và đọc theo tên các bộ phận cơ thể cơ bản.", action: { type: "word", id: "bo-phan-co-the" } },
-      { phase: "A", title: "Học từ: Trái cây", desc: "Nghe và đọc theo tên các loại trái cây thông dụng.", action: { type: "word", id: "trai-cay" } },
-      { phase: "A", title: "Học từ: Động vật", desc: "Nghe và đọc theo tên các con vật quen thuộc.", action: { type: "word", id: "dong-vat" } },
-      { phase: "A", title: "Học từ: Tháng trong năm", desc: "Nghe và đọc theo tên các tháng — cần cho ngày sinh, lịch hẹn.", action: { type: "word", id: "thang-trong-nam" } },
-      { phase: "A", title: "Học từ: Quần áo", desc: "Nghe và đọc theo tên các loại quần áo thường mặc.", action: { type: "word", id: "quan-ao" } },
-      { phase: "A", title: "Học từ: Gia đình", desc: "Nghe và đọc theo các từ gọi người thân trong gia đình.", action: { type: "word", id: "gia-dinh" } },
-      { phase: "A", title: "Đọc mẹo: Nghe trước, nói sau", desc: "Đọc mẹo quan trọng này trước khi bắt đầu đọc bài dài.", action: { type: "tips" } },
-      { phase: "A", title: "Đọc 1 bài mẫu mức Dễ", desc: "Chọn 1 câu hoặc cả bài mẫu Dễ thuộc chủ đề bạn thích, nghe mẫu rồi đọc theo.", action: { type: "sample", level: "de", genreIdx: 0 } },
-      { phase: "B", title: "Học từ: Đồ vật trong nhà", desc: "Nghe và đọc theo tên các đồ vật quen thuộc.", action: { type: "word", id: "do-vat" } },
-      { phase: "B", title: "Học từ: Thức ăn & đồ uống", desc: "Nghe và đọc theo tên món ăn, đồ uống thông dụng.", action: { type: "word", id: "thuc-an" } },
-      { phase: "B", title: "Đọc 1 bài mẫu mức Dễ khác", desc: "Đọc thêm 1 bài mẫu Dễ thuộc chủ đề bạn thích.", action: { type: "sample", level: "de", genreIdx: 1 } },
-      { phase: "B", title: "Học từ: Cụm giao tiếp thông dụng", desc: "Học các cụm câu dùng được ngay khi nói chuyện thật (chào hỏi, cảm ơn, hỏi giá...), không chỉ từ đơn lẻ.", action: { type: "word", id: "cum-giao-tiep" } },
-      { phase: "B", title: "Học từ: Động từ thường gặp", desc: "Nghe và đọc theo các động từ hay dùng hàng ngày.", action: { type: "word", id: "dong-tu" } },
-      { phase: "B", title: "Học từ: Tính từ thường gặp", desc: "Nghe và đọc theo các tính từ hay dùng.", action: { type: "word", id: "tinh-tu" } },
-      { phase: "B", title: "Học từ: Động từ thêm -ing", desc: "Luyện nói các động từ đã thêm -ing (đang làm gì) — vừa học từ vừa quen quy tắc ngữ pháp.", action: { type: "word", id: "dong-tu-ing" } },
-      { phase: "B", title: "Học từ: Động từ thêm -ed", desc: "Luyện nói các động từ đã thêm -ed (đã làm rồi) — quy tắc chia thì quá khứ đơn.", action: { type: "word", id: "dong-tu-ed" } },
-      { phase: "B", title: "Học từ: Đại từ nhân xưng & sở hữu", desc: "Luyện nói i/you/he/she... và my/your/his/her... — nền tảng để ghép câu.", action: { type: "word", id: "dai-tu" } },
-      { phase: "B", title: "Học từ: Từ để hỏi (what/where/when...)", desc: "Luyện nói các từ dùng để đặt câu hỏi — cần thiết để hỏi bất cứ điều gì.", action: { type: "word", id: "tu-de-hoi" } },
-      { phase: "B", title: "Luyện Shadowing cơ bản", desc: "Mở 1 bài mẫu Dễ, bật Shadowing tốc độ Chậm, tắt ghi âm — tập đọc đuổi theo nhịp.", action: { type: "sample", level: "de", genreIdx: 2 } },
-      { phase: "C", title: "Luyện âm khó: TH ↔ S", desc: "Âm \"th\" rất hay bị người Việt đọc nhầm thành \"s\" — luyện phân biệt.", action: { type: "minimalpairs", id: "th-s" } },
-      { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình", desc: "Thử sức với bài khó hơn một chút, thuộc chủ đề bạn thích.", action: { type: "sample", level: "tb", genreIdx: 0 } },
-      { phase: "C", title: "Học từ: Âm TH khó", desc: "Luyện thêm các từ chứa âm TH trong ngữ cảnh từ vựng thường gặp.", action: { type: "word", id: "am-th" } },
-      { phase: "C", title: "Luyện âm khó: R ↔ L", desc: "Cặp âm người Việt hay nhầm nhất — luyện phân biệt kỹ.", action: { type: "minimalpairs", id: "r-l" } },
-      { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình khác", desc: "Đọc thêm 1 bài Trung bình thuộc chủ đề khác bạn thích.", action: { type: "sample", level: "tb", genreIdx: 1 } },
-      { phase: "C", title: "Shadowing có chấm điểm", desc: "Bật \"Ghi âm + chấm điểm\" trong Shadowing, xem từ nào bị tô đỏ/vàng để sửa.", action: { type: "sample", level: "tb", genreIdx: 2 } },
-      { phase: "C", title: "Luyện nghe chép chính tả", desc: "Ẩn hẳn chữ, chỉ nghe rồi tự gõ lại — khó hơn hẳn vừa nhìn chữ vừa nghe, giúp tai quen với tốc độ nói thật.", action: { type: "dictation" } },
-      { phase: "C", title: "Thử chế độ Nghe trước khi xem chữ", desc: "Tick ô \"🎧 Nghe trước khi xem chữ\", chọn 1 bài mẫu, nghe kỹ rồi mới xem lại chữ để kiểm tra mình nghe đúng chưa.", action: { type: "listenfirst", level: "tb", genreIdx: 1 } },
-      { phase: "C", title: "Học từ: Tính từ so sánh hơn & nhất", desc: "Luyện nói các tính từ so sánh (bigger, happier...) — quy tắc hay dùng khi mô tả, so sánh.", action: { type: "word", id: "tinh-tu-so-sanh" } },
-      { phase: "C", title: "Học từ: Danh từ số nhiều", desc: "Luyện nói các danh từ số nhiều (books, cities, children...) — gồm cả quy tắc và bất quy tắc.", action: { type: "word", id: "danh-tu-so-nhieu" } },
-      { phase: "C", title: "Học từ: Giới từ chỉ nơi chốn (in/on/at)", desc: "Luyện nói các cụm giới từ chỉ nơi chốn hay dùng trong câu.", action: { type: "word", id: "gioi-tu" } },
-      { phase: "C", title: "Học từ: Động từ khuyết thiếu (can/should/must...)", desc: "Luyện nói can/could/should/must... — rất hay dùng để xin phép, khuyên, diễn tả khả năng.", action: { type: "word", id: "dong-tu-khuyet-thieu" } },
-      { phase: "C", title: "Học từ: Liên từ nối câu (and/but/because...)", desc: "Luyện nói các liên từ cơ bản — cần để ghép 2 câu đơn thành câu dài, tự nhiên hơn.", action: { type: "word", id: "lien-tu" } },
-      { phase: "D", title: "Học từ: Từ nhiều âm tiết", desc: "Luyện các từ dài, dễ sai trọng âm.", action: { type: "word", id: "tu-dai" } },
-      { phase: "D", title: "Đọc 1 bài mẫu mức Khó", desc: "Thử sức với 1 bài mẫu mức Khó thuộc chủ đề bạn thích.", action: { type: "sample", level: "kho", genreIdx: 0 } },
-      { phase: "D", title: "Học từ: Âm cuối dễ nuốt", desc: "Luyện giữ rõ âm cuối (-s, -ed) hay bị bỏ qua.", action: { type: "word", id: "am-cuoi" } },
-      { phase: "D", title: "Dùng Chế độ Tập trung", desc: "Mở 1 bài mẫu Khó, bật Chế độ Tập trung để luyện không bị phân tâm.", action: { type: "sample", level: "kho", genreIdx: 1 } },
-      { phase: "D", title: "Đọc 1 bài mẫu mức Khó khác", desc: "Đọc thêm 1 bài Khó thuộc chủ đề khác.", action: { type: "sample", level: "kho", genreIdx: 2 } },
-      { phase: "D", title: "Thử Nói tự do: Giới thiệu bản thân", desc: "Bấm icon 🗣️ \"Nói tự do\", chọn chủ đề Giới thiệu bản thân, trả lời câu hỏi gợi ý bằng tiếng Anh theo ý bạn, ghi âm rồi nghe lại.", action: { type: "freespeaking", topicId: "gioi-thieu" } },
-      { phase: "D", title: "Ôn tập & đọc Mẹo học tiếng Anh", desc: "Xem lại các mẹo học tiếng Anh, rồi tự chọn 1 bài bất kỳ để ôn tập.", action: { type: "tips" } },
+      { phase: "A", title: "Luyện Bảng chữ cái A-Z", titleEn: "Practice the Alphabet A-Z", desc: "Học tên gọi 26 chữ cái trước khi học từ/câu — bước nền tảng đầu tiên nếu bạn hoàn toàn mới bắt đầu.", descEn: "Learn the names of the 26 letters before learning words/sentences — the first foundational step if you're a complete beginner.", action: { type: "minimalpairs", id: "alphabet" } },
+      { phase: "A", title: "Học từ: Chào hỏi cơ bản", titleEn: "Vocabulary: Basic Greetings", desc: "Nghe và đọc theo 8 từ chào hỏi cơ bản, không cần gõ gì.", descEn: "Listen and repeat 8 basic greeting words, no typing needed.", action: { type: "word", id: "chao-hoi" } },
+      { phase: "A", title: "Học từ: Số đếm 1-10", titleEn: "Vocabulary: Numbers 1-10", desc: "Nghe và đọc theo các số đếm cơ bản.", descEn: "Listen and repeat the basic numbers.", action: { type: "word", id: "so-dem" } },
+      { phase: "A", title: "Học từ: Số đếm 20-1000", titleEn: "Vocabulary: Numbers 20-1000", desc: "Học thêm số lớn hơn: chục, trăm, nghìn — cần cho giá cả, ngày tháng.", descEn: "Learn bigger numbers: tens, hundreds, thousands — needed for prices and dates.", action: { type: "word", id: "so-dem-lon" } },
+      { phase: "A", title: "Học từ: Màu sắc", titleEn: "Vocabulary: Colors", desc: "Nghe và đọc theo tên các màu sắc thông dụng.", descEn: "Listen and repeat common color names.", action: { type: "word", id: "mau-sac" } },
+      { phase: "A", title: "Học từ: Ngày trong tuần", titleEn: "Vocabulary: Days of the Week", desc: "Nghe và đọc theo tên các ngày trong tuần, và hôm nay/mai/hôm qua.", descEn: "Listen and repeat the days of the week, plus today/tomorrow/yesterday.", action: { type: "word", id: "ngay-trong-tuan" } },
+      { phase: "A", title: "Học từ: Cảm xúc cơ bản", titleEn: "Vocabulary: Basic Emotions", desc: "Nghe và đọc theo các từ diễn tả cảm xúc hay dùng nhất.", descEn: "Listen and repeat the most common feeling words.", action: { type: "word", id: "cam-xuc" } },
+      { phase: "A", title: "Học từ: Nghề nghiệp", titleEn: "Vocabulary: Jobs", desc: "Nghe và đọc theo tên các nghề nghiệp thông dụng.", descEn: "Listen and repeat common job names.", action: { type: "word", id: "nghe-nghiep" } },
+      { phase: "A", title: "Học từ: Phương tiện giao thông", titleEn: "Vocabulary: Transportation", desc: "Nghe và đọc theo tên các phương tiện đi lại thường gặp.", descEn: "Listen and repeat common vehicle/transport names.", action: { type: "word", id: "phuong-tien" } },
+      { phase: "A", title: "Học từ: Thời tiết", titleEn: "Vocabulary: Weather", desc: "Nghe và đọc theo các từ miêu tả thời tiết hay dùng nhất.", descEn: "Listen and repeat the most common weather words.", action: { type: "word", id: "thoi-tiet" } },
+      { phase: "A", title: "Học từ: Bộ phận cơ thể", titleEn: "Vocabulary: Body Parts", desc: "Nghe và đọc theo tên các bộ phận cơ thể cơ bản.", descEn: "Listen and repeat the basic body part names.", action: { type: "word", id: "bo-phan-co-the" } },
+      { phase: "A", title: "Học từ: Trái cây", titleEn: "Vocabulary: Fruits", desc: "Nghe và đọc theo tên các loại trái cây thông dụng.", descEn: "Listen and repeat common fruit names.", action: { type: "word", id: "trai-cay" } },
+      { phase: "A", title: "Học từ: Động vật", titleEn: "Vocabulary: Animals", desc: "Nghe và đọc theo tên các con vật quen thuộc.", descEn: "Listen and repeat familiar animal names.", action: { type: "word", id: "dong-vat" } },
+      { phase: "A", title: "Học từ: Tháng trong năm", titleEn: "Vocabulary: Months of the Year", desc: "Nghe và đọc theo tên các tháng — cần cho ngày sinh, lịch hẹn.", descEn: "Listen and repeat the months — needed for birthdays and appointments.", action: { type: "word", id: "thang-trong-nam" } },
+      { phase: "A", title: "Học từ: Quần áo", titleEn: "Vocabulary: Clothing", desc: "Nghe và đọc theo tên các loại quần áo thường mặc.", descEn: "Listen and repeat common clothing item names.", action: { type: "word", id: "quan-ao" } },
+      { phase: "A", title: "Học từ: Gia đình", titleEn: "Vocabulary: Family", desc: "Nghe và đọc theo các từ gọi người thân trong gia đình.", descEn: "Listen and repeat words for family members.", action: { type: "word", id: "gia-dinh" } },
+      { phase: "A", title: "Đọc mẹo: Nghe trước, nói sau", titleEn: "Read the Tip: Listen First, Speak Later", desc: "Đọc mẹo quan trọng này trước khi bắt đầu đọc bài dài.", descEn: "Read this important tip before starting on longer passages.", action: { type: "tips" } },
+      { phase: "A", title: "Đọc 1 bài mẫu mức Dễ", titleEn: "Read an Easy Sample Passage", desc: "Chọn 1 câu hoặc cả bài mẫu Dễ thuộc chủ đề bạn thích, nghe mẫu rồi đọc theo.", descEn: "Pick a sentence or a full Easy sample passage in a topic you like, listen to the sample then read along.", action: { type: "sample", level: "de", genreIdx: 0 } },
+      { phase: "B", title: "Học từ: Đồ vật trong nhà", titleEn: "Vocabulary: Household Items", desc: "Nghe và đọc theo tên các đồ vật quen thuộc.", descEn: "Listen and repeat familiar household item names.", action: { type: "word", id: "do-vat" } },
+      { phase: "B", title: "Học từ: Thức ăn & đồ uống", titleEn: "Vocabulary: Food & Drinks", desc: "Nghe và đọc theo tên món ăn, đồ uống thông dụng.", descEn: "Listen and repeat common food and drink names.", action: { type: "word", id: "thuc-an" } },
+      { phase: "B", title: "Đọc 1 bài mẫu mức Dễ khác", titleEn: "Read Another Easy Sample", desc: "Đọc thêm 1 bài mẫu Dễ thuộc chủ đề bạn thích.", descEn: "Read one more Easy sample passage in a topic you like.", action: { type: "sample", level: "de", genreIdx: 1 } },
+      { phase: "B", title: "Học từ: Cụm giao tiếp thông dụng", titleEn: "Vocabulary: Common Phrases", desc: "Học các cụm câu dùng được ngay khi nói chuyện thật (chào hỏi, cảm ơn, hỏi giá...), không chỉ từ đơn lẻ.", descEn: "Learn phrases you can use right away in real conversation (greetings, thanks, asking prices...), not just single words.", action: { type: "word", id: "cum-giao-tiep" } },
+      { phase: "B", title: "Học từ: Động từ thường gặp", titleEn: "Vocabulary: Common Verbs", desc: "Nghe và đọc theo các động từ hay dùng hàng ngày.", descEn: "Listen and repeat verbs used every day.", action: { type: "word", id: "dong-tu" } },
+      { phase: "B", title: "Học từ: Tính từ thường gặp", titleEn: "Vocabulary: Common Adjectives", desc: "Nghe và đọc theo các tính từ hay dùng.", descEn: "Listen and repeat commonly used adjectives.", action: { type: "word", id: "tinh-tu" } },
+      { phase: "B", title: "Học từ: Động từ thêm -ing", titleEn: "Vocabulary: Verbs + -ing", desc: "Luyện nói các động từ đã thêm -ing (đang làm gì) — vừa học từ vừa quen quy tắc ngữ pháp.", descEn: "Practice saying verbs with -ing (doing something) — learn vocabulary while getting used to the grammar rule.", action: { type: "word", id: "dong-tu-ing" } },
+      { phase: "B", title: "Học từ: Động từ thêm -ed", titleEn: "Vocabulary: Verbs + -ed", desc: "Luyện nói các động từ đã thêm -ed (đã làm rồi) — quy tắc chia thì quá khứ đơn.", descEn: "Practice saying verbs with -ed (already done) — the simple past tense rule.", action: { type: "word", id: "dong-tu-ed" } },
+      { phase: "B", title: "Học từ: Đại từ nhân xưng & sở hữu", titleEn: "Vocabulary: Personal & Possessive Pronouns", desc: "Luyện nói i/you/he/she... và my/your/his/her... — nền tảng để ghép câu.", descEn: "Practice saying i/you/he/she... and my/your/his/her... — the foundation for forming sentences.", action: { type: "word", id: "dai-tu" } },
+      { phase: "B", title: "Học từ: Từ để hỏi (what/where/when...)", titleEn: "Vocabulary: Question Words (what/where/when...)", desc: "Luyện nói các từ dùng để đặt câu hỏi — cần thiết để hỏi bất cứ điều gì.", descEn: "Practice saying words used to ask questions — needed to ask about anything.", action: { type: "word", id: "tu-de-hoi" } },
+      { phase: "B", title: "Luyện Shadowing cơ bản", titleEn: "Basic Shadowing Practice", desc: "Mở 1 bài mẫu Dễ, bật Shadowing tốc độ Chậm, tắt ghi âm — tập đọc đuổi theo nhịp.", descEn: "Open an Easy sample, turn on Shadowing at Slow speed, turn off recording — practice reading along with the pace.", action: { type: "sample", level: "de", genreIdx: 2 } },
+      { phase: "C", title: "Luyện âm khó: TH ↔ S", titleEn: "Hard Sounds: TH ↔ S", desc: "Âm \"th\" rất hay bị người Việt đọc nhầm thành \"s\" — luyện phân biệt.", descEn: "The \"th\" sound is often mispronounced as \"s\" by Vietnamese speakers — practice telling them apart.", action: { type: "minimalpairs", id: "th-s" } },
+      { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình", titleEn: "Read a Medium Sample Passage", desc: "Thử sức với bài khó hơn một chút, thuộc chủ đề bạn thích.", descEn: "Challenge yourself with a slightly harder passage, in a topic you like.", action: { type: "sample", level: "tb", genreIdx: 0 } },
+      { phase: "C", title: "Học từ: Âm TH khó", titleEn: "Vocabulary: Tricky TH Sound", desc: "Luyện thêm các từ chứa âm TH trong ngữ cảnh từ vựng thường gặp.", descEn: "Practice more words containing the TH sound in common vocabulary contexts.", action: { type: "word", id: "am-th" } },
+      { phase: "C", title: "Luyện âm khó: R ↔ L", titleEn: "Hard Sounds: R ↔ L", desc: "Cặp âm người Việt hay nhầm nhất — luyện phân biệt kỹ.", descEn: "The pair Vietnamese speakers confuse most — practice telling them apart carefully.", action: { type: "minimalpairs", id: "r-l" } },
+      { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình khác", titleEn: "Read Another Medium Sample", desc: "Đọc thêm 1 bài Trung bình thuộc chủ đề khác bạn thích.", descEn: "Read one more Medium passage in a different topic you like.", action: { type: "sample", level: "tb", genreIdx: 1 } },
+      { phase: "C", title: "Shadowing có chấm điểm", titleEn: "Scored Shadowing", desc: "Bật \"Ghi âm + chấm điểm\" trong Shadowing, xem từ nào bị tô đỏ/vàng để sửa.", descEn: "Turn on \"Record + Score\" in Shadowing, see which words are highlighted red/yellow to fix.", action: { type: "sample", level: "tb", genreIdx: 2 } },
+      { phase: "C", title: "Luyện nghe chép chính tả", titleEn: "Dictation Practice", desc: "Ẩn hẳn chữ, chỉ nghe rồi tự gõ lại — khó hơn hẳn vừa nhìn chữ vừa nghe, giúp tai quen với tốc độ nói thật.", descEn: "Hide the text completely, just listen then type what you hear — much harder than reading while listening, helps your ear get used to real speaking speed.", action: { type: "dictation" } },
+      { phase: "C", title: "Thử chế độ Nghe trước khi xem chữ", titleEn: "Try Listen-Before-Reading Mode", desc: "Tick ô \"🎧 Nghe trước khi xem chữ\", chọn 1 bài mẫu, nghe kỹ rồi mới xem lại chữ để kiểm tra mình nghe đúng chưa.", descEn: "Check the \"🎧 Listen before reading\" box, pick a sample passage, listen carefully then check the text to see if you heard it right.", action: { type: "listenfirst", level: "tb", genreIdx: 1 } },
+      { phase: "C", title: "Học từ: Tính từ so sánh hơn & nhất", titleEn: "Vocabulary: Comparative & Superlative Adjectives", desc: "Luyện nói các tính từ so sánh (bigger, happier...) — quy tắc hay dùng khi mô tả, so sánh.", descEn: "Practice saying comparative adjectives (bigger, happier...) — a common rule used when describing and comparing.", action: { type: "word", id: "tinh-tu-so-sanh" } },
+      { phase: "C", title: "Học từ: Danh từ số nhiều", titleEn: "Vocabulary: Plural Nouns", desc: "Luyện nói các danh từ số nhiều (books, cities, children...) — gồm cả quy tắc và bất quy tắc.", descEn: "Practice saying plural nouns (books, cities, children...) — both regular and irregular.", action: { type: "word", id: "danh-tu-so-nhieu" } },
+      { phase: "C", title: "Học từ: Giới từ chỉ nơi chốn (in/on/at)", titleEn: "Vocabulary: Prepositions of Place (in/on/at)", desc: "Luyện nói các cụm giới từ chỉ nơi chốn hay dùng trong câu.", descEn: "Practice saying common place prepositions used in sentences.", action: { type: "word", id: "gioi-tu" } },
+      { phase: "C", title: "Học từ: Động từ khuyết thiếu (can/should/must...)", titleEn: "Vocabulary: Modal Verbs (can/should/must...)", desc: "Luyện nói can/could/should/must... — rất hay dùng để xin phép, khuyên, diễn tả khả năng.", descEn: "Practice saying can/could/should/must... — very commonly used for asking permission, giving advice, expressing ability.", action: { type: "word", id: "dong-tu-khuyet-thieu" } },
+      { phase: "C", title: "Học từ: Liên từ nối câu (and/but/because...)", titleEn: "Vocabulary: Conjunctions (and/but/because...)", desc: "Luyện nói các liên từ cơ bản — cần để ghép 2 câu đơn thành câu dài, tự nhiên hơn.", descEn: "Practice saying basic conjunctions — needed to join two simple sentences into a longer, more natural one.", action: { type: "word", id: "lien-tu" } },
+      { phase: "D", title: "Học từ: Từ nhiều âm tiết", titleEn: "Vocabulary: Multi-syllable Words", desc: "Luyện các từ dài, dễ sai trọng âm.", descEn: "Practice long words that are easy to stress incorrectly.", action: { type: "word", id: "tu-dai" } },
+      { phase: "D", title: "Đọc 1 bài mẫu mức Khó", titleEn: "Read a Hard Sample Passage", desc: "Thử sức với 1 bài mẫu mức Khó thuộc chủ đề bạn thích.", descEn: "Challenge yourself with a Hard sample passage in a topic you like.", action: { type: "sample", level: "kho", genreIdx: 0 } },
+      { phase: "D", title: "Học từ: Âm cuối dễ nuốt", titleEn: "Vocabulary: Easily Dropped Ending Sounds", desc: "Luyện giữ rõ âm cuối (-s, -ed) hay bị bỏ qua.", descEn: "Practice keeping ending sounds (-s, -ed) clear instead of dropping them.", action: { type: "word", id: "am-cuoi" } },
+      { phase: "D", title: "Dùng Chế độ Tập trung", titleEn: "Use Focus Mode", desc: "Mở 1 bài mẫu Khó, bật Chế độ Tập trung để luyện không bị phân tâm.", descEn: "Open a Hard sample passage, turn on Focus Mode to practice without distractions.", action: { type: "sample", level: "kho", genreIdx: 1 } },
+      { phase: "D", title: "Đọc 1 bài mẫu mức Khó khác", titleEn: "Read Another Hard Sample", desc: "Đọc thêm 1 bài Khó thuộc chủ đề khác.", descEn: "Read one more Hard passage in a different topic.", action: { type: "sample", level: "kho", genreIdx: 2 } },
+      { phase: "D", title: "Thử Nói tự do: Giới thiệu bản thân", titleEn: "Try Free Speaking: Introduce Yourself", desc: "Bấm icon 🗣️ \"Nói tự do\", chọn chủ đề Giới thiệu bản thân, trả lời câu hỏi gợi ý bằng tiếng Anh theo ý bạn, ghi âm rồi nghe lại.", descEn: "Tap the 🗣️ \"Free Speaking\" icon, choose the Introduce Yourself topic, answer the prompt questions in your own English, record then listen back.", action: { type: "freespeaking", topicId: "gioi-thieu" } },
+      { phase: "D", title: "Ôn tập & đọc Mẹo học tiếng Anh", titleEn: "Review & Read English Learning Tips", desc: "Xem lại các mẹo học tiếng Anh, rồi tự chọn 1 bài bất kỳ để ôn tập.", descEn: "Review the English learning tips, then pick any passage yourself to review.", action: { type: "tips" } },
     ];
     // Cắt bớt theo trình độ: "moi" học đủ cả 4 giai đoạn; "co-ban" bỏ giai
     // đoạn A (đã biết từ cơ bản rồi); "nen-tang" bỏ cả A lẫn B (vào thẳng
@@ -10455,19 +10463,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       const isDone = doneSet.has(d.day);
       const isToday = !!firstUndone && d.day === firstUndone.day;
       const phaseHeader = d.phase !== lastPhase
-        ? `<p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide pt-2 first:pt-0">${LEARNING_PATH_PHASE_LABEL[d.phase]}</p>` : "";
+        ? `<p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide pt-2 first:pt-0">${LEARNING_PATH_PHASE_LABEL[uiLang][d.phase]}</p>` : "";
       lastPhase = d.phase;
       return phaseHeader + `
         <div class="rounded-xl p-3 bg-[var(--bg-subtle)] flex items-start gap-2.5 ${isDone ? "opacity-60" : ""}">
           <input type="checkbox" class="learning-path-day-cb w-4 h-4 mt-0.5 accent-emerald-600 flex-none" ${isDone ? "checked" : ""} data-day="${d.day}">
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-xs font-bold text-slate-400 dark:text-slate-500">Ngày ${d.day}</span>
-              ${isToday ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--accent-600)] text-white">Hôm nay nên học</span>' : ""}
+              <span class="text-xs font-bold text-slate-400 dark:text-slate-500">${t("lp_day_label")} ${d.day}</span>
+              ${isToday ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--accent-600)] text-white">${t("lp_today_badge")}</span>` : ""}
             </div>
-            <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 ${isDone ? "line-through" : ""}">${d.title}</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${d.desc}</p>
-            <button type="button" class="learning-path-day-start-btn text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline mt-1.5" data-day="${d.day}">Bắt đầu →</button>
+            <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 ${isDone ? "line-through" : ""}">${uiLang === "en" && d.titleEn ? d.titleEn : d.title}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${uiLang === "en" && d.descEn ? d.descEn : d.desc}</p>
+            <button type="button" class="learning-path-day-start-btn text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline mt-1.5" data-day="${d.day}">${t("lp_start_day_btn")}</button>
           </div>
         </div>
       `;
@@ -10476,7 +10484,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const n = doneSet.size;
     const pct = total ? Math.round((n / total) * 100) : 0;
     learningPathProgressFill.style.width = pct + "%";
-    learningPathProgressLabel.textContent = n + "/" + total + " ngày";
+    learningPathProgressLabel.textContent = n + "/" + total + " " + t("lp_days_suffix");
     [...learningPathDayList.querySelectorAll(".learning-path-day-cb")].forEach(cb => {
       cb.addEventListener("change", () => {
         const st = loadLearningPath();
@@ -10548,10 +10556,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       card.classList.remove("hidden");
       return;
     }
-    const phaseLabel = LEARNING_PATH_PHASE_LABEL[nextDay.phase] || "";
+    const phaseLabel = LEARNING_PATH_PHASE_LABEL[uiLang][nextDay.phase] || "";
     eyebrowEl.textContent = `${t("today_action_eyebrow_inprogress")} · ${t("today_action_day_label")} ${nextDay.day} · ${phaseLabel}`;
-    titleEl.textContent = nextDay.title;
-    descEl.textContent = nextDay.desc;
+    titleEl.textContent = uiLang === "en" && nextDay.titleEn ? nextDay.titleEn : nextDay.title;
+    descEl.textContent = uiLang === "en" && nextDay.descEn ? nextDay.descEn : nextDay.desc;
     startLabelEl.textContent = t("today_action_start_btn");
     startBtn.classList.remove("hidden");
     startBtn.onclick = () => runLearningPathAction(nextDay.action);
