@@ -4938,6 +4938,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // Lộ trình học (Hướng dẫn > tab Lộ trình): danh sách 49 ngày refresh lại
     // NẾU đang mở (learningPathDayList rỗng = chưa từng render, bỏ qua).
     if (typeof renderLearningPathView === "function" && learningPathDayList && learningPathDayList.children.length) renderLearningPathView();
+    // Màn thiết lập Lộ trình (chọn trình độ) — refresh NẾU đang hiện (chưa
+    // tạo lộ trình), để nhãn trình độ đổi ngôn ngữ ngay cả khi đang xem dở.
+    if (typeof renderLearningPathSetup === "function" && typeof learningPathSetup !== "undefined" && learningPathSetup && !learningPathSetup.classList.contains("hidden") && learningPathLevelChoices && learningPathLevelChoices.children.length) renderLearningPathSetup();
     // Trò chơi phản xạ nhanh: nếu đang mở, refresh lại đúng màn đang hiện
     // (giới thiệu/đang chơi/kết quả) theo uiLang mới.
     if (typeof reactionGameOverlay !== "undefined" && reactionGameOverlay && !reactionGameOverlay.classList.contains("hidden")) {
@@ -10827,10 +10830,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // lưu tiến độ vào localStorage để mở lại app vẫn thấy đúng chỗ đang học.
   // ------------------------------------------------------------------
   const LEARNING_PATH_KEY = "reading-trainer-learning-path-v1";
+  const LEARNING_PATH_LEVELS_I18N = {
+    moi: { vi: "Mới bắt đầu — chưa biết gì", en: "Beginner — know nothing yet", "zh-CN": "初学者——什么都还不懂" },
+    "co-ban": { vi: "Biết chút ít — đọc được từ đơn giản", en: "Know a little — can read simple words", "zh-CN": "略懂一点——能读简单单词" },
+    "nen-tang": { vi: "Có nền tảng — muốn luyện sâu hơn", en: "Have a foundation — want to go deeper", "zh-CN": "有一定基础——想深入练习" },
+  };
   const LEARNING_PATH_LEVELS = [
-    { key: "moi", label: "Mới bắt đầu — chưa biết gì" },
-    { key: "co-ban", label: "Biết chút ít — đọc được từ đơn giản" },
-    { key: "nen-tang", label: "Có nền tảng — muốn luyện sâu hơn" },
+    { key: "moi", label: LEARNING_PATH_LEVELS_I18N.moi.vi },
+    { key: "co-ban", label: LEARNING_PATH_LEVELS_I18N["co-ban"].vi },
+    { key: "nen-tang", label: LEARNING_PATH_LEVELS_I18N["nen-tang"].vi },
   ];
   const LEARNING_PATH_PHASE_LABEL = {
     vi: { A: "🟢 Làm quen", B: "🟡 Cơ bản", C: "🟠 Nâng cao phát âm", D: "🔴 Thử thách & duy trì" },
@@ -10919,7 +10927,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     learningPathLevelChoices.innerHTML = LEARNING_PATH_LEVELS.map(l => `
       <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--bg-card)] cursor-pointer text-sm text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700 hover:ring-[var(--accent-500)] transition">
         <input type="radio" name="learningPathLevel" value="${l.key}" class="w-4 h-4 accent-[var(--accent-600)] flex-none">
-        ${l.label}
+        ${(LEARNING_PATH_LEVELS_I18N[l.key] && LEARNING_PATH_LEVELS_I18N[l.key][uiLang]) || l.label}
       </label>
     `).join("");
     learningPathGenreChoices.innerHTML = SAMPLE_GENRE_FILTERS.filter(f => f.key !== "all").map(f => `
