@@ -1790,41 +1790,61 @@
          rateSettingGroup/voiceSettingGroup — 2 khối này còn bị JS DI
          CHUYỂN TẠM sang modal #resultsSettingsOverlay lúc đọc bài, xem
          comment tại đó) để không phá JS wiring đã có. -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+    <!-- THIẾT KẾ LẠI (lần 2) theo phản hồi "mobile quá loạn, xuống hàng
+         xấu, menu không đọc được gì" — vẫn GIỮ layout inline gọn trên
+         desktop (label trái + nút phải CÙNG 1 hàng, như trước), nhưng
+         MOBILE giờ tách rõ 3 tầng KHÔNG xuống hàng lệch lạc nữa:
+         (1) nhãn riêng 1 hàng, (2) nút "Xử lý văn bản" CHIẾM TRỌN chiều
+         rộng, (3) 4 nút phụ xếp ĐỀU 4 cột (grid-cols-4, không flex-wrap
+         nữa — tránh 1 nút lẻ loi rớt xuống dòng riêng như trước). Icon-
+         only tren desktop (giữ nguyên, có tooltip) NHƯNG hiện lại CHỮ
+         nhỏ ngay dưới icon trên mobile (nhãn tái dùng ĐÚNG key i18n đã
+         có sẵn — sample_btn/url_import_btn/clear_btn/input_settings_btn,
+         không cần thêm key mới) để không còn "không đọc được gì". -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
       <label for="inputText" class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
         <i data-lucide="file-text" class="w-4 h-4 text-[var(--accent-500)]"></i>
         <span data-i18n="input_label">Dán hoặc gõ đoạn văn tiếng Anh</span>
       </label>
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button id="processBtn" class="relative inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm shadow-[var(--accent-600)]/25 transition active:scale-95">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <button id="processBtn" class="w-full sm:w-auto relative inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm shadow-[var(--accent-600)]/25 transition active:scale-95">
           <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="processBtnLabel" data-i18n="process_btn">Xử lý văn bản</span>
         </button>
-        <!-- 1 nút DUY NHẤT cho mọi việc liên quan "bài mẫu" — bấm vào đây
-             mở popup, trong đó vừa chọn NGUYÊN 1 (hoặc nhiều) bài mẫu qua
-             tick "Chọn cả bài mẫu này", vừa chọn lẻ TỪNG CÂU theo ý, trộn
-             tuỳ ý giữa các bài — xem #samplePickerOverlay. Icon-only (bỏ
-             chữ) + tooltip qua data-tip để gọn gàng hơn trên cả 2 nền tảng. -->
-        <button id="samplePickerBtn" class="inline-flex items-center justify-center w-10 h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition active:scale-95" aria-label="Chọn bài mẫu hoặc từng câu để chèn vào ô nhập" data-tip="Bài mẫu" data-i18n-aria="sample_btn_aria" data-i18n-tip="sample_btn">
-          <i data-lucide="file-plus-2" class="w-4 h-4"></i>
-        </button>
-        <!-- NHẬP TỪ LINK — dán URL 1 bài báo/trang web, app tự lấy phần nội
-             dung chính (bỏ menu/quảng cáo) điền vào ô nhập, đỡ phải copy tay
-             từng đoạn. Dùng dịch vụ đọc nội dung công khai r.jina.ai (miễn
-             phí, không cần tài khoản) — xem hàm importFromUrl(). -->
-        <button id="urlImportBtn" class="inline-flex items-center justify-center w-10 h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition active:scale-95" aria-label="Nhập bài đọc từ link web" data-tip="Nhập từ link" data-i18n-aria="url_import_aria" data-i18n-tip="url_import_btn">
-          <i data-lucide="link-2" class="w-4 h-4"></i>
-        </button>
-        <button id="clearBtn" class="inline-flex items-center justify-center w-10 h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-rose-600 dark:text-rose-400 rounded-xl transition active:scale-95" aria-label="Xoá hết nội dung đã nhập" data-tip="Xoá hết" data-i18n-aria="clear_btn_aria" data-i18n-tip="clear_btn">
-          <i data-lucide="trash-2" class="w-4 h-4"></i>
-        </button>
-        <!-- NÚT "CÀI ĐẶT" DUY NHẤT — gộp nghe trước/tốc độ/nghỉ câu/nghỉ
-             đoạn/giọng đọc/số câu mỗi khối/cỡ chữ vào #inputSettingsPanel
-             bên dưới, ẩn mặc định. Trạng thái mở/đóng đổi border+nền (theo
-             quy ước active = border/bg/text, KHÔNG dùng icon riêng) qua
-             class .active, xem JS. -->
-        <button id="inputSettingsBtn" type="button" aria-expanded="false" class="input-settings-btn inline-flex items-center justify-center w-10 h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition active:scale-95" aria-label="Cài đặt đọc & hiển thị" data-tip="Cài đặt" data-i18n-aria="input_settings_btn_aria" data-i18n-tip="input_settings_btn">
-          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-        </button>
+        <!-- 4 nút phụ: grid 4 cột ĐỀU NHAU trên mọi kích thước màn hình —
+             không còn flex-wrap (nguồn gây xuống hàng xấu trước đây). Trên
+             desktop (sm+) thu lại thành hàng ngang icon-only 40×40 như cũ;
+             trên mobile mỗi ô cao hơn, icon + chữ nhỏ XẾP DỌC bên trong. -->
+        <div class="grid grid-cols-4 sm:flex sm:items-center gap-1.5">
+          <!-- 1 nút DUY NHẤT cho mọi việc liên quan "bài mẫu" — bấm vào đây
+               mở popup, trong đó vừa chọn NGUYÊN 1 (hoặc nhiều) bài mẫu qua
+               tick "Chọn cả bài mẫu này", vừa chọn lẻ TỪNG CÂU theo ý, trộn
+               tuỳ ý giữa các bài — xem #samplePickerOverlay. -->
+          <button id="samplePickerBtn" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-0 py-2 sm:py-0 sm:w-10 sm:h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition active:scale-95" aria-label="Chọn bài mẫu hoặc từng câu để chèn vào ô nhập" data-tip="Bài mẫu" data-i18n-aria="sample_btn_aria" data-i18n-tip="sample_btn">
+            <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+            <span class="sm:hidden text-[10px] font-medium leading-tight text-center" data-i18n="sample_btn">Bài mẫu</span>
+          </button>
+          <!-- NHẬP TỪ LINK — dán URL 1 bài báo/trang web, app tự lấy phần nội
+               dung chính (bỏ menu/quảng cáo) điền vào ô nhập, đỡ phải copy tay
+               từng đoạn. Dùng dịch vụ đọc nội dung công khai r.jina.ai (miễn
+               phí, không cần tài khoản) — xem hàm importFromUrl(). -->
+          <button id="urlImportBtn" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-0 py-2 sm:py-0 sm:w-10 sm:h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition active:scale-95" aria-label="Nhập bài đọc từ link web" data-tip="Nhập từ link" data-i18n-aria="url_import_aria" data-i18n-tip="url_import_btn">
+            <i data-lucide="link-2" class="w-4 h-4"></i>
+            <span class="sm:hidden text-[10px] font-medium leading-tight text-center" data-i18n="url_import_btn">Nhập từ link</span>
+          </button>
+          <button id="clearBtn" class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-0 py-2 sm:py-0 sm:w-10 sm:h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-rose-600 dark:text-rose-400 rounded-xl transition active:scale-95" aria-label="Xoá hết nội dung đã nhập" data-tip="Xoá hết" data-i18n-aria="clear_btn_aria" data-i18n-tip="clear_btn">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span class="sm:hidden text-[10px] font-medium leading-tight text-center" data-i18n="clear_btn">Xoá hết</span>
+          </button>
+          <!-- NÚT "CÀI ĐẶT" DUY NHẤT — gộp nghe trước/tốc độ/nghỉ câu/nghỉ
+               đoạn/giọng đọc/số câu mỗi khối/cỡ chữ vào #inputSettingsPanel
+               bên dưới, ẩn mặc định. Trạng thái mở/đóng đổi border+nền (theo
+               quy ước active = border/bg/text, KHÔNG dùng icon riêng) qua
+               class .active, xem JS. -->
+          <button id="inputSettingsBtn" type="button" aria-expanded="false" class="input-settings-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-0 py-2 sm:py-0 sm:w-10 sm:h-10 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition active:scale-95" aria-label="Cài đặt đọc & hiển thị" data-tip="Cài đặt" data-i18n-aria="input_settings_btn_aria" data-i18n-tip="input_settings_btn">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span class="sm:hidden text-[10px] font-medium leading-tight text-center" data-i18n="input_settings_btn">Cài đặt</span>
+          </button>
+        </div>
       </div>
     </div>
     <!-- Gợi ý ngắn gọn thứ tự thao tác — vì nút "Xử lý văn bản" nằm NGAY
