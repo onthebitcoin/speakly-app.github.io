@@ -1191,6 +1191,15 @@
   .sample-level-dot-tb { background: #f59e0b; }
   .sample-level-dot-kho { background: #ef4444; }
   .sample-level-dot-on-accent { background: #fff; }
+  /* DANH SÁCH DỌC chọn bài mẫu (thay cho "đám mây" pill cũ dễ rối khi có
+     61 bài) — mỗi hàng 1 bài, active = border/nền/màu chữ (ĐÚNG quy ước
+     đã chốt, không dùng icon riêng), hover nhẹ cho hàng chưa chọn. */
+  .sample-picker-row { border: 1px solid transparent; background: var(--bg-subtle); color: inherit; }
+  .sample-picker-row:hover { background: var(--bg-subtle-hover); }
+  .sample-picker-row.active { border-color: var(--accent-600); background: var(--accent-50); }
+  .dark .sample-picker-row.active { background: color-mix(in srgb, var(--accent-600) 15%, transparent); }
+  .sample-picker-row.active .truncate { color: var(--accent-700); font-weight: 700; }
+  .dark .sample-picker-row.active .truncate { color: var(--accent-400); }
   .sample-level-badge {
     flex: none; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     line-height: 1.4;
@@ -3044,6 +3053,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
+    <!-- Ô TÌM KIẾM MỚI — gõ để lọc nhanh trong 61 bài mẫu theo tiêu đề/mô
+         tả, kết hợp với 2 dropdown mức độ/thể loại bên dưới (lọc AND với
+         nhau). Giúp người ĐÃ BIẾT tên bài muốn tìm khỏi phải cuộn qua hết
+         danh sách — xem samplePickerSearchQuery, sampleMatchesFilters(). -->
+    <div class="px-5 pt-3 flex-none relative">
+      <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-[1.625rem] top-1/2 -translate-y-1/2 pointer-events-none"></i>
+      <input type="text" id="samplePickerSearchInput" data-i18n-placeholder="sample_search_placeholder" placeholder="Tìm bài mẫu theo tên..." class="w-full rounded-lg bg-[var(--bg-subtle)] ring-1 ring-slate-200 dark:ring-slate-700 text-sm pl-9 pr-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)] transition">
+    </div>
     <!-- Tab chọn ĐANG XEM bài mẫu nào — lựa chọn (checkbox) của các bài
          mẫu KHÁC vẫn được giữ nguyên khi chuyển tab, cho phép trộn câu từ
          nhiều bài mẫu khác nhau vào cùng 1 lượt chèn. -->
@@ -3053,7 +3070,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
          chiếm đúng phần rộng bằng giá trị đang chọn, bấm ra mới xổ xuống
          danh sách đầy đủ. Nhẹ mắt hơn + tốn ít chỗ ngang hơn hẳn, còn chừa
          nhiều khoảng trống hơn cho phần chọn bài/chọn câu bên dưới. -->
-    <div class="flex items-center gap-2 px-5 pt-3 pb-2 flex-none flex-wrap">
+    <div class="flex items-center gap-2 px-5 pt-2 pb-2 flex-none flex-wrap">
       <div class="relative">
         <button id="samplePickerLevelBtn" type="button" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg pl-3 pr-2 py-2 transition">
           <span id="samplePickerLevelBtnLabel">Mức độ: Tất cả</span>
@@ -3083,7 +3100,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span> Khó</span>
       <span class="flex items-center gap-1">❓ có Câu hỏi hiểu bài</span>
     </div>
-    <div id="samplePickerTabs" class="flex flex-wrap content-start gap-1.5 px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex-none max-h-28 sm:max-h-36 overflow-y-auto"></div>
+    <div id="samplePickerTabs" class="flex flex-col gap-1 px-5 py-2 border-b border-slate-100 dark:border-slate-800 flex-none max-h-48 sm:max-h-56 overflow-y-auto"></div>
     <!-- Mô tả tiếng Việt ngắn cho bài mẫu ĐANG XEM — để người CHƯA BIẾT
          TIẾNG ANH chọn được bài vừa sức mà không cần đọc hiểu tiêu đề Anh
          trước (xem SAMPLE_META, renderSamplePickerDesc()). -->
@@ -3355,6 +3372,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerOverlay    = document.getElementById("samplePickerOverlay");
   const samplePickerCloseBtn   = document.getElementById("samplePickerCloseBtn");
   const samplePickerTabs       = document.getElementById("samplePickerTabs");
+  const samplePickerSearchInput = document.getElementById("samplePickerSearchInput");
   const samplePickerLevelBtn      = document.getElementById("samplePickerLevelBtn");
   const samplePickerLevelBtnLabel = document.getElementById("samplePickerLevelBtnLabel");
   const samplePickerLevelMenu     = document.getElementById("samplePickerLevelMenu");
@@ -4447,6 +4465,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       clear_btn: "Xoá hết",
       clear_btn_aria: "Xoá hết nội dung đã nhập",
       input_settings_btn: "Cài đặt", input_settings_btn_aria: "Cài đặt đọc & hiển thị",
+      sample_search_placeholder: "Tìm bài mẫu theo tên...",
       input_hint_html: 'Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.',
       listen_first_label: "🎧 Nghe trước khi xem chữ",
       listen_first_sub: "(luyện nghe hiểu, không bắt buộc)",
@@ -4676,6 +4695,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       clear_btn: "Clear All",
       clear_btn_aria: "Clear all entered content",
       input_settings_btn: "Settings", input_settings_btn_aria: "Reading & display settings",
+      sample_search_placeholder: "Search samples by title...",
       input_hint_html: 'Type or paste your passage in the box below, then click <b>"Process Text"</b> above to start.',
       listen_first_label: "🎧 Listen before seeing the text",
       listen_first_sub: "(listening practice, optional)",
@@ -4920,6 +4940,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       clear_btn: "清空",
       clear_btn_aria: "清空已输入的内容",
       input_settings_btn: "设置", input_settings_btn_aria: "朗读与显示设置",
+      sample_search_placeholder: "按标题搜索范文...",
       listen_first_label: "🎧 先听后看文字",
       listen_first_sub: "（听力练习，非必须）",
       play_all_short: "朗读",
@@ -9755,6 +9776,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   let samplePickerActiveTab = 0;
   let samplePickerLevelFilter = "all"; // "all" | "de" | "tb" | "kho" — xem renderSamplePickerLevelMenu()
   let samplePickerGenreFilter = "all"; // "all" | "doi-song" | "hoi-thoai" | ... — xem renderSamplePickerGenreMenu()
+  let samplePickerSearchQuery = ""; // gõ tìm theo tiêu đề — xem ô #samplePickerSearchInput, giúp lọc nhanh trong 61 bài mẫu thay vì phải cuộn/lọc qua dropdown khi đã biết tên bài muốn tìm.
 
   const SAMPLE_LEVEL_FILTERS = [
     { key: "all", label: "Tất cả mức", short: "Tất cả" },
@@ -9804,6 +9826,11 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (!meta) return true;
     if (samplePickerLevelFilter !== "all" && meta.level !== samplePickerLevelFilter) return false;
     if (samplePickerGenreFilter !== "all" && meta.genre !== samplePickerGenreFilter) return false;
+    if (samplePickerSearchQuery) {
+      const q = samplePickerSearchQuery.toLocaleLowerCase("vi");
+      const hay = (meta.titleVi + " " + meta.descVi).toLocaleLowerCase("vi");
+      if (!hay.includes(q)) return false;
+    }
     return true;
   }
 
@@ -9906,21 +9933,28 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     SAMPLE_TEXTS.forEach((_, i) => {
       const meta = SAMPLE_META[i];
       if (!sampleMatchesFilters(i)) return;
+      // THIẾT KẾ LẠI: trước đây là 1 "đám mây" nút pill tự xuống hàng —
+      // với 61 bài mẫu, lọc "Tất cả/Tất cả" hiện HẾT 1 lúc trông rất rối
+      // (phản hồi thực tế). Đổi sang DANH SÁCH DỌC, mỗi bài CHIẾM TRỌN 1
+      // hàng riêng (dễ quét mắt hơn hẳn so với tag rời rạc), kết hợp với ô
+      // tìm kiếm mới (#samplePickerSearchInput) để thu hẹp nhanh khi đã
+      // biết tên bài muốn tìm, đỡ phải cuộn qua hết.
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "sample-picker-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1.5" +
-        (i === samplePickerActiveTab
-          ? " bg-[var(--accent-600)] text-white"
-          : " bg-[var(--bg-subtle)] text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)]");
+      btn.className = "sample-picker-row w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition" +
+        (i === samplePickerActiveTab ? " active" : "");
       if (meta) {
-        // Chấm màu theo mức độ khó (xanh=Dễ, vàng=Trung bình, đỏ=Khó) để
-        // nhận ra ngay độ khó dù không đọc kịp chữ — đặc biệt hữu ích khi
-        // có nhiều tab xếp liền nhau.
         const dot = document.createElement("span");
-        dot.className = "sample-level-dot sample-level-dot-" + meta.level +
-          (i === samplePickerActiveTab ? " sample-level-dot-on-accent" : "");
+        dot.className = "sample-level-dot sample-level-dot-" + meta.level + " flex-none";
         btn.appendChild(dot);
-        btn.appendChild(document.createTextNode(meta.titleVi));
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "flex-1 min-w-0 truncate text-sm font-medium";
+        titleSpan.textContent = meta.titleVi;
+        btn.appendChild(titleSpan);
+        const genreSpan = document.createElement("span");
+        genreSpan.className = "flex-none text-[11px] text-slate-400 dark:text-slate-500 hidden sm:inline";
+        genreSpan.textContent = meta.genreLabel;
+        btn.appendChild(genreSpan);
         // Đánh dấu nhỏ cho bài ĐÃ có soạn sẵn Câu hỏi hiểu bài — giúp người
         // dùng biết ngay bài nào có thể luyện kiểm tra hiểu bài ngay sau
         // khi đọc, không phải mở từng bài ra mới biết. Đổi ❓ -> ✅ khi đã
@@ -9933,7 +9967,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
           const quizDone = loadQuizDoneSet().has(SAMPLE_TEXTS[i].split("\n")[0]);
           const quizMark = document.createElement("span");
           quizMark.textContent = quizDone ? "✅" : "❓";
-          quizMark.className = "text-[10px]";
+          quizMark.className = "flex-none text-[11px]";
           btn.appendChild(quizMark);
         }
         btn.setAttribute("data-tip", meta.levelLabel + " · " + meta.genreLabel + " — " + meta.titleVi +
@@ -9950,13 +9984,28 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       samplePickerTabs.appendChild(btn);
     });
     if (!samplePickerTabs.children.length) {
-      // Không có bài nào khớp cả 2 bộ lọc (vd chọn "Dễ" + "Diễn văn") — báo
-      // rõ thay vì để trống khó hiểu, kèm gợi ý nới bộ lọc ra.
+      // Không có bài nào khớp bộ lọc/tìm kiếm — báo rõ thay vì để trống
+      // khó hiểu, kèm gợi ý nới bộ lọc hoặc xoá ô tìm kiếm.
       const empty = document.createElement("p");
-      empty.className = "text-xs text-slate-400 dark:text-slate-500 italic px-1 py-1";
-      empty.textContent = "Không có bài nào khớp cả 2 bộ lọc này — thử chọn lại mức độ hoặc thể loại khác.";
+      empty.className = "text-xs text-slate-400 dark:text-slate-500 italic px-1 py-2";
+      empty.textContent = samplePickerSearchQuery
+        ? "Không tìm thấy bài nào khớp — thử từ khoá khác hoặc xoá ô tìm kiếm."
+        : "Không có bài nào khớp cả 2 bộ lọc này — thử chọn lại mức độ hoặc thể loại khác.";
       samplePickerTabs.appendChild(empty);
     }
+  }
+
+  // Ô tìm kiếm bài mẫu — gõ là lọc NGAY (không cần nhấn Enter), kết hợp
+  // AND với 2 dropdown mức độ/thể loại. Reset selection tab đang xem nếu
+  // không còn khớp (ensureSamplePickerActiveTabVisible()).
+  if (samplePickerSearchInput) {
+    samplePickerSearchInput.addEventListener("input", () => {
+      samplePickerSearchQuery = samplePickerSearchInput.value.trim();
+      ensureSamplePickerActiveTabVisible();
+      renderSamplePickerTabs();
+      renderSamplePickerDesc();
+      renderSamplePickerList();
+    });
   }
 
   // Dòng mô tả tiếng Việt ngắn cho bài mẫu ĐANG XEM — giúp người chưa biết
