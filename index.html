@@ -207,6 +207,14 @@
   .header-menu-theme-swatch.active { border-color: #0f172a; }
   .dark .header-menu-theme-swatch.active { border-color: #fff; }
 
+  /* Active state cho header-menu-lang-option bằng CSS THUẦN (không phải
+     Tailwind utility toggle qua JS) — Tailwind Play CDN đã biết lỗi với tổ
+     hợp variant+arbitrary-value+opacity (vd "dark:bg-[var(--x)]/15") AM
+     THẦM không sinh ra rule nào cả, xem references/pitfalls.md. Dùng class
+     CSS cố định này thay vì toggle nhiều utility class rời rạc. */
+  .header-menu-lang-option.active { border-color: var(--accent-600); background: var(--accent-50); color: var(--accent-700); font-weight: 700; }
+  .dark .header-menu-lang-option.active { background: color-mix(in srgb, var(--accent-600) 15%, transparent); color: var(--accent-400); }
+
   /* ============================================================
      THẺ TỪNG TỪ — xếp chồng dọc: Anh (trên) → IPA (giữa) → Việt (dưới).
      Mỗi từ có nền nhạt riêng để 3 dòng rõ ràng là "1 khối", đỡ bị rối mắt
@@ -5055,20 +5063,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       const check = btn.querySelector(".lucide-check");
       if (check) check.classList.toggle("hidden", !active);
     });
-    // Bản sao trong headerMoreMenu (hamburger) — hiện đang DÙNG, active
-    // thể hiện bằng border + nền + màu chữ khác nhau (THEO YÊU CẦU: không
-    // dùng icon check, dùng border/màu nút/màu chữ để phân biệt).
+    // Bản sao trong headerMoreMenu (hamburger) — active dùng 1 class CSS
+    // thuần ".active" (định nghĩa border+nền+chữ trong <style>, xem comment
+    // tại đó) thay vì toggle nhiều Tailwind utility rời rạc qua JS — tránh
+    // đúng lỗi Tailwind Play CDN với tổ hợp variant+arbitrary-value+opacity.
     document.querySelectorAll(".header-menu-lang-option").forEach(btn => {
-      const active = btn.dataset.lang === uiLang;
-      btn.classList.toggle("border-[var(--accent-600)]", active);
-      btn.classList.toggle("border-transparent", !active);
-      btn.classList.toggle("bg-[var(--accent-50)]", active);
-      btn.classList.toggle("dark:bg-[var(--accent-600)]/15", active);
-      btn.classList.toggle("text-[var(--accent-700)]", active);
-      btn.classList.toggle("dark:text-[var(--accent-400)]", active);
-      btn.classList.toggle("text-slate-700", !active);
-      btn.classList.toggle("dark:text-slate-200", !active);
-      btn.classList.toggle("font-bold", active);
+      btn.classList.toggle("active", btn.dataset.lang === uiLang);
     });
     updateLangBadge(); // huy hiệu DUY NHẤT trên icon gộp — ưu tiên uiLang, xem comment updateLangBadge()
     applyUiLang();
