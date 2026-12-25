@@ -2164,21 +2164,21 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-        <i data-lucide="graduation-cap" class="w-4 h-4 text-[var(--accent-500)]"></i> Học từ & Mẹo tiếng Anh
+        <i data-lucide="graduation-cap" class="w-4 h-4 text-[var(--accent-500)]"></i> <span data-i18n="wordlearn_title">Học từ & Mẹo tiếng Anh</span>
       </h3>
-      <button id="wordLearnCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+      <button id="wordLearnCloseBtn" aria-label="Đóng" data-i18n-aria="close_btn_aria" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
     <div class="flex gap-1 px-5 pt-3 flex-none border-b border-slate-100 dark:border-slate-800 overflow-x-auto">
-      <button id="wordLearnTabWordsBtn" data-tab="words" class="help-guide-tab-btn active">Học từ cơ bản</button>
-      <button id="wordLearnTabTipsBtn" data-tab="tips" class="help-guide-tab-btn">Mẹo học tiếng Anh</button>
-      <button id="wordLearnTabIpaBtn" data-tab="ipa" class="help-guide-tab-btn">Bảng IPA</button>
+      <button id="wordLearnTabWordsBtn" data-tab="words" class="help-guide-tab-btn active" data-i18n="wordlearn_tab_words">Học từ cơ bản</button>
+      <button id="wordLearnTabTipsBtn" data-tab="tips" class="help-guide-tab-btn" data-i18n="wordlearn_tab_tips">Mẹo học tiếng Anh</button>
+      <button id="wordLearnTabIpaBtn" data-tab="ipa" class="help-guide-tab-btn" data-i18n="wordlearn_tab_ipa">Bảng IPA</button>
     </div>
 
     <!-- TAB 1 — BƯỚC 1: chọn nhóm từ muốn học, xếp theo 3 mức dễ->khó -->
     <div id="wordLearnGroupView" class="overflow-y-auto flex-1 px-5 py-4 space-y-4">
-      <p class="text-xs text-slate-500 dark:text-slate-400">Chọn 1 nhóm từ để học — không cần gõ gì cả, chỉ cần nghe và đọc theo. Học hết nhóm "Mới bắt đầu" trước khi sang nhóm khó hơn.</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="wordlearn_group_desc">Chọn 1 nhóm từ để học — không cần gõ gì cả, chỉ cần nghe và đọc theo. Học hết nhóm "Mới bắt đầu" trước khi sang nhóm khó hơn.</p>
       <!-- ÔN TẬP TỪ ĐÃ HỌC — chỉ hiện khi đã học xong ÍT NHẤT 1 nhóm. Gom
            NGẪU NHIÊN các từ từ MỌI nhóm đã hoàn thành (không phải chỉ 1
            nhóm) để chống quên — học xong 1 lần không có nghĩa là nhớ mãi,
@@ -2186,7 +2186,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <button id="wordLearnReviewBtn" class="word-learn-review-btn hidden w-full flex items-center gap-3 px-4 py-3 rounded-xl border transition">
         <span class="text-xl flex-none">🔁</span>
         <span class="flex-1 text-left">
-          <span class="block text-sm font-bold text-[var(--accent-700)] dark:text-[var(--accent-300)]">Ôn tập từ đã học</span>
+          <span class="block text-sm font-bold text-[var(--accent-700)] dark:text-[var(--accent-300)]" data-i18n="wordlearn_review_label">Ôn tập từ đã học</span>
           <span id="wordLearnReviewDesc" class="block text-xs text-slate-500 dark:text-slate-400"></span>
         </span>
       </button>
@@ -2197,19 +2197,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <div id="wordLearnPracticeView" class="hidden px-5 py-4 space-y-4 overflow-y-auto flex-1">
       <div class="flex items-center justify-between">
         <button id="wordLearnBackBtn" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1">
-          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Chọn nhóm từ khác
+          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> <span data-i18n="wordlearn_choose_other_group">Chọn nhóm từ khác</span>
         </button>
         <span id="wordLearnProgress" class="text-xs font-semibold text-slate-400 dark:text-slate-500"></span>
       </div>
       <div class="text-center py-3">
-        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1">Nghe rồi đọc theo từ này:</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1" data-i18n="wordlearn_listen_and_repeat">Nghe rồi đọc theo từ này:</p>
         <p id="wordLearnTargetWord" class="text-3xl font-extrabold text-slate-900 dark:text-white"></p>
         <p id="wordLearnTargetIpa" class="font-mono font-semibold text-[var(--accent-600)] dark:text-[var(--accent-400)] mt-1 text-sm"></p>
         <p id="wordLearnTargetVi" class="text-slate-500 dark:text-slate-400 text-sm mt-1"></p>
       </div>
       <div class="flex gap-2">
         <button id="wordLearnListenBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95">
-          <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe mẫu
+          <i data-lucide="volume-2" class="w-4 h-4"></i> <span data-i18n="listen_sample_btn">Nghe mẫu</span>
         </button>
         <button id="wordLearnRecordBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-3 py-2.5 rounded-xl transition active:scale-95 disabled:opacity-50 disabled:pointer-events-none">
           <i data-lucide="mic" class="w-4 h-4"></i> <span id="wordLearnRecordLabel">Đọc theo & chấm</span>
@@ -2218,7 +2218,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div id="wordLearnResultBox" class="hidden rounded-xl p-3 text-sm leading-relaxed"></div>
       <button id="wordLearnPlayBtn" class="hidden w-full inline-flex items-center justify-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95"></button>
       <button id="wordLearnNextBtn" class="hidden w-full inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
-        Từ tiếp theo <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        <span data-i18n="wordlearn_next_word">Từ tiếp theo</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
       </button>
     </div>
 
@@ -2232,7 +2232,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
          chỗ giải thích từng ký hiệu). Chia Nguyên âm/Nguyên âm đôi/Phụ âm,
          mỗi ký hiệu có 1 từ ví dụ + mẹo phát âm ngắn + nút nghe mẫu từ đó. -->
     <div id="wordLearnIpaPanel" class="hidden overflow-y-auto flex-1 px-5 py-4 space-y-4">
-      <p class="text-xs text-slate-500 dark:text-slate-400">Mỗi ký hiệu /.../ trong bài đọc đại diện cho 1 ÂM tiếng Anh cụ thể — tra ở đây để biết âm đó đọc giống gì, bấm loa để nghe từ ví dụ.</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="wordlearn_ipa_desc">Mỗi ký hiệu /.../ trong bài đọc đại diện cho 1 ÂM tiếng Anh cụ thể — tra ở đây để biết âm đó đọc giống gì, bấm loa để nghe từ ví dụ.</p>
       <div id="wordLearnIpaList" class="space-y-4"></div>
     </div>
   </div>
@@ -4361,6 +4361,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       reactiongame_msg_good: "Khá tốt! Luyện thêm vài lượt nữa cho nhanh tay hơn.",
       reactiongame_msg_ok: "Tạm ổn — chơi thêm vài lượt để nhớ từ chắc hơn.",
       reactiongame_msg_lowkeep: "Đừng nản — chơi lại vài lần, bạn sẽ nhớ từ nhanh hơn thấy rõ.",
+      wordlearn_title: "Học từ & Mẹo tiếng Anh",
+      wordlearn_tab_words: "Học từ cơ bản", wordlearn_tab_tips: "Mẹo học tiếng Anh", wordlearn_tab_ipa: "Bảng IPA",
+      wordlearn_group_desc: "Chọn 1 nhóm từ để học — không cần gõ gì cả, chỉ cần nghe và đọc theo. Học hết nhóm \"Mới bắt đầu\" trước khi sang nhóm khó hơn.",
+      wordlearn_review_label: "Ôn tập từ đã học",
+      wordlearn_due_suffix: "từ ĐẾN HẠN ôn hôm nay (ưu tiên hiện trước)",
+      wordlearn_notdue_suffix: "từ đã học — chưa từ nào đến hạn ôn, ôn tự do vẫn tốt",
+      wordlearn_choose_other_group: "Chọn nhóm từ khác", wordlearn_listen_and_repeat: "Nghe rồi đọc theo từ này:",
+      wordlearn_next_word: "Từ tiếp theo", wordlearn_ipa_desc: "Mỗi ký hiệu /.../ trong bài đọc đại diện cho 1 ÂM tiếng Anh cụ thể — tra ở đây để biết âm đó đọc giống gì, bấm loa để nghe từ ví dụ.",
+      wordlearn_read_and_score_btn: "Đọc theo & chấm", wordlearn_read_again_btn: "Đọc lại",
+      wl_done_title: "Đã học hết nhóm này", wl_words_suffix: "từ",
       alphabet_quick_tip: "Đọc TÊN GỌI của chữ cái (vd chữ \"W\" đọc là \"đắp-bồ-liu\"), không phải âm nó tạo ra trong 1 từ.",
       mp_show_full_guide: "Xem hướng dẫn phát âm đầy đủ", mp_read_aloud_label: "Đọc to từ này:",
       listen_sample_btn: "Nghe mẫu", record_and_score_btn: "Ghi âm & chấm",
@@ -4450,6 +4460,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       reactiongame_msg_good: "Pretty good! Practice a few more rounds to get even faster.",
       reactiongame_msg_ok: "Not bad — play a few more rounds to remember words better.",
       reactiongame_msg_lowkeep: "Don't give up — play again a few times, you'll remember words noticeably faster.",
+      wordlearn_title: "Vocabulary & Tips",
+      wordlearn_tab_words: "Learn Basic Words", wordlearn_tab_tips: "English Learning Tips", wordlearn_tab_ipa: "IPA Chart",
+      wordlearn_group_desc: "Pick a word group to learn — no typing needed, just listen and repeat. Finish the \"Getting Started\" group before moving to harder ones.",
+      wordlearn_review_label: "Review Learned Words",
+      wordlearn_due_suffix: "words DUE for review today (shown first)",
+      wordlearn_notdue_suffix: "words learned — none due for review yet, free review is still good",
+      wordlearn_choose_other_group: "Choose a different group", wordlearn_listen_and_repeat: "Listen then repeat this word:",
+      wordlearn_next_word: "Next Word", wordlearn_ipa_desc: "Each /.../ symbol in a passage represents a specific English sound — look it up here to see how it's pronounced, tap the speaker to hear an example word.",
+      wordlearn_read_and_score_btn: "Read & Score", wordlearn_read_again_btn: "Read Again",
+      wl_done_title: "You've finished this group", wl_words_suffix: "words",
       alphabet_quick_tip: "Say the letter's NAME (e.g. the letter \"W\" is said as \"double-you\"), not the sound it makes in a word.",
       mp_show_full_guide: "See the full pronunciation guide", mp_read_aloud_label: "Say this out loud:",
       listen_sample_btn: "Listen", record_and_score_btn: "Record & Score",
@@ -4506,6 +4526,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // bộ đếm "Đã chọn: N chữ" đều sinh bằng JS, chỉ cần render lại NẾU
     // đang mở (minimalPairsGroupList rỗng nghĩa là chưa từng mở, bỏ qua).
     if (typeof renderMinimalPairsGroupList === "function" && minimalPairsGroupList && minimalPairsGroupList.children.length) renderMinimalPairsGroupList();
+    if (typeof renderWordLearnGroupList === "function" && wordLearnGroupList && wordLearnGroupList.children.length) renderWordLearnGroupList();
+    if (typeof wordLearnRecordLabel !== "undefined" && wordLearnRecordLabel && !wordLearnPracticeView.classList.contains("hidden")) {
+      setWordLearnRecordLabel(wordLearnRecordState);
+    }
     if (typeof updateAlphabetPickerCount === "function" && alphabetPickerGrid && alphabetPickerGrid.children.length) updateAlphabetPickerCount();
     // Lộ trình học (Hướng dẫn > tab Lộ trình): danh sách 49 ngày refresh lại
     // NẾU đang mở (learningPathDayList rỗng = chưa từng render, bỏ qua).
@@ -9470,92 +9494,95 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // nhãn màu, không dùng để khoá/ẩn nhóm (người học có thể học bất kỳ
   // thứ tự nào, nhưng app GỢI Ý rõ ràng nên học nhóm "de" trước).
   const WORD_LEARN_GROUPS = [
-    { id: "chao-hoi", level: "de", titleVi: "Chào hỏi cơ bản", icon: "👋",
+    { id: "chao-hoi", level: "de", titleVi: "Chào hỏi cơ bản", titleEn: "Basic Greetings", icon: "👋",
       words: ["hello", "hi", "yes", "no", "please", "sorry", "bye", "thanks"] },
-    { id: "so-dem", level: "de", titleVi: "Số đếm 1-10", icon: "🔢",
+    { id: "so-dem", level: "de", titleVi: "Số đếm 1-10", titleEn: "Numbers 1-10", icon: "🔢",
       words: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"] },
-    { id: "so-dem-lon", level: "tb", titleVi: "Số đếm 20-1000", icon: "💯",
+    { id: "so-dem-lon", level: "tb", titleVi: "Số đếm 20-1000", titleEn: "Numbers 20-1000", icon: "💯",
       words: ["twenty", "thirty", "fifty", "hundred", "thousand", "first", "fourth", "third", "half", "dozen"] },
-    { id: "mau-sac", level: "de", titleVi: "Màu sắc", icon: "🎨",
+    { id: "mau-sac", level: "de", titleVi: "Màu sắc", titleEn: "Colors", icon: "🎨",
       words: ["red", "blue", "green", "yellow", "black", "white", "pink", "orange", "purple", "brown"] },
-    { id: "ngay-trong-tuan", level: "de", titleVi: "Ngày trong tuần", icon: "📅",
+    { id: "ngay-trong-tuan", level: "de", titleVi: "Ngày trong tuần", titleEn: "Days of the Week", icon: "📅",
       words: ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "today", "tomorrow", "yesterday"] },
-    { id: "cam-xuc", level: "de", titleVi: "Cảm xúc cơ bản", icon: "😊",
+    { id: "cam-xuc", level: "de", titleVi: "Cảm xúc cơ bản", titleEn: "Basic Emotions", icon: "😊",
       words: ["happy", "sad", "angry", "tired", "excited", "scared", "surprised", "bored", "worried", "relaxed"] },
-    { id: "nghe-nghiep", level: "de", titleVi: "Nghề nghiệp", icon: "👨‍⚕️",
+    { id: "nghe-nghiep", level: "de", titleVi: "Nghề nghiệp", titleEn: "Jobs", icon: "👨‍⚕️",
       words: ["teacher", "doctor", "nurse", "engineer", "farmer", "driver", "cook", "police officer", "student", "worker"] },
-    { id: "phuong-tien", level: "de", titleVi: "Phương tiện giao thông", icon: "🚗",
+    { id: "phuong-tien", level: "de", titleVi: "Phương tiện giao thông", titleEn: "Transportation", icon: "🚗",
       words: ["car", "bus", "bicycle", "motorbike", "train", "airplane", "taxi", "boat"] },
-    { id: "thoi-tiet", level: "de", titleVi: "Thời tiết", icon: "☀️",
+    { id: "thoi-tiet", level: "de", titleVi: "Thời tiết", titleEn: "Weather", icon: "☀️",
       words: ["sunny", "rainy", "cloudy", "windy", "hot", "cold", "warm", "cool", "snow", "storm"] },
-    { id: "bo-phan-co-the", level: "de", titleVi: "Bộ phận cơ thể", icon: "🧍",
+    { id: "bo-phan-co-the", level: "de", titleVi: "Bộ phận cơ thể", titleEn: "Body Parts", icon: "🧍",
       words: ["head", "eye", "ear", "nose", "mouth", "hand", "leg", "foot", "stomach", "back"] },
-    { id: "trai-cay", level: "de", titleVi: "Trái cây", icon: "🍎",
+    { id: "trai-cay", level: "de", titleVi: "Trái cây", titleEn: "Fruits", icon: "🍎",
       words: ["apple", "banana", "orange", "grape", "watermelon", "mango", "pineapple", "strawberry", "lemon", "coconut"] },
-    { id: "dong-vat", level: "de", titleVi: "Động vật", icon: "🐶",
+    { id: "dong-vat", level: "de", titleVi: "Động vật", titleEn: "Animals", icon: "🐶",
       words: ["dog", "cat", "bird", "fish", "elephant", "lion", "tiger", "monkey", "rabbit", "chicken"] },
-    { id: "thang-trong-nam", level: "tb", titleVi: "Tháng trong năm", icon: "🗓️",
+    { id: "thang-trong-nam", level: "tb", titleVi: "Tháng trong năm", titleEn: "Months of the Year", icon: "🗓️",
       words: ["January", "February", "June", "July", "August", "September", "November", "December", "month", "year"] },
-    { id: "quan-ao", level: "de", titleVi: "Quần áo", icon: "👕",
+    { id: "quan-ao", level: "de", titleVi: "Quần áo", titleEn: "Clothing", icon: "👕",
       words: ["shirt", "pants", "dress", "skirt", "jacket", "shoes", "socks", "hat", "gloves", "bag"] },
-    { id: "gia-dinh", level: "de", titleVi: "Gia đình", icon: "👪",
+    { id: "gia-dinh", level: "de", titleVi: "Gia đình", titleEn: "Family", icon: "👪",
       words: ["mom", "dad", "brother", "sister", "family", "baby", "grandma", "grandpa"] },
-    { id: "do-vat", level: "tb", titleVi: "Đồ vật trong nhà", icon: "🏠",
+    { id: "do-vat", level: "tb", titleVi: "Đồ vật trong nhà", titleEn: "Household Items", icon: "🏠",
       words: ["table", "chair", "door", "window", "bed", "phone", "book", "pen"] },
-    { id: "thuc-an", level: "tb", titleVi: "Thức ăn & đồ uống", icon: "🍽️",
+    { id: "thuc-an", level: "tb", titleVi: "Thức ăn & đồ uống", titleEn: "Food & Drinks", icon: "🍽️",
       words: ["rice", "bread", "water", "milk", "apple", "banana", "coffee", "tea"] },
-    { id: "dong-tu", level: "tb", titleVi: "Động từ thường gặp", icon: "🏃",
+    { id: "dong-tu", level: "tb", titleVi: "Động từ thường gặp", titleEn: "Common Verbs", icon: "🏃",
       words: ["eat", "drink", "sleep", "walk", "run", "read", "write", "listen", "speak", "watch"] },
-    { id: "tinh-tu", level: "tb", titleVi: "Tính từ thường gặp", icon: "✨",
+    { id: "tinh-tu", level: "tb", titleVi: "Tính từ thường gặp", titleEn: "Common Adjectives", icon: "✨",
       words: ["big", "small", "hot", "cold", "happy", "sad", "good", "bad", "fast", "slow"] },
-    { id: "am-th", level: "kho", titleVi: "Âm TH khó (người Việt hay sai)", icon: "👅",
+    { id: "am-th", level: "kho", titleVi: "Âm TH khó (người Việt hay sai)", titleEn: "Tricky TH Sound (Common Mistake)", icon: "👅",
       words: ["think", "three", "thanks", "mother", "father", "weather", "this", "that"] },
-    { id: "am-cuoi", level: "kho", titleVi: "Âm cuối dễ bị nuốt mất", icon: "🔚",
+    { id: "am-cuoi", level: "kho", titleVi: "Âm cuối dễ bị nuốt mất", titleEn: "Easily Dropped Ending Sounds", icon: "🔚",
       words: ["world", "work", "worked", "talked", "friends", "months", "asked", "helped"] },
-    { id: "tu-dai", level: "kho", titleVi: "Từ nhiều âm tiết, dễ sai trọng âm", icon: "📏",
+    { id: "tu-dai", level: "kho", titleVi: "Từ nhiều âm tiết, dễ sai trọng âm", titleEn: "Multi-syllable Words (Easy to Mis-stress)", icon: "📏",
       words: ["important", "information", "understand", "beautiful", "interesting", "difficult", "comfortable", "necessary"] },
-    { id: "cum-giao-tiep", level: "tb", titleVi: "Cụm giao tiếp thông dụng", icon: "💬",
+    { id: "cum-giao-tiep", level: "tb", titleVi: "Cụm giao tiếp thông dụng", titleEn: "Common Phrases", icon: "💬",
       words: ["how are you", "nice to meet you", "thank you so much", "can you help me", "how much is this",
         "where is the bathroom", "i don't understand", "can you speak slower", "what's your name", "see you later"] },
-    { id: "goi-mon-an", level: "tb", titleVi: "Gọi món ở nhà hàng/quán", icon: "🍔",
+    { id: "goi-mon-an", level: "tb", titleVi: "Gọi món ở nhà hàng/quán", titleEn: "Ordering at a Restaurant/Café", icon: "🍔",
       words: ["can i see the menu please", "i'd like a coffee", "can i have the bill please", "this is delicious",
         "i'm allergic to nuts", "can i get this to go", "is this spicy", "one more please"] },
-    { id: "mua-sam", level: "tb", titleVi: "Mua sắm", icon: "🛍️",
+    { id: "mua-sam", level: "tb", titleVi: "Mua sắm", titleEn: "Shopping", icon: "🛍️",
       words: ["how much does this cost", "do you have this in a different size", "can i try this on",
         "do you accept credit cards", "i'm just looking thanks", "can i get a discount",
         "where is the fitting room", "i'll take it"] },
-    { id: "hoi-duong", level: "tb", titleVi: "Hỏi đường", icon: "🧭",
+    { id: "hoi-duong", level: "tb", titleVi: "Hỏi đường", titleEn: "Asking for Directions", icon: "🧭",
       words: ["excuse me how do i get to the station", "is it far from here", "can you show me on the map",
         "turn left at the corner", "it's just around the corner", "how long does it take to walk there"] },
-    { id: "du-lich", level: "tb", titleVi: "Sân bay & khách sạn", icon: "✈️",
+    { id: "du-lich", level: "tb", titleVi: "Sân bay & khách sạn", titleEn: "Airport & Hotel", icon: "✈️",
       words: ["i have a reservation", "what time is check-out", "can i get a wake-up call",
         "where is the nearest atm", "i'd like to check in", "is breakfast included"] },
-    { id: "lam-quen", level: "tb", titleVi: "Làm quen & trò chuyện xã giao", icon: "🤝",
+    { id: "lam-quen", level: "tb", titleVi: "Làm quen & trò chuyện xã giao", titleEn: "Meeting People & Small Talk", icon: "🤝",
       words: ["what do you do for a living", "where are you from", "how long have you lived here",
         "it was nice talking to you", "let's keep in touch", "do you have any plans this weekend"] },
-    { id: "khan-cap", level: "tb", titleVi: "Tình huống khẩn cấp", icon: "🚨",
+    { id: "khan-cap", level: "tb", titleVi: "Tình huống khẩn cấp", titleEn: "Emergency Situations", icon: "🚨",
       words: ["call an ambulance please", "i need a doctor", "i lost my passport",
         "can you call the police", "i feel sick", "where is the nearest hospital"] },
-    { id: "dong-tu-ing", level: "tb", titleVi: "Động từ thêm -ing (đang làm gì)", icon: "🏃‍♂️",
+    { id: "dong-tu-ing", level: "tb", titleVi: "Động từ thêm -ing (đang làm gì)", titleEn: "Verbs + -ing (Doing Something)", icon: "🏃‍♂️",
       words: ["working", "running", "writing", "studying", "swimming", "making", "coming", "sitting", "stopping", "playing"] },
-    { id: "dong-tu-ed", level: "tb", titleVi: "Động từ thêm -ed (đã làm rồi)", icon: "⏮️",
+    { id: "dong-tu-ed", level: "tb", titleVi: "Động từ thêm -ed (đã làm rồi)", titleEn: "Verbs + -ed (Already Done)", icon: "⏮️",
       words: ["worked", "played", "studied", "stopped", "liked", "wanted", "watched", "helped"] },
-    { id: "tinh-tu-so-sanh", level: "tb", titleVi: "Tính từ so sánh hơn & nhất", icon: "📈",
+    { id: "tinh-tu-so-sanh", level: "tb", titleVi: "Tính từ so sánh hơn & nhất", titleEn: "Comparative & Superlative Adjectives", icon: "📈",
       words: ["bigger", "biggest", "faster", "fastest", "happier", "happiest", "more beautiful", "most beautiful"] },
-    { id: "danh-tu-so-nhieu", level: "tb", titleVi: "Danh từ số nhiều", icon: "🔢",
+    { id: "danh-tu-so-nhieu", level: "tb", titleVi: "Danh từ số nhiều", titleEn: "Plural Nouns", icon: "🔢",
       words: ["books", "boxes", "cups", "cities", "men", "women", "children", "feet"] },
-    { id: "dai-tu", level: "tb", titleVi: "Đại từ nhân xưng & sở hữu", icon: "🙋",
+    { id: "dai-tu", level: "tb", titleVi: "Đại từ nhân xưng & sở hữu", titleEn: "Personal & Possessive Pronouns", icon: "🙋",
       words: ["i", "you", "he", "she", "it", "we", "they", "my", "your", "his", "her", "our", "their"] },
-    { id: "gioi-tu", level: "tb", titleVi: "Giới từ chỉ nơi chốn (in/on/at)", icon: "📍",
+    { id: "gioi-tu", level: "tb", titleVi: "Giới từ chỉ nơi chốn (in/on/at)", titleEn: "Prepositions of Place (in/on/at)", icon: "📍",
       words: ["in the box", "on the table", "at home", "in the kitchen", "on the wall", "at school", "in the car", "on the bus"] },
-    { id: "tu-de-hoi", level: "tb", titleVi: "Từ để hỏi (what/where/when...)", icon: "❓",
+    { id: "tu-de-hoi", level: "tb", titleVi: "Từ để hỏi (what/where/when...)", titleEn: "Question Words (what/where/when...)", icon: "❓",
       words: ["what", "where", "when", "who", "why", "how", "which", "whose"] },
-    { id: "dong-tu-khuyet-thieu", level: "tb", titleVi: "Động từ khuyết thiếu (can/should/must...)", icon: "🔑",
+    { id: "dong-tu-khuyet-thieu", level: "tb", titleVi: "Động từ khuyết thiếu (can/should/must...)", titleEn: "Modal Verbs (can/should/must...)", icon: "🔑",
       words: ["can", "could", "should", "must", "may", "might", "will", "would"] },
-    { id: "lien-tu", level: "tb", titleVi: "Liên từ nối câu (and/but/because...)", icon: "🔗",
+    { id: "lien-tu", level: "tb", titleVi: "Liên từ nối câu (and/but/because...)", titleEn: "Conjunctions (and/but/because...)", icon: "🔗",
       words: ["and", "but", "or", "because", "so", "although", "if", "when"] },
   ];
-  const WORD_LEARN_LEVEL_LABEL = { de: "🟢 Mới bắt đầu", tb: "🟡 Cơ bản", kho: "🔴 Nâng cao" };
+  const WORD_LEARN_LEVEL_LABEL = {
+    vi: { de: "🟢 Mới bắt đầu", tb: "🟡 Cơ bản", kho: "🔴 Nâng cao" },
+    en: { de: "🟢 Getting Started", tb: "🟡 Basic", kho: "🔴 Advanced" },
+  };
 
   function renderWordLearnGroupList() {
     // Gom nhóm theo mức độ, mỗi mức có tiêu đề riêng để người học thấy rõ
@@ -9573,22 +9600,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       // nếu chưa có từ nào đến hạn (mọi từ đều mới ôn gần đây, còn lâu
       // mới quên) thì vẫn cho ôn tự do, nói rõ KHÔNG BẮT BUỘC hôm nay.
       wordLearnReviewDesc.textContent = dueCount > 0
-        ? `${dueCount}/${allReviewWords.length} từ ĐẾN HẠN ôn hôm nay (ưu tiên hiện trước)`
-        : `${allReviewWords.length} từ đã học — chưa từ nào đến hạn ôn, ôn tự do vẫn tốt`;
+        ? `${dueCount}/${allReviewWords.length} ${t("wordlearn_due_suffix")}`
+        : `${allReviewWords.length} ${t("wordlearn_notdue_suffix")}`;
       wordLearnReviewBtn.classList.remove("hidden");
     } else {
       wordLearnReviewBtn.classList.add("hidden");
     }
     wordLearnGroupList.innerHTML = ["de", "tb", "kho"].map(level => `
       <div>
-        <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-1.5">${WORD_LEARN_LEVEL_LABEL[level]}</p>
+        <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-1.5">${WORD_LEARN_LEVEL_LABEL[uiLang][level]}</p>
         <div class="space-y-2">
           ${byLevel[level].map(g => `
             <button type="button" class="word-learn-group-btn w-full text-left px-4 py-3 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2.5" data-group-id="${g.id}">
               <span class="text-lg flex-none">${g.icon}</span>
-              <span class="flex-1">${g.titleVi}</span>
-              ${doneSet.has(g.id) ? '<span class="flex-none text-emerald-500 text-xs font-bold" title="Đã học hết nhóm này">✓</span>' : ""}
-              <span class="text-xs font-normal text-slate-400 dark:text-slate-500 flex-none">${g.words.length} từ</span>
+              <span class="flex-1">${uiLang === "en" && g.titleEn ? g.titleEn : g.titleVi}</span>
+              ${doneSet.has(g.id) ? `<span class="flex-none text-emerald-500 text-xs font-bold" title="${t("wl_done_title")}">✓</span>` : ""}
+              <span class="text-xs font-normal text-slate-400 dark:text-slate-500 flex-none">${g.words.length} ${t("wl_words_suffix")}</span>
             </button>
           `).join("")}
         </div>
@@ -9744,6 +9771,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
   wordLearnReviewBtn.addEventListener("click", startWordLearnReview);
 
+  let wordLearnRecordState = "idle"; // "idle"/"listening"/"redo" — xem comment minimalPairsRecordState (cung 1 bug pattern)
+  function setWordLearnRecordLabel(state) {
+    wordLearnRecordState = state;
+    wordLearnRecordLabel.textContent = state === "listening" ? t("listening_label") : state === "redo" ? t("wordlearn_read_again_btn") : t("wordlearn_read_and_score_btn");
+  }
   async function renderWordLearnCurrent() {
     const word = wordLearnPracticeWords[wordLearnIndex];
     if (!word) return;
@@ -9756,7 +9788,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (currentlyPlayingStopFn) currentlyPlayingStopFn(); // phòng hờ bản ghi CŨ còn đang phát ngầm
     wordLearnNextBtn.classList.add("hidden");
     wordLearnRecordBtn.disabled = false;
-    wordLearnRecordLabel.textContent = "Đọc theo & chấm";
+    setWordLearnRecordLabel("idle");
     // Nghe mẫu NGAY khi hiện từ mới — người mới hoàn toàn chưa biết chữ
     // này đọc sao, cần nghe trước khi tự mò đọc theo cách viết.
     speakWordLearnWord(word);
@@ -9791,13 +9823,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       return;
     }
     wordLearnRecordBtn.disabled = true;
-    wordLearnRecordLabel.textContent = "Đang nghe...";
+    setWordLearnRecordLabel("listening");
     wordLearnPlayBtn.classList.add("hidden"); // ẩn nút Nghe lại của lượt TRƯỚC trong lúc ghi lượt mới
     const { transcript, audioUrl } = await recordWithPlaybackAndScore(2200);
     if (wordLearnLastAudioUrl) URL.revokeObjectURL(wordLearnLastAudioUrl);
     wordLearnLastAudioUrl = audioUrl;
     wordLearnRecordBtn.disabled = false;
-    wordLearnRecordLabel.textContent = "Đọc lại";
+    setWordLearnRecordLabel("redo");
     if (audioUrl) wordLearnPlayBtn.classList.remove("hidden"); // chỉ hiện khi THỰC SỰ ghi được
     // Dùng scorePronunciation() (CHUNG với phần Ghi âm & chấm điểm từng
     // câu + Luyện nghe) thay vì chỉ so khớp ĐÚNG 1 TỪ ĐẦU TIÊN của giọng
