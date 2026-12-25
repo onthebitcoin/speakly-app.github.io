@@ -2097,6 +2097,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <div class="flex gap-1 px-5 pt-3 flex-none border-b border-slate-100 dark:border-slate-800">
       <button id="wordLearnTabWordsBtn" data-tab="words" class="help-guide-tab-btn active">Học từ cơ bản</button>
       <button id="wordLearnTabTipsBtn" data-tab="tips" class="help-guide-tab-btn">Mẹo học tiếng Anh</button>
+      <button id="wordLearnTabIpaBtn" data-tab="ipa" class="help-guide-tab-btn">Bảng IPA</button>
     </div>
 
     <!-- TAB 1 — BƯỚC 1: chọn nhóm từ muốn học, xếp theo 3 mức dễ->khó -->
@@ -2148,6 +2149,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <!-- TAB 2 — MẸO HỌC TIẾNG ANH: ngắn gọn, thực tế, dùng <details> giống
          Hướng dẫn sử dụng để gọn, bấm mở ra mới đọc phần cần. -->
     <div id="wordLearnTipsPanel" class="hidden overflow-y-auto flex-1 px-5 py-4 space-y-2"></div>
+
+    <!-- TAB 3 — BẢNG IPA: tra cứu NHANH ý nghĩa 1 ký hiệu phiên âm bất kỳ —
+         người mới hoàn toàn thấy /θ/, /ʃ/, /æ/... trong bài đọc mà KHÔNG
+         biết tra ở đâu trước đây (app hiện IPA khắp nơi nhưng chưa từng có
+         chỗ giải thích từng ký hiệu). Chia Nguyên âm/Nguyên âm đôi/Phụ âm,
+         mỗi ký hiệu có 1 từ ví dụ + mẹo phát âm ngắn + nút nghe mẫu từ đó. -->
+    <div id="wordLearnIpaPanel" class="hidden overflow-y-auto flex-1 px-5 py-4 space-y-4">
+      <p class="text-xs text-slate-500 dark:text-slate-400">Mỗi ký hiệu /.../ trong bài đọc đại diện cho 1 ÂM tiếng Anh cụ thể — tra ở đây để biết âm đó đọc giống gì, bấm loa để nghe từ ví dụ.</p>
+      <div id="wordLearnIpaList" class="space-y-4"></div>
+    </div>
   </div>
 </div>
 
@@ -3203,6 +3214,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const wordLearnCloseBtn      = document.getElementById("wordLearnCloseBtn");
   const wordLearnTabWordsBtn   = document.getElementById("wordLearnTabWordsBtn");
   const wordLearnTabTipsBtn    = document.getElementById("wordLearnTabTipsBtn");
+  const wordLearnTabIpaBtn     = document.getElementById("wordLearnTabIpaBtn");
   const wordLearnGroupView     = document.getElementById("wordLearnGroupView");
   const wordLearnGroupList     = document.getElementById("wordLearnGroupList");
   const wordLearnReviewBtn     = document.getElementById("wordLearnReviewBtn");
@@ -3220,6 +3232,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const wordLearnPlayBtn       = document.getElementById("wordLearnPlayBtn");
   const wordLearnNextBtn       = document.getElementById("wordLearnNextBtn");
   const wordLearnTipsPanel     = document.getElementById("wordLearnTipsPanel");
+  const wordLearnIpaPanel      = document.getElementById("wordLearnIpaPanel");
+  const wordLearnIpaList       = document.getElementById("wordLearnIpaList");
   const dictationBtn           = document.getElementById("dictationBtn");
   const dictationOverlay       = document.getElementById("dictationOverlay");
   const dictationCloseBtn      = document.getElementById("dictationCloseBtn");
@@ -9312,16 +9326,111 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     `).join("");
   }
 
+  // ----------------------------------------------------------------------
+  // BẢNG IPA (General American) — tra cứu ý nghĩa từng ký hiệu phiên âm.
+  // App hiện /θ/, /ʃ/, /æ/... khắp nơi (dưới mỗi từ) nhưng CHƯA TỪNG có
+  // chỗ giải thích "ký hiệu NÀY đọc giống âm gì" — người mới hoàn toàn
+  // không biết tra ở đâu. Mỗi mục: ký hiệu, 1 từ ví dụ quen thuộc, mẹo
+  // phát âm ngắn gọn bằng tiếng Việt (vị trí lưỡi/môi, có rung dây thanh
+  // hay không — cùng phong cách với MINIMAL_PAIRS_GUIDE đã có).
+  // ----------------------------------------------------------------------
+  const IPA_CHART = {
+    "Nguyên âm đơn": [
+      { ipa: "iː", word: "see", tip: "Âm \"i\" KÉO DÀI, môi kéo ngang như đang cười, lưỡi đưa cao ra trước." },
+      { ipa: "ɪ", word: "sit", tip: "Giống \"i\" tiếng Việt nhưng NGẮN và THẢ LỎNG hơn — không căng môi." },
+      { ipa: "e", word: "bed", tip: "Giống âm \"e\" trong \"mẹ\" của tiếng Việt, miệng mở vừa phải." },
+      { ipa: "æ", word: "cat", tip: "Miệng mở RỘNG hơn \"e\", giống đang hơi nhăn mặt — không có âm này trong tiếng Việt, cần tập riêng." },
+      { ipa: "ɑː", word: "car", tip: "Giống \"a\" trong \"ba\" nhưng KÉO DÀI, miệng mở to, lưỡi hạ thấp ra sau." },
+      { ipa: "ɒ", word: "hot", tip: "Giống \"o\" trong \"to\" nhưng tròn môi hơn, ngắn." },
+      { ipa: "ɔː", word: "law", tip: "Tròn môi, kéo dài, giống \"o\" trong \"cho\" nhưng miệng tròn hơn và kéo dài hơn." },
+      { ipa: "ʊ", word: "book", tip: "Giống \"u\" trong \"búp\" nhưng ngắn và thả lỏng, môi tròn nhẹ." },
+      { ipa: "uː", word: "food", tip: "Giống \"u\" trong \"tu\" nhưng KÉO DÀI, môi tròn và hơi nhô ra trước." },
+      { ipa: "ʌ", word: "cup", tip: "Giống \"ă\" trong \"căn\" — miệng mở vừa, lưỡi ở giữa, không tròn môi." },
+      { ipa: "ɜː", word: "bird", tip: "Âm \"ơ\" KÉO DÀI đặc trưng tiếng Anh-Mỹ, lưỡi cong nhẹ lên (giống đang chuẩn bị nói \"r\")." },
+      { ipa: "ə", word: "about", tip: "Âm \"ơ\" NGẮN, THẢ LỎNG nhất — âm phổ biến nhất tiếng Anh, xuất hiện ở âm tiết không nhấn." },
+    ],
+    "Nguyên âm đôi": [
+      { ipa: "eɪ", word: "day", tip: "Bắt đầu từ \"e\" rồi lướt nhanh sang \"i\" — giống \"ây\" trong \"mây\"." },
+      { ipa: "aɪ", word: "my", tip: "Bắt đầu từ \"a\" rồi lướt sang \"i\" — giống \"ai\" trong \"mai\"." },
+      { ipa: "ɔɪ", word: "boy", tip: "Bắt đầu từ \"o\" tròn môi rồi lướt sang \"i\" — giống \"oi\" trong \"voi\"." },
+      { ipa: "aʊ", word: "now", tip: "Bắt đầu từ \"a\" rồi lướt sang \"u\" tròn môi — giống \"ao\" trong \"sao\"." },
+      { ipa: "oʊ", word: "go", tip: "Bắt đầu từ \"ô\" rồi lướt sang \"u\" nhẹ — giống \"âu\" trong \"châu\"." },
+    ],
+    "Phụ âm": [
+      { ipa: "p", word: "pen", tip: "Giống \"p\" tiếng Việt nhưng BẬT HƠI mạnh — không rung dây thanh." },
+      { ipa: "b", word: "book", tip: "Giống \"b\" tiếng Việt, 2 môi mím rồi bật ra — CÓ rung dây thanh." },
+      { ipa: "t", word: "top", tip: "Đầu lưỡi chạm NGAY SAU răng trên rồi bật hơi mạnh — không rung dây thanh." },
+      { ipa: "d", word: "dog", tip: "Giống \"đ\" tiếng Việt, đầu lưỡi chạm sau răng trên — CÓ rung dây thanh." },
+      { ipa: "k", word: "cat", tip: "Giống \"c/k\" tiếng Việt, cuống lưỡi chạm vòm miệng, bật hơi mạnh." },
+      { ipa: "g", word: "go", tip: "Giống \"g\" tiếng Việt, cuống lưỡi chạm vòm miệng — CÓ rung dây thanh." },
+      { ipa: "f", word: "fish", tip: "Răng trên chạm nhẹ môi dưới, đẩy hơi ra — giống \"ph\" tiếng Việt." },
+      { ipa: "v", word: "van", tip: "Giống /f/ nhưng CÓ rung dây thanh — đặt tay lên cổ sẽ thấy rung." },
+      { ipa: "θ", word: "think", tip: "Đặt ĐẦU LƯỠI giữa 2 hàm răng, đẩy hơi ra — không rung dây thanh. Không có âm này trong tiếng Việt, hay bị nhầm với \"s\" hoặc \"th\"." },
+      { ipa: "ð", word: "this", tip: "Giống /θ/ (lưỡi giữa 2 hàm răng) nhưng CÓ rung dây thanh." },
+      { ipa: "s", word: "see", tip: "Giống \"s\" tiếng Việt, đầu lưỡi gần răng trên, hơi thoát ra khe hẹp." },
+      { ipa: "z", word: "zoo", tip: "Giống /s/ nhưng CÓ rung dây thanh — như tiếng ong vo ve." },
+      { ipa: "ʃ", word: "she", tip: "Giống \"s\" nhưng lưỡi lùi vào trong hơn, môi hơi tròn — giống \"sh\" tiếng Anh, không có trong tiếng Việt chuẩn." },
+      { ipa: "ʒ", word: "vision", tip: "Giống /ʃ/ nhưng CÓ rung dây thanh — hiếm gặp, thường ở giữa từ." },
+      { ipa: "tʃ", word: "chair", tip: "Ghép nhanh /t/ + /ʃ/ — giống \"ch\" tiếng Anh, không rung dây thanh." },
+      { ipa: "dʒ", word: "jump", tip: "Ghép nhanh /d/ + /ʒ/ — giống \"j\" tiếng Anh, CÓ rung dây thanh." },
+      { ipa: "h", word: "hat", tip: "Giống \"h\" tiếng Việt, chỉ là hơi thở ra, không có âm thanh ở cổ họng." },
+      { ipa: "m", word: "man", tip: "Giống \"m\" tiếng Việt, 2 môi khép, hơi thoát qua mũi." },
+      { ipa: "n", word: "no", tip: "Giống \"n\" tiếng Việt, đầu lưỡi chạm sau răng trên, hơi thoát qua mũi." },
+      { ipa: "ŋ", word: "sing", tip: "Giống \"ng\" cuối từ trong tiếng Việt (như \"năng\"), cuống lưỡi chạm vòm miệng." },
+      { ipa: "l", word: "look", tip: "Đầu lưỡi chạm sau răng trên, hơi thoát ra 2 bên lưỡi — giống \"l\" tiếng Việt." },
+      { ipa: "r", word: "red", tip: "Lưỡi CONG lên, KHÔNG chạm vòm miệng — khác hẳn \"r\" rung của tiếng Việt, đây là \"r\" Mỹ đặc trưng." },
+      { ipa: "w", word: "we", tip: "Môi tròn rồi bật nhanh ra — giống \"qu\" trong \"quê\" nhưng không có âm \"k\" đứng trước." },
+      { ipa: "j", word: "yes", tip: "Giống \"y\" tiếng Việt trong \"yêu\", lưỡi đưa cao gần vòm miệng." },
+    ],
+  };
+  function renderWordLearnIpaChart() {
+    wordLearnIpaList.innerHTML = Object.entries(IPA_CHART).map(([section, items]) => `
+      <div>
+        <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-1.5">${escapeHtml(section)}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${items.map(item => `
+            <div class="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-[var(--bg-subtle)]">
+              <button type="button" class="ipa-chart-play flex-none w-7 h-7 rounded-full bg-[var(--accent-100)] dark:bg-[var(--accent-600)]/25 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex items-center justify-center mt-0.5" data-word="${escapeHtml(item.word)}" aria-label="Nghe từ ví dụ ${escapeHtml(item.word)}">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+              <div class="min-w-0">
+                <p class="text-sm"><span class="font-mono font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)]">/${escapeHtml(item.ipa)}/</span> <span class="text-slate-600 dark:text-slate-300">— vd: <em>${escapeHtml(item.word)}</em></span></p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(item.tip)}</p>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+    if (window.lucide) lucide.createIcons({ root: wordLearnIpaList });
+  }
+  wordLearnIpaList.addEventListener("click", (e) => {
+    const btn = e.target.closest(".ipa-chart-play");
+    if (!btn || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(btn.dataset.word);
+    u.lang = "en-US";
+    u.rate = readNumberInput(rateInput, 1.0, 0.3, 2.5);
+    const voice = getPreferredVoice();
+    if (voice) u.voice = voice;
+    window.speechSynthesis.speak(u);
+  });
+
   function setWordLearnTab(tab) {
     const isWords = tab === "words";
+    const isTips = tab === "tips";
+    const isIpa = tab === "ipa";
     wordLearnTabWordsBtn.classList.toggle("active", isWords);
-    wordLearnTabTipsBtn.classList.toggle("active", !isWords);
+    wordLearnTabTipsBtn.classList.toggle("active", isTips);
+    wordLearnTabIpaBtn.classList.toggle("active", isIpa);
     // Tab "Học từ" có 2 màn con (chọn nhóm / đang luyện) — chỉ hiện ĐÚNG
     // màn con đang dở dang, không phải lúc nào cũng quay về màn chọn nhóm.
     const showPractice = !wordLearnPracticeView.classList.contains("hidden") && wordLearnPracticeWords.length > 0;
     wordLearnGroupView.classList.toggle("hidden", !isWords || showPractice);
     wordLearnPracticeView.classList.toggle("hidden", !isWords || !showPractice);
-    wordLearnTipsPanel.classList.toggle("hidden", isWords);
+    wordLearnTipsPanel.classList.toggle("hidden", !isTips);
+    wordLearnIpaPanel.classList.toggle("hidden", !isIpa);
+    if (isIpa && !wordLearnIpaList.innerHTML) renderWordLearnIpaChart();
   }
 
   wordLearnBtn.addEventListener("click", () => {
@@ -9347,6 +9456,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   });
   wordLearnTabWordsBtn.addEventListener("click", () => setWordLearnTab("words"));
   wordLearnTabTipsBtn.addEventListener("click", () => setWordLearnTab("tips"));
+  wordLearnTabIpaBtn.addEventListener("click", () => setWordLearnTab("ipa"));
   wordLearnBackBtn.addEventListener("click", () => {
     window.speechSynthesis.cancel();
     wordLearnPracticeView.classList.add("hidden");
