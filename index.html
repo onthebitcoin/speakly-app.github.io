@@ -1305,7 +1305,7 @@
       </div>
       <div class="leading-tight">
         <p class="font-bold text-[15px] text-slate-900 dark:text-white tracking-tight">ReadFluent</p>
-        <p class="text-[11px] text-slate-500 dark:text-slate-400 -mt-0.5">Luyện đọc tiếng Anh · IPA · Dịch nghĩa</p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 -mt-0.5" data-i18n="tagline">Luyện đọc tiếng Anh · IPA · Dịch nghĩa</p>
       </div>
       <!-- CHUỖI NGÀY HỌC (streak) — chỉ hiện SAU KHI có ít nhất 1 ngày đã
            học (ẩn hoàn toàn với người dùng hoàn toàn mới, tránh rối mắt).
@@ -1331,6 +1331,7 @@
            (luôn thấy đầu tiên) vì đây là nơi người mới vào app nên xem
            trước tiên để biết dùng gì, theo thứ tự nào. Xem #helpGuideOverlay. -->
       <button id="helpGuideBtn" aria-label="Hướng dẫn sử dụng & lộ trình học" data-tip="Hướng dẫn" data-tip-below
+        data-i18n-aria="aria_help" data-i18n-tip="tip_help"
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="help-circle" class="w-[18px] h-[18px]"></i>
       </button>
@@ -1339,6 +1340,7 @@
            được), nên đặt ở HEADER (luôn thấy, luôn bấm được) thay vì
            trong khung nhập/thanh công cụ kết quả. Xem #minimalPairsOverlay. -->
       <button id="minimalPairsBtn" aria-label="Luyện âm khó (minimal pairs)" data-tip="Luyện âm khó" data-tip-below
+        data-i18n-aria="aria_minimalpairs" data-i18n-tip="tip_minimalpairs"
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="ear" class="w-[18px] h-[18px]"></i>
       </button>
@@ -1350,6 +1352,7 @@
            mẹo học tiếng Anh ngắn gọn, đọc là hiểu ngay, không lý thuyết
            hàn lâm. Xem #wordLearnOverlay. -->
       <button id="wordLearnBtn" aria-label="Học từ & mẹo tiếng Anh" data-tip="Học từ & mẹo" data-tip-below
+        data-i18n-aria="aria_wordlearn" data-i18n-tip="tip_wordlearn"
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="graduation-cap" class="w-[18px] h-[18px]"></i>
       </button>
@@ -1363,6 +1366,7 @@
            trong 1 app, đúng mục tiêu "nghe nói fluent không cần đi đâu
            khác". Xem #dictationOverlay. -->
       <button id="dictationBtn" aria-label="Luyện nghe chép chính tả" data-tip="Luyện nghe" data-tip-below
+        data-i18n-aria="aria_dictation" data-i18n-tip="tip_dictation"
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="headphones" class="w-[18px] h-[18px]"></i>
       </button>
@@ -1375,11 +1379,13 @@
            Dùng lại CHÍNH kho từ vựng đã có (WORD_LEARN_GROUPS), không cần
            soạn nội dung riêng. Xem #reactionGameOverlay. -->
       <button id="reactionGameBtn" aria-label="Trò chơi phản xạ nhanh — đoán nghĩa từ" data-tip="Trò chơi" data-tip-below
+        data-i18n-aria="aria_reactiongame" data-i18n-tip="tip_reactiongame"
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="zap" class="w-[18px] h-[18px]"></i>
       </button>
       <!-- NÓI TỰ DO — xem comment HTML đầy đủ tại #freeSpeakingOverlay. -->
       <button id="freeSpeakingBtn" aria-label="Nói tự do — luyện nói theo chủ đề gợi ý" data-tip="Nói tự do" data-tip-below
+        data-i18n-aria="aria_freespeaking" data-i18n-tip="tip_freespeaking"
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="mic-2" class="w-[18px] h-[18px]"></i>
       </button>
@@ -1395,6 +1401,7 @@
            — chỉ thêm 1 nơi HIỂN THỊ mới, không tính toán lại gì cả. Xem
            #progressOverlay, renderProgressOverlay(). -->
       <button id="progressBtn" aria-label="Xem tiến độ học tập của bạn" data-tip="Tiến độ" data-tip-below
+        data-i18n-aria="aria_progress" data-i18n-tip="tip_progress"
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="bar-chart-3" class="w-[18px] h-[18px]"></i>
       </button>
@@ -1405,6 +1412,7 @@
            mới sang câu khác, thay vì đọc lướt 1 lần rồi quên câu khó.
            Xem #savedSentencesOverlay. -->
       <button id="savedSentencesBtn" aria-label="Câu cần luyện thêm" data-tip="Câu cần luyện" data-tip-below
+        data-i18n-aria="aria_savedsentences" data-i18n-tip="tip_savedsentences"
         class="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="bookmark" class="w-[18px] h-[18px]"></i>
         <!-- Số câu đã lưu — giúp biết ngay có bao nhiêu câu cần luyện mà
@@ -1424,6 +1432,7 @@
            setNativeLang() + wiring #nativeLangMenu trong phần JS). -->
       <div class="relative">
         <button id="nativeLangBtn" aria-label="Ngôn ngữ xem nghĩa" data-tip="Ngôn ngữ nghĩa" data-tip-below
+          data-i18n-tip="tip_native_lang" data-i18n-aria="tip_native_lang_aria"
           class="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
           <i data-lucide="languages" class="w-[18px] h-[18px]"></i>
           <!-- Huy hiệu nhỏ hiện NGAY TRÊN icon — cho biết đang chọn ngôn
@@ -1435,7 +1444,7 @@
           <span id="nativeLangBadge" class="hidden absolute -bottom-0.5 -right-0.5 text-[8px] font-bold leading-none bg-[var(--accent-600)] text-white rounded-full min-w-[15px] h-[15px] px-0.5 flex items-center justify-center ring-2 ring-[var(--bg-card)]"></span>
         </button>
         <div id="nativeLangMenu" class="hidden absolute right-0 top-full mt-2 w-48 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-1.5 z-30">
-          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 px-2 pt-1">Ngôn ngữ xem nghĩa</p>
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 px-2 pt-1" data-i18n="tip_native_lang">Ngôn ngữ xem nghĩa</p>
           <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="vi">
             Tiếng Việt <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
           </button>
@@ -1457,8 +1466,31 @@
            Hồng/Xanh lá/Xanh dương/Cam/Đỏ/Tím/Pastel) — đổi TOÀN BỘ màu
            nhấn (nút, viền active, highlight...) qua biến CSS --accent-*,
            không cần soạn lại từng thành phần riêng. -->
+      <!-- NGÔN NGỮ GIAO DIỆN (UI chrome) — KHÁC nativeLangBtn ở trên (chỉ
+           đổi nghĩa từ/câu). Đây đổi CHÍNH chữ trên nút/tooltip/nhãn của
+           TOÀN BỘ site — bước đầu "đa ngôn ngữ hoá site" theo yêu cầu,
+           làm tiếng Anh (EN) trước. Dùng nút hiện mã ngôn ngữ ngắn (VI/EN)
+           thay vì icon — đỡ nhầm với nativeLangBtn (icon "languages" y hệt
+           nhau sẽ gây nhầm lẫn 2 khái niệm khác nhau). Xem setUiLang(),
+           UI_STRINGS, applyUiLang() trong phần JS. -->
+      <div class="relative">
+        <button id="uiLangBtn" aria-label="Ngôn ngữ giao diện" data-tip="Giao diện" data-tip-below data-i18n-tip="tip_uilang"
+          class="w-9 h-9 rounded-full flex items-center justify-center text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+          <span id="uiLangBtnLabel">VI</span>
+        </button>
+        <div id="uiLangMenu" class="hidden absolute right-0 top-full mt-2 w-40 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-1.5 z-30">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 px-2 pt-1">Giao diện / Interface</p>
+          <button type="button" class="ui-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-uilang="vi">
+            Tiếng Việt <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
+          </button>
+          <button type="button" class="ui-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-uilang="en">
+            English <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
+          </button>
+        </div>
+      </div>
       <div class="relative">
         <button id="themePickerBtn" aria-label="Chọn màu chủ đề" data-tip="Màu chủ đề" data-tip-below
+          data-i18n-tip="tip_theme"
           class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
           <i data-lucide="palette" class="w-[18px] h-[18px]"></i>
         </button>
@@ -1467,7 +1499,7 @@
           <div id="themeSwatches" class="grid grid-cols-3 gap-3"></div>
         </div>
       </div>
-      <button id="themeToggle" aria-label="Chuyển sáng / tối" data-tip="Sáng/Tối" data-tip-below
+      <button id="themeToggle" aria-label="Chuyển sáng / tối" data-tip="Sáng/Tối" data-tip-below data-i18n-tip="tip_darkmode"
         class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
         <i data-lucide="moon" class="w-[18px] h-[18px]" id="themeIconMoon"></i>
         <i data-lucide="sun" class="w-[18px] h-[18px] hidden" id="themeIconSun"></i>
@@ -1479,9 +1511,9 @@
            nhập (xem onAuthStateChange trong script). Đăng nhập CHỈ để
            đồng bộ tiến độ học giữa nhiều thiết bị — không đăng nhập vẫn
            dùng được toàn bộ app bình thường như trước (lưu localStorage). -->
-      <button id="authOpenBtn" aria-label="Đăng nhập / Đăng ký" data-tip="Đăng nhập" data-tip-below
+      <button id="authOpenBtn" aria-label="Đăng nhập / Đăng ký" data-tip="Đăng nhập" data-tip-below data-i18n-tip="tip_login"
         class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-sm font-semibold text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] transition">
-        <i data-lucide="log-in" class="w-4 h-4"></i> <span class="hidden sm:inline">Đăng nhập</span>
+        <i data-lucide="log-in" class="w-4 h-4"></i> <span class="hidden sm:inline" data-i18n="login_label">Đăng nhập</span>
       </button>
       <div id="accountMenuWrap" class="relative hidden">
         <button id="accountMenuBtn" aria-label="Tài khoản" data-tip="Tài khoản" data-tip-below
@@ -1506,7 +1538,7 @@
           </button>
           <p id="accountSyncFeedback" class="hidden text-xs px-2 pb-1 leading-snug"></p>
           <button id="accountSignOutBtn" class="w-full flex items-center gap-2 text-left text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 px-2 py-2 rounded-lg transition">
-            <i data-lucide="log-out" class="w-4 h-4"></i> Đăng xuất
+            <i data-lucide="log-out" class="w-4 h-4"></i> <span data-i18n="logout_label">Đăng xuất</span>
           </button>
         </div>
       </div>
@@ -1523,13 +1555,13 @@
        ============================================================ -->
   <div id="resultsToolbar" class="hidden items-center gap-2 border-t border-slate-200/70 dark:border-slate-800/70 max-w-6xl mx-auto px-4 sm:px-6 py-3">
     <button id="playAllBtn" class="inline-flex items-center gap-2 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition active:scale-95 disabled:opacity-50 disabled:pointer-events-none shadow-sm shadow-[var(--accent-600)]/25">
-      <i data-lucide="play" class="w-[18px] h-[18px]"></i> <span class="toolbar-btn-label"><span class="sm:hidden">Đọc</span><span class="hidden sm:inline">Đọc toàn bộ</span></span>
+      <i data-lucide="play" class="w-[18px] h-[18px]"></i> <span class="toolbar-btn-label"><span class="sm:hidden" data-i18n="play_all_short">Đọc</span><span class="hidden sm:inline" data-i18n="play_all_long">Đọc toàn bộ</span></span>
     </button>
-    <button id="repeatAllBtn" class="repeat-all-btn inline-flex items-center gap-2 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95" aria-label="Lặp lại toàn bộ văn bản liên tục">
-      <i data-lucide="repeat" class="w-[18px] h-[18px]"></i> <span class="toolbar-btn-label"><span class="sm:hidden">Lặp</span><span class="hidden sm:inline">Lặp lại</span></span>
+    <button id="repeatAllBtn" class="repeat-all-btn inline-flex items-center gap-2 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95" aria-label="Lặp lại toàn bộ văn bản liên tục" data-i18n-aria="repeat_all_aria">
+      <i data-lucide="repeat" class="w-[18px] h-[18px]"></i> <span class="toolbar-btn-label"><span class="sm:hidden" data-i18n="repeat_all_short">Lặp</span><span class="hidden sm:inline" data-i18n="repeat_all_long">Lặp lại</span></span>
     </button>
     <button id="stopAllBtn" class="inline-flex items-center gap-2 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 font-semibold text-sm px-4 py-2.5 rounded-xl transition active:scale-95">
-      <i data-lucide="square" class="w-[18px] h-[18px]"></i> <span class="toolbar-btn-label"><span class="sm:hidden">Dừng</span><span class="hidden sm:inline">Dừng ngay</span></span>
+      <i data-lucide="square" class="w-[18px] h-[18px]"></i> <span class="toolbar-btn-label"><span class="sm:hidden" data-i18n="stop_all_short">Dừng</span><span class="hidden sm:inline" data-i18n="stop_all_long">Dừng ngay</span></span>
     </button>
     <!-- GỌN LẠI THEO PHẢN HỒI "menu quá nhiều": trước đây 9 nút phụ (Anh/
          IPA/Nghĩa/Dịch câu/Copy/Tải/In/Shadowing/Tốc độ) hiện RIÊNG từng
@@ -1577,7 +1609,7 @@
          để đảm bảo chất lượng, mở rộng dần theo thời gian. Xem #quizOverlay. -->
     <button id="quizBtn" class="hidden inline-flex items-center gap-1.5 text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] font-semibold text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Làm câu hỏi kiểm tra hiểu bài" data-tip="Câu hỏi hiểu bài">
       <i data-lucide="list-checks" class="w-4 h-4"></i>
-      <span class="toolbar-btn-label"><span class="sm:hidden">Hỏi</span><span class="hidden sm:inline">Câu hỏi hiểu bài</span></span>
+      <span class="toolbar-btn-label"><span class="sm:hidden" data-i18n="quiz_short">Hỏi</span><span class="hidden sm:inline" data-i18n="quiz_long">Câu hỏi hiểu bài</span></span>
     </button>
 
     <!-- Popover "Thêm" — DÙNG CHUNG cho mọi kích thước màn hình (trước đây
@@ -1586,7 +1618,7 @@
          Shadowing, Tốc độ & giọng đọc — vẫn các nút/ID gốc, chỉ đổi NƠI
          hiển thị, không đổi hành vi hay JS wiring nào. -->
     <div class="relative">
-      <button id="moreActionsBtn" aria-label="Thêm thao tác: ẩn/hiện, copy, tải, in, Shadowing, tốc độ" data-tip="Thêm" class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:bg-[var(--bg-subtle)] font-medium text-sm px-2.5 py-2.5 rounded-xl transition active:scale-95">
+      <button id="moreActionsBtn" aria-label="Thêm thao tác: ẩn/hiện, copy, tải, in, Shadowing, tốc độ" data-tip="Thêm" data-i18n-tip="more_actions_tip" class="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:bg-[var(--bg-subtle)] font-medium text-sm px-2.5 py-2.5 rounded-xl transition active:scale-95">
         <i data-lucide="more-horizontal" class="w-[18px] h-[18px]"></i>
       </button>
       <div id="moreActionsMenu" class="hidden absolute right-0 top-full mt-1.5 w-52 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30">
@@ -1612,24 +1644,24 @@
         </button>
         <div class="h-px bg-slate-200 dark:bg-slate-700 my-1 focus-hide-divider"></div>
         <button id="copyAllBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
-          <i data-lucide="copy" class="w-4 h-4"></i> Copy
+          <i data-lucide="copy" class="w-4 h-4"></i> <span data-i18n="menu_copy">Copy</span>
         </button>
         <button id="downloadBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
-          <i data-lucide="download" class="w-4 h-4"></i> Tải .txt
+          <i data-lucide="download" class="w-4 h-4"></i> <span data-i18n="menu_download">Tải .txt</span>
         </button>
         <button id="printBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
-          <i data-lucide="printer" class="w-4 h-4"></i> In
+          <i data-lucide="printer" class="w-4 h-4"></i> <span data-i18n="menu_print">In</span>
         </button>
         <div class="h-px bg-slate-200 dark:bg-slate-700 my-1"></div>
         <!-- LUYỆN SHADOWING — tính năng phụ, ít dùng hơn Đọc/Lặp/Dừng, gom
              vào đây thay vì icon riêng ngoài thanh chính. Dấu chấm xanh nhỏ
              báo đang BẬT, không cần mở modal mới biết. -->
         <button id="shadowingSettingsBtnMobile" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition relative">
-          <i data-lucide="repeat-2" class="w-4 h-4"></i> Luyện Shadowing
+          <i data-lucide="repeat-2" class="w-4 h-4"></i> <span data-i18n="menu_shadowing">Luyện Shadowing</span>
           <span class="shadowing-on-dot hidden absolute right-3 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[var(--accent-500)]"></span>
         </button>
         <button id="resultsSettingsBtnMobile" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
-          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Tốc độ & giọng đọc
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> <span data-i18n="menu_rate_voice">Tốc độ & giọng đọc</span>
         </button>
       </div>
     </div>
@@ -1657,7 +1689,7 @@
           <button id="todayActionStartBtn" type="button" class="inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2 rounded-xl transition active:scale-95">
             <i data-lucide="play" class="w-4 h-4"></i> <span id="todayActionStartLabel"></span>
           </button>
-          <button id="todayActionDismissBtn" type="button" class="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition px-2 py-2">Ẩn hôm nay</button>
+          <button id="todayActionDismissBtn" type="button" class="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition px-2 py-2" data-i18n="today_action_dismiss_btn">Ẩn hôm nay</button>
         </div>
       </div>
     </div>
@@ -1687,7 +1719,7 @@
         <span id="inputCardSummaryText" class="truncate"></span>
       </div>
       <button id="expandInputBtn" class="expand-input-btn inline-flex items-center gap-1.5 text-[var(--accent-600)] dark:text-[var(--accent-400)] font-medium text-sm px-3 py-1.5 rounded-lg flex-none transition">
-        <i data-lucide="pencil-line" class="w-3.5 h-3.5"></i> Sửa văn bản
+        <i data-lucide="pencil-line" class="w-3.5 h-3.5"></i> <span data-i18n="edit_text_btn">Sửa văn bản</span>
       </button>
     </div>
 
@@ -1702,11 +1734,11 @@
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
       <label for="inputText" class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
         <i data-lucide="file-text" class="w-4 h-4 text-[var(--accent-500)]"></i>
-        Dán hoặc gõ đoạn văn tiếng Anh
+        <span data-i18n="input_label">Dán hoặc gõ đoạn văn tiếng Anh</span>
       </label>
       <div class="flex flex-wrap items-center gap-2">
         <button id="processBtn" class="relative inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm shadow-[var(--accent-600)]/25 transition active:scale-95">
-          <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="processBtnLabel">Xử lý văn bản</span>
+          <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="processBtnLabel" data-i18n="process_btn">Xử lý văn bản</span>
         </button>
         <!-- 1 nút DUY NHẤT cho mọi việc liên quan "bài mẫu" — trước đây có 2
              chỗ riêng (dropdown nạp nguyên 1 bài + nút popup chọn từng câu)
@@ -1714,18 +1746,18 @@
              vừa chọn NGUYÊN 1 (hoặc nhiều) bài mẫu qua tick "Chọn cả bài mẫu
              này", vừa chọn lẻ TỪNG CÂU theo ý, trộn tuỳ ý giữa các bài —
              xem #samplePickerOverlay. -->
-        <button id="samplePickerBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Chọn bài mẫu hoặc từng câu để chèn vào ô nhập" data-tip="Bài mẫu">
-          <i data-lucide="file-plus-2" class="w-4 h-4"></i> <span class="hidden sm:inline">Bài mẫu</span>
+        <button id="samplePickerBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Chọn bài mẫu hoặc từng câu để chèn vào ô nhập" data-tip="Bài mẫu" data-i18n-aria="sample_btn_aria" data-i18n-tip="sample_btn">
+          <i data-lucide="file-plus-2" class="w-4 h-4"></i> <span class="hidden sm:inline" data-i18n="sample_btn">Bài mẫu</span>
         </button>
         <!-- NHẬP TỪ LINK — dán URL 1 bài báo/trang web, app tự lấy phần nội
              dung chính (bỏ menu/quảng cáo) điền vào ô nhập, đỡ phải copy tay
              từng đoạn. Dùng dịch vụ đọc nội dung công khai r.jina.ai (miễn
              phí, không cần tài khoản) — xem hàm importFromUrl(). -->
-        <button id="urlImportBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Nhập bài đọc từ link web" data-tip="Nhập từ link">
-          <i data-lucide="link-2" class="w-4 h-4"></i> <span class="hidden sm:inline">Nhập từ link</span>
+        <button id="urlImportBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Nhập bài đọc từ link web" data-tip="Nhập từ link" data-i18n-aria="url_import_aria" data-i18n-tip="url_import_btn">
+          <i data-lucide="link-2" class="w-4 h-4"></i> <span class="hidden sm:inline" data-i18n="url_import_btn">Nhập từ link</span>
         </button>
         <button id="clearBtn" class="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 font-medium text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95">
-          <i data-lucide="trash-2" class="w-4 h-4"></i> Xoá hết
+          <i data-lucide="trash-2" class="w-4 h-4"></i> <span data-i18n="clear_btn">Xoá hết</span>
         </button>
       </div>
     </div>
@@ -1733,7 +1765,7 @@
          NGAY TRÊN ô nhập (trước khi có chữ gì), không còn tự nhiên theo
          sau văn bản như trước, nên cần 1 dòng nhắc nhỏ để không ai hiểu
          lầm phải bấm nút đó trước khi gõ. -->
-    <p class="text-xs text-slate-400 dark:text-slate-500 mb-3">Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.</p>
+    <p class="text-xs text-slate-400 dark:text-slate-500 mb-3" data-i18n-html="input_hint_html">Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.</p>
     <!-- NGHE TRƯỚC KHI XEM CHỮ (tuỳ chọn, mặc định TẮT) — luyện kỹ năng
          NGHE HIỂU thực sự: nếu bật, sau khi xử lý xong văn bản sẽ bị làm
          mờ (blur) ngay, người dùng phải bấm "Đọc toàn bộ" ở thanh công cụ
@@ -1744,10 +1776,11 @@
          được gọi cuối processText(). -->
     <label class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-3 cursor-pointer select-none w-fit">
       <input type="checkbox" id="listenFirstToggle" class="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--accent-600)] focus:ring-[var(--accent-500)]">
-      <span>🎧 Nghe trước khi xem chữ <span class="text-slate-400 dark:text-slate-500">(luyện nghe hiểu, không bắt buộc)</span></span>
+      <span><span data-i18n="listen_first_label">🎧 Nghe trước khi xem chữ</span> <span class="text-slate-400 dark:text-slate-500" data-i18n="listen_first_sub">(luyện nghe hiểu, không bắt buộc)</span></span>
     </label>
     <textarea id="inputText" rows="7"
       class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-4 py-3.5 text-[1.05rem] leading-relaxed focus-ring-fix focus:outline-none focus:border-[var(--accent-400)] transition resize-y"
+      data-i18n-placeholder="input_placeholder"
       placeholder="Ví dụ:
 The quick brown fox jumps over the lazy dog. It was a sunny day.
 
@@ -1763,31 +1796,31 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
       <div id="rateSettingGroup">
         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-          <span class="flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5"></i> Tốc độ đọc</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5"></i> <span data-i18n="rate_label">Tốc độ đọc</span></span>
           <span id="rateValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.0×</span>
         </div>
         <input type="range" id="rateInput" min="0.3" max="2.5" step="0.1" value="1.0" class="w-full">
-        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span>Chậm</span><span>Nhanh</span></div>
+        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span data-i18n="slow_label">Chậm</span><span data-i18n="fast_label">Nhanh</span></div>
       </div>
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-          <span class="flex items-center gap-1.5"><i data-lucide="pause" class="w-3.5 h-3.5"></i> Nghỉ giữa câu</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="pause" class="w-3.5 h-3.5"></i> <span data-i18n="sentence_pause_label">Nghỉ giữa câu</span></span>
           <span id="sentencePauseValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">0.4s</span>
         </div>
         <input type="range" id="sentencePauseInput" min="0" max="5" step="0.1" value="0.4" class="w-full">
-        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span>Ngắn</span><span>Dài</span></div>
+        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span data-i18n="short_label">Ngắn</span><span data-i18n="long_label">Dài</span></div>
       </div>
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-          <span class="flex items-center gap-1.5"><i data-lucide="pause-octagon" class="w-3.5 h-3.5"></i> Nghỉ giữa đoạn</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="pause-octagon" class="w-3.5 h-3.5"></i> <span data-i18n="paragraph_pause_label">Nghỉ giữa đoạn</span></span>
           <span id="paragraphPauseValue" class="text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.2s</span>
         </div>
         <input type="range" id="paragraphPauseInput" min="0" max="8" step="0.1" value="1.2" class="w-full">
-        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span>Ngắn</span><span>Dài</span></div>
+        <div class="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 px-0.5"><span data-i18n="short_label">Ngắn</span><span data-i18n="long_label">Dài</span></div>
       </div>
       <div id="voiceSettingGroup">
         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
-          <span class="flex items-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5"></i> Giọng đọc</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5"></i> <span data-i18n="voice_label">Giọng đọc</span></span>
         </div>
         <!-- Dropdown TUỲ CHỈNH thay cho <select> gốc của trình duyệt (danh
              sách giọng hệ thống dài, giao diện native xấu/không style được)
@@ -1796,7 +1829,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
              mới biết giọng đó nghe thế nào. -->
         <div class="relative">
           <button id="voiceSelectBtn" type="button" class="w-full flex items-center justify-between gap-2 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 text-sm font-medium rounded-lg pl-3 pr-2.5 py-1.5 transition focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]">
-            <span id="voiceSelectLabel" class="truncate">Mặc định hệ thống</span>
+            <span id="voiceSelectLabel" class="truncate" data-i18n="voice_default">Mặc định hệ thống</span>
             <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
           </button>
           <div id="voiceSelectMenu" class="hidden absolute left-0 right-0 sm:w-80 top-full mt-1.5 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30 max-h-72 overflow-y-auto"></div>
@@ -1846,8 +1879,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <span class="flex items-center gap-2 min-w-0">
         <i data-lucide="align-left" class="w-3.5 h-3.5 flex-none"></i>
         <span class="truncate">
-          <span class="sm:hidden">Văn bản · IPA · Nghĩa</span>
-          <span class="hidden sm:inline">Văn bản · IPA · Dịch nghĩa (theo từng từ)</span>
+          <span class="sm:hidden" data-i18n="text_ipa_meaning_short">Văn bản · IPA · Nghĩa</span>
+          <span class="hidden sm:inline" data-i18n="text_ipa_meaning_long">Văn bản · IPA · Dịch nghĩa (theo từng từ)</span>
         </span>
       </span>
       <!-- Lối tắt vào "Chế độ tập trung đọc" ngay sát nội dung — dễ thấy
@@ -1856,8 +1889,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
            Tự ẩn khi ĐANG ở trong focus mode (lúc đó heading này đã được
            CHUYỂN vào overlay, và overlay có nút "Thoát" riêng rồi, không
            cần icon này nữa — xem CSS "body.focus-active #printAreaFocusBtn"). -->
-      <button id="printAreaFocusBtn" aria-label="Mở chế độ tập trung đọc toàn màn hình" data-tip="Tập trung" class="flex-none normal-case tracking-normal inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] font-semibold text-xs transition">
-        <i data-lucide="focus" class="w-4 h-4"></i> Tập trung
+      <button id="printAreaFocusBtn" aria-label="Mở chế độ tập trung đọc toàn màn hình" data-tip="Tập trung" data-i18n-aria="focus_enter_aria" class="flex-none normal-case tracking-normal inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] font-semibold text-xs transition">
+        <i data-lucide="focus" class="w-4 h-4"></i> <span data-i18n="focus_long">Tập trung</span>
       </button>
     </h2>
     <div id="fullTextBlock"></div>
@@ -1896,8 +1929,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
      #headerBar/toolbar...) — footer không có ích gì lúc đó, chỉ chiếm chỗ. -->
 <footer id="appFooter" class="border-t border-slate-200/80 dark:border-slate-800 py-6 px-4 text-center text-xs text-slate-500 dark:text-slate-400 print:hidden">
   <div class="max-w-6xl mx-auto space-y-1.5">
-    <p>Được làm bởi <span class="font-semibold text-slate-700 dark:text-slate-300">Thanh Nguyen</span> · Liên hệ: <a href="tel:0862783998" class="hover:text-[var(--accent-600)] hover:underline">0862 783 998</a></p>
-    <p>Thấy app hữu ích? Mời mình 1 ly cà phê ☕ — Techcombank <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">7874687979</span> (Nguyen Ngoc Thanh)</p>
+    <p><span data-i18n="footer_made_by">Được làm bởi</span> <span class="font-semibold text-slate-700 dark:text-slate-300">Thanh Nguyen</span> · <span data-i18n="footer_contact">Liên hệ:</span> <a href="tel:0862783998" class="hover:text-[var(--accent-600)] hover:underline">0862 783 998</a></p>
+    <p><span data-i18n="footer_coffee">Thấy app hữu ích? Mời mình 1 ly cà phê ☕ — Techcombank</span> <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">7874687979</span> (Nguyen Ngoc Thanh)</p>
   </div>
 </footer>
 <style>@media print { #appFooter { display: none !important; } }</style>
@@ -1951,7 +1984,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
                CHUNG setNativeLang() với header — 2 nơi luôn đồng bộ trạng
                thái active (xem setNativeLang() cập nhật cả 2 UI). -->
           <div>
-            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Ngôn ngữ xem nghĩa</p>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="tip_native_lang">Ngôn ngữ xem nghĩa</p>
             <div id="focusNativeLangOptions" class="grid grid-cols-2 gap-1.5">
               <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="vi">Tiếng Việt</button>
               <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="en">English</button>
@@ -2900,7 +2933,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     </div>
     <p id="tourStepText" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3"></p>
     <div class="flex items-center justify-between gap-2">
-      <button id="tourSkipBtn" class="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">Bỏ qua</button>
+      <button id="tourSkipBtn" class="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition" data-i18n="tour_skip">Bỏ qua</button>
       <div class="flex items-center gap-2">
         <span id="tourProgressText" class="text-[11px] text-slate-400"></span>
         <button id="tourNextBtn" class="inline-flex items-center gap-1 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-xs px-3 py-1.5 rounded-lg transition active:scale-95">
@@ -3494,6 +3527,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // Các giá trị hợp lệ: vi/en/zh-CN/ko/ja — xem #nativeLangMenu (header),
   // translateWordToVietnamese(), translateSentenceToVietnamese().
   let nativeLang = "vi";
+  // Ngôn ngữ GIAO DIỆN (UI chrome — nhãn nút, tooltip, placeholder...) —
+  // KHÁC HẲN nativeLang (chỉ đổi nghĩa từ/câu). Đây là bước đầu "đa ngôn
+  // ngữ hoá" TOÀN BỘ site theo yêu cầu — làm tiếng Anh trước (English),
+  // kiến trúc cho phép thêm ngôn ngữ khác sau (xem UI_STRINGS, t(),
+  // applyUiLang()). Mặc định "vi" — không ảnh hưởng người dùng hiện tại.
+  let uiLang = "vi";
+  const UI_LANG_VALUES = ["vi", "en"];
   let showEn = true;                   // có hiện dòng tiếng Anh gốc không
   let showIpa = true;                  // có hiện dòng IPA trong văn bản không
   let showVi = true;                   // có hiện dòng nghĩa tiếng Việt không
@@ -4127,6 +4167,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       groupSize: groupSize,
       fontScale: fontScaleValue,
       nativeLang: nativeLang,
+      uiLang: uiLang,
       showEn: showEn,
       showIpa: showIpa,
       showVi: showVi,
@@ -4179,6 +4220,27 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // Trò chơi phản xạ nói "chọn nghĩa tiếng Việt" dù đã đổi sang tiếng
   // Hàn/Nhật/Trung/Anh — tuỳ chọn trong game thì đúng, chỉ câu MÔ TẢ sai).
   const NATIVE_LANG_LABELS = { vi: "tiếng Việt", en: "tiếng Anh", "zh-CN": "tiếng Trung", ko: "tiếng Hàn", ja: "tiếng Nhật" };
+  // Tên ngôn ngữ nghĩa (nativeLang) hiển thị theo ĐÚNG uiLang hiện tại —
+  // vd khi giao diện đang English, phải nói "Vietnamese meaning" chứ
+  // không phải "tiếng Việt meaning" (trộn 2 ngôn ngữ nửa vời). Dùng
+  // nativeLangName() ở mọi nơi cần nhắc tên ngôn ngữ nghĩa trong câu,
+  // thay vì tra thẳng NATIVE_LANG_LABELS (giữ lại hằng số này chỉ để
+  // không phá các chỗ khác lỡ còn tham chiếu trực tiếp).
+  const NATIVE_LANG_NAMES = {
+    vi: { vi: "tiếng Việt", en: "tiếng Anh", "zh-CN": "tiếng Trung", ko: "tiếng Hàn", ja: "tiếng Nhật" },
+    en: { vi: "Vietnamese", en: "English", "zh-CN": "Chinese", ko: "Korean", ja: "Japanese" },
+  };
+  function nativeLangName() {
+    return (NATIVE_LANG_NAMES[uiLang] && NATIVE_LANG_NAMES[uiLang][nativeLang]) || NATIVE_LANG_NAMES.vi[nativeLang] || nativeLang;
+  }
+  // Nhãn ngắn "nghĩa X" / "X meaning" — thứ tự từ KHÁC NHAU giữa 2 ngôn
+  // ngữ (Việt: "nghĩa" đứng TRƯỚC tên ngôn ngữ; Anh: tên ngôn ngữ đứng
+  // TRƯỚC "meaning") nên không thể chỉ nối chuỗi UI_STRINGS đơn thuần,
+  // phải viết riêng theo từng uiLang.
+  function meaningLabel() {
+    const name = nativeLangName();
+    return uiLang === "en" ? `${name} meaning` : `nghĩa ${name}`;
+  }
   // Mã ngắn hiện trên huy hiệu (#nativeLangBadge) — khác NATIVE_LANG_LABELS
   // (dùng trong câu văn dài) vì huy hiệu rất nhỏ, chỉ đủ chỗ 1-2 ký tự.
   const NATIVE_LANG_BADGE_CODES = { vi: "", en: "EN", "zh-CN": "中", ko: "한", ja: "日" };
@@ -4210,6 +4272,194 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (typeof updateReactionGameModeUI === "function") updateReactionGameModeUI(); // câu mô tả Trò chơi phản xạ nhắc đúng tên ngôn ngữ mới
     if (typeof setShowVi === "function") setShowVi(showVi); // làm mới tooltip + nhãn menu "Ẩn/Hiện nghĩa ..." cho khớp ngôn ngữ mới (giữ nguyên trạng thái hiện/ẩn hiện tại)
     if (currentItems.length > 0) processText();
+  }
+
+  // ========================================================================
+  // ĐA NGÔN NGỮ HOÁ GIAO DIỆN (UI i18n) — bước 1: thêm tiếng Anh, kiến trúc
+  // mở để thêm ngôn ngữ khác sau. KHÁC với nativeLang (chỉ đổi nghĩa từ/câu
+  // hiện trong bài đọc) — đây đổi CHÍNH CHỮ TRÊN GIAO DIỆN (nút, tooltip,
+  // placeholder, nhãn...). Cách hoạt động:
+  //   - UI_STRINGS[lang][key] = chuỗi dịch sẵn cho từng khoá.
+  //   - t(key) trả về chuỗi đúng theo uiLang hiện tại (rơi về "vi" nếu
+  //     thiếu bản dịch, rơi về chính key nếu "vi" cũng thiếu — không bao
+  //     giờ hiện rỗng/undefined).
+  //   - applyUiLang() quét toàn trang theo 4 loại thuộc tính đánh dấu sẵn
+  //     trong HTML (data-i18n/-tip/-aria/-placeholder/-title) rồi gán lại
+  //     đúng thuộc tính tương ứng — 1 vòng DUY NHẤT xử lý được MỌI phần tử
+  //     tĩnh đã gắn nhãn, không cần sửa riêng từng chỗ.
+  //   - Các chuỗi SINH ĐỘNG bằng JS (vd nhãn nút Xử lý văn bản đổi theo
+  //     trạng thái, nhãn Ẩn/Hiện theo toggle...) gọi trực tiếp t(key) ngay
+  //     trong hàm JS tương ứng (xem setProcessBtnLabel, setShowEn/Ipa/Vi...).
+  // Phạm vi ĐỢT 1 (commit này): Header, khung nhập văn bản, thanh công cụ
+  // kết quả — phần NGƯỜI DÙNG MỚI chạm vào ĐẦU TIÊN. Các overlay con (Học
+  // từ, Luyện âm khó, Luyện nghe, Trò chơi...) sẽ mở rộng dần ở các đợt
+  // sau — phạm vi THỰC TẾ hiện tại được ghi rõ trong UI_STRINGS bên dưới
+  // (chỉ các khoá liệt kê ở đây đã có bản tiếng Anh).
+  // ========================================================================
+  const UI_STRINGS = {
+    vi: {
+      tagline: "Luyện đọc tiếng Anh · IPA · Dịch nghĩa",
+      tip_help: "Hướng dẫn", aria_help: "Hướng dẫn sử dụng & lộ trình học",
+      tip_minimalpairs: "Luyện âm khó", aria_minimalpairs: "Luyện âm khó (minimal pairs)",
+      tip_wordlearn: "Học từ & mẹo", aria_wordlearn: "Học từ & mẹo tiếng Anh",
+      tip_dictation: "Luyện nghe", aria_dictation: "Luyện nghe chép chính tả",
+      tip_reactiongame: "Trò chơi", aria_reactiongame: "Trò chơi phản xạ nhanh — đoán nghĩa từ",
+      tip_freespeaking: "Nói tự do", aria_freespeaking: "Nói tự do — luyện nói theo chủ đề gợi ý",
+      tip_progress: "Tiến độ", aria_progress: "Xem tiến độ học tập của bạn",
+      tip_savedsentences: "Câu cần luyện", aria_savedsentences: "Câu cần luyện thêm",
+      tip_theme: "Màu chủ đề", tip_darkmode: "Sáng/Tối",
+      tip_login: "Đăng nhập", login_label: "Đăng nhập", logout_label: "Đăng xuất",
+      tip_uilang: "Giao diện",
+      tip_native_lang: "Ngôn ngữ xem nghĩa", tip_native_lang_aria: "Chọn ngôn ngữ xem nghĩa",
+      process_btn: "Xử lý văn bản",
+      process_btn_reprocess: "Cập nhật lại hiển thị",
+      input_placeholder: "Ví dụ:\nThe quick brown fox jumps over the lazy dog. It was a sunny day.\n\nMany people enjoy reading in their free time. It helps them relax and learn new things.\n\n(Mẹo: để trống 1 dòng giữa các đoạn để app nghỉ lâu hơn khi đọc toàn bộ.)",
+      edit_text_btn: "Sửa văn bản",
+      input_label: "Dán hoặc gõ đoạn văn tiếng Anh",
+      sample_btn: "Bài mẫu", sample_btn_aria: "Chọn bài mẫu hoặc từng câu để chèn vào ô nhập",
+      url_import_btn: "Nhập từ link", url_import_aria: "Nhập bài đọc từ link web",
+      clear_btn: "Xoá hết",
+      input_hint_html: 'Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.',
+      listen_first_label: "🎧 Nghe trước khi xem chữ",
+      listen_first_sub: "(luyện nghe hiểu, không bắt buộc)",
+      play_all_short: "Đọc", play_all_long: "Đọc toàn bộ",
+      repeat_all_short: "Lặp", repeat_all_long: "Lặp lại", repeat_all_aria: "Lặp lại toàn bộ văn bản liên tục",
+      stop_all_short: "Dừng", stop_all_long: "Dừng ngay",
+      focus_short: "Tập", focus_long: "Tập trung",
+      focus_exit_short: "Thoát", focus_exit_long: "Thoát tập trung",
+      focus_exit_aria: "Thoát chế độ tập trung đọc", focus_enter_aria: "Mở chế độ tập trung đọc toàn màn hình",
+      quiz_short: "Hỏi", quiz_long: "Câu hỏi hiểu bài",
+      more_actions_tip: "Thêm",
+      menu_copy: "Copy", menu_download: "Tải .txt", menu_print: "In",
+      menu_shadowing: "Luyện Shadowing",      menu_rate_voice: "Tốc độ & giọng đọc",
+      text_ipa_meaning_short: "Văn bản · IPA · Nghĩa", text_ipa_meaning_long: "Văn bản · IPA · Dịch nghĩa (theo từng từ)",
+      tour_skip: "Bỏ qua", tour_done: "Xong", tour_next: "Tiếp theo",
+      today_action_eyebrow_default: "Lộ trình học",
+      today_action_title_default: "Bạn muốn học bài bản từ đầu tới khi nói trôi chảy?",
+      today_action_desc_default: "Tạo lộ trình học cá nhân hoá miễn phí (chỉ mất 1 phút) — app sẽ gợi ý đúng việc cần làm mỗi ngày theo đúng trình độ và chủ đề bạn thích.",
+      today_action_create_btn: "Tạo lộ trình cho tôi",
+      today_action_eyebrow_complete: "Lộ trình học · Hoàn thành!",
+      today_action_title_complete: "🎉 Bạn đã hoàn thành toàn bộ lộ trình học!",
+      today_action_desc_complete: "Tiếp tục luyện mỗi ngày để duy trì trình độ — thử 1 bài mẫu mức Khó, hoặc Shadowing với văn bản tự chọn bất kỳ.",
+      today_action_eyebrow_inprogress: "Lộ trình học", today_action_day_label: "Ngày",
+      today_action_start_btn: "Bắt đầu ngay",
+      today_action_dismiss_btn: "Ẩn hôm nay",
+      rate_label: "Tốc độ đọc", slow_label: "Chậm", fast_label: "Nhanh",
+      sentence_pause_label: "Nghỉ giữa câu", paragraph_pause_label: "Nghỉ giữa đoạn",
+      short_label: "Ngắn", long_label: "Dài",
+      voice_label: "Giọng đọc", voice_default: "Mặc định hệ thống",
+      footer_made_by: "Được làm bởi", footer_contact: "Liên hệ:",
+      footer_coffee: "Thấy app hữu ích? Mời mình 1 ly cà phê ☕ — Techcombank",
+      toggle_en_hide_tip: "Ẩn dòng tiếng Anh gốc", toggle_en_show_tip: "Đang ẩn tiếng Anh — bấm để hiện lại",
+      toggle_ipa_hide_tip: "Ẩn dòng phiên âm IPA", toggle_ipa_show_tip: "Đang ẩn IPA — bấm để hiện lại",
+      toggle_vi_show_tip: "Đang ẩn nghĩa — bấm để hiện lại",
+      toggle_sentencevi_hide_tip: "Đang hiện dịch cả câu — bấm để ẩn", toggle_sentencevi_show_tip: "Hiện dịch cả câu (theo ngữ cảnh)",
+      menu_hide_prefix: "Ẩn ", menu_show_prefix: "Hiện ",
+      menu_en_name: "tiếng Anh", menu_sentencevi_name: "dịch cả câu",
+      translating_sentence: "Đang dịch câu…",
+      translate_network_down: "Không dịch được (mất kết nối tới dịch vụ dịch).",
+      translate_failed: "Không dịch được câu này.",
+    },
+    en: {
+      tagline: "English Reading, Pronunciation & Meaning Practice",
+      tip_help: "Guide", aria_help: "User guide & learning roadmap",
+      tip_minimalpairs: "Hard Sounds", aria_minimalpairs: "Practice hard sounds (minimal pairs)",
+      tip_wordlearn: "Vocabulary & Tips", aria_wordlearn: "English vocabulary & tips",
+      tip_dictation: "Listening", aria_dictation: "Dictation practice",
+      tip_reactiongame: "Game", aria_reactiongame: "Quick reaction game — guess word meaning",
+      tip_freespeaking: "Free Speaking", aria_freespeaking: "Free speaking — practice with suggested topics",
+      tip_progress: "Progress", aria_progress: "View your learning progress",
+      tip_savedsentences: "To Practice", aria_savedsentences: "Sentences to practice more",
+      tip_theme: "Theme Color", tip_darkmode: "Light/Dark",
+      tip_login: "Log In", login_label: "Log In", logout_label: "Log Out",
+      tip_uilang: "Interface",
+      tip_native_lang: "Meaning Language", tip_native_lang_aria: "Choose the language for meanings",
+      process_btn: "Process Text",
+      process_btn_reprocess: "Update Display",
+      input_placeholder: "Example:\nThe quick brown fox jumps over the lazy dog. It was a sunny day.\n\nMany people enjoy reading in their free time. It helps them relax and learn new things.\n\n(Tip: leave a blank line between paragraphs so the app pauses longer there when reading aloud.)",
+      edit_text_btn: "Edit Text",
+      input_label: "Paste or type an English passage",
+      sample_btn: "Samples", sample_btn_aria: "Choose a sample passage or individual sentences to insert",
+      url_import_btn: "Import from Link", url_import_aria: "Import a reading passage from a web link",
+      clear_btn: "Clear All",
+      input_hint_html: 'Type or paste your passage in the box below, then click <b>"Process Text"</b> above to start.',
+      listen_first_label: "🎧 Listen before seeing the text",
+      listen_first_sub: "(listening practice, optional)",
+      play_all_short: "Play", play_all_long: "Play All",
+      repeat_all_short: "Repeat", repeat_all_long: "Repeat All", repeat_all_aria: "Repeat the whole text continuously",
+      stop_all_short: "Stop", stop_all_long: "Stop Now",
+      focus_short: "Focus", focus_long: "Focus Mode",
+      focus_exit_short: "Exit", focus_exit_long: "Exit Focus",
+      focus_exit_aria: "Exit focus reading mode", focus_enter_aria: "Open fullscreen focus reading mode",
+      quiz_short: "Quiz", quiz_long: "Comprehension Quiz",
+      more_actions_tip: "More",
+      menu_copy: "Copy", menu_download: "Download .txt", menu_print: "Print",
+      menu_shadowing: "Shadowing Practice", menu_rate_voice: "Speed & Voice",
+      text_ipa_meaning_short: "Text · IPA · Meaning", text_ipa_meaning_long: "Text · IPA · Meaning Translation (per word)",
+      tour_skip: "Skip", tour_done: "Done", tour_next: "Next",
+      today_action_eyebrow_default: "Learning Path",
+      today_action_title_default: "Want a structured path from zero to fluent speaking?",
+      today_action_desc_default: "Create a free personalized learning path (just 1 minute) — the app will suggest exactly what to do each day based on your level and favorite topics.",
+      today_action_create_btn: "Create My Path",
+      today_action_eyebrow_complete: "Learning Path · Complete!",
+      today_action_title_complete: "🎉 You've completed the whole learning path!",
+      today_action_desc_complete: "Keep practicing daily to maintain your level — try a Hard-level sample passage, or Shadowing with any text you choose.",
+      today_action_eyebrow_inprogress: "Learning Path", today_action_day_label: "Day",
+      today_action_start_btn: "Start Now",
+      today_action_dismiss_btn: "Hide for today",
+      rate_label: "Reading Speed", slow_label: "Slow", fast_label: "Fast",
+      sentence_pause_label: "Pause Between Sentences", paragraph_pause_label: "Pause Between Paragraphs",
+      short_label: "Short", long_label: "Long",
+      voice_label: "Voice", voice_default: "System Default",
+      footer_made_by: "Made by", footer_contact: "Contact:",
+      footer_coffee: "Found the app useful? Buy me a coffee ☕ — Techcombank",
+      toggle_en_hide_tip: "Hide original English line", toggle_en_show_tip: "English hidden — tap to show again",
+      toggle_ipa_hide_tip: "Hide IPA pronunciation line", toggle_ipa_show_tip: "IPA hidden — tap to show again",
+      toggle_vi_show_tip: "Meaning hidden — tap to show again",
+      toggle_sentencevi_hide_tip: "Showing full-sentence translation — tap to hide", toggle_sentencevi_show_tip: "Show full-sentence translation (context-aware)",
+      menu_hide_prefix: "Hide ", menu_show_prefix: "Show ",
+      menu_en_name: "English", menu_sentencevi_name: "sentence translation",
+      translating_sentence: "Translating sentence…",
+      translate_network_down: "Couldn't translate (connection to translation service lost).",
+      translate_failed: "Couldn't translate this sentence.",
+    },
+  };
+  // Trả về chuỗi dịch theo uiLang hiện tại — rơi về "vi" rồi về chính key
+  // nếu thiếu, KHÔNG BAO GIỜ hiện rỗng/undefined dù thiếu bản dịch.
+  function t(key) {
+    return (UI_STRINGS[uiLang] && UI_STRINGS[uiLang][key]) || UI_STRINGS.vi[key] || key;
+  }
+  // Quét mọi phần tử đã đánh dấu data-i18n* và gán lại đúng thuộc tính —
+  // gọi lại mỗi khi đổi uiLang (setUiLang()) để cập nhật TOÀN BỘ cùng lúc.
+  function applyUiLang() {
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-tip]").forEach(el => { el.setAttribute("data-tip", t(el.dataset.i18nTip)); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder)); });
+    document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
+    // data-i18n-html: cho phép chứa HTML đơn giản (vd <b>) bên trong câu,
+    // khác data-i18n (chỉ set textContent, sẽ làm MẤT thẻ <b> nếu dùng).
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  }
+  function setUiLang(lang) {
+    uiLang = UI_LANG_VALUES.includes(lang) ? lang : "vi";
+    document.querySelectorAll(".ui-lang-option").forEach(btn => {
+      const active = btn.dataset.uilang === uiLang;
+      btn.classList.toggle("bg-[var(--bg-subtle)]", active);
+      const check = btn.querySelector(".lucide-check");
+      if (check) check.classList.toggle("hidden", !active);
+    });
+    const badge = document.getElementById("uiLangBtnLabel");
+    if (badge) badge.textContent = uiLang.toUpperCase();
+    applyUiLang();
+    // Vài nhãn SINH ĐỘNG bằng JS (không nằm trong data-i18n tĩnh) cần gọi
+    // lại hàm tương ứng để cập nhật ngay — cùng cơ chế "if (currentItems)"
+    // như setNativeLang() ở trên.
+    if (typeof setProcessBtnLabel === "function") setProcessBtnLabel();
+    if (typeof updateFocusModeButtonUI === "function") updateFocusModeButtonUI();
+    if (typeof renderTodayActionCard === "function") renderTodayActionCard();
+    if (typeof setVoiceSelectLabel === "function") setVoiceSelectLabel();
+    if (typeof syncMenuToggleLabels === "function") syncMenuToggleLabels(); // nhãn "Ẩn/Hiện tiếng Anh/IPA/nghĩa/dịch câu" trong menu "Thêm"
   }
 
   // Bật/tắt chế độ Luyện Shadowing — chỉ gọi bởi nút "Bắt đầu Shadowing"
@@ -4300,12 +4550,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // sau khi đổi cách nhóm câu hiển thị (số câu/khối).
   function markNeedsReprocess() {
     processBtn.classList.add("needs-reprocess");
-    processBtnLabel.textContent = "Cập nhật lại hiển thị";
+    processBtnLabel.textContent = t("process_btn_reprocess");
   }
 
   function clearNeedsReprocess() {
     processBtn.classList.remove("needs-reprocess");
-    processBtnLabel.textContent = "Xử lý văn bản";
+    processBtnLabel.textContent = t("process_btn");
+  }
+
+  // Gọi lại khi đổi uiLang — tự chọn ĐÚNG trạng thái hiện tại (đang chờ
+  // xử lý lại hay đang ở trạng thái mặc định) thay vì luôn ép về mặc định.
+  function setProcessBtnLabel() {
+    processBtnLabel.textContent = processBtn.classList.contains("needs-reprocess") ? t("process_btn_reprocess") : t("process_btn");
   }
 
   // ------------------------------------------------------------------
@@ -4334,7 +4590,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     showEn = show;
     fullTextBlock.classList.toggle("hide-en", !show);
     toggleEnBtn.classList.toggle("is-off", !show);
-    toggleEnBtn.title = show ? "Ẩn dòng tiếng Anh gốc" : "Đang ẩn tiếng Anh — bấm để hiện lại";
+    toggleEnBtn.title = show ? t("toggle_en_hide_tip") : t("toggle_en_show_tip");
     const iconWrap = toggleEnBtn.querySelector(".toggle-view-icon");
     iconWrap.innerHTML = `<i data-lucide="${show ? "eye" : "eye-off"}" class="w-4 h-4"></i>`;
     if (window.lucide) lucide.createIcons({ root: iconWrap });
@@ -4345,7 +4601,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     showIpa = show;
     fullTextBlock.classList.toggle("hide-ipa", !show);
     toggleIpaBtn.classList.toggle("is-off", !show);
-    toggleIpaBtn.title = show ? "Ẩn dòng phiên âm IPA" : "Đang ẩn IPA — bấm để hiện lại";
+    toggleIpaBtn.title = show ? t("toggle_ipa_hide_tip") : t("toggle_ipa_show_tip");
     const iconWrap = toggleIpaBtn.querySelector(".toggle-view-icon");
     iconWrap.innerHTML = `<i data-lucide="${show ? "eye" : "eye-off"}" class="w-4 h-4"></i>`;
     if (window.lucide) lucide.createIcons({ root: iconWrap });
@@ -4357,7 +4613,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     fullTextBlock.classList.toggle("hide-vi", !show);
     if (!show) hideWordDetailPopover(); // ẩn nghĩa thì đóng luôn popover chi tiết đang mở (nếu có)
     toggleViBtn.classList.toggle("is-off", !show);
-    toggleViBtn.title = show ? `Ẩn dòng nghĩa ${NATIVE_LANG_LABELS[nativeLang] || "tiếng Việt"}` : "Đang ẩn nghĩa — bấm để hiện lại";
+    toggleViBtn.title = show ? `${t("menu_hide_prefix")}${meaningLabel()}` : t("toggle_vi_show_tip");
     const iconWrap = toggleViBtn.querySelector(".toggle-view-icon");
     iconWrap.innerHTML = `<i data-lucide="${show ? "eye" : "eye-off"}" class="w-4 h-4"></i>`;
     if (window.lucide) lucide.createIcons({ root: iconWrap });
@@ -4372,7 +4628,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   function setShowSentenceVi(show) {
     showSentenceVi = show;
     toggleSentenceViBtn.classList.toggle("is-sentence-on", show);
-    toggleSentenceViBtn.title = show ? "Đang hiện dịch cả câu — bấm để ẩn" : "Hiện dịch cả câu (theo ngữ cảnh)";
+    toggleSentenceViBtn.title = show ? t("toggle_sentencevi_hide_tip") : t("toggle_sentencevi_show_tip");
     const iconWrap = toggleSentenceViBtn.querySelector(".toggle-view-icon");
     iconWrap.innerHTML = `<i data-lucide="message-square" class="w-4 h-4"></i>`;
     if (window.lucide) lucide.createIcons({ root: iconWrap });
@@ -4404,7 +4660,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           continue;
         }
         const textEl = item.sentenceViFullEl.querySelector(".sentence-vi-full-text");
-        textEl.textContent = "Đang dịch câu…";
+        textEl.textContent = t("translating_sentence");
         item.sentenceViFullEl.classList.remove("hidden");
         const translated = await translateSentenceToVietnamese(item.sentence);
         if (myToken !== sentenceViTranslateToken) return;
@@ -4413,8 +4669,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           textEl.textContent = translated;
         } else {
           textEl.textContent = translateNetworkDown
-            ? "Không dịch được (mất kết nối tới dịch vụ dịch)."
-            : "Không dịch được câu này.";
+            ? t("translate_network_down")
+            : t("translate_failed");
         }
       }
     }
@@ -4426,17 +4682,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // gọi mỗi khi trạng thái đổi (từ nút toolbar HOẶC từ chính menu này) để
   // 2 nơi luôn đồng bộ, không bao giờ lệch nhau.
   function syncMenuToggleLabels() {
-    const viShortLabel = "nghĩa " + (NATIVE_LANG_LABELS[nativeLang] || "tiếng Việt").replace(/^tiếng /, "");
     const rows = [
-      [document.getElementById("toggleEnMenuBtn"), showEn, "tiếng Anh"],
+      [document.getElementById("toggleEnMenuBtn"), showEn, t("menu_en_name")],
       [document.getElementById("toggleIpaMenuBtn"), showIpa, "IPA"],
-      [document.getElementById("toggleViMenuBtn"), showVi, viShortLabel],
+      [document.getElementById("toggleViMenuBtn"), showVi, meaningLabel()],
     ];
     rows.forEach(([btn, show, name]) => {
       if (!btn) return;
       const label = btn.querySelector(".menu-toggle-label");
       const iconWrap = btn.querySelector(".menu-toggle-icon");
-      if (label) label.textContent = (show ? "Ẩn " : "Hiện ") + name;
+      if (label) label.textContent = (show ? t("menu_hide_prefix") : t("menu_show_prefix")) + name;
       if (iconWrap) {
         iconWrap.innerHTML = `<i data-lucide="${show ? "eye" : "eye-off"}" class="w-4 h-4"></i>`;
         if (window.lucide) lucide.createIcons({ root: iconWrap });
@@ -4448,7 +4703,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const sentenceBtn = document.getElementById("toggleSentenceViMenuBtn");
     if (sentenceBtn) {
       const label = sentenceBtn.querySelector(".menu-toggle-label");
-      if (label) label.textContent = showSentenceVi ? "Ẩn dịch cả câu" : "Hiện dịch cả câu";
+      if (label) label.textContent = (showSentenceVi ? t("menu_hide_prefix") : t("menu_show_prefix")) + t("menu_sentencevi_name");
     }
   }
 
@@ -4456,6 +4711,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
+        setUiLang("vi");
         setGroupSize(1);
         setFontScale(1);
         setNativeLang("vi");
@@ -4477,6 +4733,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       if (s.paragraphPause !== undefined) paragraphPauseInput.value = s.paragraphPause;
       setGroupSize(s.groupSize !== undefined ? s.groupSize : 1);
       setFontScale(s.fontScale !== undefined ? s.fontScale : 1);
+      setUiLang(s.uiLang !== undefined ? s.uiLang : "vi");
       setNativeLang(s.nativeLang !== undefined ? s.nativeLang : "vi");
       setShowEn(s.showEn !== undefined ? s.showEn : true);
       setShowIpa(s.showIpa !== undefined ? s.showIpa : true);
@@ -10229,10 +10486,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (!lp || !lp.level || !lp.genres || !lp.genres.length) {
       // Chưa có lộ trình — mời tạo, không ép buộc (người chỉ muốn đọc tự
       // do, không cần lộ trình bài bản, vẫn bấm "Ẩn hôm nay" được bình thường).
-      eyebrowEl.textContent = "Lộ trình học";
-      titleEl.textContent = "Bạn muốn học bài bản từ đầu tới khi nói trôi chảy?";
-      descEl.textContent = "Tạo lộ trình học cá nhân hoá miễn phí (chỉ mất 1 phút) — app sẽ gợi ý đúng việc cần làm mỗi ngày theo đúng trình độ và chủ đề bạn thích.";
-      startLabelEl.textContent = "Tạo lộ trình cho tôi";
+      eyebrowEl.textContent = t("today_action_eyebrow_default");
+      titleEl.textContent = t("today_action_title_default");
+      descEl.textContent = t("today_action_desc_default");
+      startLabelEl.textContent = t("today_action_create_btn");
       startBtn.classList.remove("hidden");
       startBtn.onclick = () => {
         helpGuideOverlay.classList.remove("hidden");
@@ -10247,18 +10504,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (!nextDay) {
       // Hoàn thành hết lộ trình — chúc mừng, không còn nút "bắt đầu" (không
       // có việc cụ thể nào để trỏ tới nữa).
-      eyebrowEl.textContent = "Lộ trình học · Hoàn thành!";
-      titleEl.textContent = "🎉 Bạn đã hoàn thành toàn bộ lộ trình học!";
-      descEl.textContent = "Tiếp tục luyện mỗi ngày để duy trì trình độ — thử 1 bài mẫu mức Khó, hoặc Shadowing với văn bản tự chọn bất kỳ.";
+      eyebrowEl.textContent = t("today_action_eyebrow_complete");
+      titleEl.textContent = t("today_action_title_complete");
+      descEl.textContent = t("today_action_desc_complete");
       startBtn.classList.add("hidden");
       card.classList.remove("hidden");
       return;
     }
     const phaseLabel = LEARNING_PATH_PHASE_LABEL[nextDay.phase] || "";
-    eyebrowEl.textContent = `Lộ trình học · Ngày ${nextDay.day} · ${phaseLabel}`;
+    eyebrowEl.textContent = `${t("today_action_eyebrow_inprogress")} · ${t("today_action_day_label")} ${nextDay.day} · ${phaseLabel}`;
     titleEl.textContent = nextDay.title;
     descEl.textContent = nextDay.desc;
-    startLabelEl.textContent = "Bắt đầu ngay";
+    startLabelEl.textContent = t("today_action_start_btn");
     startBtn.classList.remove("hidden");
     startBtn.onclick = () => runLearningPathAction(nextDay.action);
     card.classList.remove("hidden");
@@ -10475,6 +10732,27 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     });
   });
 
+  // Menu header "Ngôn ngữ giao diện" (uiLang) — cùng pattern hệt
+  // nativeLangBtn ở trên, chỉ khác gọi setUiLang() thay vì setNativeLang().
+  const uiLangBtn = document.getElementById("uiLangBtn");
+  const uiLangMenu = document.getElementById("uiLangMenu");
+  uiLangBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    uiLangMenu.classList.toggle("hidden");
+  });
+  uiLangMenu.querySelectorAll(".ui-lang-option").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setUiLang(btn.dataset.uilang);
+      saveState();
+      uiLangMenu.classList.add("hidden");
+    });
+  });
+  document.addEventListener("click", (e) => {
+    if (!uiLangMenu.classList.contains("hidden") && !uiLangMenu.contains(e.target) && e.target !== uiLangBtn && !uiLangBtn.contains(e.target)) {
+      uiLangMenu.classList.add("hidden");
+    }
+  });
+
   rateInput.addEventListener("input", () => syncRangeLabel(rateInput, rateValue, "×"));
   rateInput.addEventListener("change", () => {
     readNumberInput(rateInput, 1.0, 0.3, 2.5);
@@ -10663,10 +10941,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // chiều rộng thanh đáy, tránh bị ellipsis cắt cụt thành "Tập ..." (lỗi
     // thực tế gặp phải khi còn dùng y hệt chữ desktop "Tập trung"/"Thoát
     // tập trung" cho cả mobile).
-    labelMobile.textContent = isFocusMode ? "Thoát" : "Tập";
-    labelDesktop.textContent = isFocusMode ? "Thoát tập trung" : "Tập trung";
-    focusModeBtn.setAttribute("data-tip", isFocusMode ? "Thoát tập trung" : "Tập trung");
-    focusModeBtn.setAttribute("aria-label", isFocusMode ? "Thoát chế độ tập trung đọc" : "Mở chế độ tập trung đọc toàn màn hình");
+    labelMobile.textContent = isFocusMode ? t("focus_exit_short") : t("focus_short");
+    labelDesktop.textContent = isFocusMode ? t("focus_exit_long") : t("focus_long");
+    focusModeBtn.setAttribute("data-tip", isFocusMode ? t("focus_exit_long") : t("focus_long"));
+    focusModeBtn.setAttribute("aria-label", isFocusMode ? t("focus_exit_aria") : t("focus_enter_aria"));
     if (window.lucide) lucide.createIcons({ root: wrap });
   }
 
@@ -10783,7 +11061,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // dấu tick khi đang chọn + nút 🔊 nghe thử ngay trong danh sách.
   // ------------------------------------------------------------------
   function setVoiceSelectLabel() {
-    if (!selectedVoiceName) { voiceSelectLabel.textContent = "Mặc định hệ thống"; return; }
+    if (!selectedVoiceName) { voiceSelectLabel.textContent = t("voice_default"); return; }
     const voices = ("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : [];
     const v = voices.find(v => v.name === selectedVoiceName);
     voiceSelectLabel.textContent = v ? v.name : selectedVoiceName;
@@ -11041,14 +11319,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // dưới cùng).
   // ================================================================
   const TOUR_STEPS_INTRO = [
-    { selector: "#samplePickerBtn", title: "Bước 1: Chọn bài mẫu có sẵn",
-      text: "Chưa biết viết gì? Bấm vào đây để chọn 1 bài mẫu (hoặc từng câu) có sẵn — không cần tự gõ tiếng Anh." },
-    { selector: "#inputText", title: "Bước 2: Văn bản của bạn",
-      text: "Nội dung bạn vừa chọn (hoặc tự gõ/dán vào) sẽ hiện ở khung này. Sửa lại thoải mái trước khi xử lý." },
-    { selector: "#processBtn", title: "Bước 3: Xử lý văn bản",
-      text: "Bấm nút này — app tự tách từng từ, hiện phiên âm IPA và nghĩa tiếng Việt, sẵn sàng để nghe và luyện nói theo." },
-    { selector: "#wordLearnBtn", title: "Bước 4: Hoặc học từ vựng ngay",
-      text: "Không có bài đọc cũng học được: bấm icon này để luyện từ vựng/cụm câu có sẵn — nghe mẫu, đọc theo, app tự chấm điểm." },
+    { selector: "#samplePickerBtn",
+      title: { vi: "Bước 1: Chọn bài mẫu có sẵn", en: "Step 1: Choose a sample passage" },
+      text: { vi: "Chưa biết viết gì? Bấm vào đây để chọn 1 bài mẫu (hoặc từng câu) có sẵn — không cần tự gõ tiếng Anh.",
+              en: "Not sure what to write? Tap here to pick a ready-made sample passage (or individual sentences) — no need to type English yourself." } },
+    { selector: "#inputText",
+      title: { vi: "Bước 2: Văn bản của bạn", en: "Step 2: Your text" },
+      text: { vi: "Nội dung bạn vừa chọn (hoặc tự gõ/dán vào) sẽ hiện ở khung này. Sửa lại thoải mái trước khi xử lý.",
+              en: "The content you just picked (or typed/pasted) will appear in this box. Feel free to edit it before processing." } },
+    { selector: "#processBtn",
+      title: { vi: "Bước 3: Xử lý văn bản", en: "Step 3: Process Text" },
+      text: { vi: "Bấm nút này — app tự tách từng từ, hiện phiên âm IPA và nghĩa tiếng Việt, sẵn sàng để nghe và luyện nói theo.",
+              en: "Tap this button — the app splits every word, shows IPA pronunciation and the meaning, ready for you to listen and practice speaking." } },
+    { selector: "#wordLearnBtn",
+      title: { vi: "Bước 4: Hoặc học từ vựng ngay", en: "Step 4: Or start learning vocabulary now" },
+      text: { vi: "Không có bài đọc cũng học được: bấm icon này để luyện từ vựng/cụm câu có sẵn — nghe mẫu, đọc theo, app tự chấm điểm.",
+              en: "You can learn even without a passage: tap this icon to practice ready-made vocabulary/phrases — listen to a sample, repeat it, and the app scores you automatically." } },
   ];
   // Bộ bước THỨ 2 — chỉ hiện NGAY SAU LẦN ĐẦU xử lý văn bản thành công
   // (xem POST_PROCESS_TOUR_SEEN_KEY cuối file): lúc này bài đọc đã hiện
@@ -11056,10 +11342,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // thiếu của tour giới thiệu ban đầu (tour đó dừng lại TRƯỚC khi có
   // bài, chưa kịp chỉ cách dùng nút Nghe/Luyện Shadowing thật).
   const TOUR_STEPS_AFTER_PROCESS = [
-    { selector: "#playAllBtn", title: "Bước 1: Bắt đầu NGHE",
-      text: "Bấm đây để app đọc to toàn bộ bài, tự chuyển từng câu — từ đang đọc sẽ tự sáng lên để bạn dễ dõi theo." },
-    { selector: ".sentence-shadow-btn", title: "Bước 2: Luyện NÓI theo từng câu",
-      text: "Bấm icon loa nhỏ cạnh BẤT KỲ câu nào để tự đọc theo đúng câu đó — app ghi âm giọng bạn và chấm điểm luôn, không cần lo sai vì chỉ có mình bạn nghe." },
+    { selector: "#playAllBtn",
+      title: { vi: "Bước 1: Bắt đầu NGHE", en: "Step 1: Start LISTENING" },
+      text: { vi: "Bấm đây để app đọc to toàn bộ bài, tự chuyển từng câu — từ đang đọc sẽ tự sáng lên để bạn dễ dõi theo.",
+              en: "Tap here for the app to read the whole passage aloud, moving through each sentence automatically — the word being read lights up so you can follow along." } },
+    { selector: ".sentence-shadow-btn",
+      title: { vi: "Bước 2: Luyện NÓI theo từng câu", en: "Step 2: Practice SPEAKING, sentence by sentence" },
+      text: { vi: "Bấm icon loa nhỏ cạnh BẤT KỲ câu nào để tự đọc theo đúng câu đó — app ghi âm giọng bạn và chấm điểm luôn, không cần lo sai vì chỉ có mình bạn nghe.",
+              en: "Tap the small speaker icon next to ANY sentence to repeat that exact sentence — the app records your voice and scores it right away; don't worry about mistakes, only you can hear it." } },
   ];
   let TOUR_STEPS = TOUR_STEPS_INTRO;
   const tourOverlay = document.getElementById("tourOverlay");
@@ -11108,12 +11398,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     }, 260);
 
     tourStepBadge.textContent = String(tourStepIndex + 1);
-    tourStepTitle.textContent = step.title;
-    tourStepText.textContent = step.text;
+    tourStepTitle.textContent = (step.title && step.title[uiLang]) || step.title.vi;
+    tourStepText.textContent = (step.text && step.text[uiLang]) || step.text.vi;
     tourProgressText.textContent = `${tourStepIndex + 1}/${TOUR_STEPS.length}`;
     tourNextBtn.innerHTML = tourStepIndex === TOUR_STEPS.length - 1
-      ? `Xong <i data-lucide="check" class="w-3 h-3"></i>`
-      : `Tiếp theo <i data-lucide="arrow-right" class="w-3 h-3"></i>`;
+      ? `${t("tour_done")} <i data-lucide="check" class="w-3 h-3"></i>`
+      : `${t("tour_next")} <i data-lucide="arrow-right" class="w-3 h-3"></i>`;
     if (window.lucide) lucide.createIcons({ root: tourCard });
   }
   function nextTourStep() {
@@ -11397,9 +11687,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // từng hardcode "nghĩa tiếng Việt" — SAI khi người dùng đã đổi "Ngôn
     // ngữ xem nghĩa" sang English/Trung/Hàn/Nhật (lựa chọn trong trò chơi
     // THỰC TẾ hiện đúng ngôn ngữ đã chọn, chỉ có câu MÔ TẢ là nói sai).
-    // Dùng NATIVE_LANG_LABELS (tên tiếng Việt của từng ngôn ngữ) để câu mô
-    // tả luôn khớp đúng ngôn ngữ đang chọn.
-    const langLabel = NATIVE_LANG_LABELS[nativeLang] || "tiếng Việt";
+    // Dùng nativeLangName() (tự đổi theo CẢ nativeLang lẫn uiLang) để câu
+    // mô tả luôn khớp đúng ngôn ngữ đang chọn. LƯU Ý: bản thân câu văn
+    // xung quanh (phần còn lại của #reactionGameOverlay) CHƯA dịch sang
+    // tiếng Anh ở đợt này — nằm trong phạm vi "dịch overlay" đợt sau, xem
+    // ghi chú phạm vi trong UI_STRINGS.
+    const langLabel = nativeLangName();
     reactionGameIntroDesc.textContent = reactionGameMode === "listen"
       ? "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!"
       : reactionGameMode === "listen-meaning"
