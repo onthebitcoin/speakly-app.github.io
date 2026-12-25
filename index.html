@@ -2912,6 +2912,17 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
          TIẾNG ANH chọn được bài vừa sức mà không cần đọc hiểu tiêu đề Anh
          trước (xem SAMPLE_META, renderSamplePickerDesc()). -->
     <div id="samplePickerDesc" class="px-5 py-2.5 text-xs text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] border-b border-slate-100 dark:border-slate-800 flex-none space-y-1.5"></div>
+    <!-- "Làm Quiz ngay" — rút gọn luồng "chọn cả bài -> chèn vào ô nhập ->
+         đóng popup -> Xử lý văn bản -> bấm Câu hỏi hiểu bài" (5 bước) còn
+         ĐÚNG 1 BƯỚC cho bài ĐANG XEM nếu bài đó đã có sẵn Câu hỏi hiểu bài
+         — phản hồi thực tế: luồng cũ quá nhiều bước, người mới dễ bỏ cuộc
+         giữa chừng trước khi chạm được vào quiz. Chỉ hiện khi bài có quiz
+         (xem renderSamplePickerDesc()), ẩn hẳn với bài chưa có quiz thay vì
+         hiện nút bị mờ/disable (đỡ rối, đỡ phải giải thích vì sao bấm
+         không được). -->
+    <button type="button" id="samplePickerQuickQuizBtn" class="hidden mx-5 mt-2.5 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-xs px-3 py-2 rounded-lg transition active:scale-95 w-fit">
+      <i data-lucide="zap" class="w-3.5 h-3.5"></i> Làm Quiz ngay (bỏ qua các bước chọn câu)
+    </button>
     <!-- "Chọn cả bài mẫu này" — tick 1 lần là chọn HẾT câu của bài đang
          xem, không cần tick từng câu. Chuyển qua tab khác rồi tick tiếp ở
          đó -> chọn được NHIỀU bài mẫu nguyên vẹn cùng lúc (vd cả bài 2 VÀ
@@ -3156,6 +3167,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerGenreBtnLabel = document.getElementById("samplePickerGenreBtnLabel");
   const samplePickerGenreMenu     = document.getElementById("samplePickerGenreMenu");
   const samplePickerDesc       = document.getElementById("samplePickerDesc");
+  const samplePickerQuickQuizBtn = document.getElementById("samplePickerQuickQuizBtn");
   const samplePickerList       = document.getElementById("samplePickerList");
   const samplePickerCount      = document.getElementById("samplePickerCount");
   const samplePickerClearBtn   = document.getElementById("samplePickerClearBtn");
@@ -8240,13 +8252,15 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // dọc rất hẹp, khó đọc trên màn hình nhỏ (lỗi thực tế đã gặp ở mobile).
   function renderSamplePickerDesc() {
     const meta = SAMPLE_META[samplePickerActiveTab];
-    if (!meta) { samplePickerDesc.innerHTML = ""; return; }
+    if (!meta) { samplePickerDesc.innerHTML = ""; samplePickerQuickQuizBtn.classList.add("hidden"); return; }
     samplePickerDesc.innerHTML =
       `<div class="flex items-center gap-2 flex-wrap">` +
       `<span class="sample-level-badge sample-level-badge-${meta.level}">${meta.levelLabel}</span>` +
       `<span class="sample-genre-badge">${meta.genreLabel}</span>` +
       `</div>` +
       `<div><b class="text-slate-800 dark:text-slate-100">${meta.titleVi}</b> — ${meta.descVi}</div>`;
+    const hasQuiz = COMPREHENSION_QUIZZES.some((quiz) => quiz.text === SAMPLE_TEXTS[samplePickerActiveTab]);
+    samplePickerQuickQuizBtn.classList.toggle("hidden", !hasQuiz);
   }
 
   function renderSamplePickerList() {
@@ -8395,6 +8409,28 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     saveState();
     samplePickerSelections.clear();
     closeSamplePicker();
+  });
+  // "Làm Quiz ngay" — THAY HẲN nội dung ô nhập bằng ĐÚNG bài đang xem (khác
+  // samplePickerInsertBtn ở trên vốn CỘNG DỒN/append, sẽ làm văn bản không
+  // còn khớp NGUYÊN VĂN với quiz nữa) rồi tự xử lý + mở quiz luôn — gộp 5
+  // bước (chọn cả bài, chèn vào ô nhập, đóng popup, Xử lý văn bản, bấm Câu
+  // hỏi hiểu bài) thành 1 thao tác duy nhất.
+  samplePickerQuickQuizBtn.addEventListener("click", async () => {
+    const idx = samplePickerActiveTab;
+    const text = SAMPLE_TEXTS[idx];
+    const current = inputText.value.trim();
+    if (current && current !== text.trim()) {
+      if (!confirm("Ô nhập đang có nội dung khác. Thay bằng bài này để làm quiz?")) return;
+    }
+    inputText.value = text;
+    saveState();
+    samplePickerSelections.clear();
+    closeSamplePicker();
+    await processText();
+    // processText() đã tự gọi maybeShowQuizBtn() ở cuối — currentQuiz giờ
+    // chắc chắn khớp đúng bài này nên mở quiz thẳng, không cần người dùng
+    // tự tìm nút "Câu hỏi hiểu bài" nữa.
+    if (currentQuiz) startQuiz();
   });
   samplePickerRandomBtn.addEventListener("click", () => {
     // Ưu tiên chọn trong các bài ĐANG được bộ lọc hiện tại cho phép hiện
