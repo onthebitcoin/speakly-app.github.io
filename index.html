@@ -871,6 +871,7 @@
   .help-guide-tab-btn {
     padding: 8px 14px; border-radius: 10px 10px 0 0; font-size: .82rem; font-weight: 700;
     color: #64748b; border-bottom: 2px solid transparent; transition: background .15s, color .15s;
+    white-space: nowrap; flex: none;
   }
   .help-guide-tab-btn:hover { background: var(--bg-subtle); }
   .help-guide-tab-btn.active { color: var(--accent-600); border-bottom-color: var(--accent-600); }
@@ -2094,7 +2095,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
-    <div class="flex gap-1 px-5 pt-3 flex-none border-b border-slate-100 dark:border-slate-800">
+    <div class="flex gap-1 px-5 pt-3 flex-none border-b border-slate-100 dark:border-slate-800 overflow-x-auto">
       <button id="wordLearnTabWordsBtn" data-tab="words" class="help-guide-tab-btn active">Học từ cơ bản</button>
       <button id="wordLearnTabTipsBtn" data-tab="tips" class="help-guide-tab-btn">Mẹo học tiếng Anh</button>
       <button id="wordLearnTabIpaBtn" data-tab="ipa" class="help-guide-tab-btn">Bảng IPA</button>
