@@ -1459,13 +1459,13 @@
            nhấn (nút, viền active, highlight...) qua biến CSS --accent-*,
            không cần soạn lại từng thành phần riêng. -->
       <div class="relative">
-        <button id="themePickerBtn" aria-label="Chọn màu chủ đề" data-tip="Màu chủ đề" data-tip-below
+        <button id="themePickerBtn" aria-label="Chọn màu chủ đề" data-i18n-aria="theme_picker_aria" data-tip="Màu chủ đề" data-tip-below
           data-i18n-tip="tip_theme"
           class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
           <i data-lucide="palette" class="w-[18px] h-[18px]"></i>
         </button>
         <div id="themePickerMenu" class="hidden absolute right-0 top-full mt-2 w-60 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-3 z-30">
-          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Màu chủ đề</p>
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2" data-i18n="tip_theme">Màu chủ đề</p>
           <div id="themeSwatches" class="grid grid-cols-3 gap-3"></div>
         </div>
       </div>
@@ -2040,16 +2040,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-        <i data-lucide="ear" class="w-4 h-4 text-[var(--accent-500)]"></i> Luyện âm khó
+        <i data-lucide="ear" class="w-4 h-4 text-[var(--accent-500)]"></i> <span data-i18n="minimalpairs_title">Luyện âm khó</span>
       </h3>
-      <button id="minimalPairsCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+      <button id="minimalPairsCloseBtn" aria-label="Đóng" data-i18n-aria="close_btn_aria" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
 
     <!-- BƯỚC 1: chọn cặp âm muốn luyện -->
     <div id="minimalPairsGroupView" class="px-5 py-4 space-y-3 overflow-y-auto">
-      <p class="text-xs text-slate-500 dark:text-slate-400">Chọn 1 cặp âm người Việt hay nhầm khi nói tiếng Anh để luyện riêng:</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="minimalpairs_choose_pair_desc">Chọn 1 cặp âm người Việt hay nhầm khi nói tiếng Anh để luyện riêng:</p>
       <div id="minimalPairsGroupList" class="space-y-2"></div>
     </div>
 
@@ -2484,18 +2484,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-        <i data-lucide="bar-chart-3" class="w-4 h-4 text-[var(--accent-500)]"></i> Tiến độ học tập của bạn
+        <i data-lucide="bar-chart-3" class="w-4 h-4 text-[var(--accent-500)]"></i> <span data-i18n="progress_title">Tiến độ học tập của bạn</span>
       </h3>
-      <button id="progressCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+      <button id="progressCloseBtn" aria-label="Đóng" data-i18n-aria="close_btn_aria" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
     <div class="px-5 py-5">
-      <div id="progressListEmpty" class="hidden text-center text-sm text-slate-500 dark:text-slate-400 py-6">
+      <div id="progressListEmpty" class="hidden text-center text-sm text-slate-500 dark:text-slate-400 py-6" data-i18n="progress_empty_desc">
         Bạn chưa có tiến độ nào cả — hãy bắt đầu với 1 bài mẫu, Học từ, hoặc Lộ trình học!
       </div>
       <div id="progressList" class="space-y-3"></div>
-      <p class="text-xs text-slate-400 dark:text-slate-500 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+      <p class="text-xs text-slate-400 dark:text-slate-500 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800" data-i18n="progress_sync_note">
         Tiến độ được lưu trên chính máy/trình duyệt này. Đăng nhập (nếu có) sẽ đồng bộ tiến độ giữa nhiều thiết bị.
       </p>
       <!-- Quản lý dữ liệu & bộ nhớ đệm — phản hồi thực tế: dữ liệu lưu trên
@@ -2506,13 +2506,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
            & lịch sử / toàn bộ) thay vì chỉ có 1 nút "xoá hết" cực đoan. -->
       <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
         <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-          <i data-lucide="database" class="w-3.5 h-3.5"></i> Quản lý dữ liệu & bộ nhớ đệm
+          <i data-lucide="database" class="w-3.5 h-3.5"></i> <span data-i18n="progress_data_mgmt_title">Quản lý dữ liệu & bộ nhớ đệm</span>
         </p>
         <p id="storageUsageText" class="text-xs text-slate-400 dark:text-slate-500"></p>
         <div class="flex flex-wrap gap-2 pt-0.5">
-          <button id="clearSavedSentencesDataBtn" type="button" class="text-xs font-medium px-3 py-2 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-600 dark:text-slate-300 transition active:scale-95">Xoá câu đã lưu</button>
-          <button id="clearProgressDataBtn" type="button" class="text-xs font-medium px-3 py-2 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-600 dark:text-slate-300 transition active:scale-95">Xoá tiến độ & lịch sử học</button>
-          <button id="clearAllDataBtn" type="button" class="text-xs font-medium px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-900/20 dark:hover:bg-rose-900/30 dark:text-rose-400 transition active:scale-95">Xoá TẤT CẢ dữ liệu</button>
+          <button id="clearSavedSentencesDataBtn" type="button" class="text-xs font-medium px-3 py-2 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-600 dark:text-slate-300 transition active:scale-95" data-i18n="progress_clear_saved_btn">Xoá câu đã lưu</button>
+          <button id="clearProgressDataBtn" type="button" class="text-xs font-medium px-3 py-2 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-600 dark:text-slate-300 transition active:scale-95" data-i18n="progress_clear_progress_btn">Xoá tiến độ & lịch sử học</button>
+          <button id="clearAllDataBtn" type="button" class="text-xs font-medium px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-900/20 dark:hover:bg-rose-900/30 dark:text-rose-400 transition active:scale-95" data-i18n="progress_clear_all_btn">Xoá TẤT CẢ dữ liệu</button>
         </div>
         <p id="storageActionStatus" class="hidden text-xs font-medium text-emerald-600 dark:text-emerald-400 pt-0.5"></p>
       </div>
@@ -4419,6 +4419,26 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       helpguide_roadmap_disclaimer: "Lộ trình chỉ mang tính gợi ý, điều chỉnh theo tốc độ học của riêng bạn — quan trọng nhất là ĐỀU ĐẶN mỗi ngày, hơn là làm dồn 1 lúc rồi nghỉ dài.",
       lp_setup_level_q: "Bạn đang ở trình độ nào?", lp_setup_genre_q: "Bạn thích chủ đề nào? (chọn 1 hoặc nhiều)",
       lp_setup_create_btn: "Tạo lộ trình cho tôi", lp_my_path_label: "Lộ trình của bạn", lp_change_choice_btn: "Đổi lựa chọn",
+      theme_picker_aria: "Chọn màu chủ đề",
+      minimalpairs_title: "Luyện âm khó", minimalpairs_choose_pair_desc: "Chọn 1 cặp âm người Việt hay nhầm khi nói tiếng Anh để luyện riêng:",
+      progress_title: "Tiến độ học tập của bạn",
+      progress_sync_note: "Tiến độ được lưu trên chính máy/trình duyệt này. Đăng nhập (nếu có) sẽ đồng bộ tiến độ giữa nhiều thiết bị.",
+      progress_data_mgmt_title: "Quản lý dữ liệu & bộ nhớ đệm",
+      progress_empty_desc: "Bạn chưa có tiến độ nào cả — hãy bắt đầu với 1 bài mẫu, Học từ, hoặc Lộ trình học!",
+      progress_clear_saved_btn: "Xoá câu đã lưu", progress_clear_progress_btn: "Xoá tiến độ & lịch sử học", progress_clear_all_btn: "Xoá TẤT CẢ dữ liệu",
+      progress_streak_label: "Chuỗi ngày học", progress_streak_days_suffix: "ngày liên tục",
+      progress_learningpath_label: "Lộ trình học", progress_wordlearn_label: "Học từ", progress_quiz_label: "Câu hỏi hiểu bài",
+      progress_reactiongame_label: "Trò chơi phản xạ",
+      progress_mode_listen: "chế độ Nghe & đoán từ", progress_mode_listenmeaning: "chế độ Nghe & đoán nghĩa", progress_mode_read: "chế độ Đọc",
+      progress_storage_usage_prefix: "Đang dùng khoảng", progress_storage_usage_suffix: "trên trình duyệt này (giới hạn thường ~5-10MB mỗi trang).",
+      progress_nothing_to_clear_saved: "Chưa có câu nào được lưu để xoá.",
+      progress_confirm_clear_saved: "Xoá TOÀN BỘ câu đã lưu để luyện lại? Không thể hoàn tác.",
+      progress_cleared_saved: "✅ Đã xoá toàn bộ câu đã lưu.",
+      progress_nothing_to_clear_progress: "Chưa có tiến độ/lịch sử nào để xoá.",
+      progress_confirm_clear_progress: "Xoá TOÀN BỘ tiến độ học tập, chuỗi ngày học, điểm cao trò chơi và lịch sử? Không thể hoàn tác.",
+      progress_cleared_progress: "✅ Đã xoá tiến độ & lịch sử học.",
+      progress_nothing_to_clear_all: "Chưa có dữ liệu nào để xoá.",
+      progress_confirm_clear_all: "Xoá TOÀN BỘ dữ liệu của app này (cài đặt, văn bản đang nhập, câu đã lưu, tiến độ...) và tải lại trang? Không thể hoàn tác.",
       lp_day_label: "Ngày", lp_today_badge: "Hôm nay nên học", lp_start_day_btn: "Bắt đầu →", lp_days_suffix: "ngày",
       close_btn_aria: "Đóng",
       reactiongame_title: "Trò chơi phản xạ nhanh",
@@ -4601,6 +4621,26 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       helpguide_roadmap_disclaimer: "This roadmap is just a suggestion, adjust it to your own pace — the most important thing is studying CONSISTENTLY every day, rather than cramming once then resting long.",
       lp_setup_level_q: "What's your current level?", lp_setup_genre_q: "What topics do you like? (pick 1 or more)",
       lp_setup_create_btn: "Create my path", lp_my_path_label: "Your Learning Path", lp_change_choice_btn: "Change choices",
+      theme_picker_aria: "Choose theme color",
+      minimalpairs_title: "Minimal Pairs Practice", minimalpairs_choose_pair_desc: "Pick a sound pair Vietnamese speakers often confuse to practice separately:",
+      progress_title: "Your Learning Progress",
+      progress_sync_note: "Progress is saved on this device/browser. Logging in (if available) will sync progress across devices.",
+      progress_data_mgmt_title: "Data & Cache Management",
+      progress_empty_desc: "You don't have any progress yet — start with a sample passage, Word Learn, or the Learning Path!",
+      progress_clear_saved_btn: "Clear saved sentences", progress_clear_progress_btn: "Clear progress & history", progress_clear_all_btn: "Clear ALL data",
+      progress_streak_label: "Daily Streak", progress_streak_days_suffix: "consecutive days",
+      progress_learningpath_label: "Learning Path", progress_wordlearn_label: "Word Learn", progress_quiz_label: "Comprehension Quiz",
+      progress_reactiongame_label: "Reaction Game",
+      progress_mode_listen: "Listen & guess word mode", progress_mode_listenmeaning: "Listen & guess meaning mode", progress_mode_read: "Read mode",
+      progress_storage_usage_prefix: "Using about", progress_storage_usage_suffix: "on this browser (usually limited to ~5-10MB per page).",
+      progress_nothing_to_clear_saved: "No saved sentences to clear.",
+      progress_confirm_clear_saved: "Clear ALL saved sentences for practice? This cannot be undone.",
+      progress_cleared_saved: "✅ All saved sentences cleared.",
+      progress_nothing_to_clear_progress: "No progress/history to clear.",
+      progress_confirm_clear_progress: "Clear ALL learning progress, daily streak, game high scores and history? This cannot be undone.",
+      progress_cleared_progress: "✅ Progress & history cleared.",
+      progress_nothing_to_clear_all: "No data to clear.",
+      progress_confirm_clear_all: "Clear ALL data for this app (settings, current text, saved sentences, progress...) and reload the page? This cannot be undone.",
       lp_day_label: "Day", lp_today_badge: "Recommended for today", lp_start_day_btn: "Start →", lp_days_suffix: "days",
       close_btn_aria: "Close",
       reactiongame_title: "Reaction Game",
@@ -4824,6 +4864,26 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       helpguide_roadmap_disclaimer: "此路线图仅供参考，请根据自己的学习节奏调整——最重要的是每天坚持学习，而不是集中学一次然后长时间休息。",
       lp_setup_level_q: "你目前是什么水平？", lp_setup_genre_q: "你喜欢哪些主题？（可多选）",
       lp_setup_create_btn: "为我生成路线", lp_my_path_label: "你的学习路线", lp_change_choice_btn: "更改选择",
+      theme_picker_aria: "选择主题颜色",
+      minimalpairs_title: "发音难点练习", minimalpairs_choose_pair_desc: "选择一组越南人常混淆的发音单独练习：",
+      progress_title: "你的学习进度",
+      progress_sync_note: "进度保存在本设备/浏览器上。登录（如支持）后可在多台设备间同步进度。",
+      progress_data_mgmt_title: "数据与缓存管理",
+      progress_empty_desc: "你还没有任何学习进度——从一篇示例文章、学单词或学习路线开始吧！",
+      progress_clear_saved_btn: "清除已保存的句子", progress_clear_progress_btn: "清除进度与历史记录", progress_clear_all_btn: "清除所有数据",
+      progress_streak_label: "连续学习天数", progress_streak_days_suffix: "天连续",
+      progress_learningpath_label: "学习路线", progress_wordlearn_label: "学单词", progress_quiz_label: "理解测验",
+      progress_reactiongame_label: "反应力小游戏",
+      progress_mode_listen: "「听音猜拼写」模式", progress_mode_listenmeaning: "「听音猜词义」模式", progress_mode_read: "「阅读」模式",
+      progress_storage_usage_prefix: "当前约占用", progress_storage_usage_suffix: "（此浏览器通常每页限制约 5-10MB）。",
+      progress_nothing_to_clear_saved: "没有已保存的句子可清除。",
+      progress_confirm_clear_saved: "清除全部已保存的练习句子？此操作无法撤销。",
+      progress_cleared_saved: "✅ 已清除全部保存的句子。",
+      progress_nothing_to_clear_progress: "没有进度/历史记录可清除。",
+      progress_confirm_clear_progress: "清除全部学习进度、连续学习天数、游戏最高分和历史记录？此操作无法撤销。",
+      progress_cleared_progress: "✅ 已清除进度与历史记录。",
+      progress_nothing_to_clear_all: "没有数据可清除。",
+      progress_confirm_clear_all: "清除此应用的全部数据（设置、当前输入文本、已保存句子、学习进度……）并重新加载页面？此操作无法撤销。",
       lp_day_label: "第",
       lp_today_badge: "今日推荐",
       lp_start_day_btn: "开始 →",
@@ -4938,6 +4998,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // Lộ trình học (Hướng dẫn > tab Lộ trình): danh sách 49 ngày refresh lại
     // NẾU đang mở (learningPathDayList rỗng = chưa từng render, bỏ qua).
     if (typeof renderLearningPathView === "function" && learningPathDayList && learningPathDayList.children.length) renderLearningPathView();
+    // Màu chủ đề: title/aria-label của các nút chấm màu được set bằng JS
+    // (không phải data-i18n), nên cần tự refresh lại tên màu khi đổi ngôn ngữ.
+    if (typeof renderThemeSwatches === "function" && document.getElementById("themeSwatches")) renderThemeSwatches();
+    // Tiến độ học tập: refresh NẾU overlay đang mở (danh sách rows dùng t()
+    // trong renderProgressOverlayContent(), không phải data-i18n thuần).
+    if (typeof renderProgressOverlayContent === "function" && typeof progressOverlay !== "undefined" && progressOverlay && !progressOverlay.classList.contains("hidden")) renderProgressOverlayContent();
     // Màn thiết lập Lộ trình (chọn trình độ) — refresh NẾU đang hiện (chưa
     // tạo lộ trình), để nhãn trình độ đổi ngôn ngữ ngay cả khi đang xem dở.
     if (typeof renderLearningPathSetup === "function" && typeof learningPathSetup !== "undefined" && learningPathSetup && !learningPathSetup.classList.contains("hidden") && learningPathLevelChoices && learningPathLevelChoices.children.length) renderLearningPathSetup();
@@ -5299,6 +5365,20 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     { key: "orange", label: "Cam",      accentSwatch: "#ea580c", bgSwatch: "#fed7aa" },
     { key: "purple", label: "Tím",      accentSwatch: "#9333ea", bgSwatch: "#e9d5ff" },
   ];
+  // Tên màu dịch theo uiLang — dùng khi hiện title/aria-label (xem
+  // renderThemeSwatches()), KHÔNG đổi "label" gốc (vẫn giữ tiếng Việt làm
+  // key tra cứu mặc định nếu thiếu bản dịch).
+  const THEME_LABEL_I18N = {
+    indigo: { vi: "Mặc định", en: "Default", "zh-CN": "默认" },
+    pink:   { vi: "Hồng", en: "Pink", "zh-CN": "粉色" },
+    green:  { vi: "Xanh lá", en: "Green", "zh-CN": "绿色" },
+    blue:   { vi: "Xanh dương", en: "Blue", "zh-CN": "蓝色" },
+    orange: { vi: "Cam", en: "Orange", "zh-CN": "橙色" },
+    purple: { vi: "Tím", en: "Purple", "zh-CN": "紫色" },
+  };
+  function themeLabel(key) {
+    return (THEME_LABEL_I18N[key] && THEME_LABEL_I18N[key][uiLang]) || key;
+  }
 
   function applyColorTheme(key) {
     const valid = THEME_OPTIONS.some(o => o.key === key) ? key : "indigo";
@@ -5319,8 +5399,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     THEME_OPTIONS.forEach(opt => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.title = opt.label;
-      btn.setAttribute("aria-label", "Màu chủ đề " + opt.label); // nút chỉ có 1 chấm màu, không chữ -> cần aria-label riêng cho trình đọc màn hình (title không đủ tin cậy)
+      btn.title = themeLabel(opt.key);
+      btn.setAttribute("aria-label", t("tip_theme") + " " + themeLabel(opt.key)); // nút chỉ có 1 chấm màu, không chữ -> cần aria-label riêng cho trình đọc màn hình (title không đủ tin cậy)
       btn.dataset.themeKey = opt.key;
       btn.className = "theme-swatch" + (opt.key === current ? " active" : "");
       // vòng ngoài = màu nền đã chọn, chấm trong = màu nhấn — cho thấy rõ
@@ -12689,31 +12769,31 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const rows = []; // { icon, label, done, total, pct }
     try {
       const streak = computeStudyStreak();
-      if (streak >= 1) rows.push({ icon: "🔥", label: "Chuỗi ngày học", text: `${streak} ngày liên tục` });
+      if (streak >= 1) rows.push({ icon: "🔥", label: t("progress_streak_label"), text: `${streak} ${t("progress_streak_days_suffix")}` });
     } catch (e) { /* ignore */ }
     try {
       const lp = loadLearningPath();
       if (lp && lp.level && lp.genres && lp.genres.length) {
         const totalDays = buildLearningPathDays(lp.level, lp.genres).length;
         const doneDays = (lp.doneDays || []).length;
-        rows.push({ icon: "📅", label: "Lộ trình học", done: doneDays, total: totalDays });
+        rows.push({ icon: "📅", label: t("progress_learningpath_label"), done: doneDays, total: totalDays });
       }
     } catch (e) { /* ignore */ }
     try {
       const wlDone = loadWordLearnDoneSet().size;
-      rows.push({ icon: "📚", label: "Học từ", done: wlDone, total: WORD_LEARN_GROUPS.length });
+      rows.push({ icon: "📚", label: t("progress_wordlearn_label"), done: wlDone, total: WORD_LEARN_GROUPS.length });
     } catch (e) { /* ignore */ }
     try {
       const mpDone = loadMinimalPairsDoneSet().size;
-      rows.push({ icon: "🎯", label: "Luyện âm khó", done: mpDone, total: MINIMAL_PAIR_GROUPS.length });
+      rows.push({ icon: "🎯", label: t("minimalpairs_title"), done: mpDone, total: MINIMAL_PAIR_GROUPS.length });
     } catch (e) { /* ignore */ }
     try {
       const fsDone = loadFreeSpeakingDoneSet().size;
-      if (fsDone > 0) rows.push({ icon: "🗣️", label: "Nói tự do", done: fsDone, total: FREE_SPEAKING_TOPICS.length });
+      if (fsDone > 0) rows.push({ icon: "🗣️", label: t("tip_freespeaking"), done: fsDone, total: FREE_SPEAKING_TOPICS.length });
     } catch (e) { /* ignore */ }
     try {
       const quizDone = loadQuizDoneSet().size;
-      if (quizDone > 0) rows.push({ icon: "📝", label: "Câu hỏi hiểu bài", done: quizDone, total: COMPREHENSION_QUIZZES.length });
+      if (quizDone > 0) rows.push({ icon: "📝", label: t("progress_quiz_label"), done: quizDone, total: COMPREHENSION_QUIZZES.length });
     } catch (e) { /* ignore */ }
     try {
       // Điểm cao nhất của Trò chơi phản xạ được lưu RIÊNG theo chế độ (xem
@@ -12726,8 +12806,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         const scores = { meaning: meaningHigh, listen: listenHigh, "listen-meaning": listenMeaningHigh };
         const bestMode = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
         const bestScore = scores[bestMode];
-        const bestLabel = bestMode === "listen" ? "chế độ Nghe & đoán từ" : bestMode === "listen-meaning" ? "chế độ Nghe & đoán nghĩa" : "chế độ Đọc";
-        rows.push({ icon: "🎮", label: "Trò chơi phản xạ", text: `${bestScore}/${REACTION_GAME_ROUNDS} (${bestLabel})` });
+        const bestLabel = bestMode === "listen" ? t("progress_mode_listen") : bestMode === "listen-meaning" ? t("progress_mode_listenmeaning") : t("progress_mode_read");
+        rows.push({ icon: "🎮", label: t("progress_reactiongame_label"), text: `${bestScore}/${REACTION_GAME_ROUNDS} (${bestLabel})` });
       }
     } catch (e) { /* ignore */ }
     if (!rows.length) {
@@ -12793,7 +12873,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   function renderStorageManagementSection() {
     const usageEl = document.getElementById("storageUsageText");
     if (usageEl) {
-      usageEl.textContent = `Đang dùng khoảng ${formatByteSize(getLocalStorageUsageBytes())} trên trình duyệt này (giới hạn thường ~5-10MB mỗi trang).`;
+      usageEl.textContent = `${t("progress_storage_usage_prefix")} ${formatByteSize(getLocalStorageUsageBytes())} ${t("progress_storage_usage_suffix")}`;
     }
   }
   // Tiến độ/lịch sử (KHÔNG gồm văn bản đang nhập/cài đặt đọc trong STORAGE_KEY
@@ -12809,35 +12889,35 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
   function clearSavedSentencesData() {
     if (!hasRealDataForKeys([SAVED_SENTENCES_KEY])) {
-      showStorageActionStatus("Chưa có câu nào được lưu để xoá.");
+      showStorageActionStatus(t("progress_nothing_to_clear_saved"));
       return;
     }
-    if (!confirm("Xoá TOÀN BỘ câu đã lưu để luyện lại? Không thể hoàn tác.")) return;
+    if (!confirm(t("progress_confirm_clear_saved"))) return;
     localStorage.removeItem(SAVED_SENTENCES_KEY);
     if (typeof updateSavedSentencesBadge === "function") updateSavedSentencesBadge();
     renderStorageManagementSection();
-    showStorageActionStatus("✅ Đã xoá toàn bộ câu đã lưu.");
+    showStorageActionStatus(t("progress_cleared_saved"));
   }
   function clearProgressData() {
     const keys = getProgressDataKeys();
     if (!hasRealDataForKeys(keys)) {
-      showStorageActionStatus("Chưa có tiến độ/lịch sử nào để xoá.");
+      showStorageActionStatus(t("progress_nothing_to_clear_progress"));
       return;
     }
-    if (!confirm("Xoá TOÀN BỘ tiến độ học tập, chuỗi ngày học, điểm cao trò chơi và lịch sử? Không thể hoàn tác.")) return;
+    if (!confirm(t("progress_confirm_clear_progress"))) return;
     keys.forEach(k => localStorage.removeItem(k));
     renderProgressOverlayContent();
     if (typeof renderStudyStreak === "function") renderStudyStreak();
     if (typeof renderTodayActionCard === "function") renderTodayActionCard();
-    showStorageActionStatus("✅ Đã xoá tiến độ & lịch sử học.");
+    showStorageActionStatus(t("progress_cleared_progress"));
   }
   function clearAllAppData() {
     const allKeys = Object.keys(localStorage).filter(k => k.startsWith("reading-trainer-"));
     if (!allKeys.length) {
-      showStorageActionStatus("Chưa có dữ liệu nào để xoá.");
+      showStorageActionStatus(t("progress_nothing_to_clear_all"));
       return;
     }
-    if (!confirm("Xoá TOÀN BỘ dữ liệu của app này (cài đặt, văn bản đang nhập, câu đã lưu, tiến độ...) và tải lại trang? Không thể hoàn tác.")) return;
+    if (!confirm(t("progress_confirm_clear_all"))) return;
     allKeys.forEach(k => localStorage.removeItem(k));
     location.reload();
   }
