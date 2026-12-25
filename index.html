@@ -2584,6 +2584,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <div class="p-5 overflow-y-auto">
       <div id="freeSpeakingTopicListView">
         <p class="text-sm text-slate-500 dark:text-slate-400 mb-3" data-i18n="freespeaking_intro">Chọn 1 chủ đề, đọc gợi ý bằng tiếng Việt, rồi tự do trả lời bằng tiếng Anh theo ý của bạn — không có đáp án đúng/sai, chỉ ghi âm để bạn tự nghe lại và đánh giá.</p>
+        <!-- NGẪU NHIÊN — 15 chủ đề dễ gây "tê liệt lựa chọn" (choice
+             paralysis) cho người mới, nhất là khi chưa biết nên luyện gì
+             trước. 1 bấm mở thẳng 1 chủ đề CHƯA LUYỆN (ưu tiên, để không
+             lặp lại chủ đề đã xong nhiều lần), nếu đã xong hết thì chọn
+             ngẫu nhiên trong toàn bộ 15 — cùng mẫu đã dùng cho "Bài mẫu". -->
+        <button type="button" id="freeSpeakingRandomBtn" class="w-full mb-2.5 flex items-center justify-center gap-1.5 text-sm font-semibold text-[var(--accent-600)] dark:text-[var(--accent-400)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 rounded-xl px-3 py-2.5 transition active:scale-95">
+          🎲 <span data-i18n="freespeaking_random_btn">Chưa biết chọn gì? Bấm chủ đề ngẫu nhiên</span>
+        </button>
         <div id="freeSpeakingTopicList" class="space-y-2"></div>
       </div>
       <div id="freeSpeakingPracticeView" class="hidden">
@@ -4520,6 +4528,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       freespeaking_title: "Nói tự do",
       freespeaking_intro: "Chọn 1 chủ đề, đọc gợi ý bằng tiếng Việt, rồi tự do trả lời bằng tiếng Anh theo ý của bạn — không có đáp án đúng/sai, chỉ ghi âm để bạn tự nghe lại và đánh giá.",
       freespeaking_back_btn: "Chọn chủ đề khác",
+      freespeaking_random_btn: "Chưa biết chọn gì? Bấm chủ đề ngẫu nhiên",
       freespeaking_status_idle: "Bấm micro để bắt đầu ghi âm",
       freespeaking_status_recording: "Đang ghi âm... bấm lại để dừng.",
       freespeaking_status_done: "Đã ghi âm xong! Nghe lại để tự đánh giá.",
@@ -4750,6 +4759,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       freespeaking_title: "Free Speaking",
       freespeaking_intro: "Pick a topic, read the Vietnamese prompts, then freely answer in English your own way — there's no right/wrong answer, just record and listen back to self-assess.",
       freespeaking_back_btn: "Choose another topic",
+      freespeaking_random_btn: "Not sure which one? Pick a random topic",
       freespeaking_status_idle: "Tap the mic to start recording",
       freespeaking_status_recording: "Recording... tap again to stop.",
       freespeaking_status_done: "Recording done! Listen back to self-assess.",
@@ -5005,6 +5015,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       freespeaking_title: "自由口语",
       freespeaking_intro: "选择一个话题,阅读越南语提示,然后用自己的方式自由地用英语回答——没有对错之分,只需录音后自己回听评估。",
       freespeaking_back_btn: "选择其他话题",
+      freespeaking_random_btn: "不知道选哪个？随机选一个话题",
       freespeaking_status_idle: "点击麦克风开始录音",
       freespeaking_status_recording: "正在录音……再次点击可停止。",
       freespeaking_status_done: "录音完成!回听一下自己评估。",
@@ -13493,6 +13504,21 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     { id: "muc-tieu-tuong-lai", icon: "🎯", titleVi: "Mục tiêu trong tương lai", titleEn: "Future goals", titleZh: "未来目标",
       hints: ["1 mục tiêu quan trọng của bạn trong năm tới là gì?", "Vì sao mục tiêu đó quan trọng với bạn?", "Bạn sẽ làm gì để đạt được nó?", "Điều gì khó nhất khi theo đuổi mục tiêu đó?"],
       starters: ["One important goal for me next year is to ___.", "This goal is important to me because ___.", "I will ___ to achieve it.", "The hardest part is ___."] },
+    { id: "mua-sam", icon: "🛍️", titleVi: "Mua sắm", titleEn: "Shopping", titleZh: "购物",
+      hints: ["Bạn thích mua sắm ở đâu (chợ/siêu thị/online)?", "Bạn mới mua món gì gần đây?", "Bạn chọn mua đồ dựa vào điều gì (giá/chất lượng/thương hiệu)?", "Bạn có hay trả giá/so sánh giá trước khi mua không?"],
+      starters: ["I like shopping at ___.", "Recently I bought a ___.", "When I shop, I care most about ___.", "Before buying, I usually ___."] },
+    { id: "thoi-tiet", icon: "🌦️", titleVi: "Thời tiết & mùa yêu thích", titleEn: "Weather & favorite season", titleZh: "天气与喜欢的季节",
+      hints: ["Thời tiết hôm nay thế nào?", "Mùa nào trong năm bạn thích nhất? Vì sao?", "Thời tiết ảnh hưởng thế nào đến thói quen hằng ngày của bạn?", "Bạn thích làm gì khi trời mưa/trời nắng?"],
+      starters: ["Today the weather is ___.", "My favorite season is ___ because ___.", "When it is ___, I usually ___.", "When it rains, I like to ___."] },
+    { id: "phim-sach", icon: "🎬", titleVi: "Phim/sách yêu thích", titleEn: "Favorite movie or book", titleZh: "喜欢的电影或书",
+      hints: ["Bộ phim hoặc cuốn sách yêu thích của bạn là gì?", "Nó nói về điều gì?", "Nhân vật nào bạn thích nhất? Vì sao?", "Bạn sẽ giới thiệu nó cho bạn bè như thế nào?"],
+      starters: ["My favorite movie/book is ___.", "It is about ___.", "My favorite character is ___ because ___.", "I would recommend it to my friends because ___."] },
+    { id: "suc-khoe-the-duc", icon: "🏃", titleVi: "Sức khoẻ & thể dục", titleEn: "Health & exercise", titleZh: "健康与运动",
+      hints: ["Bạn có tập thể dục thường xuyên không? Môn gì?", "Bạn tập vào lúc nào trong ngày?", "Vì sao việc tập thể dục lại quan trọng với bạn?", "Bạn ăn uống thế nào để giữ sức khoẻ?"],
+      starters: ["I exercise ___ times a week. I usually do ___.", "I usually exercise in the ___.", "Exercise is important to me because ___.", "To stay healthy, I try to eat ___."] },
+    { id: "cong-nghe-hang-ngay", icon: "📱", titleVi: "Công nghệ bạn dùng hằng ngày", titleEn: "Technology you use daily", titleZh: "你每天使用的科技",
+      hints: ["Bạn dùng điện thoại/máy tính nhiều nhất vào việc gì?", "Ứng dụng bạn dùng nhiều nhất là gì?", "Công nghệ giúp ích gì cho việc học tiếng Anh của bạn?", "Bạn nghĩ dùng công nghệ quá nhiều có hại gì không?"],
+      starters: ["I use my phone/computer mostly for ___.", "The app I use the most is ___.", "Technology helps me learn English by ___.", "I think using technology too much can ___."] },
   ];
   // Tiêu đề chủ đề đổi theo uiLang (titleEn/titleZh); CÁC GỢI Ý (hints) GIỮ
   // NGUYÊN tiếng Việt dù UI đang ở ngôn ngữ nào — vì hints là câu hỏi
@@ -13655,6 +13681,19 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     const btn = e.target.closest(".free-speaking-topic-btn");
     if (btn) openFreeSpeakingTopic(btn.dataset.topicId);
   });
+  // "Chưa biết chọn gì? Bấm chủ đề ngẫu nhiên" — ưu tiên chọn trong các
+  // chủ đề CHƯA LUYỆN (đỡ lặp lại), chỉ khi đã luyện hết toàn bộ mới chọn
+  // ngẫu nhiên tự do trong cả 15 chủ đề.
+  const freeSpeakingRandomBtn = document.getElementById("freeSpeakingRandomBtn");
+  if (freeSpeakingRandomBtn) {
+    freeSpeakingRandomBtn.addEventListener("click", () => {
+      const done = loadFreeSpeakingDoneSet();
+      const notDoneYet = FREE_SPEAKING_TOPICS.filter((topic) => !done.has(topic.id));
+      const pool = notDoneYet.length > 0 ? notDoneYet : FREE_SPEAKING_TOPICS;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      openFreeSpeakingTopic(pick.id);
+    });
+  }
   freeSpeakingBackBtn.addEventListener("click", () => {
     if (freeSpeakingRecorder && freeSpeakingRecorder.state !== "inactive") freeSpeakingRecorder.stop();
     freeSpeakingPracticeView.classList.add("hidden");
