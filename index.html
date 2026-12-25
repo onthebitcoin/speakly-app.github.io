@@ -1183,6 +1183,18 @@
   .dark .reaction-mode-btn { color: #94a3b8; }
   .dark .reaction-mode-btn.active { color: var(--accent-400); }
 
+  /* FIX LỖI "cuộn ngang ma" trên mobile (phản hồi thực tế: "bị lỗi scroll
+     ngang") — nguyên nhân gốc: các hàng dùng mẫu flex + "truncate" (chấm
+     tròn + tiêu đề co giãn + nhãn phụ, vd .sample-picker-row) khiến trình
+     duyệt tính scrollWidth SAI (dựa theo kích thước TRƯỚC khi co lại của
+     chữ, dù hiển thị đã cắt "..." đúng) — hễ khung cha có overflow-y:auto
+     mà KHÔNG khoá overflow-x, theo chuẩn CSS nó TỰ ĐỘNG cho cuộn ngang
+     luôn (dù không ai cần), sinh ra thanh cuộn ngang thừa + đôi khi kéo
+     lệch cả trang. TOÀN BỘ khung overflow-y-auto trong app đều CHỈ cần
+     cuộn DỌC — khoá cứng overflow-x: hidden toàn cục 1 lần, áp dụng tự
+     động cho mọi khung cũ lẫn mới sau này, khỏi phải sửa từng nơi. */
+  .overflow-y-auto { overflow-x: hidden; }
+
   /* Chấm màu + nhãn mức độ khó cho popup "Bài mẫu" (xem SAMPLE_META) —
      xanh = Dễ, vàng = Trung bình, đỏ = Khó. Dùng chung 1 bảng màu cho cả
      chấm nhỏ trên tab và nhãn to trong dòng mô tả. */
@@ -9947,6 +9959,12 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   samplePickerMoreBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     samplePickerMoreMenu.classList.toggle("hidden");
+    // Nút "⋯" nằm GIỮA footer (không sát mép màn hình như các nút góc
+    // khác) — menu rộng 224px anchor theo "right-0" có thể tràn ra KHỎI
+    // mép TRÁI màn hình trên mobile hẹp (lỗi thực tế đã gặp: "menu bị
+    // che", chữ bị cắt mất bên trái). clampMenuToViewport() dịch ngang
+    // bằng transform để đảm bảo LUÔN nằm trọn trong màn hình.
+    if (!samplePickerMoreMenu.classList.contains("hidden")) clampMenuToViewport(samplePickerMoreMenu);
   });
   document.addEventListener("click", (e) => {
     if (!samplePickerLevelMenu.classList.contains("hidden") && !samplePickerLevelMenu.contains(e.target) && !samplePickerLevelBtn.contains(e.target)) {
@@ -10731,6 +10749,21 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   // bấm "Đóng" 1 cái vẫn còn cái kia kẹt lại phía sau). Lỗi thực tế phát
   // hiện: bấm nhầm icon A rồi bấm tiếp icon B mà chưa đóng A trước — cả 2
   // overlay cùng tồn tại, không có overlay nào tự đóng overlay khác.
+  // Dịch ngang 1 popup/dropdown "position:absolute" để nó LUÔN nằm trọn
+  // trong màn hình (không tràn ra khỏi mép trái/phải) — dùng cho các menu
+  // không neo ở GÓC màn hình (vd nút "⋯" nằm giữa 1 thanh footer), nơi
+  // công thức Tailwind "right-0"/"left-0" đơn thuần không đủ an toàn cho
+  // MỌI độ rộng màn hình. Gọi NGAY SAU KHI hiện menu (bỏ class "hidden").
+  function clampMenuToViewport(menuEl) {
+    menuEl.style.transform = ""; // reset lần mở trước (nếu có) trước khi đo lại
+    const rect = menuEl.getBoundingClientRect();
+    const margin = 8;
+    let shift = 0;
+    if (rect.left < margin) shift = margin - rect.left;
+    else if (rect.right > innerWidth - margin) shift = (innerWidth - margin) - rect.right;
+    if (shift !== 0) menuEl.style.transform = "translateX(" + shift + "px)";
+  }
+
   const ALL_HEADER_OVERLAY_IDS = [
     "helpGuideOverlay", "minimalPairsOverlay", "wordLearnOverlay", "dictationOverlay",
     "reactionGameOverlay", "progressOverlay", "savedSentencesOverlay", "quizOverlay",
