@@ -1436,14 +1436,12 @@
           <i data-lucide="languages" class="w-[18px] h-[18px]"></i>
           <span id="langBtnBadge" class="hidden absolute -bottom-0.5 -right-0.5 text-[8px] font-bold leading-none bg-[var(--accent-600)] text-white rounded-full min-w-[15px] h-[15px] px-0.5 flex items-center justify-center ring-2 ring-[var(--bg-card)]"></span>
         </button>
-        <div id="langMenu" class="hidden absolute right-0 top-full mt-2 w-56 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-1.5 z-30 max-h-[80vh] overflow-y-auto">
-          <!-- GỘP 1 DANH SÁCH DUY NHẤT cho 3 ngôn ngữ CHÍNH (Việt/Anh/Trung)
-               — trước đây tách 2 khu riêng (Giao diện vs Ngôn ngữ xem nghĩa)
-               khiến "Tiếng Việt"/"English" bị lặp lại 2 lần trong cùng 1
-               popover, gây rối. Giờ bấm 1 lựa chọn ở đây = đổi CẢ 2 CÙNG
-               LÚC (giao diện VÀ nghĩa) — đơn giản, đúng kỳ vọng đa số người
-               dùng "chọn ngôn ngữ của tôi" 1 lần là xong, không cần hiểu 2
-               khái niệm khác nhau. Dùng class "lang-combined-option". -->
+        <div id="langMenu" class="hidden absolute right-0 top-full mt-2 w-48 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-1.5 z-30 max-h-[80vh] overflow-y-auto">
+          <!-- CHỈ 1 KHÁI NIỆM DUY NHẤT "ngôn ngữ" (bỏ hẳn khái niệm "Ngôn
+               ngữ xem nghĩa" riêng theo yêu cầu người dùng: "ta chỉ muốn
+               chuyển ngôn ngữ thôi") — bấm 1 lựa chọn ở đây đổi CẢ giao
+               diện LẪN nghĩa từ/câu CÙNG LÚC. 3 ngôn ngữ được dịch ĐẦY ĐỦ:
+               Việt (mặc định) / Anh / Trung. Dùng class "lang-combined-option". -->
           <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 mb-1 px-2 pt-1" data-i18n="tip_lang_combined">Ngôn ngữ</p>
           <button type="button" class="lang-combined-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="vi">
             Tiếng Việt <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
@@ -1453,19 +1451,6 @@
           </button>
           <button type="button" class="lang-combined-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="zh-CN">
             中文 <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
-          </button>
-          <div class="h-px bg-slate-200 dark:bg-slate-700 my-1.5"></div>
-          <!-- Hàn/Nhật: CHỈ đổi nghĩa từ/câu (giao diện vẫn giữ nguyên Việt/
-               Anh/Trung đang chọn ở trên) — vì giao diện ứng dụng CHƯA dịch
-               sang Hàn/Nhật, gộp chung sẽ gây hiểu lầm là đã có giao diện
-               Hàn/Nhật trong khi thực tế chỉ phần nghĩa từ đổi. Dùng class
-               "native-lang-option" như cũ. -->
-          <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500 mb-1 px-2" data-i18n="tip_native_lang">Ngôn ngữ xem nghĩa</p>
-          <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="ko">
-            한국어 <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
-          </button>
-          <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="ja">
-            日本語 <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
           </button>
         </div>
       </div>
@@ -1969,13 +1954,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
                CHUNG setNativeLang() với header — 2 nơi luôn đồng bộ trạng
                thái active (xem setNativeLang() cập nhật cả 2 UI). -->
           <div>
-            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="tip_native_lang">Ngôn ngữ xem nghĩa</p>
-            <div id="focusNativeLangOptions" class="grid grid-cols-2 gap-1.5">
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="tip_lang_combined">Ngôn ngữ</p>
+            <div id="focusNativeLangOptions" class="grid grid-cols-3 gap-1.5">
               <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="vi">Tiếng Việt</button>
               <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="en">English</button>
               <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="zh-CN">中文</button>
-              <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="ko">한국어</button>
-              <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="ja">日本語</button>
             </div>
           </div>
         </div>
@@ -4198,26 +4181,27 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // TỰ ĐỘNG gọi lại processText() ngay (nếu đã có nội dung đang hiển thị)
   // thay vì chỉ nhắc markNeedsReprocess() như group-size/cỡ chữ — người
   // dùng thấy ngay kết quả, không cần bấm thêm bước nào.
-  const NATIVE_LANG_VALUES = ["vi", "en", "zh-CN", "ko", "ja"];
-  // Tên tiếng Việt của từng ngôn ngữ nghĩa — dùng để các câu mô tả ĐỘNG
-  // (vd intro Trò chơi phản xạ) luôn nói đúng ngôn ngữ đang chọn, thay vì
-  // hardcode "tiếng Việt" cố định (lỗi phát hiện lúc tự kiểm tra: intro
-  // Trò chơi phản xạ nói "chọn nghĩa tiếng Việt" dù đã đổi sang tiếng
-  // Hàn/Nhật/Trung/Anh — tuỳ chọn trong game thì đúng, chỉ câu MÔ TẢ sai).
-  const NATIVE_LANG_LABELS = { vi: "tiếng Việt", en: "tiếng Anh", "zh-CN": "tiếng Trung", ko: "tiếng Hàn", ja: "tiếng Nhật" };
-  // Tên ngôn ngữ nghĩa (nativeLang) hiển thị theo ĐÚNG uiLang hiện tại —
-  // vd khi giao diện đang English, phải nói "Vietnamese meaning" chứ
-  // không phải "tiếng Việt meaning" (trộn 2 ngôn ngữ nửa vời). Dùng
-  // nativeLangName() ở mọi nơi cần nhắc tên ngôn ngữ nghĩa trong câu,
-  // thay vì tra thẳng NATIVE_LANG_LABELS (giữ lại hằng số này chỉ để
-  // không phá các chỗ khác lỡ còn tham chiếu trực tiếp).
+  const NATIVE_LANG_VALUES = ["vi", "en", "zh-CN"];
+  // Tên ngôn ngữ nghĩa (nativeLang, luôn trùng uiLang sau khi gộp 2 khái
+  // niệm) hiển thị theo ĐÚNG uiLang hiện tại — vd khi giao diện đang
+  // English, phải nói "Vietnamese meaning" chứ không phải "tiếng Việt
+  // meaning" (trộn 2 ngôn ngữ nửa vời). Dùng nativeLangName() ở mọi nơi
+  // cần nhắc tên ngôn ngữ nghĩa trong câu.
   const NATIVE_LANG_NAMES = {
-    vi: { vi: "tiếng Việt", en: "tiếng Anh", "zh-CN": "tiếng Trung", ko: "tiếng Hàn", ja: "tiếng Nhật" },
-    en: { vi: "Vietnamese", en: "English", "zh-CN": "Chinese", ko: "Korean", ja: "Japanese" },
-    "zh-CN": { vi: "越南语", en: "英语", "zh-CN": "中文", ko: "韩语", ja: "日语" },
+    vi: { vi: "tiếng Việt", en: "tiếng Anh", "zh-CN": "tiếng Trung" },
+    en: { vi: "Vietnamese", en: "English", "zh-CN": "Chinese" },
+    "zh-CN": { vi: "越南语", en: "英语", "zh-CN": "中文" },
   };
   function nativeLangName() {
     return (NATIVE_LANG_NAMES[uiLang] && NATIVE_LANG_NAMES[uiLang][nativeLang]) || NATIVE_LANG_NAMES.vi[nativeLang] || nativeLang;
+  }
+  // Chọn đúng field theo uiLang cho các object dữ liệu lớn (Lộ trình học,
+  // nhóm từ Học tu...) có field gốc tiếng Việt + field "XEn"/"XZh" tuỳ
+  // chọn — rơi về tiếng Việt nếu field dịch chưa tồn tại (never throws).
+  function pickByUiLang(obj, baseKey) {
+    if (uiLang === "en" && obj[baseKey + "En"]) return obj[baseKey + "En"];
+    if (uiLang === "zh-CN" && obj[baseKey + "Zh"]) return obj[baseKey + "Zh"];
+    return obj[baseKey];
   }
   // Nhãn ngắn "nghĩa X" / "X meaning" / "X释义" — thứ tự từ KHÁC NHAU giữa
   // các ngôn ngữ (Việt: "nghĩa" đứng TRƯỚC tên ngôn ngữ; Anh/Trung: tên
@@ -4227,10 +4211,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     const name = nativeLangName();
     return uiLang === "en" ? `${name} meaning` : uiLang === "zh-CN" ? `${name}释义` : `nghĩa ${name}`;
   }
-  // Mã ngắn hiện trên huy hiệu DUY NHẤT (#langBtnBadge, dùng chung cho cả
-  // uiLang lẫn nativeLang sau khi gộp 2 menu) — khác NATIVE_LANG_LABELS
-  // (dùng trong câu văn dài) vì huy hiệu rất nhỏ, chỉ đủ chỗ 1-2 ký tự.
-  const NATIVE_LANG_BADGE_CODES = { vi: "", en: "EN", "zh-CN": "中", ko: "한", ja: "日" };
+  // Mã ngắn hiện trên huy hiệu DUY NHẤT (#langBtnBadge) — khác
+  // NATIVE_LANG_NAMES (dùng trong câu văn dài) vì huy hiệu rất nhỏ, chỉ
+  // đủ chỗ 1-2 ký tự.
+  const NATIVE_LANG_BADGE_CODES = { vi: "", en: "EN", "zh-CN": "中" };
   const langBtnBadge = document.getElementById("langBtnBadge");
   // Ưu tiên hiện uiLang trước (vd "EN") vì đó là thay đổi "to" hơn (đổi cả
   // giao diện) — nếu uiLang đang mặc định "vi" thì hiện mã nativeLang thay
@@ -9670,89 +9654,89 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // nhãn màu, không dùng để khoá/ẩn nhóm (người học có thể học bất kỳ
   // thứ tự nào, nhưng app GỢI Ý rõ ràng nên học nhóm "de" trước).
   const WORD_LEARN_GROUPS = [
-    { id: "chao-hoi", level: "de", titleVi: "Chào hỏi cơ bản", titleEn: "Basic Greetings", icon: "👋",
+    { id: "chao-hoi", level: "de", titleVi: "Chào hỏi cơ bản", titleEn: "Basic Greetings", titleZh: "基础问候语", icon: "👋",
       words: ["hello", "hi", "yes", "no", "please", "sorry", "bye", "thanks"] },
-    { id: "so-dem", level: "de", titleVi: "Số đếm 1-10", titleEn: "Numbers 1-10", icon: "🔢",
+    { id: "so-dem", level: "de", titleVi: "Số đếm 1-10", titleEn: "Numbers 1-10", titleZh: "数字1-10", icon: "🔢",
       words: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"] },
-    { id: "so-dem-lon", level: "tb", titleVi: "Số đếm 20-1000", titleEn: "Numbers 20-1000", icon: "💯",
+    { id: "so-dem-lon", level: "tb", titleVi: "Số đếm 20-1000", titleEn: "Numbers 20-1000", titleZh: "数字20-1000", icon: "💯",
       words: ["twenty", "thirty", "fifty", "hundred", "thousand", "first", "fourth", "third", "half", "dozen"] },
-    { id: "mau-sac", level: "de", titleVi: "Màu sắc", titleEn: "Colors", icon: "🎨",
+    { id: "mau-sac", level: "de", titleVi: "Màu sắc", titleEn: "Colors", titleZh: "颜色", icon: "🎨",
       words: ["red", "blue", "green", "yellow", "black", "white", "pink", "orange", "purple", "brown"] },
-    { id: "ngay-trong-tuan", level: "de", titleVi: "Ngày trong tuần", titleEn: "Days of the Week", icon: "📅",
+    { id: "ngay-trong-tuan", level: "de", titleVi: "Ngày trong tuần", titleEn: "Days of the Week", titleZh: "星期", icon: "📅",
       words: ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "today", "tomorrow", "yesterday"] },
-    { id: "cam-xuc", level: "de", titleVi: "Cảm xúc cơ bản", titleEn: "Basic Emotions", icon: "😊",
+    { id: "cam-xuc", level: "de", titleVi: "Cảm xúc cơ bản", titleEn: "Basic Emotions", titleZh: "基础情绪", icon: "😊",
       words: ["happy", "sad", "angry", "tired", "excited", "scared", "surprised", "bored", "worried", "relaxed"] },
-    { id: "nghe-nghiep", level: "de", titleVi: "Nghề nghiệp", titleEn: "Jobs", icon: "👨‍⚕️",
+    { id: "nghe-nghiep", level: "de", titleVi: "Nghề nghiệp", titleEn: "Jobs", titleZh: "职业", icon: "👨‍⚕️",
       words: ["teacher", "doctor", "nurse", "engineer", "farmer", "driver", "cook", "police officer", "student", "worker"] },
-    { id: "phuong-tien", level: "de", titleVi: "Phương tiện giao thông", titleEn: "Transportation", icon: "🚗",
+    { id: "phuong-tien", level: "de", titleVi: "Phương tiện giao thông", titleEn: "Transportation", titleZh: "交通工具", icon: "🚗",
       words: ["car", "bus", "bicycle", "motorbike", "train", "airplane", "taxi", "boat"] },
-    { id: "thoi-tiet", level: "de", titleVi: "Thời tiết", titleEn: "Weather", icon: "☀️",
+    { id: "thoi-tiet", level: "de", titleVi: "Thời tiết", titleEn: "Weather", titleZh: "天气", icon: "☀️",
       words: ["sunny", "rainy", "cloudy", "windy", "hot", "cold", "warm", "cool", "snow", "storm"] },
-    { id: "bo-phan-co-the", level: "de", titleVi: "Bộ phận cơ thể", titleEn: "Body Parts", icon: "🧍",
+    { id: "bo-phan-co-the", level: "de", titleVi: "Bộ phận cơ thể", titleEn: "Body Parts", titleZh: "身体部位", icon: "🧍",
       words: ["head", "eye", "ear", "nose", "mouth", "hand", "leg", "foot", "stomach", "back"] },
-    { id: "trai-cay", level: "de", titleVi: "Trái cây", titleEn: "Fruits", icon: "🍎",
+    { id: "trai-cay", level: "de", titleVi: "Trái cây", titleEn: "Fruits", titleZh: "水果", icon: "🍎",
       words: ["apple", "banana", "orange", "grape", "watermelon", "mango", "pineapple", "strawberry", "lemon", "coconut"] },
-    { id: "dong-vat", level: "de", titleVi: "Động vật", titleEn: "Animals", icon: "🐶",
+    { id: "dong-vat", level: "de", titleVi: "Động vật", titleEn: "Animals", titleZh: "动物", icon: "🐶",
       words: ["dog", "cat", "bird", "fish", "elephant", "lion", "tiger", "monkey", "rabbit", "chicken"] },
-    { id: "thang-trong-nam", level: "tb", titleVi: "Tháng trong năm", titleEn: "Months of the Year", icon: "🗓️",
+    { id: "thang-trong-nam", level: "tb", titleVi: "Tháng trong năm", titleEn: "Months of the Year", titleZh: "月份", icon: "🗓️",
       words: ["January", "February", "June", "July", "August", "September", "November", "December", "month", "year"] },
-    { id: "quan-ao", level: "de", titleVi: "Quần áo", titleEn: "Clothing", icon: "👕",
+    { id: "quan-ao", level: "de", titleVi: "Quần áo", titleEn: "Clothing", titleZh: "衣物", icon: "👕",
       words: ["shirt", "pants", "dress", "skirt", "jacket", "shoes", "socks", "hat", "gloves", "bag"] },
-    { id: "gia-dinh", level: "de", titleVi: "Gia đình", titleEn: "Family", icon: "👪",
+    { id: "gia-dinh", level: "de", titleVi: "Gia đình", titleEn: "Family", titleZh: "家庭", icon: "👪",
       words: ["mom", "dad", "brother", "sister", "family", "baby", "grandma", "grandpa"] },
-    { id: "do-vat", level: "tb", titleVi: "Đồ vật trong nhà", titleEn: "Household Items", icon: "🏠",
+    { id: "do-vat", level: "tb", titleVi: "Đồ vật trong nhà", titleEn: "Household Items", titleZh: "家居用品", icon: "🏠",
       words: ["table", "chair", "door", "window", "bed", "phone", "book", "pen"] },
-    { id: "thuc-an", level: "tb", titleVi: "Thức ăn & đồ uống", titleEn: "Food & Drinks", icon: "🍽️",
+    { id: "thuc-an", level: "tb", titleVi: "Thức ăn & đồ uống", titleEn: "Food & Drinks", titleZh: "食物与饮品", icon: "🍽️",
       words: ["rice", "bread", "water", "milk", "apple", "banana", "coffee", "tea"] },
-    { id: "dong-tu", level: "tb", titleVi: "Động từ thường gặp", titleEn: "Common Verbs", icon: "🏃",
+    { id: "dong-tu", level: "tb", titleVi: "Động từ thường gặp", titleEn: "Common Verbs", titleZh: "常见动词", icon: "🏃",
       words: ["eat", "drink", "sleep", "walk", "run", "read", "write", "listen", "speak", "watch"] },
-    { id: "tinh-tu", level: "tb", titleVi: "Tính từ thường gặp", titleEn: "Common Adjectives", icon: "✨",
+    { id: "tinh-tu", level: "tb", titleVi: "Tính từ thường gặp", titleEn: "Common Adjectives", titleZh: "常见形容词", icon: "✨",
       words: ["big", "small", "hot", "cold", "happy", "sad", "good", "bad", "fast", "slow"] },
-    { id: "am-th", level: "kho", titleVi: "Âm TH khó (người Việt hay sai)", titleEn: "Tricky TH Sound (Common Mistake)", icon: "👅",
+    { id: "am-th", level: "kho", titleVi: "Âm TH khó (người Việt hay sai)", titleEn: "Tricky TH Sound (Common Mistake)", titleZh: "难音TH（越南人常读错）", icon: "👅",
       words: ["think", "three", "thanks", "mother", "father", "weather", "this", "that"] },
-    { id: "am-cuoi", level: "kho", titleVi: "Âm cuối dễ bị nuốt mất", titleEn: "Easily Dropped Ending Sounds", icon: "🔚",
+    { id: "am-cuoi", level: "kho", titleVi: "Âm cuối dễ bị nuốt mất", titleEn: "Easily Dropped Ending Sounds", titleZh: "容易被吞掉的尾音", icon: "🔚",
       words: ["world", "work", "worked", "talked", "friends", "months", "asked", "helped"] },
-    { id: "tu-dai", level: "kho", titleVi: "Từ nhiều âm tiết, dễ sai trọng âm", titleEn: "Multi-syllable Words (Easy to Mis-stress)", icon: "📏",
+    { id: "tu-dai", level: "kho", titleVi: "Từ nhiều âm tiết, dễ sai trọng âm", titleEn: "Multi-syllable Words (Easy to Mis-stress)", titleZh: "多音节词，容易读错重音", icon: "📏",
       words: ["important", "information", "understand", "beautiful", "interesting", "difficult", "comfortable", "necessary"] },
-    { id: "cum-giao-tiep", level: "tb", titleVi: "Cụm giao tiếp thông dụng", titleEn: "Common Phrases", icon: "💬",
+    { id: "cum-giao-tiep", level: "tb", titleVi: "Cụm giao tiếp thông dụng", titleEn: "Common Phrases", titleZh: "常用交际短语", icon: "💬",
       words: ["how are you", "nice to meet you", "thank you so much", "can you help me", "how much is this",
         "where is the bathroom", "i don't understand", "can you speak slower", "what's your name", "see you later"] },
-    { id: "goi-mon-an", level: "tb", titleVi: "Gọi món ở nhà hàng/quán", titleEn: "Ordering at a Restaurant/Café", icon: "🍔",
+    { id: "goi-mon-an", level: "tb", titleVi: "Gọi món ở nhà hàng/quán", titleEn: "Ordering at a Restaurant/Café", titleZh: "在餐厅/店里点餐", icon: "🍔",
       words: ["can i see the menu please", "i'd like a coffee", "can i have the bill please", "this is delicious",
         "i'm allergic to nuts", "can i get this to go", "is this spicy", "one more please"] },
-    { id: "mua-sam", level: "tb", titleVi: "Mua sắm", titleEn: "Shopping", icon: "🛍️",
+    { id: "mua-sam", level: "tb", titleVi: "Mua sắm", titleEn: "Shopping", titleZh: "购物", icon: "🛍️",
       words: ["how much does this cost", "do you have this in a different size", "can i try this on",
         "do you accept credit cards", "i'm just looking thanks", "can i get a discount",
         "where is the fitting room", "i'll take it"] },
-    { id: "hoi-duong", level: "tb", titleVi: "Hỏi đường", titleEn: "Asking for Directions", icon: "🧭",
+    { id: "hoi-duong", level: "tb", titleVi: "Hỏi đường", titleEn: "Asking for Directions", titleZh: "问路", icon: "🧭",
       words: ["excuse me how do i get to the station", "is it far from here", "can you show me on the map",
         "turn left at the corner", "it's just around the corner", "how long does it take to walk there"] },
-    { id: "du-lich", level: "tb", titleVi: "Sân bay & khách sạn", titleEn: "Airport & Hotel", icon: "✈️",
+    { id: "du-lich", level: "tb", titleVi: "Sân bay & khách sạn", titleEn: "Airport & Hotel", titleZh: "机场与酒店", icon: "✈️",
       words: ["i have a reservation", "what time is check-out", "can i get a wake-up call",
         "where is the nearest atm", "i'd like to check in", "is breakfast included"] },
-    { id: "lam-quen", level: "tb", titleVi: "Làm quen & trò chuyện xã giao", titleEn: "Meeting People & Small Talk", icon: "🤝",
+    { id: "lam-quen", level: "tb", titleVi: "Làm quen & trò chuyện xã giao", titleEn: "Meeting People & Small Talk", titleZh: "认识新朋友与社交闲聊", icon: "🤝",
       words: ["what do you do for a living", "where are you from", "how long have you lived here",
         "it was nice talking to you", "let's keep in touch", "do you have any plans this weekend"] },
-    { id: "khan-cap", level: "tb", titleVi: "Tình huống khẩn cấp", titleEn: "Emergency Situations", icon: "🚨",
+    { id: "khan-cap", level: "tb", titleVi: "Tình huống khẩn cấp", titleEn: "Emergency Situations", titleZh: "紧急情况", icon: "🚨",
       words: ["call an ambulance please", "i need a doctor", "i lost my passport",
         "can you call the police", "i feel sick", "where is the nearest hospital"] },
-    { id: "dong-tu-ing", level: "tb", titleVi: "Động từ thêm -ing (đang làm gì)", titleEn: "Verbs + -ing (Doing Something)", icon: "🏃‍♂️",
+    { id: "dong-tu-ing", level: "tb", titleVi: "Động từ thêm -ing (đang làm gì)", titleEn: "Verbs + -ing (Doing Something)", titleZh: "动词+ -ing（正在做什么）", icon: "🏃‍♂️",
       words: ["working", "running", "writing", "studying", "swimming", "making", "coming", "sitting", "stopping", "playing"] },
-    { id: "dong-tu-ed", level: "tb", titleVi: "Động từ thêm -ed (đã làm rồi)", titleEn: "Verbs + -ed (Already Done)", icon: "⏮️",
+    { id: "dong-tu-ed", level: "tb", titleVi: "Động từ thêm -ed (đã làm rồi)", titleEn: "Verbs + -ed (Already Done)", titleZh: "动词+ -ed（已经做过）", icon: "⏮️",
       words: ["worked", "played", "studied", "stopped", "liked", "wanted", "watched", "helped"] },
-    { id: "tinh-tu-so-sanh", level: "tb", titleVi: "Tính từ so sánh hơn & nhất", titleEn: "Comparative & Superlative Adjectives", icon: "📈",
+    { id: "tinh-tu-so-sanh", level: "tb", titleVi: "Tính từ so sánh hơn & nhất", titleEn: "Comparative & Superlative Adjectives", titleZh: "比较级与最高级形容词", icon: "📈",
       words: ["bigger", "biggest", "faster", "fastest", "happier", "happiest", "more beautiful", "most beautiful"] },
-    { id: "danh-tu-so-nhieu", level: "tb", titleVi: "Danh từ số nhiều", titleEn: "Plural Nouns", icon: "🔢",
+    { id: "danh-tu-so-nhieu", level: "tb", titleVi: "Danh từ số nhiều", titleEn: "Plural Nouns", titleZh: "复数名词", icon: "🔢",
       words: ["books", "boxes", "cups", "cities", "men", "women", "children", "feet"] },
-    { id: "dai-tu", level: "tb", titleVi: "Đại từ nhân xưng & sở hữu", titleEn: "Personal & Possessive Pronouns", icon: "🙋",
+    { id: "dai-tu", level: "tb", titleVi: "Đại từ nhân xưng & sở hữu", titleEn: "Personal & Possessive Pronouns", titleZh: "人称代词与所有格", icon: "🙋",
       words: ["i", "you", "he", "she", "it", "we", "they", "my", "your", "his", "her", "our", "their"] },
-    { id: "gioi-tu", level: "tb", titleVi: "Giới từ chỉ nơi chốn (in/on/at)", titleEn: "Prepositions of Place (in/on/at)", icon: "📍",
+    { id: "gioi-tu", level: "tb", titleVi: "Giới từ chỉ nơi chốn (in/on/at)", titleEn: "Prepositions of Place (in/on/at)", titleZh: "地点介词（in/on/at)", icon: "📍",
       words: ["in the box", "on the table", "at home", "in the kitchen", "on the wall", "at school", "in the car", "on the bus"] },
-    { id: "tu-de-hoi", level: "tb", titleVi: "Từ để hỏi (what/where/when...)", titleEn: "Question Words (what/where/when...)", icon: "❓",
+    { id: "tu-de-hoi", level: "tb", titleVi: "Từ để hỏi (what/where/when...)", titleEn: "Question Words (what/where/when...)", titleZh: "疑问词（what/where/when...)", icon: "❓",
       words: ["what", "where", "when", "who", "why", "how", "which", "whose"] },
-    { id: "dong-tu-khuyet-thieu", level: "tb", titleVi: "Động từ khuyết thiếu (can/should/must...)", titleEn: "Modal Verbs (can/should/must...)", icon: "🔑",
+    { id: "dong-tu-khuyet-thieu", level: "tb", titleVi: "Động từ khuyết thiếu (can/should/must...)", titleEn: "Modal Verbs (can/should/must...)", titleZh: "情态动词（can/should/must...)", icon: "🔑",
       words: ["can", "could", "should", "must", "may", "might", "will", "would"] },
-    { id: "lien-tu", level: "tb", titleVi: "Liên từ nối câu (and/but/because...)", titleEn: "Conjunctions (and/but/because...)", icon: "🔗",
+    { id: "lien-tu", level: "tb", titleVi: "Liên từ nối câu (and/but/because...)", titleEn: "Conjunctions (and/but/because...)", titleZh: "连接词（and/but/because...)", icon: "🔗",
       words: ["and", "but", "or", "because", "so", "although", "if", "when"] },
   ];
   const WORD_LEARN_LEVEL_LABEL = {
@@ -9790,7 +9774,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           ${byLevel[level].map(g => `
             <button type="button" class="word-learn-group-btn w-full text-left px-4 py-3 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2.5" data-group-id="${g.id}">
               <span class="text-lg flex-none">${g.icon}</span>
-              <span class="flex-1">${uiLang === "en" && g.titleEn ? g.titleEn : g.titleVi}</span>
+              <span class="flex-1">${uiLang === "en" && g.titleEn ? g.titleEn : uiLang === "zh-CN" && g.titleZh ? g.titleZh : g.titleVi}</span>
               ${doneSet.has(g.id) ? `<span class="flex-none text-emerald-500 text-xs font-bold" title="${t("wl_done_title")}">✓</span>` : ""}
               <span class="text-xs font-normal text-slate-400 dark:text-slate-500 flex-none">${g.words.length} ${t("wl_words_suffix")}</span>
             </button>
@@ -10609,55 +10593,55 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   function buildLearningPathDays(level, genres) {
     const g = (i) => genres[i % genres.length];
     const ALL_DAYS = [
-      { phase: "A", title: "Luyện Bảng chữ cái A-Z", titleEn: "Practice the Alphabet A-Z", desc: "Học tên gọi 26 chữ cái trước khi học từ/câu — bước nền tảng đầu tiên nếu bạn hoàn toàn mới bắt đầu.", descEn: "Learn the names of the 26 letters before learning words/sentences — the first foundational step if you're a complete beginner.", action: { type: "minimalpairs", id: "alphabet" } },
-      { phase: "A", title: "Học từ: Chào hỏi cơ bản", titleEn: "Vocabulary: Basic Greetings", desc: "Nghe và đọc theo 8 từ chào hỏi cơ bản, không cần gõ gì.", descEn: "Listen and repeat 8 basic greeting words, no typing needed.", action: { type: "word", id: "chao-hoi" } },
-      { phase: "A", title: "Học từ: Số đếm 1-10", titleEn: "Vocabulary: Numbers 1-10", desc: "Nghe và đọc theo các số đếm cơ bản.", descEn: "Listen and repeat the basic numbers.", action: { type: "word", id: "so-dem" } },
-      { phase: "A", title: "Học từ: Số đếm 20-1000", titleEn: "Vocabulary: Numbers 20-1000", desc: "Học thêm số lớn hơn: chục, trăm, nghìn — cần cho giá cả, ngày tháng.", descEn: "Learn bigger numbers: tens, hundreds, thousands — needed for prices and dates.", action: { type: "word", id: "so-dem-lon" } },
-      { phase: "A", title: "Học từ: Màu sắc", titleEn: "Vocabulary: Colors", desc: "Nghe và đọc theo tên các màu sắc thông dụng.", descEn: "Listen and repeat common color names.", action: { type: "word", id: "mau-sac" } },
-      { phase: "A", title: "Học từ: Ngày trong tuần", titleEn: "Vocabulary: Days of the Week", desc: "Nghe và đọc theo tên các ngày trong tuần, và hôm nay/mai/hôm qua.", descEn: "Listen and repeat the days of the week, plus today/tomorrow/yesterday.", action: { type: "word", id: "ngay-trong-tuan" } },
-      { phase: "A", title: "Học từ: Cảm xúc cơ bản", titleEn: "Vocabulary: Basic Emotions", desc: "Nghe và đọc theo các từ diễn tả cảm xúc hay dùng nhất.", descEn: "Listen and repeat the most common feeling words.", action: { type: "word", id: "cam-xuc" } },
-      { phase: "A", title: "Học từ: Nghề nghiệp", titleEn: "Vocabulary: Jobs", desc: "Nghe và đọc theo tên các nghề nghiệp thông dụng.", descEn: "Listen and repeat common job names.", action: { type: "word", id: "nghe-nghiep" } },
-      { phase: "A", title: "Học từ: Phương tiện giao thông", titleEn: "Vocabulary: Transportation", desc: "Nghe và đọc theo tên các phương tiện đi lại thường gặp.", descEn: "Listen and repeat common vehicle/transport names.", action: { type: "word", id: "phuong-tien" } },
-      { phase: "A", title: "Học từ: Thời tiết", titleEn: "Vocabulary: Weather", desc: "Nghe và đọc theo các từ miêu tả thời tiết hay dùng nhất.", descEn: "Listen and repeat the most common weather words.", action: { type: "word", id: "thoi-tiet" } },
-      { phase: "A", title: "Học từ: Bộ phận cơ thể", titleEn: "Vocabulary: Body Parts", desc: "Nghe và đọc theo tên các bộ phận cơ thể cơ bản.", descEn: "Listen and repeat the basic body part names.", action: { type: "word", id: "bo-phan-co-the" } },
-      { phase: "A", title: "Học từ: Trái cây", titleEn: "Vocabulary: Fruits", desc: "Nghe và đọc theo tên các loại trái cây thông dụng.", descEn: "Listen and repeat common fruit names.", action: { type: "word", id: "trai-cay" } },
-      { phase: "A", title: "Học từ: Động vật", titleEn: "Vocabulary: Animals", desc: "Nghe và đọc theo tên các con vật quen thuộc.", descEn: "Listen and repeat familiar animal names.", action: { type: "word", id: "dong-vat" } },
-      { phase: "A", title: "Học từ: Tháng trong năm", titleEn: "Vocabulary: Months of the Year", desc: "Nghe và đọc theo tên các tháng — cần cho ngày sinh, lịch hẹn.", descEn: "Listen and repeat the months — needed for birthdays and appointments.", action: { type: "word", id: "thang-trong-nam" } },
-      { phase: "A", title: "Học từ: Quần áo", titleEn: "Vocabulary: Clothing", desc: "Nghe và đọc theo tên các loại quần áo thường mặc.", descEn: "Listen and repeat common clothing item names.", action: { type: "word", id: "quan-ao" } },
-      { phase: "A", title: "Học từ: Gia đình", titleEn: "Vocabulary: Family", desc: "Nghe và đọc theo các từ gọi người thân trong gia đình.", descEn: "Listen and repeat words for family members.", action: { type: "word", id: "gia-dinh" } },
-      { phase: "A", title: "Đọc mẹo: Nghe trước, nói sau", titleEn: "Read the Tip: Listen First, Speak Later", desc: "Đọc mẹo quan trọng này trước khi bắt đầu đọc bài dài.", descEn: "Read this important tip before starting on longer passages.", action: { type: "tips" } },
-      { phase: "A", title: "Đọc 1 bài mẫu mức Dễ", titleEn: "Read an Easy Sample Passage", desc: "Chọn 1 câu hoặc cả bài mẫu Dễ thuộc chủ đề bạn thích, nghe mẫu rồi đọc theo.", descEn: "Pick a sentence or a full Easy sample passage in a topic you like, listen to the sample then read along.", action: { type: "sample", level: "de", genreIdx: 0 } },
-      { phase: "B", title: "Học từ: Đồ vật trong nhà", titleEn: "Vocabulary: Household Items", desc: "Nghe và đọc theo tên các đồ vật quen thuộc.", descEn: "Listen and repeat familiar household item names.", action: { type: "word", id: "do-vat" } },
-      { phase: "B", title: "Học từ: Thức ăn & đồ uống", titleEn: "Vocabulary: Food & Drinks", desc: "Nghe và đọc theo tên món ăn, đồ uống thông dụng.", descEn: "Listen and repeat common food and drink names.", action: { type: "word", id: "thuc-an" } },
-      { phase: "B", title: "Đọc 1 bài mẫu mức Dễ khác", titleEn: "Read Another Easy Sample", desc: "Đọc thêm 1 bài mẫu Dễ thuộc chủ đề bạn thích.", descEn: "Read one more Easy sample passage in a topic you like.", action: { type: "sample", level: "de", genreIdx: 1 } },
-      { phase: "B", title: "Học từ: Cụm giao tiếp thông dụng", titleEn: "Vocabulary: Common Phrases", desc: "Học các cụm câu dùng được ngay khi nói chuyện thật (chào hỏi, cảm ơn, hỏi giá...), không chỉ từ đơn lẻ.", descEn: "Learn phrases you can use right away in real conversation (greetings, thanks, asking prices...), not just single words.", action: { type: "word", id: "cum-giao-tiep" } },
-      { phase: "B", title: "Học từ: Động từ thường gặp", titleEn: "Vocabulary: Common Verbs", desc: "Nghe và đọc theo các động từ hay dùng hàng ngày.", descEn: "Listen and repeat verbs used every day.", action: { type: "word", id: "dong-tu" } },
-      { phase: "B", title: "Học từ: Tính từ thường gặp", titleEn: "Vocabulary: Common Adjectives", desc: "Nghe và đọc theo các tính từ hay dùng.", descEn: "Listen and repeat commonly used adjectives.", action: { type: "word", id: "tinh-tu" } },
-      { phase: "B", title: "Học từ: Động từ thêm -ing", titleEn: "Vocabulary: Verbs + -ing", desc: "Luyện nói các động từ đã thêm -ing (đang làm gì) — vừa học từ vừa quen quy tắc ngữ pháp.", descEn: "Practice saying verbs with -ing (doing something) — learn vocabulary while getting used to the grammar rule.", action: { type: "word", id: "dong-tu-ing" } },
-      { phase: "B", title: "Học từ: Động từ thêm -ed", titleEn: "Vocabulary: Verbs + -ed", desc: "Luyện nói các động từ đã thêm -ed (đã làm rồi) — quy tắc chia thì quá khứ đơn.", descEn: "Practice saying verbs with -ed (already done) — the simple past tense rule.", action: { type: "word", id: "dong-tu-ed" } },
-      { phase: "B", title: "Học từ: Đại từ nhân xưng & sở hữu", titleEn: "Vocabulary: Personal & Possessive Pronouns", desc: "Luyện nói i/you/he/she... và my/your/his/her... — nền tảng để ghép câu.", descEn: "Practice saying i/you/he/she... and my/your/his/her... — the foundation for forming sentences.", action: { type: "word", id: "dai-tu" } },
-      { phase: "B", title: "Học từ: Từ để hỏi (what/where/when...)", titleEn: "Vocabulary: Question Words (what/where/when...)", desc: "Luyện nói các từ dùng để đặt câu hỏi — cần thiết để hỏi bất cứ điều gì.", descEn: "Practice saying words used to ask questions — needed to ask about anything.", action: { type: "word", id: "tu-de-hoi" } },
-      { phase: "B", title: "Luyện Shadowing cơ bản", titleEn: "Basic Shadowing Practice", desc: "Mở 1 bài mẫu Dễ, bật Shadowing tốc độ Chậm, tắt ghi âm — tập đọc đuổi theo nhịp.", descEn: "Open an Easy sample, turn on Shadowing at Slow speed, turn off recording — practice reading along with the pace.", action: { type: "sample", level: "de", genreIdx: 2 } },
-      { phase: "C", title: "Luyện âm khó: TH ↔ S", titleEn: "Hard Sounds: TH ↔ S", desc: "Âm \"th\" rất hay bị người Việt đọc nhầm thành \"s\" — luyện phân biệt.", descEn: "The \"th\" sound is often mispronounced as \"s\" by Vietnamese speakers — practice telling them apart.", action: { type: "minimalpairs", id: "th-s" } },
-      { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình", titleEn: "Read a Medium Sample Passage", desc: "Thử sức với bài khó hơn một chút, thuộc chủ đề bạn thích.", descEn: "Challenge yourself with a slightly harder passage, in a topic you like.", action: { type: "sample", level: "tb", genreIdx: 0 } },
-      { phase: "C", title: "Học từ: Âm TH khó", titleEn: "Vocabulary: Tricky TH Sound", desc: "Luyện thêm các từ chứa âm TH trong ngữ cảnh từ vựng thường gặp.", descEn: "Practice more words containing the TH sound in common vocabulary contexts.", action: { type: "word", id: "am-th" } },
-      { phase: "C", title: "Luyện âm khó: R ↔ L", titleEn: "Hard Sounds: R ↔ L", desc: "Cặp âm người Việt hay nhầm nhất — luyện phân biệt kỹ.", descEn: "The pair Vietnamese speakers confuse most — practice telling them apart carefully.", action: { type: "minimalpairs", id: "r-l" } },
-      { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình khác", titleEn: "Read Another Medium Sample", desc: "Đọc thêm 1 bài Trung bình thuộc chủ đề khác bạn thích.", descEn: "Read one more Medium passage in a different topic you like.", action: { type: "sample", level: "tb", genreIdx: 1 } },
-      { phase: "C", title: "Shadowing có chấm điểm", titleEn: "Scored Shadowing", desc: "Bật \"Ghi âm + chấm điểm\" trong Shadowing, xem từ nào bị tô đỏ/vàng để sửa.", descEn: "Turn on \"Record + Score\" in Shadowing, see which words are highlighted red/yellow to fix.", action: { type: "sample", level: "tb", genreIdx: 2 } },
-      { phase: "C", title: "Luyện nghe chép chính tả", titleEn: "Dictation Practice", desc: "Ẩn hẳn chữ, chỉ nghe rồi tự gõ lại — khó hơn hẳn vừa nhìn chữ vừa nghe, giúp tai quen với tốc độ nói thật.", descEn: "Hide the text completely, just listen then type what you hear — much harder than reading while listening, helps your ear get used to real speaking speed.", action: { type: "dictation" } },
-      { phase: "C", title: "Thử chế độ Nghe trước khi xem chữ", titleEn: "Try Listen-Before-Reading Mode", desc: "Tick ô \"🎧 Nghe trước khi xem chữ\", chọn 1 bài mẫu, nghe kỹ rồi mới xem lại chữ để kiểm tra mình nghe đúng chưa.", descEn: "Check the \"🎧 Listen before reading\" box, pick a sample passage, listen carefully then check the text to see if you heard it right.", action: { type: "listenfirst", level: "tb", genreIdx: 1 } },
-      { phase: "C", title: "Học từ: Tính từ so sánh hơn & nhất", titleEn: "Vocabulary: Comparative & Superlative Adjectives", desc: "Luyện nói các tính từ so sánh (bigger, happier...) — quy tắc hay dùng khi mô tả, so sánh.", descEn: "Practice saying comparative adjectives (bigger, happier...) — a common rule used when describing and comparing.", action: { type: "word", id: "tinh-tu-so-sanh" } },
-      { phase: "C", title: "Học từ: Danh từ số nhiều", titleEn: "Vocabulary: Plural Nouns", desc: "Luyện nói các danh từ số nhiều (books, cities, children...) — gồm cả quy tắc và bất quy tắc.", descEn: "Practice saying plural nouns (books, cities, children...) — both regular and irregular.", action: { type: "word", id: "danh-tu-so-nhieu" } },
-      { phase: "C", title: "Học từ: Giới từ chỉ nơi chốn (in/on/at)", titleEn: "Vocabulary: Prepositions of Place (in/on/at)", desc: "Luyện nói các cụm giới từ chỉ nơi chốn hay dùng trong câu.", descEn: "Practice saying common place prepositions used in sentences.", action: { type: "word", id: "gioi-tu" } },
-      { phase: "C", title: "Học từ: Động từ khuyết thiếu (can/should/must...)", titleEn: "Vocabulary: Modal Verbs (can/should/must...)", desc: "Luyện nói can/could/should/must... — rất hay dùng để xin phép, khuyên, diễn tả khả năng.", descEn: "Practice saying can/could/should/must... — very commonly used for asking permission, giving advice, expressing ability.", action: { type: "word", id: "dong-tu-khuyet-thieu" } },
-      { phase: "C", title: "Học từ: Liên từ nối câu (and/but/because...)", titleEn: "Vocabulary: Conjunctions (and/but/because...)", desc: "Luyện nói các liên từ cơ bản — cần để ghép 2 câu đơn thành câu dài, tự nhiên hơn.", descEn: "Practice saying basic conjunctions — needed to join two simple sentences into a longer, more natural one.", action: { type: "word", id: "lien-tu" } },
-      { phase: "D", title: "Học từ: Từ nhiều âm tiết", titleEn: "Vocabulary: Multi-syllable Words", desc: "Luyện các từ dài, dễ sai trọng âm.", descEn: "Practice long words that are easy to stress incorrectly.", action: { type: "word", id: "tu-dai" } },
-      { phase: "D", title: "Đọc 1 bài mẫu mức Khó", titleEn: "Read a Hard Sample Passage", desc: "Thử sức với 1 bài mẫu mức Khó thuộc chủ đề bạn thích.", descEn: "Challenge yourself with a Hard sample passage in a topic you like.", action: { type: "sample", level: "kho", genreIdx: 0 } },
-      { phase: "D", title: "Học từ: Âm cuối dễ nuốt", titleEn: "Vocabulary: Easily Dropped Ending Sounds", desc: "Luyện giữ rõ âm cuối (-s, -ed) hay bị bỏ qua.", descEn: "Practice keeping ending sounds (-s, -ed) clear instead of dropping them.", action: { type: "word", id: "am-cuoi" } },
-      { phase: "D", title: "Dùng Chế độ Tập trung", titleEn: "Use Focus Mode", desc: "Mở 1 bài mẫu Khó, bật Chế độ Tập trung để luyện không bị phân tâm.", descEn: "Open a Hard sample passage, turn on Focus Mode to practice without distractions.", action: { type: "sample", level: "kho", genreIdx: 1 } },
-      { phase: "D", title: "Đọc 1 bài mẫu mức Khó khác", titleEn: "Read Another Hard Sample", desc: "Đọc thêm 1 bài Khó thuộc chủ đề khác.", descEn: "Read one more Hard passage in a different topic.", action: { type: "sample", level: "kho", genreIdx: 2 } },
-      { phase: "D", title: "Thử Nói tự do: Giới thiệu bản thân", titleEn: "Try Free Speaking: Introduce Yourself", desc: "Bấm icon 🗣️ \"Nói tự do\", chọn chủ đề Giới thiệu bản thân, trả lời câu hỏi gợi ý bằng tiếng Anh theo ý bạn, ghi âm rồi nghe lại.", descEn: "Tap the 🗣️ \"Free Speaking\" icon, choose the Introduce Yourself topic, answer the prompt questions in your own English, record then listen back.", action: { type: "freespeaking", topicId: "gioi-thieu" } },
-      { phase: "D", title: "Ôn tập & đọc Mẹo học tiếng Anh", titleEn: "Review & Read English Learning Tips", desc: "Xem lại các mẹo học tiếng Anh, rồi tự chọn 1 bài bất kỳ để ôn tập.", descEn: "Review the English learning tips, then pick any passage yourself to review.", action: { type: "tips" } },
+      { phase: "A", title: "Luyện Bảng chữ cái A-Z", titleEn: "Practice the Alphabet A-Z", titleZh: "练习字母表 A-Z", desc: "Học tên gọi 26 chữ cái trước khi học từ/câu — bước nền tảng đầu tiên nếu bạn hoàn toàn mới bắt đầu.", descEn: "Learn the names of the 26 letters before learning words/sentences — the first foundational step if you're a complete beginner.", descZh: "学习26个字母的名称，再开始学单词/句子——如果你是完全的初学者，这是第一步基础。", action: { type: "minimalpairs", id: "alphabet" } },
+      { phase: "A", title: "Học từ: Chào hỏi cơ bản", titleEn: "Vocabulary: Basic Greetings", titleZh: "单词：基础问候语", desc: "Nghe và đọc theo 8 từ chào hỏi cơ bản, không cần gõ gì.", descEn: "Listen and repeat 8 basic greeting words, no typing needed.", descZh: "听并跟读8个基础问候用语，不用打字。", action: { type: "word", id: "chao-hoi" } },
+      { phase: "A", title: "Học từ: Số đếm 1-10", titleEn: "Vocabulary: Numbers 1-10", titleZh: "单词：数字1-10", desc: "Nghe và đọc theo các số đếm cơ bản.", descEn: "Listen and repeat the basic numbers.", descZh: "听并跟读基础数字。", action: { type: "word", id: "so-dem" } },
+      { phase: "A", title: "Học từ: Số đếm 20-1000", titleEn: "Vocabulary: Numbers 20-1000", titleZh: "单词：数字20-1000", desc: "Học thêm số lớn hơn: chục, trăm, nghìn — cần cho giá cả, ngày tháng.", descEn: "Learn bigger numbers: tens, hundreds, thousands — needed for prices and dates.", descZh: "学习更大的数字：十、百、千——价格和日期会用到。", action: { type: "word", id: "so-dem-lon" } },
+      { phase: "A", title: "Học từ: Màu sắc", titleEn: "Vocabulary: Colors", titleZh: "单词：颜色", desc: "Nghe và đọc theo tên các màu sắc thông dụng.", descEn: "Listen and repeat common color names.", descZh: "听并跟读常用颜色名称。", action: { type: "word", id: "mau-sac" } },
+      { phase: "A", title: "Học từ: Ngày trong tuần", titleEn: "Vocabulary: Days of the Week", titleZh: "单词：星期", desc: "Nghe và đọc theo tên các ngày trong tuần, và hôm nay/mai/hôm qua.", descEn: "Listen and repeat the days of the week, plus today/tomorrow/yesterday.", descZh: "听并跟读星期几，以及今天/明天/昨天。", action: { type: "word", id: "ngay-trong-tuan" } },
+      { phase: "A", title: "Học từ: Cảm xúc cơ bản", titleEn: "Vocabulary: Basic Emotions", titleZh: "单词：基础情绪", desc: "Nghe và đọc theo các từ diễn tả cảm xúc hay dùng nhất.", descEn: "Listen and repeat the most common feeling words.", descZh: "听并跟读最常用的情绪词。", action: { type: "word", id: "cam-xuc" } },
+      { phase: "A", title: "Học từ: Nghề nghiệp", titleEn: "Vocabulary: Jobs", titleZh: "单词：职业", desc: "Nghe và đọc theo tên các nghề nghiệp thông dụng.", descEn: "Listen and repeat common job names.", descZh: "听并跟读常见职业名称。", action: { type: "word", id: "nghe-nghiep" } },
+      { phase: "A", title: "Học từ: Phương tiện giao thông", titleEn: "Vocabulary: Transportation", titleZh: "单词：交通工具", desc: "Nghe và đọc theo tên các phương tiện đi lại thường gặp.", descEn: "Listen and repeat common vehicle/transport names.", descZh: "听并跟读常见交通工具名称。", action: { type: "word", id: "phuong-tien" } },
+      { phase: "A", title: "Học từ: Thời tiết", titleEn: "Vocabulary: Weather", titleZh: "单词：天气", desc: "Nghe và đọc theo các từ miêu tả thời tiết hay dùng nhất.", descEn: "Listen and repeat the most common weather words.", descZh: "听并跟读最常用的天气词汇。", action: { type: "word", id: "thoi-tiet" } },
+      { phase: "A", title: "Học từ: Bộ phận cơ thể", titleEn: "Vocabulary: Body Parts", titleZh: "单词：身体部位", desc: "Nghe và đọc theo tên các bộ phận cơ thể cơ bản.", descEn: "Listen and repeat the basic body part names.", descZh: "听并跟读基础身体部位名称。", action: { type: "word", id: "bo-phan-co-the" } },
+      { phase: "A", title: "Học từ: Trái cây", titleEn: "Vocabulary: Fruits", titleZh: "单词：水果", desc: "Nghe và đọc theo tên các loại trái cây thông dụng.", descEn: "Listen and repeat common fruit names.", descZh: "听并跟读常见水果名称。", action: { type: "word", id: "trai-cay" } },
+      { phase: "A", title: "Học từ: Động vật", titleEn: "Vocabulary: Animals", titleZh: "单词：动物", desc: "Nghe và đọc theo tên các con vật quen thuộc.", descEn: "Listen and repeat familiar animal names.", descZh: "听并跟读熟悉的动物名称。", action: { type: "word", id: "dong-vat" } },
+      { phase: "A", title: "Học từ: Tháng trong năm", titleEn: "Vocabulary: Months of the Year", titleZh: "单词：月份", desc: "Nghe và đọc theo tên các tháng — cần cho ngày sinh, lịch hẹn.", descEn: "Listen and repeat the months — needed for birthdays and appointments.", descZh: "听并跟读月份名称——出生日期、预约会用到。", action: { type: "word", id: "thang-trong-nam" } },
+      { phase: "A", title: "Học từ: Quần áo", titleEn: "Vocabulary: Clothing", titleZh: "单词：衣物", desc: "Nghe và đọc theo tên các loại quần áo thường mặc.", descEn: "Listen and repeat common clothing item names.", descZh: "听并跟读常穿的衣物类型名称。", action: { type: "word", id: "quan-ao" } },
+      { phase: "A", title: "Học từ: Gia đình", titleEn: "Vocabulary: Family", titleZh: "单词：家庭", desc: "Nghe và đọc theo các từ gọi người thân trong gia đình.", descEn: "Listen and repeat words for family members.", descZh: "听并跟读家庭成员称呼。", action: { type: "word", id: "gia-dinh" } },
+      { phase: "A", title: "Đọc mẹo: Nghe trước, nói sau", titleEn: "Read the Tip: Listen First, Speak Later", titleZh: "阅读技巧：先听后说", desc: "Đọc mẹo quan trọng này trước khi bắt đầu đọc bài dài.", descEn: "Read this important tip before starting on longer passages.", descZh: "在开始阅读长文章前，先读这条重要技巧。", action: { type: "tips" } },
+      { phase: "A", title: "Đọc 1 bài mẫu mức Dễ", titleEn: "Read an Easy Sample Passage", titleZh: "阅读1篇简单示例文章", desc: "Chọn 1 câu hoặc cả bài mẫu Dễ thuộc chủ đề bạn thích, nghe mẫu rồi đọc theo.", descEn: "Pick a sentence or a full Easy sample passage in a topic you like, listen to the sample then read along.", descZh: "选择你喜欢主题的一句话或整篇简单示例文章，听示范后跟读。", action: { type: "sample", level: "de", genreIdx: 0 } },
+      { phase: "B", title: "Học từ: Đồ vật trong nhà", titleEn: "Vocabulary: Household Items", titleZh: "单词：家居用品", desc: "Nghe và đọc theo tên các đồ vật quen thuộc.", descEn: "Listen and repeat familiar household item names.", descZh: "听并跟读熟悉的家居用品名称。", action: { type: "word", id: "do-vat" } },
+      { phase: "B", title: "Học từ: Thức ăn & đồ uống", titleEn: "Vocabulary: Food & Drinks", titleZh: "单词：食物与饮品", desc: "Nghe và đọc theo tên món ăn, đồ uống thông dụng.", descEn: "Listen and repeat common food and drink names.", descZh: "听并跟读常见食物、饮品名称。", action: { type: "word", id: "thuc-an" } },
+      { phase: "B", title: "Đọc 1 bài mẫu mức Dễ khác", titleEn: "Read Another Easy Sample", titleZh: "再阅读1篇简单示例文章", desc: "Đọc thêm 1 bài mẫu Dễ thuộc chủ đề bạn thích.", descEn: "Read one more Easy sample passage in a topic you like.", descZh: "再读一篇你喜欢主题的简单示例文章。", action: { type: "sample", level: "de", genreIdx: 1 } },
+      { phase: "B", title: "Học từ: Cụm giao tiếp thông dụng", titleEn: "Vocabulary: Common Phrases", titleZh: "单词：常用交际短语", desc: "Học các cụm câu dùng được ngay khi nói chuyện thật (chào hỏi, cảm ơn, hỏi giá...), không chỉ từ đơn lẻ.", descEn: "Learn phrases you can use right away in real conversation (greetings, thanks, asking prices...), not just single words.", descZh: "学习能在真实对话中立即使用的短语（问候、致谢、问价格等），不只是单个单词。", action: { type: "word", id: "cum-giao-tiep" } },
+      { phase: "B", title: "Học từ: Động từ thường gặp", titleEn: "Vocabulary: Common Verbs", titleZh: "单词：常见动词", desc: "Nghe và đọc theo các động từ hay dùng hàng ngày.", descEn: "Listen and repeat verbs used every day.", descZh: "听并跟读日常常用动词。", action: { type: "word", id: "dong-tu" } },
+      { phase: "B", title: "Học từ: Tính từ thường gặp", titleEn: "Vocabulary: Common Adjectives", titleZh: "单词：常见形容词", desc: "Nghe và đọc theo các tính từ hay dùng.", descEn: "Listen and repeat commonly used adjectives.", descZh: "听并跟读常用形容词。", action: { type: "word", id: "tinh-tu" } },
+      { phase: "B", title: "Học từ: Động từ thêm -ing", titleEn: "Vocabulary: Verbs + -ing", titleZh: "单词：动词+ -ing", desc: "Luyện nói các động từ đã thêm -ing (đang làm gì) — vừa học từ vừa quen quy tắc ngữ pháp.", descEn: "Practice saying verbs with -ing (doing something) — learn vocabulary while getting used to the grammar rule.", descZh: "练习说带-ing的动词（正在做某事）——边学单词边熟悉语法规则。", action: { type: "word", id: "dong-tu-ing" } },
+      { phase: "B", title: "Học từ: Động từ thêm -ed", titleEn: "Vocabulary: Verbs + -ed", titleZh: "单词：动词+ -ed", desc: "Luyện nói các động từ đã thêm -ed (đã làm rồi) — quy tắc chia thì quá khứ đơn.", descEn: "Practice saying verbs with -ed (already done) — the simple past tense rule.", descZh: "练习说带-ed的动词（已经做过）——一般过去时规则。", action: { type: "word", id: "dong-tu-ed" } },
+      { phase: "B", title: "Học từ: Đại từ nhân xưng & sở hữu", titleEn: "Vocabulary: Personal & Possessive Pronouns", titleZh: "单词：人称代词与所有格", desc: "Luyện nói i/you/he/she... và my/your/his/her... — nền tảng để ghép câu.", descEn: "Practice saying i/you/he/she... and my/your/his/her... — the foundation for forming sentences.", descZh: "练习说 i/you/he/she... 和 my/your/his/her...——组句的基础。", action: { type: "word", id: "dai-tu" } },
+      { phase: "B", title: "Học từ: Từ để hỏi (what/where/when...)", titleEn: "Vocabulary: Question Words (what/where/when...)", titleZh: "单词：疑问词（what/where/when...)", desc: "Luyện nói các từ dùng để đặt câu hỏi — cần thiết để hỏi bất cứ điều gì.", descEn: "Practice saying words used to ask questions — needed to ask about anything.", descZh: "练习说用来提问的词——问任何事情都需要。", action: { type: "word", id: "tu-de-hoi" } },
+      { phase: "B", title: "Luyện Shadowing cơ bản", titleEn: "Basic Shadowing Practice", titleZh: "基础跟读练习", desc: "Mở 1 bài mẫu Dễ, bật Shadowing tốc độ Chậm, tắt ghi âm — tập đọc đuổi theo nhịp.", descEn: "Open an Easy sample, turn on Shadowing at Slow speed, turn off recording — practice reading along with the pace.", descZh: "打开一篇简单示例文章，开启慢速跟读模式，关闭录音——练习跟上节奏朗读。", action: { type: "sample", level: "de", genreIdx: 2 } },
+      { phase: "C", title: "Luyện âm khó: TH ↔ S", titleEn: "Hard Sounds: TH ↔ S", titleZh: "易混音练习：TH ↔ S", desc: "Âm \"th\" rất hay bị người Việt đọc nhầm thành \"s\" — luyện phân biệt.", descEn: "The \"th\" sound is often mispronounced as \"s\" by Vietnamese speakers — practice telling them apart.", descZh: "“th”这个音越南人很容易读成“s”——练习区分。", action: { type: "minimalpairs", id: "th-s" } },
+      { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình", titleEn: "Read a Medium Sample Passage", titleZh: "阅读1篇中等难度示例文章", desc: "Thử sức với bài khó hơn một chút, thuộc chủ đề bạn thích.", descEn: "Challenge yourself with a slightly harder passage, in a topic you like.", descZh: "挑战稍难一点的文章，主题你喜欢的。", action: { type: "sample", level: "tb", genreIdx: 0 } },
+      { phase: "C", title: "Học từ: Âm TH khó", titleEn: "Vocabulary: Tricky TH Sound", titleZh: "单词：难音 TH", desc: "Luyện thêm các từ chứa âm TH trong ngữ cảnh từ vựng thường gặp.", descEn: "Practice more words containing the TH sound in common vocabulary contexts.", descZh: "在常见词汇语境中继续练习含TH音的单词。", action: { type: "word", id: "am-th" } },
+      { phase: "C", title: "Luyện âm khó: R ↔ L", titleEn: "Hard Sounds: R ↔ L", titleZh: "易混音练习：R ↔ L", desc: "Cặp âm người Việt hay nhầm nhất — luyện phân biệt kỹ.", descEn: "The pair Vietnamese speakers confuse most — practice telling them apart carefully.", descZh: "越南人最容易混淆的音对——仔细练习区分。", action: { type: "minimalpairs", id: "r-l" } },
+      { phase: "C", title: "Đọc 1 bài mẫu mức Trung bình khác", titleEn: "Read Another Medium Sample", titleZh: "再阅读1篇中等难度文章", desc: "Đọc thêm 1 bài Trung bình thuộc chủ đề khác bạn thích.", descEn: "Read one more Medium passage in a different topic you like.", descZh: "再读一篇你喜欢的不同主题的中等难度文章。", action: { type: "sample", level: "tb", genreIdx: 1 } },
+      { phase: "C", title: "Shadowing có chấm điểm", titleEn: "Scored Shadowing", titleZh: "带评分的跟读练习", desc: "Bật \"Ghi âm + chấm điểm\" trong Shadowing, xem từ nào bị tô đỏ/vàng để sửa.", descEn: "Turn on \"Record + Score\" in Shadowing, see which words are highlighted red/yellow to fix.", descZh: "在跟读练习中开启“录音+评分”，看哪些词被标红/标黄需要改正。", action: { type: "sample", level: "tb", genreIdx: 2 } },
+      { phase: "C", title: "Luyện nghe chép chính tả", titleEn: "Dictation Practice", titleZh: "听写练习", desc: "Ẩn hẳn chữ, chỉ nghe rồi tự gõ lại — khó hơn hẳn vừa nhìn chữ vừa nghe, giúp tai quen với tốc độ nói thật.", descEn: "Hide the text completely, just listen then type what you hear — much harder than reading while listening, helps your ear get used to real speaking speed.", descZh: "完全隐藏文字，只听然后自己打字——比边看字边听难得多，有助于让耳朵习惯真实语速。", action: { type: "dictation" } },
+      { phase: "C", title: "Thử chế độ Nghe trước khi xem chữ", titleEn: "Try Listen-Before-Reading Mode", titleZh: "尝试“先听后看文字”模式", desc: "Tick ô \"🎧 Nghe trước khi xem chữ\", chọn 1 bài mẫu, nghe kỹ rồi mới xem lại chữ để kiểm tra mình nghe đúng chưa.", descEn: "Check the \"🎧 Listen before reading\" box, pick a sample passage, listen carefully then check the text to see if you heard it right.", descZh: "勾选“🎧 先听后看文字”，选一篇示例文章，仔细听完后再看文字核对是否听对了。", action: { type: "listenfirst", level: "tb", genreIdx: 1 } },
+      { phase: "C", title: "Học từ: Tính từ so sánh hơn & nhất", titleEn: "Vocabulary: Comparative & Superlative Adjectives", titleZh: "单词：比较级与最高级形容词", desc: "Luyện nói các tính từ so sánh (bigger, happier...) — quy tắc hay dùng khi mô tả, so sánh.", descEn: "Practice saying comparative adjectives (bigger, happier...) — a common rule used when describing and comparing.", descZh: "练习说比较级形容词（bigger, happier...）——描述、比较时常用的规则。", action: { type: "word", id: "tinh-tu-so-sanh" } },
+      { phase: "C", title: "Học từ: Danh từ số nhiều", titleEn: "Vocabulary: Plural Nouns", titleZh: "单词：复数名词", desc: "Luyện nói các danh từ số nhiều (books, cities, children...) — gồm cả quy tắc và bất quy tắc.", descEn: "Practice saying plural nouns (books, cities, children...) — both regular and irregular.", descZh: "练习说复数名词（books, cities, children...）——包括规则和不规则变化。", action: { type: "word", id: "danh-tu-so-nhieu" } },
+      { phase: "C", title: "Học từ: Giới từ chỉ nơi chốn (in/on/at)", titleEn: "Vocabulary: Prepositions of Place (in/on/at)", titleZh: "单词：地点介词（in/on/at)", desc: "Luyện nói các cụm giới từ chỉ nơi chốn hay dùng trong câu.", descEn: "Practice saying common place prepositions used in sentences.", descZh: "练习说句子中常用的地点介词短语。", action: { type: "word", id: "gioi-tu" } },
+      { phase: "C", title: "Học từ: Động từ khuyết thiếu (can/should/must...)", titleEn: "Vocabulary: Modal Verbs (can/should/must...)", titleZh: "单词：情态动词（can/should/must...)", desc: "Luyện nói can/could/should/must... — rất hay dùng để xin phép, khuyên, diễn tả khả năng.", descEn: "Practice saying can/could/should/must... — very commonly used for asking permission, giving advice, expressing ability.", descZh: "练习说 can/could/should/must...——常用于请求许可、建议、表达能力。", action: { type: "word", id: "dong-tu-khuyet-thieu" } },
+      { phase: "C", title: "Học từ: Liên từ nối câu (and/but/because...)", titleEn: "Vocabulary: Conjunctions (and/but/because...)", titleZh: "单词：连接词（and/but/because...)", desc: "Luyện nói các liên từ cơ bản — cần để ghép 2 câu đơn thành câu dài, tự nhiên hơn.", descEn: "Practice saying basic conjunctions — needed to join two simple sentences into a longer, more natural one.", descZh: "练习说基础连接词——用来把两个简单句连成更自然的长句。", action: { type: "word", id: "lien-tu" } },
+      { phase: "D", title: "Học từ: Từ nhiều âm tiết", titleEn: "Vocabulary: Multi-syllable Words", titleZh: "单词：多音节词", desc: "Luyện các từ dài, dễ sai trọng âm.", descEn: "Practice long words that are easy to stress incorrectly.", descZh: "练习长单词，这类词容易读错重音。", action: { type: "word", id: "tu-dai" } },
+      { phase: "D", title: "Đọc 1 bài mẫu mức Khó", titleEn: "Read a Hard Sample Passage", titleZh: "阅读1篇较难示例文章", desc: "Thử sức với 1 bài mẫu mức Khó thuộc chủ đề bạn thích.", descEn: "Challenge yourself with a Hard sample passage in a topic you like.", descZh: "挑战你喜欢主题的较难文章。", action: { type: "sample", level: "kho", genreIdx: 0 } },
+      { phase: "D", title: "Học từ: Âm cuối dễ nuốt", titleEn: "Vocabulary: Easily Dropped Ending Sounds", titleZh: "单词：容易被吞掉的尾音", desc: "Luyện giữ rõ âm cuối (-s, -ed) hay bị bỏ qua.", descEn: "Practice keeping ending sounds (-s, -ed) clear instead of dropping them.", descZh: "练习清楚发出容易被忽略的尾音（-s, -ed）。", action: { type: "word", id: "am-cuoi" } },
+      { phase: "D", title: "Dùng Chế độ Tập trung", titleEn: "Use Focus Mode", titleZh: "使用专注模式", desc: "Mở 1 bài mẫu Khó, bật Chế độ Tập trung để luyện không bị phân tâm.", descEn: "Open a Hard sample passage, turn on Focus Mode to practice without distractions.", descZh: "打开一篇较难示例文章，开启专注模式，不受干扰地练习。", action: { type: "sample", level: "kho", genreIdx: 1 } },
+      { phase: "D", title: "Đọc 1 bài mẫu mức Khó khác", titleEn: "Read Another Hard Sample", titleZh: "再阅读1篇较难文章", desc: "Đọc thêm 1 bài Khó thuộc chủ đề khác.", descEn: "Read one more Hard passage in a different topic.", descZh: "再读一篇不同主题的较难文章。", action: { type: "sample", level: "kho", genreIdx: 2 } },
+      { phase: "D", title: "Thử Nói tự do: Giới thiệu bản thân", titleEn: "Try Free Speaking: Introduce Yourself", titleZh: "尝试自由口语：自我介绍", desc: "Bấm icon 🗣️ \"Nói tự do\", chọn chủ đề Giới thiệu bản thân, trả lời câu hỏi gợi ý bằng tiếng Anh theo ý bạn, ghi âm rồi nghe lại.", descEn: "Tap the 🗣️ \"Free Speaking\" icon, choose the Introduce Yourself topic, answer the prompt questions in your own English, record then listen back.", descZh: "点击🗣️“自由口语”图标，选择自我介绍主题，用你自己的英语回答提示问题，录音后回听。", action: { type: "freespeaking", topicId: "gioi-thieu" } },
+      { phase: "D", title: "Ôn tập & đọc Mẹo học tiếng Anh", titleEn: "Review & Read English Learning Tips", titleZh: "复习并阅读英语学习技巧", desc: "Xem lại các mẹo học tiếng Anh, rồi tự chọn 1 bài bất kỳ để ôn tập.", descEn: "Review the English learning tips, then pick any passage yourself to review.", descZh: "回顾英语学习技巧，然后自选任意一篇文章进行复习。", action: { type: "tips" } },
     ];
     // Cắt bớt theo trình độ: "moi" học đủ cả 4 giai đoạn; "co-ban" bỏ giai
     // đoạn A (đã biết từ cơ bản rồi); "nen-tang" bỏ cả A lẫn B (vào thẳng
@@ -10731,8 +10715,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
               <span class="text-xs font-bold text-slate-400 dark:text-slate-500">${t("lp_day_label")} ${d.day}</span>
               ${isToday ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--accent-600)] text-white">${t("lp_today_badge")}</span>` : ""}
             </div>
-            <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 ${isDone ? "line-through" : ""}">${uiLang === "en" && d.titleEn ? d.titleEn : d.title}</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${uiLang === "en" && d.descEn ? d.descEn : d.desc}</p>
+            <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 ${isDone ? "line-through" : ""}">${pickByUiLang(d, "title")}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${pickByUiLang(d, "desc")}</p>
             <button type="button" class="learning-path-day-start-btn text-xs font-bold text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:underline mt-1.5" data-day="${d.day}">${t("lp_start_day_btn")}</button>
           </div>
         </div>
@@ -10816,8 +10800,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     }
     const phaseLabel = LEARNING_PATH_PHASE_LABEL[uiLang][nextDay.phase] || "";
     eyebrowEl.textContent = `${t("today_action_eyebrow_inprogress")} · ${t("today_action_day_label")} ${nextDay.day} · ${phaseLabel}`;
-    titleEl.textContent = uiLang === "en" && nextDay.titleEn ? nextDay.titleEn : nextDay.title;
-    descEl.textContent = uiLang === "en" && nextDay.descEn ? nextDay.descEn : nextDay.desc;
+    titleEl.textContent = pickByUiLang(nextDay, "title");
+    descEl.textContent = pickByUiLang(nextDay, "desc");
     startLabelEl.textContent = t("today_action_start_btn");
     startBtn.classList.remove("hidden");
     startBtn.onclick = () => runLearningPathAction(nextDay.action);
@@ -11035,11 +11019,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       langMenu.classList.add("hidden");
     }
   });
-  // Nút rút gọn trong popover Chế độ tập trung — gọi CHUNG setNativeLang()
-  // nên tự đồng bộ trạng thái "đang chọn" với menu header, không cần code
+  // Nút rút gọn trong popover Chế độ tập trung — gọi CHUNG setUiLang()+
+  // setNativeLang() (cùng pattern lang-combined-option ở header) nên tự
+  // đồng bộ trạng thái "đang chọn" với menu header, không cần code
   // đồng bộ riêng.
   document.querySelectorAll(".native-lang-option-focus").forEach(btn => {
     btn.addEventListener("click", () => {
+      setUiLang(btn.dataset.lang);
       setNativeLang(btn.dataset.lang);
       saveState();
     });
