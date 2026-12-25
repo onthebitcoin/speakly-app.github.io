@@ -1411,6 +1411,41 @@
              không cần mở modal ra xem (xem updateSavedSentencesBadge()). -->
         <span id="savedSentencesBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center leading-none"></span>
       </button>
+      <!-- NGÔN NGỮ NGHĨA — chọn ngôn ngữ MẸ ĐẺ để xem nghĩa từng từ/câu
+           (KHÔNG đổi ngôn ngữ đang HỌC, luôn là tiếng Anh). Đặt NGAY Ở
+           HEADER (luôn thấy, luôn bấm được dù đã xử lý văn bản hay chưa)
+           theo đúng yêu cầu — trước đây nằm trong khung nhập nên bị ẨN
+           mất sau khi xử lý xong văn bản (khung nhập tự thu gọn), phải
+           chuyển DOM qua lại giữa 3 nơi rất rắc rối. Giờ CHỈ 1 nơi DUY
+           NHẤT, luôn truy cập được — đơn giản hơn hẳn. Bấm 1 lựa chọn ->
+           TỰ ĐỘNG xử lý lại NGAY (nếu đã có nội dung) để toàn bộ nghĩa
+           đang hiện cập nhật theo ngôn ngữ mới ngay lập tức, không cần
+           người dùng tự bấm "Xử lý văn bản" thêm lần nữa (xem
+           setNativeLang() + wiring #nativeLangMenu trong phần JS). -->
+      <div class="relative">
+        <button id="nativeLangBtn" aria-label="Ngôn ngữ xem nghĩa" data-tip="Ngôn ngữ nghĩa" data-tip-below
+          class="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition">
+          <i data-lucide="languages" class="w-[18px] h-[18px]"></i>
+        </button>
+        <div id="nativeLangMenu" class="hidden absolute right-0 top-full mt-2 w-48 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-1.5 z-30">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 px-2 pt-1">Ngôn ngữ xem nghĩa</p>
+          <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="vi">
+            Tiếng Việt <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
+          </button>
+          <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="en">
+            English <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
+          </button>
+          <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="zh-CN">
+            中文 <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
+          </button>
+          <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="ko">
+            한국어 <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
+          </button>
+          <button type="button" class="native-lang-option w-full text-left px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition flex items-center justify-between" data-lang="ja">
+            日本語 <i data-lucide="check" class="w-3.5 h-3.5 text-[var(--accent-600)] hidden"></i>
+          </button>
+        </div>
+      </div>
       <!-- Chọn màu chủ đề website: popover 8 lựa chọn (Indigo mặc định +
            Hồng/Xanh lá/Xanh dương/Cam/Đỏ/Tím/Pastel) — đổi TOÀN BỘ màu
            nhấn (nút, viền active, highlight...) qua biến CSS --accent-*,
@@ -1789,26 +1824,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <button type="button" class="font-scale-btn" data-scale="1.4" style="font-size:1.08rem" aria-label="Rất lớn" data-tip="Rất lớn">A</button>
         </div>
       </div>
-      <!-- "Ngôn ngữ nghĩa" — chọn ngôn ngữ MẸ ĐẺ để xem nghĩa từng từ/câu,
-           KHÔNG đổi ngôn ngữ đang HỌC (luôn là tiếng Anh) — mở rộng người
-           dùng ra ngoài người Việt (vd người Trung/Hàn/Nhật/đã biết tiếng
-           Anh cơ bản muốn học sâu hơn) mà không cần dịch lại TOÀN BỘ giao
-           diện (vẫn tiếng Việt, chỉ phần NGHĨA đổi theo). Mặc định Tiếng
-           Việt — không ảnh hưởng người dùng hiện tại. Đổi select() này
-           xong tự ĐỌC LẠI toàn bộ nghĩa đang hiện (nếu có) cho khớp ngôn
-           ngữ mới (xem onchange wiring ở phần JS, gọi lại processText()).
-           Xem translateWordToVietnamese()/translateSentenceToVietnamese()
-           — giờ đọc biến nativeLang thay vì luôn cố định "vi". -->
-      <div id="nativeLangSettingGroup" class="flex items-center gap-1 bg-[var(--bg-subtle)] rounded-lg px-1.5 py-1" aria-label="Ngôn ngữ xem nghĩa">
-        <i data-lucide="languages" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
-        <select id="nativeLangSelect" class="bg-transparent text-xs font-semibold text-slate-600 dark:text-slate-300 outline-none cursor-pointer pr-1" data-tip="Ngôn ngữ xem nghĩa (không đổi ngôn ngữ đang học)">
-          <option value="vi">Tiếng Việt</option>
-          <option value="en">English</option>
-          <option value="zh-CN">中文</option>
-          <option value="ko">한국어</option>
-          <option value="ja">日本語</option>
-        </select>
-      </div>
     </div>
 
     <p id="status" class="text-sm text-[var(--accent-600)] dark:text-[var(--accent-400)] mt-3 min-h-[20px] flex items-center gap-2 flex-wrap"></p>
@@ -1919,7 +1934,26 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <button id="focusSettingsBtn" aria-label="Tốc độ đọc & giọng đọc" data-tip="Tốc độ & giọng đọc" data-tip-below class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-600 dark:text-slate-300 font-medium text-sm px-3 py-2 rounded-xl transition active:scale-95">
           <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
         </button>
-        <div id="focusSettingsPanel" class="hidden absolute right-0 top-full mt-1.5 w-72 sm:w-80 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-4 z-30 space-y-4"></div>
+        <div id="focusSettingsPanel" class="hidden absolute right-0 top-full mt-1.5 w-72 sm:w-80 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 p-4 z-30 space-y-4">
+          <!-- "Ngôn ngữ nghĩa" — bản RÚT GỌN của menu header (#nativeLangMenu)
+               dành RIÊNG cho Chế độ tập trung, vì overlay toàn màn hình này
+               CHE KHUẤT HẲN header gốc (fixed inset-0 z-50) nên nút ở header
+               không bấm được lúc đang ở đây. Đặt CỐ ĐỊNH trong HTML (không
+               dùng kỹ thuật "chuyển DOM" như rate/voice bên dưới) vì đây là
+               1 nhóm nút độc lập, không phải di chuyển qua lại. Click gọi
+               CHUNG setNativeLang() với header — 2 nơi luôn đồng bộ trạng
+               thái active (xem setNativeLang() cập nhật cả 2 UI). -->
+          <div>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Ngôn ngữ xem nghĩa</p>
+            <div id="focusNativeLangOptions" class="grid grid-cols-2 gap-1.5">
+              <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="vi">Tiếng Việt</button>
+              <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="en">English</button>
+              <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="zh-CN">中文</button>
+              <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="ko">한국어</button>
+              <button type="button" class="native-lang-option-focus text-xs font-semibold px-2 py-1.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] transition text-slate-600 dark:text-slate-300" data-lang="ja">日本語</button>
+            </div>
+          </div>
+        </div>
       </div>
       <button id="exitFocusModeBtn" class="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 font-medium text-sm px-3.5 py-2 rounded-xl transition active:scale-95" aria-label="Thoát toàn màn hình (hoặc bấm Esc)" data-tip="Thoát (Esc)" data-tip-below>
         <i data-lucide="minimize" class="w-4 h-4"></i> Thoát
@@ -3301,7 +3335,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const learningPathDayList         = document.getElementById("learningPathDayList");
   const groupSizeToggleEl   = document.getElementById("groupSizeToggle");
   const fontScaleToggleEl   = document.getElementById("fontScaleToggle");
-  const nativeLangSelect    = document.getElementById("nativeLangSelect");
+  const nativeLangBtn       = document.getElementById("nativeLangBtn");
+  const nativeLangMenu      = document.getElementById("nativeLangMenu");
   const shadowingSpeedToggleEl = document.getElementById("shadowingSpeedToggle");
   const shadowingPrepToggleEl = document.getElementById("shadowingPrepToggle");
   const rateInput           = document.getElementById("rateInput");
@@ -3411,7 +3446,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const resultsSettingsBtnMobile  = document.getElementById("resultsSettingsBtnMobile");
   const rateSettingGroup    = document.getElementById("rateSettingGroup");
   const voiceSettingGroup   = document.getElementById("voiceSettingGroup");
-  const nativeLangSettingGroup = document.getElementById("nativeLangSettingGroup");
   const printArea           = document.getElementById("printArea");
   const wordDetailPopover   = document.getElementById("wordDetailPopover");
   const wordDetailEn        = document.getElementById("wordDetailEn");
@@ -3450,7 +3484,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let fontScaleValue = 1;              // cỡ chữ hiện tại (0.9/1/1.2/1.4)
   // Ngôn ngữ MẸ ĐẺ để xem nghĩa từng từ/câu — KHÔNG phải ngôn ngữ đang học
   // (luôn là tiếng Anh). Mặc định "vi" (tiếng Việt, hành vi cũ không đổi).
-  // Các giá trị hợp lệ: vi/en/zh-CN/ko/ja — xem #nativeLangSelect,
+  // Các giá trị hợp lệ: vi/en/zh-CN/ko/ja — xem #nativeLangMenu (header),
   // translateWordToVietnamese(), translateSentenceToVietnamese().
   let nativeLang = "vi";
   let showEn = true;                   // có hiện dòng tiếng Anh gốc không
@@ -4124,16 +4158,30 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   }
 
   // Đổi ngôn ngữ xem NGHĨA (không đổi ngôn ngữ đang học — luôn tiếng Anh).
-  // Nghĩa ĐÃ HIỆN trên màn hình là của ngôn ngữ CŨ nên không tự đúng theo
-  // ngôn ngữ mới — nhắc người dùng bấm lại "Xử lý văn bản" để làm mới,
-  // giống hệt cách group-size đổi hiển thị đã làm (markNeedsReprocess),
-  // không tự động xử lý lại ngầm (tránh gọi API dịch lại ngoài ý muốn nếu
-  // người dùng chỉ đang thử xem các lựa chọn ngôn ngữ).
+  // Cập nhật trạng thái "đang chọn" ở CẢ 2 nơi hiển thị (menu header +
+  // popover rút gọn trong Chế độ tập trung — xem #nativeLangMenu/
+  // #focusNativeLangOptions) vì 2 UI riêng biệt đại diện CÙNG 1 trạng thái.
+  // Theo đúng yêu cầu người dùng "đổi ngôn ngữ thì tất cả cập nhật theo" —
+  // TỰ ĐỘNG gọi lại processText() ngay (nếu đã có nội dung đang hiển thị)
+  // thay vì chỉ nhắc markNeedsReprocess() như group-size/cỡ chữ — người
+  // dùng thấy ngay kết quả, không cần bấm thêm bước nào.
   const NATIVE_LANG_VALUES = ["vi", "en", "zh-CN", "ko", "ja"];
   function setNativeLang(lang) {
     nativeLang = NATIVE_LANG_VALUES.includes(lang) ? lang : "vi";
-    if (nativeLangSelect) nativeLangSelect.value = nativeLang;
-    if (currentItems.length > 0) markNeedsReprocess();
+    document.querySelectorAll(".native-lang-option").forEach(btn => {
+      const active = btn.dataset.lang === nativeLang;
+      btn.classList.toggle("bg-[var(--bg-subtle)]", active);
+      const check = btn.querySelector("i");
+      if (check) check.classList.toggle("hidden", !active);
+    });
+    document.querySelectorAll(".native-lang-option-focus").forEach(btn => {
+      const active = btn.dataset.lang === nativeLang;
+      btn.classList.toggle("bg-[var(--accent-600)]", active);
+      btn.classList.toggle("text-white", active);
+      btn.classList.toggle("text-slate-600", !active);
+      btn.classList.toggle("dark:text-slate-300", !active);
+    });
+    if (currentItems.length > 0) processText();
   }
 
   // Bật/tắt chế độ Luyện Shadowing — chỉ gọi bởi nút "Bắt đầu Shadowing"
@@ -10368,9 +10416,34 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     });
   });
 
-  nativeLangSelect.addEventListener("change", () => {
-    setNativeLang(nativeLangSelect.value);
-    saveState();
+  // Menu header "Ngôn ngữ nghĩa" — bấm icon mở/đóng popover, bấm 1 lựa
+  // chọn thì đổi ngay (setNativeLang tự xử lý lại nội dung đang hiện nếu
+  // có) rồi ĐÓNG LUÔN popover (không cần giữ mở để bấm thêm, 1 lựa chọn
+  // là đủ). Cùng pattern đóng khi click ra ngoài như themePickerMenu.
+  nativeLangBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    nativeLangMenu.classList.toggle("hidden");
+  });
+  nativeLangMenu.querySelectorAll(".native-lang-option").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setNativeLang(btn.dataset.lang);
+      saveState();
+      nativeLangMenu.classList.add("hidden");
+    });
+  });
+  document.addEventListener("click", (e) => {
+    if (!nativeLangMenu.classList.contains("hidden") && !nativeLangMenu.contains(e.target) && e.target !== nativeLangBtn && !nativeLangBtn.contains(e.target)) {
+      nativeLangMenu.classList.add("hidden");
+    }
+  });
+  // Nút rút gọn trong popover Chế độ tập trung — gọi CHUNG setNativeLang()
+  // nên tự đồng bộ trạng thái "đang chọn" với menu header, không cần code
+  // đồng bộ riêng.
+  document.querySelectorAll(".native-lang-option-focus").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setNativeLang(btn.dataset.lang);
+      saveState();
+    });
   });
 
   rateInput.addEventListener("input", () => syncRangeLabel(rateInput, rateValue, "×"));
@@ -10475,15 +10548,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   // ------------------------------------------------------------------
   let resultsSettingsRateOriginalParent = null, resultsSettingsRateOriginalNext = null;
   let resultsSettingsVoiceOriginalParent = null, resultsSettingsVoiceOriginalNext = null;
-  // "Ngôn ngữ nghĩa" (nativeLangSettingGroup) VỐN nằm trong khung nhập ban
-  // đầu (hàng tuỳ chỉnh hiển thị cạnh Cỡ chữ/Số câu-khối) — nhưng khung đó
-  // TỰ THU GỌN/ẨN sau khi xử lý văn bản xong (xem collapseInputCard()), nên
-  // nếu không chuyển ra đây thì sau khi đọc xong, người dùng KHÔNG CÒN CÁCH
-  // NÀO đổi ngôn ngữ xem nghĩa nữa (phải bấm "Sửa văn bản" mới thấy lại) —
-  // phát hiện khi tự kiểm tra tính năng mới. Chuyển vào modal này (luôn mở
-  // được qua nút "Tốc độ & giọng đọc" bất kể đã xử lý văn bản hay chưa)
-  // dùng CHUNG kỹ thuật di chuyển DOM gốc như rate/voice ở trên.
-  let resultsSettingsNativeLangOriginalParent = null, resultsSettingsNativeLangOriginalNext = null;
 
   function openResultsSettings() {
     if (isFocusMode) return; // ở Focus mode đã có popover riêng (focusSettingsBtn), không dùng modal này
@@ -10491,11 +10555,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     resultsSettingsRateOriginalNext = rateSettingGroup.nextSibling;
     resultsSettingsVoiceOriginalParent = voiceSettingGroup.parentNode;
     resultsSettingsVoiceOriginalNext = voiceSettingGroup.nextSibling;
-    resultsSettingsNativeLangOriginalParent = nativeLangSettingGroup.parentNode;
-    resultsSettingsNativeLangOriginalNext = nativeLangSettingGroup.nextSibling;
     resultsSettingsPanelBody.appendChild(rateSettingGroup);
     resultsSettingsPanelBody.appendChild(voiceSettingGroup);
-    resultsSettingsPanelBody.appendChild(nativeLangSettingGroup);
     resultsSettingsOverlay.classList.remove("hidden");
   }
 
@@ -10503,10 +10564,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     if (resultsSettingsRateOriginalParent) {
       resultsSettingsRateOriginalParent.insertBefore(rateSettingGroup, resultsSettingsRateOriginalNext);
       resultsSettingsVoiceOriginalParent.insertBefore(voiceSettingGroup, resultsSettingsVoiceOriginalNext);
-      resultsSettingsNativeLangOriginalParent.insertBefore(nativeLangSettingGroup, resultsSettingsNativeLangOriginalNext);
       resultsSettingsRateOriginalParent = null;
       resultsSettingsVoiceOriginalParent = null;
-      resultsSettingsNativeLangOriginalParent = null;
     }
     resultsSettingsOverlay.classList.add("hidden");
   }
@@ -10537,7 +10596,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   let toolbarOriginalParent = null, toolbarOriginalNext = null;
   let rateGroupOriginalParent = null, rateGroupOriginalNext = null;
   let voiceGroupOriginalParent = null, voiceGroupOriginalNext = null;
-  let nativeLangGroupOriginalParent = null, nativeLangGroupOriginalNext = null;
   // FIX: trước đây popover cài đặt của Tập trung CHỈ chứa "Tốc độ đọc"
   // (tốc độ giọng máy TTS) — khi đang Luyện Shadowing, nhịp đọc THỰC TẾ
   // (thời gian chờ "đến lượt bạn") lại do shadowingSpeedMultiplier quyết
@@ -10595,8 +10653,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     rateGroupOriginalNext = rateSettingGroup.nextSibling;
     voiceGroupOriginalParent = voiceSettingGroup.parentNode;
     voiceGroupOriginalNext = voiceSettingGroup.nextSibling;
-    nativeLangGroupOriginalParent = nativeLangSettingGroup.parentNode;
-    nativeLangGroupOriginalNext = nativeLangSettingGroup.nextSibling;
 
     focusContentArea.appendChild(printArea);
     focusBottomBar.appendChild(resultsToolbar);
@@ -10605,10 +10661,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     // không cần Thoát ra ngoài (xem giải thích ở nút focusSettingsBtn).
     focusSettingsPanel.appendChild(rateSettingGroup);
     focusSettingsPanel.appendChild(voiceSettingGroup);
-    // Chuyển luôn "Ngôn ngữ nghĩa" vào đây — cùng lý do như rate/voice ở
-    // trên: nếu không, vào Tập trung sẽ KHÔNG CÒN CÁCH NÀO đổi ngôn ngữ
-    // xem nghĩa (khung nhập gốc đang ẩn hẳn trong Tập trung).
-    focusSettingsPanel.appendChild(nativeLangSettingGroup);
     syncShadowingSpeedGroupInFocus(); // nếu đang Shadowing dở từ trước khi vào Tập trung, chuyển luôn khối "Nhịp Shadowing" vào đây
     focusOverlay.classList.remove("hidden");
     focusOverlay.classList.add("flex");
@@ -10632,7 +10684,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     toolbarOriginalParent.insertBefore(resultsToolbar, toolbarOriginalNext);
     rateGroupOriginalParent.insertBefore(rateSettingGroup, rateGroupOriginalNext);
     voiceGroupOriginalParent.insertBefore(voiceSettingGroup, voiceGroupOriginalNext);
-    nativeLangGroupOriginalParent.insertBefore(nativeLangSettingGroup, nativeLangGroupOriginalNext);
     focusSettingsPanel.classList.add("hidden"); // đóng sẵn popover, tránh mở "trống" ngay lúc vào lại lần sau
     focusOverlay.classList.add("hidden");
     focusOverlay.classList.remove("flex");
