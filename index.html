@@ -3120,14 +3120,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <div id="samplePickerDesc" class="px-5 py-2.5 text-xs text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] border-b border-slate-100 dark:border-slate-800 flex-none space-y-1.5"></div>
     <!-- "Làm Quiz ngay" — rút gọn luồng "chọn cả bài -> chèn vào ô nhập ->
          đóng popup -> Xử lý văn bản -> bấm Câu hỏi hiểu bài" (5 bước) còn
-         ĐÚNG 1 BƯỚC cho bài ĐANG XEM nếu bài đó đã có sẵn Câu hỏi hiểu bài
-         — phản hồi thực tế: luồng cũ quá nhiều bước, người mới dễ bỏ cuộc
-         giữa chừng trước khi chạm được vào quiz. Chỉ hiện khi bài có quiz
-         (xem renderSamplePickerDesc()), ẩn hẳn với bài chưa có quiz thay vì
-         hiện nút bị mờ/disable (đỡ rối, đỡ phải giải thích vì sao bấm
-         không được). -->
-    <button type="button" id="samplePickerQuickQuizBtn" class="hidden mx-5 mt-2.5 inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-xs px-3 py-2 rounded-lg transition active:scale-95 w-fit">
-      <i data-lucide="zap" class="w-3.5 h-3.5"></i> Làm Quiz ngay (bỏ qua các bước chọn câu)
+         ĐÚNG 1 BƯỚC cho bài ĐANG XEM nếu bài đó đã có sẵn Câu hỏi hiểu bài.
+         THIẾT KẾ LẠI (theo phản hồi "nút làm quiz đang không hợp lý"): TRƯỚC
+         đây là 1 nút liền khối to, cùng màu xanh ĐẬM như nút CTA chính
+         ("Chèn vào ô nhập"), nằm chình ình thành 1 HÀNG RIÊNG ngay giữa mô
+         tả và khung chọn câu — cạnh tranh thị giác với mục đích CHÍNH của
+         modal (chọn câu để luyện đọc), dễ hiểu lầm đây là hành động bắt
+         buộc. Đổi sang 1 CHIP NHỎ dạng VIỀN (không tô đặc, không cùng màu
+         với CTA chính) và GẮN LUÔN vào cuối hàng badge (Dễ/Trung bình/Khó +
+         Thể loại) trong renderSamplePickerDesc() — đọc như 1 "thẻ thông
+         tin phụ" của bài đang xem (giống kiểu "bài này có quiz, bấm thử
+         luôn nếu muốn"), không phải 1 bước bắt buộc nữa. Nút VẪN LÀ CÙNG 1
+         <button> gốc (không tạo mới) — renderSamplePickerDesc() dùng
+         appendChild() để DI CHUYỂN nó vào đúng chỗ mỗi lần render (di
+         chuyển DOM node giữ nguyên toàn bộ event listener, không mất click
+         handler). Chỉ hiện khi bài có quiz, ẩn hẳn khi chưa có (đỡ rối). -->
+    <button type="button" id="samplePickerQuickQuizBtn" data-tip="Làm Quiz ngay — bỏ qua các bước chọn câu, đi thẳng vào bài kiểm tra hiểu bài" data-tip-below class="hidden inline-flex items-center gap-1 bg-transparent ring-1 ring-[var(--accent-600)] dark:ring-[var(--accent-400)] text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:bg-[var(--accent-50)] dark:hover:bg-white/5 font-semibold text-[11px] px-2 py-1 rounded-full transition active:scale-95">
+      <i data-lucide="zap" class="w-3 h-3"></i> Làm quiz
     </button>
     <!-- "Chọn cả bài mẫu này" — tick 1 lần là chọn HẾT câu của bài đang
          xem, không cần tick từng câu. Chuyển qua tab khác rồi tick tiếp ở
@@ -10061,13 +10070,20 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     const meta = SAMPLE_META[samplePickerActiveTab];
     if (!meta) { samplePickerDesc.innerHTML = ""; samplePickerQuickQuizBtn.classList.add("hidden"); return; }
     samplePickerDesc.innerHTML =
-      `<div class="flex items-center gap-2 flex-wrap">` +
+      `<div class="flex items-center gap-2 flex-wrap" id="samplePickerBadgeRow">` +
       `<span class="sample-level-badge sample-level-badge-${meta.level}">${meta.levelLabel}</span>` +
       `<span class="sample-genre-badge">${meta.genreLabel}</span>` +
       `</div>` +
       `<div><b class="text-slate-800 dark:text-slate-100">${meta.titleVi}</b> — ${meta.descVi}</div>`;
     const hasQuiz = COMPREHENSION_QUIZZES.some((quiz) => quiz.text === SAMPLE_TEXTS[samplePickerActiveTab]);
     samplePickerQuickQuizBtn.classList.toggle("hidden", !hasQuiz);
+    if (hasQuiz) {
+      // Gắn nút "Làm quiz" (chip nhỏ) vào CUỐI hàng badge thay vì để thành
+      // khối riêng — di chuyển DOM node (không clone) nên giữ nguyên click
+      // handler đã gắn sẵn ở nơi khác trong file.
+      document.getElementById("samplePickerBadgeRow").appendChild(samplePickerQuickQuizBtn);
+      if (window.lucide) lucide.createIcons({ root: samplePickerQuickQuizBtn });
+    }
   }
 
   function renderSamplePickerList() {
