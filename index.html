@@ -1873,7 +1873,7 @@
       </label>
       <div class="flex flex-col sm:flex-row sm:items-center gap-2">
         <button id="processBtn" class="w-full sm:w-auto relative inline-flex items-center justify-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm shadow-[var(--accent-600)]/25 transition active:scale-95">
-          <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="processBtnLabel" data-i18n="process_btn">Xử lý văn bản</span>
+          <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="processBtnLabel" data-i18n="process_btn">Bắt đầu luyện tập</span>
         </button>
         <!-- 4 nút phụ: grid 4 cột ĐỀU NHAU trên mọi kích thước màn hình —
              không còn flex-wrap (nguồn gây xuống hàng xấu trước đây). Trên
@@ -1916,7 +1916,7 @@
          TRÊN ô nhập (trước khi có chữ gì), không còn tự nhiên theo sau văn
          bản như trước, nên cần 1 dòng nhắc nhỏ để không ai hiểu lầm phải
          bấm nút đó trước khi gõ. -->
-    <p class="text-xs text-slate-400 dark:text-slate-500 mb-3" data-i18n-html="input_hint_html">Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.</p>
+    <p class="text-xs text-slate-400 dark:text-slate-500 mb-3" data-i18n-html="input_hint_html">Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Bắt đầu luyện tập"</b> ở trên để bắt đầu.</p>
     <textarea id="inputText" rows="7"
       class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-4 py-3.5 text-[1.05rem] leading-relaxed focus-ring-fix focus:outline-none focus:border-[var(--accent-400)] transition resize-y"
       data-i18n-placeholder="input_placeholder"
@@ -2714,7 +2714,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <summary data-i18n="hg_u1_summary">📋 Nhập bài đọc</summary>
           <div class="help-guide-item-body" data-i18n-html="hg_u1_body">
             <p>Dán trực tiếp đoạn văn tiếng Anh vào ô nhập, hoặc bấm <b>"Bài mẫu"</b> để chọn sẵn cả bài hoặc từng câu có sẵn, hoặc bấm <b>"Nhập từ link"</b> để app tự lấy nội dung từ 1 trang báo/web.</p>
-            <p>Xong thì bấm <b>"Xử lý văn bản"</b> — app tách từng từ, tra IPA + nghĩa tiếng Việt cho cả bài.</p>
+            <p>Xong thì bấm <b>"Bắt đầu luyện tập"</b> — app tách từng từ, tra IPA + nghĩa tiếng Việt cho cả bài.</p>
           </div>
         </details>
         <details class="help-guide-item">
@@ -2788,7 +2788,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <details class="help-guide-item">
           <summary data-i18n="hg_u13_summary">🔥 Chuỗi ngày học</summary>
           <div class="help-guide-item-body" data-i18n-html="hg_u13_body">
-            <p>Mỗi ngày bạn xử lý ít nhất 1 đoạn văn bản (bấm "Xử lý văn bản"), số bên cạnh biểu tượng lửa trên góc trái sẽ tăng lên 1 — số ngày học LIÊN TIẾP không bị gián đoạn. Nếu bỏ lỡ 1 ngày không học, chuỗi sẽ reset về 1. Mẹo: học mỗi ngày dù chỉ 5-10 phút vẫn giữ được chuỗi, hiệu quả hơn hẳn học dồn 1 buổi dài rồi nghỉ cả tuần.</p>
+            <p>Mỗi ngày bạn xử lý ít nhất 1 đoạn văn bản (bấm "Bắt đầu luyện tập"), số bên cạnh biểu tượng lửa trên góc trái sẽ tăng lên 1 — số ngày học LIÊN TIẾP không bị gián đoạn. Nếu bỏ lỡ 1 ngày không học, chuỗi sẽ reset về 1. Mẹo: học mỗi ngày dù chỉ 5-10 phút vẫn giữ được chuỗi, hiệu quả hơn hẳn học dồn 1 buổi dài rồi nghỉ cả tuần.</p>
           </div>
         </details>
         <details class="help-guide-item">
@@ -2806,7 +2806,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <details class="help-guide-item">
           <summary data-i18n="hg_u16_summary">🎧 Nghe trước khi xem chữ</summary>
           <div class="help-guide-item-body" data-i18n-html="hg_u16_body">
-            <p>Tick vào ô "🎧 Nghe trước khi xem chữ" ngay phía trên ô nhập văn bản (tuỳ chọn, không bắt buộc). Khi bật: sau khi bấm "Xử lý văn bản", chữ sẽ bị LÀM MỜ ngay, bạn phải bấm "Đọc toàn bộ" để NGHE trước (nghe lại bao nhiêu lần tuỳ ý), rồi mới bấm nút "Hiện chữ ra" để xem lại và kiểm tra mình nghe đúng chưa. Đây là cách luyện NGHE HIỂU thực sự — khác với nghe kèm nhìn chữ cùng lúc như bình thường.</p>
+            <p>Tick vào ô "🎧 Nghe trước khi xem chữ" ngay phía trên ô nhập văn bản (tuỳ chọn, không bắt buộc). Khi bật: sau khi bấm "Bắt đầu luyện tập", chữ sẽ bị LÀM MỜ ngay, bạn phải bấm "Đọc toàn bộ" để NGHE trước (nghe lại bao nhiêu lần tuỳ ý), rồi mới bấm nút "Hiện chữ ra" để xem lại và kiểm tra mình nghe đúng chưa. Đây là cách luyện NGHE HIỂU thực sự — khác với nghe kèm nhìn chữ cùng lúc như bình thường.</p>
           </div>
         </details>
         <details class="help-guide-item">
@@ -2971,7 +2971,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div class="flex items-start gap-3">
         <span class="flex-none w-7 h-7 rounded-full bg-[var(--accent-600)] text-white font-bold text-sm flex items-center justify-center">2</span>
         <div>
-          <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Bấm "Xử lý văn bản"</p>
+          <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Bấm "Bắt đầu luyện tập"</p>
           <p class="text-xs text-slate-500 dark:text-slate-400">App tự tách từng từ + hiện Anh, phiên âm IPA và nghĩa tiếng Việt.</p>
         </div>
       </div>
@@ -5464,7 +5464,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       input_settings_btn: "Cài đặt", input_settings_btn_aria: "Cài đặt đọc & hiển thị",
       input_settings_modal_title: "Cài đặt đọc & hiển thị",
       sample_search_placeholder: "Tìm bài mẫu theo tên...",
-      input_hint_html: 'Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.',
+      input_hint_html: 'Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Bắt đầu luyện tập"</b> ở trên để bắt đầu.',
       listen_first_label: "🎧 Nghe trước khi xem chữ",
       listen_first_sub: "(luyện nghe hiểu, không bắt buộc)",
       play_all_short: "Đọc", play_all_long: "Đọc toàn bộ",
@@ -5577,7 +5577,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       helpguide_title: "Hướng dẫn", helpguide_tab_usage: "Cách dùng app", helpguide_tab_roadmap: "Lộ trình học",
       helpguide_replay_tour_btn: "Xem lại hướng dẫn từng bước (tour)",
       hg_u1_summary: "📋 Nhập bài đọc",
-      hg_u1_body: "<p>Dán trực tiếp đoạn văn tiếng Anh vào ô nhập, hoặc bấm <b>\"Bài mẫu\"</b> để chọn sẵn cả bài hoặc từng câu có sẵn, hoặc bấm <b>\"Nhập từ link\"</b> để app tự lấy nội dung từ 1 trang báo/web.</p><p>Xong thì bấm <b>\"Xử lý văn bản\"</b> — app tách từng từ, tra IPA + nghĩa tiếng Việt cho cả bài.</p>",
+      hg_u1_body: "<p>Dán trực tiếp đoạn văn tiếng Anh vào ô nhập, hoặc bấm <b>\"Bài mẫu\"</b> để chọn sẵn cả bài hoặc từng câu có sẵn, hoặc bấm <b>\"Nhập từ link\"</b> để app tự lấy nội dung từ 1 trang báo/web.</p><p>Xong thì bấm <b>\"Bắt đầu luyện tập\"</b> — app tách từng từ, tra IPA + nghĩa tiếng Việt cho cả bài.</p>",
       hg_u2_summary: "🔊 Đọc bài",
       hg_u2_body: "<p><b>\"Đọc toàn bộ\"</b>: đọc hết từ đầu đến cuối, tự chuyển câu. Nút 🔊 cạnh mỗi câu: chỉ đọc riêng câu đó.</p><p><b>\"Lặp lại\"</b>: lặp liên tục cả bài. <b>\"Dừng ngay\"</b>: dừng bất cứ lúc nào. Từ đang đọc tự sáng lên để dễ dõi theo.</p>",
       hg_u3_summary: "👁️ Ẩn/hiện Anh · IPA · Nghĩa",
@@ -5601,13 +5601,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       hg_u12_summary: "⚡ Trò chơi phản xạ nhanh",
       hg_u12_body: "<p>Một trò chơi NHẸ NHÀNG để đổi không khí khi học lâu thấy chán: nhìn 1 từ tiếng Anh đã học, chọn đúng nghĩa tiếng Việt trong 4 lựa chọn, càng nhanh càng tốt — mỗi câu có giới hạn thời gian (thanh đếm ngược co lại dần). Chơi 10 câu mỗi lượt, cuối cùng có điểm số + lời động viên. Dùng ngay kho từ bạn đã học trong \"Học từ & Mẹo tiếng Anh\", không cần học nội dung mới. Có 3 chế độ chọn ở màn giới thiệu: \"📖 Đọc & đoán nghĩa\" (nhìn chữ, đoán nghĩa — như mặc định), \"🎧 Nghe & đoán từ\" (ẩn hẳn chữ, chỉ nghe phát âm rồi chọn đúng cách viết — luyện tai nghe thay vì mắt đọc), hoặc \"👂 Nghe & đoán nghĩa\" (nghe phát âm rồi chọn thẳng nghĩa tiếng Việt, không qua bước nhận mặt chữ — gần với phản xạ nghe hiểu thật khi giao tiếp).</p>",
       hg_u13_summary: "🔥 Chuỗi ngày học",
-      hg_u13_body: "<p>Mỗi ngày bạn xử lý ít nhất 1 đoạn văn bản (bấm \"Xử lý văn bản\"), số bên cạnh biểu tượng lửa trên góc trái sẽ tăng lên 1 — số ngày học LIÊN TIẾP không bị gián đoạn. Nếu bỏ lỡ 1 ngày không học, chuỗi sẽ reset về 1. Mẹo: học mỗi ngày dù chỉ 5-10 phút vẫn giữ được chuỗi, hiệu quả hơn hẳn học dồn 1 buổi dài rồi nghỉ cả tuần.</p>",
+      hg_u13_body: "<p>Mỗi ngày bạn xử lý ít nhất 1 đoạn văn bản (bấm \"Bắt đầu luyện tập\"), số bên cạnh biểu tượng lửa trên góc trái sẽ tăng lên 1 — số ngày học LIÊN TIẾP không bị gián đoạn. Nếu bỏ lỡ 1 ngày không học, chuỗi sẽ reset về 1. Mẹo: học mỗi ngày dù chỉ 5-10 phút vẫn giữ được chuỗi, hiệu quả hơn hẳn học dồn 1 buổi dài rồi nghỉ cả tuần.</p>",
       hg_u14_summary: "🔖 Câu cần luyện thêm",
       hg_u14_body: "<p>Mỗi câu trong bài đọc đều có 1 icon bookmark nhỏ cạnh câu đó — bấm vào để LƯU LẠI câu khó/hay cần luyện thêm, bấm lại lần nữa để bỏ lưu. Xem lại toàn bộ câu đã lưu (từ bất kỳ bài nào, lưu từ trước đến giờ) bằng icon 🔖 ở thanh header. Hữu ích khi gặp 1 câu phát âm khó hoặc cấu trúc câu lạ giữa chừng lúc đọc — lưu lại để quay lại luyện riêng sau, không cần nhớ hay tìm lại cả bài.</p>",
       hg_u15_summary: "📊 Tiến độ học tập",
       hg_u15_body: "<p>Bấm icon biểu đồ trên header để xem lại tổng hợp tiến độ: chuỗi ngày học, số ngày đã hoàn thành trong Lộ trình học, số nhóm đã học trong Học từ, số mục đã luyện trong Luyện âm khó — không cần đăng nhập, tiến độ luôn được lưu sẵn trên máy bạn.</p>",
       hg_u16_summary: "🎧 Nghe trước khi xem chữ",
-      hg_u16_body: "<p>Tick vào ô \"🎧 Nghe trước khi xem chữ\" ngay phía trên ô nhập văn bản (tuỳ chọn, không bắt buộc). Khi bật: sau khi bấm \"Xử lý văn bản\", chữ sẽ bị LÀM MỜ ngay, bạn phải bấm \"Đọc toàn bộ\" để NGHE trước (nghe lại bao nhiêu lần tuỳ ý), rồi mới bấm nút \"Hiện chữ ra\" để xem lại và kiểm tra mình nghe đúng chưa. Đây là cách luyện NGHE HIỂU thực sự — khác với nghe kèm nhìn chữ cùng lúc như bình thường.</p>",
+      hg_u16_body: "<p>Tick vào ô \"🎧 Nghe trước khi xem chữ\" ngay phía trên ô nhập văn bản (tuỳ chọn, không bắt buộc). Khi bật: sau khi bấm \"Bắt đầu luyện tập\", chữ sẽ bị LÀM MỜ ngay, bạn phải bấm \"Đọc toàn bộ\" để NGHE trước (nghe lại bao nhiêu lần tuỳ ý), rồi mới bấm nút \"Hiện chữ ra\" để xem lại và kiểm tra mình nghe đúng chưa. Đây là cách luyện NGHE HIỂU thực sự — khác với nghe kèm nhìn chữ cùng lúc như bình thường.</p>",
       hg_u17_summary: "⚙️ Tuỳ chỉnh khác",
       hg_u17_body: "<p>Tốc độ đọc, giọng đọc (đổi được cả lúc đang đọc dở, qua icon cài đặt riêng hoặc trong Tập trung), cỡ chữ, số câu gộp 1 khối, màu giao diện, chế độ tối/sáng — tất cả tự lưu lại cho lần mở app sau.</p>",
       hg_u18_summary: "📤 Xuất bài đọc",
@@ -5702,7 +5702,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       input_settings_btn: "Settings", input_settings_btn_aria: "Reading & display settings",
       input_settings_modal_title: "Reading & display settings",
       sample_search_placeholder: "Search samples by title...",
-      input_hint_html: 'Type or paste your passage in the box below, then click <b>"Process Text"</b> above to start.',
+      input_hint_html: 'Type or paste your passage in the box below, then click <b>"Start Practicing"</b> above to start.',
       listen_first_label: "🎧 Listen before seeing the text",
       listen_first_sub: "(listening practice, optional)",
       play_all_short: "Play", play_all_long: "Play All",
@@ -5815,7 +5815,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       helpguide_title: "Help", helpguide_tab_usage: "How to use", helpguide_tab_roadmap: "Learning Path",
       helpguide_replay_tour_btn: "Replay the step-by-step tour",
       hg_u1_summary: "📋 Enter a passage",
-      hg_u1_body: "<p>Paste an English passage directly into the input box, tap <b>\"Sample\"</b> to pick a ready-made passage or sentences, or tap <b>\"Import from link\"</b> to let the app fetch content from a news/web page.</p><p>Then tap <b>\"Process Text\"</b> — the app splits every word and looks up IPA + Vietnamese meaning for the whole passage.</p>",
+      hg_u1_body: "<p>Paste an English passage directly into the input box, tap <b>\"Sample\"</b> to pick a ready-made passage or sentences, or tap <b>\"Import from link\"</b> to let the app fetch content from a news/web page.</p><p>Then tap <b>\"Start Practicing\"</b> — the app splits every word and looks up IPA + Vietnamese meaning for the whole passage.</p>",
       hg_u2_summary: "🔊 Read the passage",
       hg_u2_body: "<p><b>\"Read All\"</b>: reads start to finish, auto-advancing sentences. The 🔊 button next to each sentence reads only that one.</p><p><b>\"Repeat\"</b>: loops the whole passage continuously. <b>\"Stop Now\"</b>: stops anytime. The word being read highlights automatically so you can follow along.</p>",
       hg_u3_summary: "👁️ Show/hide English · IPA · Meaning",
@@ -5839,13 +5839,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       hg_u12_summary: "⚡ Reaction Game",
       hg_u12_body: "<p>A LIGHT game to change the pace when studying feels tiring: see a learned English word, pick its correct Vietnamese meaning from 4 options, as fast as possible — each question has a time limit (a shrinking countdown bar). Play 10 questions per round, then get a score + encouragement. Uses the word bank you've already learned in \"Word Learn & English Tips\", no new content to learn. There are 3 modes to pick on the intro screen: \"📖 Read & guess meaning\" (see the word, guess the meaning — default), \"🎧 Listen & guess word\" (text fully hidden, only hear the pronunciation then pick the correct spelling — trains your ear instead of your eyes), or \"👂 Listen & guess meaning\" (hear the pronunciation then pick the Vietnamese meaning directly, skipping the spelling-recognition step — closer to real listening comprehension in conversation).</p>",
       hg_u13_summary: "🔥 Daily Streak",
-      hg_u13_body: "<p>Every day you process at least one passage (tap \"Process Text\"), the number next to the fire icon in the top-left corner increases by 1 — the number of CONSECUTIVE days studied without a break. Miss one day and the streak resets to 1. Tip: studying every day even just 5-10 minutes keeps the streak better than cramming one long session then resting a whole week.</p>",
+      hg_u13_body: "<p>Every day you process at least one passage (tap \"Start Practicing\"), the number next to the fire icon in the top-left corner increases by 1 — the number of CONSECUTIVE days studied without a break. Miss one day and the streak resets to 1. Tip: studying every day even just 5-10 minutes keeps the streak better than cramming one long session then resting a whole week.</p>",
       hg_u14_summary: "🔖 Sentences to practice more",
       hg_u14_body: "<p>Every sentence in the passage has a small bookmark icon next to it — tap it to SAVE a difficult/worth-repeating sentence, tap again to unsave. Review every saved sentence (from any passage, saved anytime) via the 🔖 icon in the header. Useful when you hit a tricky pronunciation or unusual sentence structure mid-reading — save it to practice separately later, no need to remember or find the whole passage again.</p>",
       hg_u15_summary: "📊 Learning Progress",
       hg_u15_body: "<p>Tap the chart icon in the header to review your overall progress: daily streak, days completed in the Learning Path, groups learned in Word Learn, items practiced in Minimal Pairs — no login needed, progress is always saved on your device.</p>",
       hg_u16_summary: "🎧 Listen before seeing the text",
-      hg_u16_body: "<p>Check the \"🎧 Listen before seeing the text\" box right above the text input (optional, not required). When on: after tapping \"Process Text\", the text is immediately BLURRED, you must tap \"Read All\" to LISTEN first (replay as many times as you like), then tap \"Show text\" to reveal it and check if you heard it correctly. This is real LISTENING COMPREHENSION practice — different from hearing and seeing the text at the same time as usual.</p>",
+      hg_u16_body: "<p>Check the \"🎧 Listen before seeing the text\" box right above the text input (optional, not required). When on: after tapping \"Start Practicing\", the text is immediately BLURRED, you must tap \"Read All\" to LISTEN first (replay as many times as you like), then tap \"Show text\" to reveal it and check if you heard it correctly. This is real LISTENING COMPREHENSION practice — different from hearing and seeing the text at the same time as usual.</p>",
       hg_u17_summary: "⚙️ Other settings",
       hg_u17_body: "<p>Reading speed, voice (changeable even mid-reading, via its own settings icon or inside Focus Mode), font size, number of sentences grouped per block, theme color, dark/light mode — all auto-saved for your next visit.</p>",
       hg_u18_summary: "📤 Export the passage",
@@ -5944,7 +5944,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       process_btn_reprocess: "重新处理",
       input_placeholder: "例如：\nThe quick brown fox jumps over the lazy dog. It was a sunny day.\n\nMany people enjoy reading in their free time. It helps them relax and learn new things.\n\n（小提示：段落之间空一行，朗读全文时会停顿更久。）",
       edit_text_btn: "编辑文本",
-      input_hint_html: '请在下方输入框粘贴或输入文章，然后点击上方 <b>"处理文本"</b> 开始。',
+      input_hint_html: '请在下方输入框粘贴或输入文章，然后点击上方 <b>"开始练习"</b> 开始。',
       input_label: "粘贴或输入一段英文文本",
       sample_btn: "示例文章",
       sample_btn_aria: "选择示例文章或单句插入输入框",
@@ -6094,7 +6094,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       helpguide_title: "使用说明", helpguide_tab_usage: "使用方法", helpguide_tab_roadmap: "学习路线",
       helpguide_replay_tour_btn: "重新查看分步引导",
       hg_u1_summary: "📋 输入文章",
-      hg_u1_body: "<p>将英文文章直接粘贴到输入框，或点击<b>「示例文章」</b>选择现成的整篇文章或单句，或点击<b>「从链接导入」</b>让应用自动获取某个新闻/网页的内容。</p><p>完成后点击<b>「处理文本」</b>——应用会拆分每个单词，为整篇文章查找音标和中文释义。</p>",
+      hg_u1_body: "<p>将英文文章直接粘贴到输入框，或点击<b>「示例文章」</b>选择现成的整篇文章或单句，或点击<b>「从链接导入」</b>让应用自动获取某个新闻/网页的内容。</p><p>完成后点击<b>「开始练习」</b>——应用会拆分每个单词，为整篇文章查找音标和中文释义。</p>",
       hg_u2_summary: "🔊 朗读文章",
       hg_u2_body: "<p><b>「朗读全文」</b>：从头读到尾，自动切换句子。每句旁的 🔊 按钮：只读那一句。</p><p><b>「重复朗读」</b>：循环朗读整篇文章。<b>「立即停止」</b>：随时停止。正在朗读的单词会自动高亮，方便跟读。</p>",
       hg_u3_summary: "👁️ 显示/隐藏 英文 · 音标 · 释义",
@@ -6118,13 +6118,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       hg_u12_summary: "⚡ 反应力小游戏",
       hg_u12_body: "<p>一个轻松的小游戏，学久了觉得枯燥时换换心情：看一个已学过的英文单词，从 4 个选项里选出正确的越南语释义，越快越好——每题都有时间限制（倒计时条逐渐缩短）。每轮玩 10 题，结束后显示分数和鼓励的话。直接使用你在「学单词 & 英语小贴士」里学过的词库，不需要学新内容。介绍页面可选 3 种模式：「📖 阅读猜词义」（看文字猜词义——默认模式）、「🎧 听音猜拼写」（完全隐藏文字，只听发音再选出正确拼写——锻炼耳朵而不是眼睛），或「👂 听音猜词义」（听发音后直接选越南语词义，跳过认字这一步——更接近真实交流中的听力理解反应）。</p>",
       hg_u13_summary: "🔥 连续学习天数",
-      hg_u13_body: "<p>每天只要处理至少一段文本（点「处理文本」），左上角火焰图标旁边的数字就会加 1——代表连续不间断学习的天数。如果漏学一天，连续天数会重置为 1。小提示：每天哪怕只学 5-10 分钟也能保持连续记录，比集中学一次长时间然后休息一整周更有效。</p>",
+      hg_u13_body: "<p>每天只要处理至少一段文本（点「开始练习」），左上角火焰图标旁边的数字就会加 1——代表连续不间断学习的天数。如果漏学一天，连续天数会重置为 1。小提示：每天哪怕只学 5-10 分钟也能保持连续记录，比集中学一次长时间然后休息一整周更有效。</p>",
       hg_u14_summary: "🔖 需要加练的句子",
       hg_u14_body: "<p>文章里每个句子旁都有一个小书签图标——点击即可保存需要多练习的难句/好句，再点一次取消保存。通过顶部 🔖 图标可查看所有已保存的句子（来自任意文章，随时保存过的都在）。阅读中遇到发音难或句型奇怪的句子时很有用——先保存下来，之后单独再练，不用记住或重新找整篇文章。</p>",
       hg_u15_summary: "📊 学习进度",
       hg_u15_body: "<p>点击顶部的图表图标即可查看整体进度汇总：连续学习天数、学习路线已完成的天数、学单词已学过的组数、发音难点练习过的项目数——不需要登录，进度始终保存在你的设备上。</p>",
       hg_u16_summary: "🎧 先听后看文字",
-      hg_u16_body: "<p>勾选文本输入框上方的「🎧 先听后看文字」选项（可选，非必须）。开启后：点击「处理文本」后文字会立即被模糊处理，你必须先点「朗读全文」来听（可反复听任意次数），然后再点「显示文字」按钮查看并核对自己听得对不对。这是真正的听力理解练习——不同于平常边听边看文字的方式。</p>",
+      hg_u16_body: "<p>勾选文本输入框上方的「🎧 先听后看文字」选项（可选，非必须）。开启后：点击「开始练习」后文字会立即被模糊处理，你必须先点「朗读全文」来听（可反复听任意次数），然后再点「显示文字」按钮查看并核对自己听得对不对。这是真正的听力理解练习——不同于平常边听边看文字的方式。</p>",
       hg_u17_summary: "⚙️ 其他设置",
       hg_u17_body: "<p>朗读速度、朗读发音（即使正在朗读也能更改，通过专属设置图标或在专注模式内）、字号大小、每块合并的句子数量、界面主题色、深色/浅色模式——全部自动保存，下次打开时生效。</p>",
       hg_u18_summary: "📤 导出文章",
@@ -10395,7 +10395,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       if (ipaNetworkDown) parts.push("tra IPA dự phòng");
       warningBannerText.textContent =
         `Không kết nối được tới dịch vụ ${parts.join(" và ")} qua mạng, nên ${failedCount}/${allWordCells.length} từ bị thiếu. ` +
-        `Kiểm tra lại mạng/tường lửa rồi bấm "Xử lý văn bản" lại, hoặc nhấp đúp vào từ đó để tự sửa tay IPA/nghĩa.`;
+        `Kiểm tra lại mạng/tường lửa rồi bấm "Bắt đầu luyện tập" lại, hoặc nhấp đúp vào từ đó để tự sửa tay IPA/nghĩa.`;
     } else {
       warningBannerText.textContent =
         `${failedCount}/${allWordCells.length} từ chưa tra IPA hoặc nghĩa tiếng Việt được đầy đủ. ` +
@@ -11446,7 +11446,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       urlImportOverlay.classList.add("hidden");
       urlImportInput.value = "";
       setUrlImportBusy(false, "");
-      statusEl.textContent = "Đã lấy nội dung từ link — xem lại rồi bấm \"Xử lý văn bản\" khi sẵn sàng.";
+      statusEl.textContent = "Đã lấy nội dung từ link — xem lại rồi bấm \"Bắt đầu luyện tập\" khi sẵn sàng.";
     } catch (err) {
       // Lỗi mạng/CORS thật sự (dịch vụ sập, bị chặn ở mạng người dùng...).
       setUrlImportBusy(false, "Lỗi kết nối tới dịch vụ lấy nội dung — kiểm tra mạng hoặc thử copy tay.");
@@ -13957,7 +13957,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
               en: "The content you just picked (or typed/pasted) will appear in this box. Feel free to edit it before processing.",
               "zh-CN": "你刚选的内容（或自己打字/粘贴的）会显示在这个框里。处理前可以随意修改。" } },
     { selector: "#processBtn",
-      title: { vi: "Bước 3: Xử lý văn bản", en: "Step 3: Process Text", "zh-CN": "第3步：处理文本" },
+      title: { vi: "Bước 3: Bắt đầu luyện tập", en: "Step 3: Start Practicing", "zh-CN": "第3步：开始练习" },
       text: { vi: "Bấm nút này — app tự tách từng từ, hiện phiên âm IPA và nghĩa tiếng Việt, sẵn sàng để nghe và luyện nói theo.",
               en: "Tap this button — the app splits every word, shows IPA pronunciation and the meaning, ready for you to listen and practice speaking.",
               "zh-CN": "点这个按钮——应用会自动拆分每个单词，显示音标和释义，准备好供你听和跟读练习。" } },
