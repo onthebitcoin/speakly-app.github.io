@@ -11609,7 +11609,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           ${items.map(item => `
             <div class="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-[var(--bg-subtle)]">
-              <button type="button" class="ipa-chart-play flex-none w-7 h-7 rounded-full bg-[var(--accent-100)] dark:bg-[var(--accent-600)]/25 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex items-center justify-center mt-0.5" data-sound="${escapeHtml(item.sound)}" data-word="${escapeHtml(item.word)}" aria-label="Nghe âm /${escapeHtml(item.ipa)}/ rồi từ ví dụ ${escapeHtml(item.word)}">
+              <button type="button" class="ipa-chart-play flex-none w-7 h-7 rounded-full bg-[var(--accent-100)] dark:bg-[var(--accent-600)]/25 text-[var(--accent-600)] dark:text-[var(--accent-400)] flex items-center justify-center mt-0.5" data-sound="${escapeHtml(item.sound)}" data-word="${escapeHtml(item.word)}" aria-label="Nghe âm /${escapeHtml(item.ipa)}/">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
               </button>
               <div class="min-w-0">
@@ -11628,24 +11628,15 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (!btn || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const voice = getPreferredVoice();
-    // Bấm 1 lần NGHE ĐƯỢC 2 PHẦN nối tiếp: (1) âm /ký hiệu/ CÔ LẬP, đọc CHẬM
-    // và kéo dài rõ để nghe đúng bản chất âm đó — trước đây chỉ đọc nguyên
-    // từ ví dụ (vd bấm nghe /iː/ lại ra "see" nguyên từ, không nghe được
-    // RIÊNG âm /iː/ đâu); (2) từ ví dụ đọc tốc độ bình thường để nghe âm đó
-    // xuất hiện TRONG 1 từ thật. speechSynthesis tự xếp hàng phát nối tiếp
-    // theo đúng thứ tự .speak() được gọi, không cần đợi 'end' thủ công.
+    // CHỈ đọc âm /ký hiệu/ CÔ LẬP, đọc CHẬM và kéo dài rõ — theo phản hồi
+    // "không cần đọc ví dụ, chỉ cần đọc 1 âm đó thôi": bỏ hẳn phần đọc từ ví
+    // dụ (word) đã thêm ở bản trước, giữ lại đúng 1 utterance duy nhất.
     const soundUtterance = new SpeechSynthesisUtterance(btn.dataset.sound);
     soundUtterance.lang = "en-US";
     soundUtterance.rate = 0.6;
     soundUtterance.pitch = 1.0;
     if (voice) soundUtterance.voice = voice;
     window.speechSynthesis.speak(soundUtterance);
-
-    const wordUtterance = new SpeechSynthesisUtterance(btn.dataset.word);
-    wordUtterance.lang = "en-US";
-    wordUtterance.rate = readNumberInput(rateInput, 1.0, 0.3, 2.5);
-    if (voice) wordUtterance.voice = voice;
-    window.speechSynthesis.speak(wordUtterance);
   });
 
   function setWordLearnTab(tab) {
