@@ -54,6 +54,50 @@
 }
 </script>
 
+<!-- FAQPage structured data — câu hỏi thật người học hay thắc mắc, giúp
+     Google hiện rich snippet Q&A VÀ giúp AI (ChatGPT/Claude/Perplexity...)
+     hiểu nhanh app làm gì khi đọc trang mà không cần crawl sâu toàn bộ
+     giao diện. Nội dung trung thực, khớp đúng tính năng thật của app
+     (không dùng để tạo review/đánh giá giả). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ReadFluent có miễn phí không?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Có, ReadFluent hoàn toàn miễn phí, không quảng cáo, không cần tạo tài khoản, không giới hạn số lần sử dụng. Chạy thẳng trên trình duyệt (Chrome/Edge khuyến nghị)." }
+    },
+    {
+      "@type": "Question",
+      "name": "ReadFluent có cần cài đặt phần mềm hay ứng dụng không?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Không cần. ReadFluent là 1 trang web chạy ngay trong trình duyệt, không cần tải app, không cần cài đặt gì." }
+    },
+    {
+      "@type": "Question",
+      "name": "ReadFluent giúp luyện phát âm tiếng Anh như thế nào?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Dán bất kỳ đoạn văn tiếng Anh nào vào, ReadFluent tự tách câu/từ, hiện phiên âm IPA + nghĩa tiếng Việt dưới mỗi từ, đọc to bằng giọng máy kiểu karaoke (tô sáng đúng từ đang đọc), và có tính năng Shadowing (nghe rồi nói đuổi ngay) ghi âm + chấm điểm độ chính xác phát âm." }
+    },
+    {
+      "@type": "Question",
+      "name": "Shadowing (luyện nói đuổi) trong ReadFluent là gì?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Shadowing là phương pháp nghe 1 câu tiếng Anh rồi lặp lại ngay theo đúng ngữ điệu, tốc độ. ReadFluent tự ghi âm giọng người học ngay sau khi app đọc xong 1 câu, rồi so sánh với văn bản gốc để chấm điểm độ chính xác, giúp luyện phản xạ nói tự nhiên hơn." }
+    },
+    {
+      "@type": "Question",
+      "name": "ReadFluent có phù hợp cho người Việt mất gốc tiếng Anh không?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Có. ReadFluent được thiết kế riêng cho người Việt học tiếng Anh, có sẵn 466+ bài mẫu theo nhiều chủ đề/ngành nghề ở 3 cấp độ (dễ/trung bình/khó), bảng 17 cặp âm khó người Việt hay nhầm (th/s, r/l, v/w...), và nghĩa tiếng Việt hiện sẵn dưới mỗi từ tiếng Anh." }
+    },
+    {
+      "@type": "Question",
+      "name": "ReadFluent có dùng được trên điện thoại không?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Có, giao diện ReadFluent được tối ưu riêng cho cả máy tính và điện thoại di động, chạy ngay trên trình duyệt điện thoại mà không cần cài app." }
+    }
+  ]
+}
+</script>
+
 <!-- ================================================================
      THƯ VIỆN DÙNG QUA CDN (vẫn chỉ 1 file HTML duy nhất, không cần cài gì
      cục bộ — chỉ cần máy có Internet khi tải trang để lấy 3 tài nguyên này):
