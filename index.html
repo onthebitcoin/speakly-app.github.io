@@ -10489,7 +10489,26 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       const chosenIdxsSorted = Array.from(chosenSet).sort((a, b) => a - b);
       return chosenIdxsSorted.map(i => allSentences[i]).join("\n\n");
     });
-    appendToInputText(blocks.join("\n\n"));
+    const insertedBlock = blocks.join("\n\n");
+    // Nếu ô nhập ĐANG CÓ nội dung khác, hỏi rõ THAY THẾ hay CHÈN THÊM vào
+    // cuối — trước đây LUÔN tự động cộng dồn (append) mà không hỏi, dễ gây
+    // hiểu lầm (tưởng chọn bài mới sẽ thay hẳn, té ra bị nối thêm vào cuối
+    // nội dung cũ không liên quan). Dùng confirm() 2 lựa chọn giống hệt quy
+    // ước đã có ở "Làm Quiz ngay"/"Ngẫu nhiên" (xem các chỗ confirm() khác
+    // trong file) — OK = Thay thế, Cancel = Chèn thêm, không cần UI mới.
+    const current = inputText.value.trim();
+    if (current && current !== insertedBlock.trim()) {
+      const replaceInstead = confirm(
+        "Ô nhập đang có nội dung khác.\n\nBấm OK để THAY THẾ bằng lựa chọn mới này, hoặc Cancel để CHÈN THÊM vào cuối nội dung đang có (giữ cả 2)."
+      );
+      if (replaceInstead) {
+        inputText.value = insertedBlock;
+      } else {
+        appendToInputText(insertedBlock);
+      }
+    } else {
+      appendToInputText(insertedBlock);
+    }
     saveState();
     samplePickerSelections.clear();
     closeSamplePicker();
