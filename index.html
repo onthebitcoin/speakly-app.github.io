@@ -2047,12 +2047,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
      xám rất lớn phía dưới footer khi bài ngắn, nhìn mất cân đối). -->
 <footer id="appFooter" class="mt-auto border-t border-slate-200/80 dark:border-slate-800 py-7 px-4 text-center text-xs text-slate-500 dark:text-slate-400 print:hidden">
   <div class="max-w-6xl mx-auto space-y-3">
-    <div class="flex items-center justify-center gap-2">
-      <div class="w-7 h-7 rounded-lg bg-[var(--accent-600)] flex items-center justify-center flex-none">
-        <i data-lucide="book-open-check" class="w-4 h-4 text-white"></i>
-      </div>
-      <span class="font-semibold text-slate-600 dark:text-slate-300">ReadFluent</span>
-    </div>
+    <!-- Badge "Miễn phí" — theo yêu cầu "nhấn mạnh chổ all Miễn Phí":
+         tô đậm + màu xanh lá nổi bật nhất trong footer (khác hẳn các
+         dòng info màu xám nhạt xung quanh), để ai đọc lướt cũng thấy
+         ngay app không thu phí/không giới hạn, TRƯỚC KHI đọc tới lời
+         mời cà phê — tránh hiểu lầm "mời cà phê" nghĩa là phải trả tiền
+         mới dùng được. Bỏ hẳn khối logo+"ReadFluent" cũ theo yêu cầu. -->
+    <p class="font-semibold text-emerald-600 dark:text-emerald-400" data-i18n="footer_free_badge">✅ Hoàn toàn MIỄN PHÍ — không quảng cáo, không giới hạn tính năng</p>
     <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
       <a href="https://www.facebook.com/thanhnguyen0310/" target="_blank" rel="noopener noreferrer"
          class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[var(--accent-600)] transition">
@@ -2073,16 +2074,14 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <span>0862 783 998</span>
       </a>
     </div>
-    <!-- BUG THẬT trên mobile (phát hiện qua browser_exec + screenshot thật):
-         trước đây CẢ 5 mảnh (icon, "Buy me a coffee ☕", "Techcombank",
-         số TK, "(Nguyen Ngoc Thanh)") nhét chung 1 <span inline-flex>
-         DUY NHẤT không có flex-wrap riêng — ở màn hẹp 375px, trình duyệt
-         không đủ chỗ nên tự NGẮT DÒNG ngay TRONG CHỮ "Buy me a / coffee"
-         (giữa 1 cụm từ), rất xấu và khó đọc, dù hàng Facebook/điện thoại
-         phía trên vẫn gọn bình thường. Fix: tách thành 1 HÀNG RIÊNG, mỗi
-         mảnh là 1 flex-item riêng + whitespace-nowrap — giờ chỉ xuống
-         dòng GIỮA các cụm (vd xuống dòng trước "Techcombank"), không bao
-         giờ vỡ giữa 1 cụm chữ nữa. -->
+    <!-- BUG THẬT trên mobile (đã fix trước đây): tách mỗi mảnh thành 1
+         flex-item riêng + whitespace-nowrap để chỉ xuống dòng GIỮA các
+         cụm (vd trước "Techcombank"), không vỡ giữa 1 cụm chữ.
+         Thêm câu mời phía trước (data-i18n="footer_coffee_ask") theo
+         yêu cầu "ghi sao cho hay để họ có học thì buy a cup coffee" —
+         gắn trực tiếp với lợi ích đã nhận được (học tiến bộ) rồi mới
+         mời, thay vì mời cà phê trống không không có lý do. -->
+    <p class="text-slate-400 dark:text-slate-500" data-i18n="footer_coffee_ask">Nếu app giúp bạn học tiến bộ, hãy</p>
     <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
       <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
         <i data-lucide="coffee" class="w-3.5 h-3.5 flex-none"></i>
@@ -5623,6 +5622,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       footer_made_by: "Được làm bởi", footer_contact: "Liên hệ:",
       footer_coffee: "Thấy app hữu ích? Mời mình 1 ly cà phê ☕ — Techcombank",
       footer_facebook: "Facebook", footer_coffee_short: "Buy me a coffee ☕",
+      footer_free_badge: "✅ Hoàn toàn MIỄN PHÍ — không quảng cáo, không giới hạn tính năng",
+      footer_coffee_ask: "Nếu app giúp bạn học tiến bộ, hãy",
       mp_choose_other_pair: "Chọn cặp âm khác",
       alphabet_picker_desc: "Chọn chữ cái muốn luyện — có thể chọn vài chữ thôi, không cần học hết 26 chữ cùng lúc.",
       select_all_btn: "Chọn tất cả", clear_selection_btn: "Bỏ chọn hết",
@@ -5864,6 +5865,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       footer_made_by: "Made by", footer_contact: "Contact:",
       footer_coffee: "Found the app useful? Buy me a coffee ☕ — Techcombank",
       footer_facebook: "Facebook", footer_coffee_short: "Buy me a coffee ☕",
+      footer_free_badge: "✅ Completely FREE — no ads, no feature limits",
+      footer_coffee_ask: "If this app helped you improve, please",
       mp_choose_other_pair: "Choose a different pair",
       alphabet_picker_desc: "Choose the letters you want to practice — you can pick just a few, no need to learn all 26 at once.",
       select_all_btn: "Select All", clear_selection_btn: "Clear Selection",
@@ -6140,6 +6143,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       footer_contact: "联系方式：",
       footer_coffee: "觉得这个应用有用吗？请我喝杯咖啡 ☕ — Techcombank",
       footer_facebook: "Facebook", footer_coffee_short: "请我喝咖啡 ☕",
+      footer_free_badge: "✅ 完全免费 — 无广告，无功能限制",
+      footer_coffee_ask: "如果这个应用帮你进步了，欢迎",
       mp_choose_other_pair: "选择其他易混音对",
       alphabet_picker_desc: "选择想练习的字母——可以只选几个，不必一次学完26个。",
       select_all_btn: "全选",
