@@ -675,15 +675,11 @@
     .shadow-turn-mini { width: 28px; height: 28px; }
     .shadow-turn-mini-inner { width: 21px; height: 21px; font-size: .64rem; }
   }
-  /* Nút Dừng nổi — chỉ hiện khi đang đọc (is-reading) VÀ không ở Tập trung
-     (focus-active đã có nút Dừng cố định riêng ở đáy màn hình). CHỈ cần
-     trên DESKTOP: trên mobile (<640px) thanh công cụ chính #resultsToolbar
-     đã tự "position:fixed" ở đáy màn hình (xem media query bên dưới) nên
-     nút Dừng ở đó LUÔN sẵn sàng rồi, thêm nút nổi sẽ chỉ dư thừa/chồng lấn. */
-  body.is-reading:not(.focus-active) #floatingStopBtn { display: inline-flex; }
-  @media (max-width: 639px) {
-    #floatingStopBtn { display: none !important; }
-  }
+  /* Nút Dừng nổi — ĐÃ BỊ BỎ hẳn theo yêu cầu "bỏ button dừng ở góc phải
+     đi" (trước đây hiện ở góc phải dưới khi đang đọc ngoài Tập trung).
+     Thanh công cụ chính (nút "Dừng"/"Dừng ngay" trong #resultsToolbar)
+     và nút Dừng cố định trong Tập trung (#exitFocusModeBtn) đã đủ dùng. -->
+
   /* Nút "Giữ để xem" của Shadowing MÙ — CHỈ hiện trên desktop/tablet rộng
      (giống quy tắc #floatingStopBtn/#floatingProgressBadge: mobile đã có
      #resultsToolbar cố định đáy màn hình, thêm nút nổi dễ chồng lấn).
@@ -3492,13 +3488,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   </div>
 </div>
 
-<!-- Nút "Dừng" NỔI, LUÔN hiện khi đang đọc (CSS: body.is-reading) và KHÔNG
-     ở chế độ Tập trung (focus mode đã có nút Dừng CỐ ĐỊNH ở đáy rồi, tránh
-     2 nút dư thừa) — chỗ dừng tiện tay mọi lúc, không cần cuộn lên tìm
-     thanh công cụ chính (vấn đề thực tế với văn bản dài/Shadowing). -->
-<button id="floatingStopBtn" aria-label="Dừng đọc ngay" class="hidden fixed bottom-5 right-5 z-40 items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm px-4 py-3 rounded-full shadow-lg shadow-rose-600/30 transition active:scale-95">
-  <i data-lucide="square" class="w-4 h-4"></i> Dừng
-</button>
+<!-- Nút "Dừng" nổi — ĐÃ BỊ BỎ theo yêu cầu "bỏ button dừng ở góc phải đi".
+     Xem comment CSS phía trên tại vị trí trước đây định nghĩa hiện/ẩn. -->
 <!-- Nút "Giữ để xem" — CHỈ hiện khi ĐANG luyện Shadowing MÙ (ẩn chữ).
      Giữ (mousedown/touchstart) để XEM TẠM câu đang luyện khi thực sự bí,
      thả ra (mouseup/touchend) là mờ lại ngay — xem applyShadowingBlindOverlay().
@@ -13628,8 +13619,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   playAllBtn.addEventListener("click", playAll);
   repeatAllBtn.addEventListener("click", repeatAll);
   stopAllBtn.addEventListener("click", stopAll);
-  const floatingStopBtnEl = document.getElementById("floatingStopBtn");
-  if (floatingStopBtnEl) floatingStopBtnEl.addEventListener("click", stopAll);
+  // #floatingStopBtn đã bị bỏ hẳn (xem comment HTML/CSS tại vị trí cũ) —
+  // bỏ luôn 2 dòng gắn listener dư thừa cho nó.
   const floatingProgressBadgeText = document.getElementById("floatingProgressBadgeText");
   copyAllBtn.addEventListener("click", () => { copyAll(); moreActionsMenu.classList.add("hidden"); });
   downloadBtn.addEventListener("click", () => { downloadAll(); moreActionsMenu.classList.add("hidden"); });
