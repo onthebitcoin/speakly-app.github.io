@@ -3121,23 +3121,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div id="samplePickerList" class="flex-1 min-h-0 overflow-y-auto px-5 py-3 space-y-1.5 text-[0.95rem]"></div>
     </div>
 
-    <!-- Footer — 2 nút RÕ RÀNG thay vì 1 nút + hộp thoại confirm() hỏi
-         thêm (đọc rối, chữ dài dòng): "Chèn thêm" (giữ nguyên nội dung cũ,
-         nối thêm vào cuối — AN TOÀN, không mất gì) và "Thay thế" (xoá hẳn
-         nội dung cũ, thay bằng lựa chọn mới) — người dùng tự bấm ĐÚNG ý
-         muốn ngay từ đầu, không cần đọc thêm hộp thoại nào nữa. Khi ô nhập
-         đang TRỐNG, bấm nút nào cũng cho kết quả giống hệt nhau (không có
-         gì để mất) nên không cần ẩn/hiện nút tuỳ trạng thái — đơn giản hơn. -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex-none">
+    <!-- Footer — CHỈ 1 nút DUY NHẤT "Dùng bài này" — bỏ hẳn lựa chọn "Chèn
+         thêm" (nối nhiều bài/câu cộng dồn) theo phản hồi "đang số là 1 bài
+         thì dùng bài đó thôi, làm đơn giản dễ hiểu": thực tế gần như luôn
+         chỉ làm việc với 1 bài tại 1 thời điểm, có 2 nút (hay trước đó là
+         1 nút + hộp thoại hỏi thêm) chỉ gây rối không cần thiết. Bấm nút
+         này LUÔN thay thế nội dung ô nhập bằng đúng câu/bài vừa tick — đơn
+         giản, dễ đoán, không cần hỏi gì thêm. -->
+    <div class="flex items-center justify-between gap-2.5 px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex-none">
       <span id="samplePickerCount" class="text-sm font-semibold text-slate-500 dark:text-slate-400 flex-none truncate">Đã chọn: 0 câu</span>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-none">
         <div class="relative">
-          <button id="samplePickerMoreBtn" type="button" aria-label="Thêm tuỳ chọn" data-tip="Thêm" class="flex-none w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 dark:text-slate-400 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
+          <button id="samplePickerMoreBtn" type="button" aria-label="Thêm tuỳ chọn" data-tip="Thêm" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 dark:text-slate-400 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
             <i data-lucide="more-horizontal" class="w-[18px] h-[18px]"></i>
           </button>
           <div id="samplePickerMoreMenu" class="hidden absolute right-0 bottom-full mb-1.5 w-56 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30">
             <!-- NGẪU NHIÊN — người mới (61 bài mẫu) dễ bị "tê liệt lựa
-                 chọn", không biết chọn bài nào. 1 bấm tự chọn + chèn luôn. -->
+                 chọn", không biết chọn bài nào. 1 bấm tự chọn & chèn luôn. -->
             <button id="samplePickerRandomBtn" type="button" class="w-full flex items-center gap-2 px-3.5 py-2 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-[var(--bg-subtle)] transition">
               🎲 Chọn ngẫu nhiên &amp; chèn luôn
             </button>
@@ -3151,11 +3151,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
             </button>
           </div>
         </div>
-        <button id="samplePickerAppendBtn" class="flex-1 sm:flex-none justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm px-4 py-2.5 rounded-xl transition active:scale-95" aria-label="Chèn thêm vào cuối nội dung đang có trong ô nhập, không xoá gì">
-          <i data-lucide="plus" class="w-4 h-4"></i> Chèn thêm
-        </button>
-        <button id="samplePickerReplaceBtn" class="flex-1 sm:flex-none justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-4 py-2.5 rounded-xl transition active:scale-95" aria-label="Thay thế hẳn nội dung đang có trong ô nhập bằng lựa chọn này">
-          <i data-lucide="replace" class="w-4 h-4"></i> Thay thế
+        <button id="samplePickerReplaceBtn" class="justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition active:scale-95" aria-label="Dùng bài/câu đã tick, thay cho nội dung đang có trong ô nhập">
+          <i data-lucide="check" class="w-4 h-4"></i> Dùng bài này
         </button>
       </div>
     </div>
@@ -3513,7 +3510,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerClearBtn   = document.getElementById("samplePickerClearBtn");
   const samplePickerClearInputBtn = document.getElementById("samplePickerClearInputBtn");
   const samplePickerRandomBtn = document.getElementById("samplePickerRandomBtn");
-  const samplePickerAppendBtn  = document.getElementById("samplePickerAppendBtn");
   const samplePickerReplaceBtn = document.getElementById("samplePickerReplaceBtn");
   const samplePickerSelectAllCb    = document.getElementById("samplePickerSelectAllCb");
   const samplePickerSelectAllLabel = document.getElementById("samplePickerSelectAllLabel");
@@ -10067,16 +10063,6 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   // ----------------------------------------------------------------------
   processBtn.addEventListener("click", processText);
 
-  // Nối thêm 1 khối văn bản vào CUỐI ô nhập hiện có, cách bằng 1 dòng
-  // trống (coi là đoạn mới) — dùng CHUNG cho mọi cách chèn từ popup "Bài
-  // mẫu" (chọn trọn bài hay chọn lẻ từng câu), đảm bảo luôn cộng dồn nhất
-  // quán, không bao giờ ghi đè làm mất nội dung đã có.
-  function appendToInputText(block) {
-    inputText.value = inputText.value.trim().length > 0
-      ? inputText.value.replace(/\s+$/, "") + "\n\n" + block
-      : block;
-  }
-
   // ------------------------------------------------------------------
   // "CHỌN CÂU" — khác dropdown "Bài mẫu..." (nạp NGUYÊN 1 bài, thay hết ô
   // nhập): popup này tách mỗi bài mẫu ra TỪNG CÂU, cho tick chọn 1/2/3...
@@ -10418,11 +10404,9 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   function updateSamplePickerCount() {
     const n = samplePickerSelections.size;
     samplePickerCount.textContent = "Đã chọn: " + n + " câu";
-    [samplePickerAppendBtn, samplePickerReplaceBtn].forEach(btn => {
-      btn.disabled = n === 0;
-      btn.classList.toggle("opacity-50", n === 0);
-      btn.classList.toggle("cursor-not-allowed", n === 0);
-    });
+    samplePickerReplaceBtn.disabled = n === 0;
+    samplePickerReplaceBtn.classList.toggle("opacity-50", n === 0);
+    samplePickerReplaceBtn.classList.toggle("cursor-not-allowed", n === 0);
   }
 
   function openSamplePicker(levelFilter, genreFilter) {
@@ -10504,19 +10488,11 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     });
     return blocks.join("\n\n");
   }
-  // "Chèn thêm" — AN TOÀN, giữ nguyên nội dung cũ, nối thêm vào cuối. "Thay
-  // thế" — xoá hẳn nội dung cũ, thay bằng lựa chọn mới. 2 nút tách riêng,
-  // rõ ràng ngay từ đầu, thay cho 1 nút + hộp thoại confirm() hỏi thêm lúc
-  // trước (đọc dài dòng, dễ rối) — theo phản hồi "làm đơn giản hơn, đọc
-  // nghe loạn". Khi ô nhập đang trống, cả 2 nút cho kết quả giống hệt nhau.
-  samplePickerAppendBtn.addEventListener("click", () => {
-    const block = buildSelectedSampleBlock();
-    if (block === null) return;
-    appendToInputText(block);
-    saveState();
-    samplePickerSelections.clear();
-    closeSamplePicker();
-  });
+  // CHỈ 1 nút "Dùng bài này" — LUÔN thay thế nội dung ô nhập bằng đúng
+  // câu/bài vừa tick, không còn lựa chọn "Chèn thêm" (cộng dồn nhiều bài)
+  // theo phản hồi "đang số là 1 bài thì dùng bài đó thôi, làm đơn giản dễ
+  // hiểu" — bớt hẳn 1 quyết định không cần thiết cho trường hợp phổ biến
+  // nhất (chỉ làm việc với 1 bài tại 1 thời điểm).
   samplePickerReplaceBtn.addEventListener("click", () => {
     const block = buildSelectedSampleBlock();
     if (block === null) return;
