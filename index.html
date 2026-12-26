@@ -10106,11 +10106,17 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     e.stopPropagation();
     samplePickerGenreMenu.classList.add("hidden");
     samplePickerLevelMenu.classList.toggle("hidden");
+    // "left-0" chỉ an toàn khi nút nằm sát mép trái màn hình — nút này nằm
+    // GIỮA hàng filter nên trên mobile hẹp menu có thể tràn khỏi mép phải
+    // (lỗi thực tế đã gặp: chữ bị cắt). Dịch lại cho nằm trọn viewport.
+    if (!samplePickerLevelMenu.classList.contains("hidden")) clampMenuToViewport(samplePickerLevelMenu);
   });
   samplePickerGenreBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     samplePickerLevelMenu.classList.add("hidden");
     samplePickerGenreMenu.classList.toggle("hidden");
+    // cùng lý do như samplePickerLevelMenu ở trên — clamp lại trong viewport.
+    if (!samplePickerGenreMenu.classList.contains("hidden")) clampMenuToViewport(samplePickerGenreMenu);
   });
   samplePickerMoreBtn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -12721,6 +12727,10 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   focusSettingsBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     focusSettingsPanel.classList.toggle("hidden");
+    // panel neo "right-0" vào nút nằm GIỮA thanh header (không phải mép màn
+    // hình) nên trên màn hình hẹp có thể tràn/bị cắt bên trái — dịch lại
+    // cho nằm trọn trong viewport (xem clampMenuToViewport ở trên).
+    if (!focusSettingsPanel.classList.contains("hidden")) clampMenuToViewport(focusSettingsPanel);
   });
   document.addEventListener("click", (e) => {
     if (!focusSettingsPanel.classList.contains("hidden") && !focusSettingsPanel.contains(e.target) && e.target !== focusSettingsBtn && !focusSettingsBtn.contains(e.target)) {
