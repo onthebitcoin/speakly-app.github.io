@@ -1849,8 +1849,8 @@
          văn bản" + 3 nút phụ icon-only (Bài mẫu/Nhập từ link/Xoá hết, có
          tooltip qua data-tip, không chiếm chỗ bằng chữ nữa) + 1 nút "Cài
          đặt" (gear) duy nhất gộp TẤT CẢ tuỳ chọn ít dùng (nghe trước, tốc
-         độ đọc, nghỉ câu/đoạn, giọng đọc, số câu/khối, cỡ chữ) vào 1 khung
-         thu gọn #inputSettingsPanel — ẩn mặc định, bấm gear để mở/đóng
+         độ đọc, nghỉ câu/đoạn, giọng đọc, số câu/khối, cỡ chữ) vào MODAL
+         #inputSettingsOverlay — bấm gear để mở, không chiếm chỗ khi đóng
          (xem JS gần cuối file). Giữ NGUYÊN mọi id phần tử bên trong (kể cả
          rateSettingGroup/voiceSettingGroup — 2 khối này còn bị JS DI
          CHUYỂN TẠM sang modal #resultsSettingsOverlay lúc đọc bài, xem
@@ -1928,92 +1928,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 (Mẹo: để trống 1 dòng giữa các đoạn để app nghỉ lâu hơn khi đọc toàn bộ.)"></textarea>
 
     <!-- ============================================================
-         KHUNG CÀI ĐẶT THU GỌN — gộp TẤT CẢ tuỳ chọn trước đây hiện sẵn
-         (nghe trước/tốc độ/nghỉ câu/nghỉ đoạn/giọng đọc/số câu mỗi khối/
-         cỡ chữ) vào 1 chỗ, ẨN MẶC ĐỊNH, mở ra khi bấm nút "Cài đặt" (gear)
-         phía trên — xem toggleInputSettingsPanel() ở JS. Giữ nguyên MỌI id
-         bên trong (rateSettingGroup/voiceSettingGroup vẫn bị JS di chuyển
-         tạm sang modal #resultsSettingsOverlay lúc đọc bài — không đổi gì
-         ở cơ chế đó, chỉ đổi NƠI nó nằm lúc KHÔNG bị di chuyển).
+         CÀI ĐẶT ĐỌC & HIỂN THỊ — bấm nút "Cài đặt" (gear) phía trên để MỞ
+         MODAL #inputSettingsOverlay (không còn khung thu gọn hiện/ẩn ngay
+         tại đây nữa) — nhất quán với các nơi cài đặt khác trong app (modal
+         #resultsSettingsOverlay, popover Focus Mode) và gọn hơn trên cả
+         desktop lẫn mobile. Nội dung thật nằm ở #inputSettingsPanel bên
+         trong modal đó (cuối file) — xem openInputSettingsModal() ở JS.
          ============================================================ -->
-    <div id="inputSettingsPanel" class="hidden mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
-      <!-- NGHE TRƯỚC KHI XEM CHỮ (tuỳ chọn, mặc định TẮT) — luyện kỹ năng
-           NGHE HIỂU thực sự: nếu bật, sau khi xử lý xong văn bản sẽ bị làm
-           mờ (blur) ngay, người dùng phải bấm "Đọc toàn bộ" ở thanh công cụ
-           để NGHE trước, rồi mới bấm nút lộ chữ ra để đọc/kiểm tra lại. Nếu
-           tắt (mặc định) thì hành vi y hệt trước giờ. Xem
-           activateListenFirstMode()/revealListenFirstText() ở phần JS, và
-           maybeActivateListenFirstMode() được gọi cuối processText(). -->
-      <label class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 cursor-pointer select-none w-fit">
-        <input type="checkbox" id="listenFirstToggle" class="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--accent-600)] focus:ring-[var(--accent-500)]">
-        <span><span data-i18n="listen_first_label">🎧 Nghe trước khi xem chữ</span> <span class="text-slate-400 dark:text-slate-500" data-i18n="listen_first_sub">(luyện nghe hiểu, không bắt buộc)</span></span>
-      </label>
-      <div class="grid grid-cols-2 gap-2.5 lg:flex lg:flex-nowrap lg:items-center lg:gap-3">
-        <div id="rateSettingGroup" class="lg:flex-1 lg:min-w-0">
-          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-            <span class="flex items-center gap-1 truncate"><i data-lucide="gauge" class="w-3 h-3 flex-none"></i> <span class="truncate" data-i18n="rate_label">Tốc độ đọc</span></span>
-            <span id="rateValue" class="flex-none text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.0×</span>
-          </div>
-          <input type="range" id="rateInput" min="0.3" max="2.5" step="0.1" value="1.0" class="w-full" aria-label="Tốc độ đọc, từ chậm đến nhanh">
-        </div>
-        <div class="lg:flex-1 lg:min-w-0">
-          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-            <span class="flex items-center gap-1 truncate"><i data-lucide="pause" class="w-3 h-3 flex-none"></i> <span class="truncate" data-i18n="sentence_pause_label">Nghỉ giữa câu</span></span>
-            <span id="sentencePauseValue" class="flex-none text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">0.4s</span>
-          </div>
-          <input type="range" id="sentencePauseInput" min="0" max="5" step="0.1" value="0.4" class="w-full" aria-label="Nghỉ giữa câu, từ ngắn đến dài">
-        </div>
-        <div class="lg:flex-1 lg:min-w-0">
-          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-            <span class="flex items-center gap-1 truncate"><i data-lucide="pause-octagon" class="w-3 h-3 flex-none"></i> <span class="truncate" data-i18n="paragraph_pause_label">Nghỉ giữa đoạn</span></span>
-            <span id="paragraphPauseValue" class="flex-none text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.2s</span>
-          </div>
-          <input type="range" id="paragraphPauseInput" min="0" max="8" step="0.1" value="1.2" class="w-full" aria-label="Nghỉ giữa đoạn, từ ngắn đến dài">
-        </div>
-        <div id="voiceSettingGroup" class="lg:flex-1 lg:min-w-0">
-          <div class="flex items-center text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
-            <span class="flex items-center gap-1"><i data-lucide="mic" class="w-3 h-3 flex-none"></i> <span data-i18n="voice_label">Giọng đọc</span></span>
-          </div>
-          <!-- Dropdown TUỲ CHỈNH thay cho <select> gốc của trình duyệt (danh
-               sách giọng hệ thống dài, giao diện native xấu/không style được)
-               — mỗi giọng hiện thành 1 dòng đẹp có dấu tick khi đang chọn +
-               nút 🔊 nghe thử nhanh ngay trong danh sách, không cần chọn rồi
-               mới biết giọng đó nghe thế nào. -->
-          <div class="relative">
-            <button id="voiceSelectBtn" type="button" class="w-full flex items-center justify-between gap-2 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-lg pl-3 pr-2.5 py-1.5 transition focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]">
-              <span id="voiceSelectLabel" class="truncate" data-i18n="voice_default">Mặc định hệ thống</span>
-              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
-            </button>
-            <div id="voiceSelectMenu" class="hidden absolute left-0 right-0 sm:w-80 top-full mt-1.5 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30 max-h-72 overflow-y-auto"></div>
-          </div>
-        </div>
-        <!-- "Số câu/khối" + "Cỡ chữ" — trước đây là hàng RIÊNG bên dưới,
-             giờ gộp CHUNG 1 hàng với 4 mục trên ở desktop (lg:) theo yêu
-             cầu "cho gọn, 1 hàng thôi" — lg:flex-none để giữ nguyên kích
-             thước nhỏ gọn (không giãn ra chiếm chỗ như 4 mục có thanh
-             trượt). Trên mobile vẫn nằm ở 2 ô cuối của lưới 2 cột, y hệt
-             vị trí "hàng riêng bên dưới" cũ về mặt thị giác. -->
-        <div class="flex items-center gap-1 bg-[var(--bg-card)] rounded-lg px-1.5 py-1 lg:flex-none" aria-label="Số câu gộp mỗi khối hiển thị">
-          <i data-lucide="split" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
-          <div id="groupSizeToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
-            <button type="button" class="group-size-btn" data-size="1" aria-label="1 câu mỗi khối" data-tip="1 câu/khối">1</button>
-            <button type="button" class="group-size-btn" data-size="2" aria-label="2 câu mỗi khối" data-tip="2 câu/khối">2</button>
-            <button type="button" class="group-size-btn" data-size="3" aria-label="3 câu mỗi khối" data-tip="3 câu/khối">3</button>
-            <button type="button" class="group-size-btn" data-size="4" aria-label="4 câu mỗi khối" data-tip="4 câu/khối">4</button>
-          </div>
-        </div>
-        <div class="flex items-center gap-1 bg-[var(--bg-card)] rounded-lg px-1.5 py-1 lg:flex-none" aria-label="Cỡ chữ hiển thị">
-          <i data-lucide="case-sensitive" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
-          <div id="fontScaleToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
-            <button type="button" class="font-scale-btn" data-scale="0.9" style="font-size:.68rem" aria-label="Nhỏ" data-tip="Nhỏ">A</button>
-            <button type="button" class="font-scale-btn" data-scale="1" style="font-size:.8rem" aria-label="Vừa" data-tip="Vừa">A</button>
-            <button type="button" class="font-scale-btn" data-scale="1.2" style="font-size:.94rem" aria-label="Lớn" data-tip="Lớn">A</button>
-            <button type="button" class="font-scale-btn" data-scale="1.4" style="font-size:1.08rem" aria-label="Rất lớn" data-tip="Rất lớn">A</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <p id="status" class="text-sm text-[var(--accent-600)] dark:text-[var(--accent-400)] mt-3 min-h-[20px] flex items-center gap-2 flex-wrap"></p>
     </div>
   </section>
@@ -3377,6 +3298,104 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   </div>
 </div>
 
+<!-- MODAL CÀI ĐẶT ĐỌC & HIỂN THỊ cho KHUNG NHẬP (trước khi xử lý văn bản)
+     — bấm nút "Cài đặt" (gear) cạnh ô nhập để mở. Gộp TẤT CẢ tuỳ chọn:
+     nghe trước/tốc độ/nghỉ câu/nghỉ đoạn/giọng đọc/số câu mỗi khối/cỡ chữ
+     vào ĐÂY thay vì khung thu gọn hiện/ẩn ngay dưới ô nhập như trước — vừa
+     gọn hơn, vừa nhất quán với #resultsSettingsOverlay/popover Focus Mode.
+     #inputSettingsPanel bên trong là nơi SỐNG THẬT của rateSettingGroup/
+     voiceSettingGroup (2 khối này vẫn bị JS di chuyển TẠM sang
+     #resultsSettingsOverlay/#focusSettingsPanel khi đọc kết quả/Tập trung
+     — không đổi gì ở cơ chế đó, chỉ đổi NƠI chúng nằm lúc không bị chuyển).
+     Xem openInputSettingsModal()/closeInputSettingsModal() ở JS. -->
+<div id="inputSettingsOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
+      <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[var(--accent-500)]"></i> <span data-i18n="input_settings_modal_title">Cài đặt đọc & hiển thị</span>
+      </h3>
+      <button id="inputSettingsCloseBtn" aria-label="Đóng" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="inputSettingsPanel" class="px-5 py-4 space-y-4 overflow-y-auto flex-1 min-h-0">
+      <!-- NGHE TRƯỚC KHI XEM CHỮ (tuỳ chọn, mặc định TẮT) — luyện kỹ năng
+           NGHE HIỂU thực sự: nếu bật, sau khi xử lý xong văn bản sẽ bị làm
+           mờ (blur) ngay, người dùng phải bấm "Đọc toàn bộ" ở thanh công cụ
+           để NGHE trước, rồi mới bấm nút lộ chữ ra để đọc/kiểm tra lại. Nếu
+           tắt (mặc định) thì hành vi y hệt trước giờ. Xem
+           activateListenFirstMode()/revealListenFirstText() ở phần JS, và
+           maybeActivateListenFirstMode() được gọi cuối processText(). -->
+      <label class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 cursor-pointer select-none w-fit">
+        <input type="checkbox" id="listenFirstToggle" class="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--accent-600)] focus:ring-[var(--accent-500)]">
+        <span><span data-i18n="listen_first_label">🎧 Nghe trước khi xem chữ</span> <span class="text-slate-400 dark:text-slate-500" data-i18n="listen_first_sub">(luyện nghe hiểu, không bắt buộc)</span></span>
+      </label>
+      <div class="grid grid-cols-2 gap-2.5 lg:flex lg:flex-nowrap lg:items-center lg:gap-3">
+        <div id="rateSettingGroup" class="lg:flex-1 lg:min-w-0">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+            <span class="flex items-center gap-1 truncate"><i data-lucide="gauge" class="w-3 h-3 flex-none"></i> <span class="truncate" data-i18n="rate_label">Tốc độ đọc</span></span>
+            <span id="rateValue" class="flex-none text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.0×</span>
+          </div>
+          <input type="range" id="rateInput" min="0.3" max="2.5" step="0.1" value="1.0" class="w-full" aria-label="Tốc độ đọc, từ chậm đến nhanh">
+        </div>
+        <div class="lg:flex-1 lg:min-w-0">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+            <span class="flex items-center gap-1 truncate"><i data-lucide="pause" class="w-3 h-3 flex-none"></i> <span class="truncate" data-i18n="sentence_pause_label">Nghỉ giữa câu</span></span>
+            <span id="sentencePauseValue" class="flex-none text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">0.4s</span>
+          </div>
+          <input type="range" id="sentencePauseInput" min="0" max="5" step="0.1" value="0.4" class="w-full" aria-label="Nghỉ giữa câu, từ ngắn đến dài">
+        </div>
+        <div class="lg:flex-1 lg:min-w-0">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+            <span class="flex items-center gap-1 truncate"><i data-lucide="pause-octagon" class="w-3 h-3 flex-none"></i> <span class="truncate" data-i18n="paragraph_pause_label">Nghỉ giữa đoạn</span></span>
+            <span id="paragraphPauseValue" class="flex-none text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.2s</span>
+          </div>
+          <input type="range" id="paragraphPauseInput" min="0" max="8" step="0.1" value="1.2" class="w-full" aria-label="Nghỉ giữa đoạn, từ ngắn đến dài">
+        </div>
+        <div id="voiceSettingGroup" class="lg:flex-1 lg:min-w-0">
+          <div class="flex items-center text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+            <span class="flex items-center gap-1"><i data-lucide="mic" class="w-3 h-3 flex-none"></i> <span data-i18n="voice_label">Giọng đọc</span></span>
+          </div>
+          <!-- Dropdown TUỲ CHỈNH thay cho <select> gốc của trình duyệt (danh
+               sách giọng hệ thống dài, giao diện native xấu/không style được)
+               — mỗi giọng hiện thành 1 dòng đẹp có dấu tick khi đang chọn +
+               nút 🔊 nghe thử nhanh ngay trong danh sách, không cần chọn rồi
+               mới biết giọng đó nghe thế nào. -->
+          <div class="relative">
+            <button id="voiceSelectBtn" type="button" class="w-full flex items-center justify-between gap-2 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-lg pl-3 pr-2.5 py-1.5 transition focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]">
+              <span id="voiceSelectLabel" class="truncate" data-i18n="voice_default">Mặc định hệ thống</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 flex-none"></i>
+            </button>
+            <div id="voiceSelectMenu" class="hidden absolute left-0 right-0 sm:w-80 top-full mt-1.5 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30 max-h-72 overflow-y-auto"></div>
+          </div>
+        </div>
+        <!-- "Số câu/khối" + "Cỡ chữ" — gộp CHUNG 1 hàng với 4 mục trên ở
+             desktop (lg:) — lg:flex-none để giữ nguyên kích thước nhỏ gọn
+             (không giãn ra chiếm chỗ như 4 mục có thanh trượt). Trên
+             mobile nằm ở 2 ô cuối của lưới 2 cột. -->
+        <div class="flex items-center gap-1 bg-[var(--bg-card)] rounded-lg px-1.5 py-1 lg:flex-none" aria-label="Số câu gộp mỗi khối hiển thị">
+          <i data-lucide="split" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
+          <div id="groupSizeToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
+            <button type="button" class="group-size-btn" data-size="1" aria-label="1 câu mỗi khối" data-tip="1 câu/khối">1</button>
+            <button type="button" class="group-size-btn" data-size="2" aria-label="2 câu mỗi khối" data-tip="2 câu/khối">2</button>
+            <button type="button" class="group-size-btn" data-size="3" aria-label="3 câu mỗi khối" data-tip="3 câu/khối">3</button>
+            <button type="button" class="group-size-btn" data-size="4" aria-label="4 câu mỗi khối" data-tip="4 câu/khối">4</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--bg-card)] rounded-lg px-1.5 py-1 lg:flex-none" aria-label="Cỡ chữ hiển thị">
+          <i data-lucide="case-sensitive" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
+          <div id="fontScaleToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
+            <button type="button" class="font-scale-btn" data-scale="0.9" style="font-size:.68rem" aria-label="Nhỏ" data-tip="Nhỏ">A</button>
+            <button type="button" class="font-scale-btn" data-scale="1" style="font-size:.8rem" aria-label="Vừa" data-tip="Vừa">A</button>
+            <button type="button" class="font-scale-btn" data-scale="1.2" style="font-size:.94rem" aria-label="Lớn" data-tip="Lớn">A</button>
+            <button type="button" class="font-scale-btn" data-scale="1.4" style="font-size:1.08rem" aria-label="Rất lớn" data-tip="Rất lớn">A</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Nút "Dừng" NỔI, LUÔN hiện khi đang đọc (CSS: body.is-reading) và KHÔNG
      ở chế độ Tập trung (focus mode đã có nút Dừng CỐ ĐỊNH ở đáy rồi, tránh
      2 nút dư thừa) — chỗ dừng tiện tay mọi lúc, không cần cuộn lên tìm
@@ -3648,18 +3667,28 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 
   const fullTextBlock       = document.getElementById("fullTextBlock");
 
-  // NÚT "CÀI ĐẶT" (gear) ở khung nhập — mở/đóng #inputSettingsPanel gộp
-  // nghe trước/tốc độ/nghỉ câu/nghỉ đoạn/giọng đọc/số câu mỗi khối/cỡ chữ.
-  // Theo yêu cầu đơn giản hoá: ẩn mặc định, không chiếm chỗ khi không cần.
-  const inputSettingsBtn   = document.getElementById("inputSettingsBtn");
-  const inputSettingsPanel = document.getElementById("inputSettingsPanel");
-  if (inputSettingsBtn && inputSettingsPanel) {
-    inputSettingsBtn.addEventListener("click", () => {
-      const nowOpen = inputSettingsPanel.classList.toggle("hidden") === false;
-      inputSettingsBtn.classList.toggle("active", nowOpen);
-      inputSettingsBtn.setAttribute("aria-expanded", nowOpen ? "true" : "false");
-      if (nowOpen && window.lucide) lucide.createIcons({ root: inputSettingsPanel });
-    });
+  // NÚT "CÀI ĐẶT" (gear) ở khung nhập — mở MODAL #inputSettingsOverlay gộp
+  // nghe trước/tốc độ/nghỉ câu/nghỉ đoạn/giọng đọc/số câu mỗi khối/cỡ chữ,
+  // thay vì khung thu gọn hiện/ẩn ngay dưới ô nhập như trước — nhất quán
+  // với #resultsSettingsOverlay/popover Focus Mode trên cả desktop & mobile.
+  const inputSettingsBtn     = document.getElementById("inputSettingsBtn");
+  const inputSettingsOverlay = document.getElementById("inputSettingsOverlay");
+  const inputSettingsCloseBtn = document.getElementById("inputSettingsCloseBtn");
+  function openInputSettingsModal() {
+    inputSettingsOverlay.classList.remove("hidden");
+    inputSettingsBtn.classList.add("active");
+    inputSettingsBtn.setAttribute("aria-expanded", "true");
+    if (window.lucide) lucide.createIcons({ root: inputSettingsOverlay });
+  }
+  function closeInputSettingsModal() {
+    inputSettingsOverlay.classList.add("hidden");
+    inputSettingsBtn.classList.remove("active");
+    inputSettingsBtn.setAttribute("aria-expanded", "false");
+  }
+  if (inputSettingsBtn && inputSettingsOverlay) {
+    inputSettingsBtn.addEventListener("click", openInputSettingsModal);
+    if (inputSettingsCloseBtn) inputSettingsCloseBtn.addEventListener("click", closeInputSettingsModal);
+    inputSettingsOverlay.addEventListener("click", (e) => { if (e.target === inputSettingsOverlay) closeInputSettingsModal(); });
   }
 
   // NGHE TRƯỚC KHI XEM CHỮ — xem comment HTML tại #listenFirstToggle.
@@ -4634,6 +4663,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       clear_btn: "Xoá hết",
       clear_btn_aria: "Xoá hết nội dung đã nhập",
       input_settings_btn: "Cài đặt", input_settings_btn_aria: "Cài đặt đọc & hiển thị",
+      input_settings_modal_title: "Cài đặt đọc & hiển thị",
       sample_search_placeholder: "Tìm bài mẫu theo tên...",
       input_hint_html: 'Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Xử lý văn bản"</b> ở trên để bắt đầu.',
       listen_first_label: "🎧 Nghe trước khi xem chữ",
@@ -4871,6 +4901,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       clear_btn: "Clear All",
       clear_btn_aria: "Clear all entered content",
       input_settings_btn: "Settings", input_settings_btn_aria: "Reading & display settings",
+      input_settings_modal_title: "Reading & display settings",
       sample_search_placeholder: "Search samples by title...",
       input_hint_html: 'Type or paste your passage in the box below, then click <b>"Process Text"</b> above to start.',
       listen_first_label: "🎧 Listen before seeing the text",
@@ -5123,6 +5154,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       clear_btn: "清空",
       clear_btn_aria: "清空已输入的内容",
       input_settings_btn: "设置", input_settings_btn_aria: "朗读与显示设置",
+      input_settings_modal_title: "朗读与显示设置",
       sample_search_placeholder: "按标题搜索范文...",
       listen_first_label: "🎧 先听后看文字",
       listen_first_sub: "（听力练习，非必须）",
