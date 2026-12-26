@@ -2710,6 +2710,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           </span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
         </button>
+        <button type="button" id="gameCardTrueFalse" class="game-hub-card">
+          <span class="game-hub-card-icon">✅</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_truefalse_title">Đúng hay Sai</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_truefalse_desc">Từ + nghĩa đưa ra có khớp không? Trả lời thật nhanh, 15 câu liên tiếp</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
+        <button type="button" id="gameCardOddOne" class="game-hub-card">
+          <span class="game-hub-card-icon">🔎</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_oddone_title">Tìm từ khác loại</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_oddone_desc">4 từ, 3 từ cùng nhóm chủ đề — tìm ra từ không cùng nhóm</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
       </div>
       <!-- MÀN GIỚI THIỆU trước khi chơi (Phản xạ nhanh) -->
       <div id="reactionGameIntroView" class="hidden text-center space-y-3">
@@ -2903,6 +2919,77 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <p id="sentenceResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
         <p id="sentenceResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
         <button id="sentenceRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
+      </div>
+
+      <!-- ===== TRÒ CHƠI 6: ĐÚNG HAY SAI (true/false) — MỚI.
+           Hiện 1 từ đã học + 1 nghĩa tiếng Việt (50% là nghĩa ĐÚNG của
+           từ đó, 50% là nghĩa của 1 từ KHÁC bị gán nhầm vào) — người học
+           bấm Đúng/Sai thật nhanh trước khi hết giờ. Nhịp nhanh hơn hẳn
+           Phản xạ nhanh (chỉ 2 lựa chọn, giới hạn thời gian ngắn hơn),
+           15 câu/lượt. Xem startTrueFalseGame()/TRUE_FALSE_POOL. -->
+      <div id="truefalseIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
+        <div class="text-4xl">✅</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="truefalse_intro_desc">1 từ tiếng Anh đã học + 1 nghĩa tiếng Việt — nghĩa đó có khớp với từ không? Bấm Đúng hoặc Sai thật nhanh trước khi hết giờ. 15 câu liên tiếp!</p>
+        <p id="truefalseHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400"></p>
+        <button id="truefalseStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
+      </div>
+      <div id="truefalsePlayView" class="hidden space-y-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="truefalseProgressText">Câu 1/15</span>
+          <span id="truefalseScoreText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">Điểm: 0</span>
+        </div>
+        <div class="h-1.5 bg-[var(--bg-subtle)] rounded-full overflow-hidden">
+          <div id="truefalseTimerBar" class="h-full bg-amber-500 rounded-full" style="width:100%"></div>
+        </div>
+        <p id="truefalseWord" class="text-2xl font-bold text-center text-slate-800 dark:text-slate-100 pt-3"></p>
+        <p id="truefalseWordIpa" class="text-sm text-center text-slate-400 dark:text-slate-500 min-h-[1.25rem]"></p>
+        <p id="truefalseMeaning" class="text-xl font-semibold text-center text-[var(--accent-600)] dark:text-[var(--accent-400)] py-2"></p>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="truefalseTrueBtn" class="py-4 rounded-xl text-lg font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 ring-1 ring-green-300 dark:ring-green-700 transition active:scale-95" data-i18n="truefalse_true_btn">✅ Đúng</button>
+          <button type="button" id="truefalseFalseBtn" class="py-4 rounded-xl text-lg font-bold bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 ring-1 ring-rose-300 dark:ring-rose-700 transition active:scale-95" data-i18n="truefalse_false_btn">❌ Sai</button>
+        </div>
+      </div>
+      <div id="truefalseResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl" id="truefalseResultEmoji"></div>
+        <p id="truefalseResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="truefalseResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
+        <button id="truefalseRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
+      </div>
+
+      <!-- ===== TRÒ CHƠI 7: TÌM TỪ KHÁC LOẠI (odd one out) — MỚI.
+           4 từ hiện ra: 3 từ rút từ CÙNG 1 nhóm chủ đề (WORD_LEARN_GROUPS,
+           vd "Màu sắc"), 1 từ rút từ nhóm KHÁC — bấm đúng từ không cùng
+           nhóm. Không cần tra từ điển/dịch (dữ liệu có sẵn từ nhóm từ),
+           nên hiện ngay không có khoảng chờ tải. 10 câu/lượt. Xem
+           startOddOneGame()/ODDONE_GROUPS. -->
+      <div id="oddoneIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
+        <div class="text-4xl">🔎</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="oddone_intro_desc">4 từ hiện ra, 3 từ cùng 1 nhóm chủ đề đã học (vd "Màu sắc") — bấm đúng từ KHÔNG cùng nhóm với 3 từ còn lại. 10 câu liên tiếp, mỗi câu có giới hạn thời gian!</p>
+        <p id="oddoneHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400"></p>
+        <button id="oddoneStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
+      </div>
+      <div id="oddonePlayView" class="hidden space-y-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="oddoneProgressText">Câu 1/10</span>
+          <span id="oddoneScoreText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">Điểm: 0</span>
+        </div>
+        <div class="h-1.5 bg-[var(--bg-subtle)] rounded-full overflow-hidden">
+          <div id="oddoneTimerBar" class="h-full bg-amber-500 rounded-full" style="width:100%"></div>
+        </div>
+        <p class="text-xs text-center text-slate-400 dark:text-slate-500" data-i18n="oddone_find_prompt">Từ nào KHÔNG cùng nhóm với 3 từ còn lại?</p>
+        <div id="oddoneOptions" class="grid grid-cols-2 gap-2"></div>
+      </div>
+      <div id="oddoneResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl" id="oddoneResultEmoji"></div>
+        <p id="oddoneResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="oddoneResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
+        <button id="oddoneRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
       </div>
     </div>
   </div>
@@ -7029,6 +7116,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_reactiongame_label: "Trò chơi phản xạ",
       progress_scramble_label: "Sắp xếp chữ", progress_memory_label: "Nối từ",
       progress_hangman_label: "Đoán chữ", progress_sentence_label: "Ghép câu",
+      progress_truefalse_label: "Đúng hay Sai", progress_oddone_label: "Tìm từ khác loại",
       progress_mode_listen: "chế độ Nghe & đoán từ", progress_mode_listenmeaning: "chế độ Nghe & đoán nghĩa", progress_mode_read: "chế độ Đọc",
       progress_storage_usage_prefix: "Đang dùng khoảng", progress_storage_usage_suffix: "trên trình duyệt này (giới hạn thường ~5-10MB mỗi trang).",
       progress_storage_usage_suffix_v2: "bộ nhớ trình duyệt cho phép (ước lượng theo thiết bị này).",
@@ -7055,6 +7143,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_hangman_desc: "Đoán từng chữ cái của 1 từ trước khi hết lượt đoán sai",
       games_hub_card_sentence_title: "Ghép câu",
       games_hub_card_sentence_desc: "Sắp xếp các từ bị xáo lộn thành 1 câu đúng, lấy từ bài mẫu",
+      games_hub_card_truefalse_title: "Đúng hay Sai",
+      games_hub_card_truefalse_desc: "Từ + nghĩa đưa ra có khớp không? Trả lời thật nhanh, 15 câu liên tiếp",
+      games_hub_card_oddone_title: "Tìm từ khác loại",
+      games_hub_card_oddone_desc: "4 từ, 3 từ cùng nhóm chủ đề — tìm ra từ không cùng nhóm",
       games_back_btn: "Chọn trò khác",
       loading_text: "Đang tải...",
       scramble_intro_desc: "Các chữ cái của 1 từ đã học bị xáo lộn — bấm từng ô chữ để ghép lại đúng thứ tự. Có gợi ý nghĩa tiếng Việt. 10 từ/lượt, mỗi từ có giới hạn thời gian!",
@@ -7071,6 +7163,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       sentence_intro_desc: "Các từ của 1 câu thật trong bài mẫu bị xáo lộn thứ tự — bấm từng từ để ghép lại đúng câu gốc. Có nút Gợi ý nếu bí. 5 câu/lượt, mỗi câu có giới hạn thời gian!",
       sentence_round_prefix: "Câu", sentence_score_prefix: "Điểm:", sentence_points_suffix: "điểm",
       sentence_high_score_prefix: "Điểm cao nhất",
+      truefalse_intro_desc: "1 từ tiếng Anh đã học + 1 nghĩa tiếng Việt — nghĩa đó có khớp với từ không? Bấm Đúng hoặc Sai thật nhanh trước khi hết giờ. 15 câu liên tiếp!",
+      truefalse_true_btn: "✅ Đúng", truefalse_false_btn: "❌ Sai",
+      truefalse_score_prefix: "Điểm:", truefalse_points_suffix: "điểm", truefalse_high_score_prefix: "Điểm cao nhất",
+      oddone_intro_desc: "4 từ hiện ra, 3 từ cùng 1 nhóm chủ đề đã học (vd \"Màu sắc\") — bấm đúng từ KHÔNG cùng nhóm với 3 từ còn lại. 10 câu liên tiếp, mỗi câu có giới hạn thời gian!",
+      oddone_find_prompt: "Từ nào KHÔNG cùng nhóm với 3 từ còn lại?",
+      oddone_score_prefix: "Điểm:", oddone_points_suffix: "điểm", oddone_high_score_prefix: "Điểm cao nhất",
       reactiongame_mode_meaning: "📖 Đọc & đoán nghĩa", reactiongame_mode_listen: "🎧 Nghe & đoán từ", reactiongame_mode_listenmeaning: "👂 Nghe & đoán nghĩa",
       reactiongame_mode_read_label: "chế độ Đọc", reactiongame_mode_listen_label: "chế độ Nghe & đoán từ", reactiongame_mode_listenmeaning_label: "chế độ Nghe & đoán nghĩa",
       reactiongame_desc_listen: "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!",
@@ -7302,6 +7400,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_reactiongame_label: "Reaction Game",
       progress_scramble_label: "Word Scramble", progress_memory_label: "Memory Match",
       progress_hangman_label: "Hangman", progress_sentence_label: "Sentence Builder",
+      progress_truefalse_label: "True or False", progress_oddone_label: "Odd One Out",
       progress_mode_listen: "Listen & guess word mode", progress_mode_listenmeaning: "Listen & guess meaning mode", progress_mode_read: "Read mode",
       progress_storage_usage_prefix: "Using about", progress_storage_usage_suffix: "on this browser (usually limited to ~5-10MB per page).",
       progress_storage_usage_suffix_v2: "of the storage this browser allows (estimated for this device).",
@@ -7328,6 +7427,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_hangman_desc: "Guess each letter of a word before you run out of wrong guesses",
       games_hub_card_sentence_title: "Sentence Builder",
       games_hub_card_sentence_desc: "Arrange scrambled words into a correct sentence from a sample passage",
+      games_hub_card_truefalse_title: "True or False",
+      games_hub_card_truefalse_desc: "Does this meaning match the word? Answer fast, 15 questions in a row",
+      games_hub_card_oddone_title: "Odd One Out",
+      games_hub_card_oddone_desc: "4 words, 3 share a topic group — find the one that doesn't belong",
       games_back_btn: "Choose another game",
       loading_text: "Loading...",
       scramble_intro_desc: "The letters of a word you've learned are scrambled — tap each letter tile to put them back in order. A Vietnamese meaning hint is shown. 10 words per round, each with a time limit!",
@@ -7344,6 +7447,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       sentence_intro_desc: "The words of a real sentence from a sample passage are scrambled — tap each word to rebuild the original sentence. A Hint button is available if you're stuck. 5 sentences per round, each with a time limit!",
       sentence_round_prefix: "Sentence", sentence_score_prefix: "Score:", sentence_points_suffix: "pts",
       sentence_high_score_prefix: "High score",
+      truefalse_intro_desc: "One learned English word + one Vietnamese meaning — does it match? Tap True or False fast before time runs out. 15 questions in a row!",
+      truefalse_true_btn: "✅ True", truefalse_false_btn: "❌ False",
+      truefalse_score_prefix: "Score:", truefalse_points_suffix: "pts", truefalse_high_score_prefix: "High score",
+      oddone_intro_desc: "4 words appear, 3 share a learned topic group (e.g. \"Colors\") — tap the one word that does NOT belong. 10 questions in a row, each with a time limit!",
+      oddone_find_prompt: "Which word does NOT belong with the other 3?",
+      oddone_score_prefix: "Score:", oddone_points_suffix: "pts", oddone_high_score_prefix: "High score",
       reactiongame_mode_meaning: "📖 Read & Guess Meaning", reactiongame_mode_listen: "🎧 Listen & Guess Word", reactiongame_mode_listenmeaning: "👂 Listen & Guess Meaning",
       reactiongame_mode_read_label: "Reading mode", reactiongame_mode_listen_label: "Listen & Guess Word mode", reactiongame_mode_listenmeaning_label: "Listen & Guess Meaning mode",
       reactiongame_desc_listen: "Listen to a learned word's pronunciation (tap 🔊 to replay), pick the CORRECT spelling out of 4 choices — the faster you answer, the higher your score. 10 questions, each with a time limit!",
@@ -7616,6 +7725,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_reactiongame_label: "反应力小游戏",
       progress_scramble_label: "拼字游戏", progress_memory_label: "配对游戏",
       progress_hangman_label: "猜单词", progress_sentence_label: "组句游戏",
+      progress_truefalse_label: "判断对错", progress_oddone_label: "找不同类",
       progress_mode_listen: "「听音猜拼写」模式", progress_mode_listenmeaning: "「听音猜词义」模式", progress_mode_read: "「阅读」模式",
       progress_storage_usage_prefix: "当前约占用", progress_storage_usage_suffix: "（此浏览器通常每页限制约 5-10MB）。",
       progress_storage_usage_suffix_v2: "浏览器允许的存储空间（根据此设备估算）。",
@@ -7645,6 +7755,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_hangman_desc: "在猜错次数用完之前，猜出单词的每个字母",
       games_hub_card_sentence_title: "组句游戏",
       games_hub_card_sentence_desc: "把打乱的单词重新排成一句来自阅读课文的正确句子",
+      games_hub_card_truefalse_title: "判断对错",
+      games_hub_card_truefalse_desc: "这个释义和单词匹配吗？快速作答，连续15题",
+      games_hub_card_oddone_title: "找不同类",
+      games_hub_card_oddone_desc: "4个单词，3个属于同一主题组——找出不属于该组的那个",
       games_back_btn: "选择其他游戏",
       loading_text: "加载中...",
       scramble_intro_desc: "一个已学单词的字母被打乱了——点击每个字母方块，把它们重新排回正确顺序。会显示越南语词义提示。每轮10个单词，每个都有时间限制！",
@@ -7661,6 +7775,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       sentence_intro_desc: "一个来自阅读课文的真实句子的单词顺序被打乱了——点击每个单词，重新排成原来的句子。卡住时可以用提示按钮。每轮5个句子，每句都有时间限制！",
       sentence_round_prefix: "句子", sentence_score_prefix: "得分：", sentence_points_suffix: "分",
       sentence_high_score_prefix: "最高分",
+      truefalse_intro_desc: "一个已学英语单词 + 一个越南语释义——它们匹配吗？在时间用完前快速点击「对」或「错」。连续15题！",
+      truefalse_true_btn: "✅ 对", truefalse_false_btn: "❌ 错",
+      truefalse_score_prefix: "得分：", truefalse_points_suffix: "分", truefalse_high_score_prefix: "最高分",
+      oddone_intro_desc: "出现4个单词，其中3个属于同一个已学主题组（例如「颜色」）——点击不属于该组的那个单词。连续10题，每题都有时间限制！",
+      oddone_find_prompt: "哪个单词和其他3个不是同一类？",
+      oddone_score_prefix: "得分：", oddone_points_suffix: "分", oddone_high_score_prefix: "最高分",
       reactiongame_mode_meaning: "📖 阅读猜词义",
       reactiongame_mode_listen: "🎧 听音猜单词",
       reactiongame_mode_listenmeaning: "👂 听音猜词义",
@@ -15983,6 +16103,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   let scrambleTimerId = null;
   let memoryTimerIntervalId = null;
   let sentenceTimerId = null;
+  let truefalseTimerId = null;
+  let oddoneTimerId = null;
 
   function shuffleArray(arr) {
     const a = arr.slice();
@@ -16010,6 +16132,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     clearTimeout(scrambleTimerId);
     clearInterval(memoryTimerIntervalId);
     clearTimeout(sentenceTimerId);
+    clearTimeout(truefalseTimerId);
+    clearTimeout(oddoneTimerId);
     window.speechSynthesis && window.speechSynthesis.cancel();
   }
 
@@ -16180,12 +16304,16 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     "memoryIntroView", "memoryPlayView", "memoryResultView",
     "hangmanIntroView", "hangmanPlayView", "hangmanResultView",
     "sentenceIntroView", "sentencePlayView", "sentenceResultView",
+    "truefalseIntroView", "truefalsePlayView", "truefalseResultView",
+    "oddoneIntroView", "oddonePlayView", "oddoneResultView",
   ];
   function showGamesHub() {
     clearTimeout(reactionGameTimerId);
     clearTimeout(scrambleTimerId);
     clearInterval(memoryTimerIntervalId);
     clearTimeout(sentenceTimerId);
+    clearTimeout(truefalseTimerId);
+    clearTimeout(oddoneTimerId);
     window.speechSynthesis && window.speechSynthesis.cancel();
     ALL_GAME_VIEWS.forEach((id) => {
       const el = document.getElementById(id);
@@ -16206,6 +16334,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   document.getElementById("gameCardMemory").addEventListener("click", openMemoryIntro);
   document.getElementById("gameCardHangman").addEventListener("click", openHangmanIntro);
   document.getElementById("gameCardSentence").addEventListener("click", openSentenceIntro);
+  document.getElementById("gameCardTrueFalse").addEventListener("click", openTrueFalseIntro);
+  document.getElementById("gameCardOddOne").addEventListener("click", openOddOneIntro);
   document.querySelectorAll("#reactionGameOverlay [data-back-to-hub]").forEach((btn) => {
     btn.addEventListener("click", showGamesHub);
   });
@@ -16918,6 +17048,290 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   sentenceHintBtn.addEventListener("click", useSentenceHint);
 
   // ================================================================
+  // TRÒ CHƠI: ĐÚNG HAY SAI (true/false) — xem comment HTML tại
+  // #truefalseIntroView. Hiện 1 từ đã học + 1 nghĩa tiếng Việt, 50% là
+  // nghĩa ĐÚNG (qua translateWordToVietnamese), 50% là nghĩa của 1 từ
+  // KHÁC bị gán nhầm (sai có chủ đích). Người học bấm Đúng/Sai trước khi
+  // hết giờ (4s/câu — nhanh hơn hẳn các trò khác vì chỉ có 2 lựa chọn).
+  // 15 câu/lượt.
+  // ================================================================
+  const TRUEFALSE_ROUNDS = 15;
+  const TRUEFALSE_TIME_MS = 4000;
+  const truefalseIntroView = document.getElementById("truefalseIntroView");
+  const truefalsePlayView = document.getElementById("truefalsePlayView");
+  const truefalseResultView = document.getElementById("truefalseResultView");
+  const truefalseHighScoreIntro = document.getElementById("truefalseHighScoreIntro");
+  const truefalseStartBtn = document.getElementById("truefalseStartBtn");
+  const truefalseRetryBtn = document.getElementById("truefalseRetryBtn");
+  const truefalseProgressText = document.getElementById("truefalseProgressText");
+  const truefalseScoreText = document.getElementById("truefalseScoreText");
+  const truefalseTimerBar = document.getElementById("truefalseTimerBar");
+  const truefalseWordEl = document.getElementById("truefalseWord");
+  const truefalseWordIpaEl = document.getElementById("truefalseWordIpa");
+  const truefalseMeaningEl = document.getElementById("truefalseMeaning");
+  const truefalseTrueBtn = document.getElementById("truefalseTrueBtn");
+  const truefalseFalseBtn = document.getElementById("truefalseFalseBtn");
+  const truefalseResultEmoji = document.getElementById("truefalseResultEmoji");
+  const truefalseResultScore = document.getElementById("truefalseResultScore");
+  const truefalseResultNewHigh = document.getElementById("truefalseResultNewHigh");
+  const TRUEFALSE_HIGH_SCORE_KEY = "reading-trainer-truefalse-high-score-v1";
+  let truefalseRoundWords = [];
+  let truefalseRoundIndex = 0;
+  let truefalseScore = 0;
+  let truefalseCurrentIsTrue = false;
+  let truefalseAnswered = false;
+
+  function openTrueFalseIntro() {
+    gamesHubView.classList.add("hidden");
+    truefalseIntroView.classList.remove("hidden");
+    truefalsePlayView.classList.add("hidden");
+    truefalseResultView.classList.add("hidden");
+    const high = parseInt(localStorage.getItem(TRUEFALSE_HIGH_SCORE_KEY) || "0", 10);
+    if (high > 0) {
+      truefalseHighScoreIntro.textContent = `🏆 ${t("truefalse_high_score_prefix")}: ${high}/${TRUEFALSE_ROUNDS * 10}`;
+      truefalseHighScoreIntro.classList.remove("hidden");
+    } else {
+      truefalseHighScoreIntro.classList.add("hidden");
+    }
+  }
+  function startTrueFalseGame() {
+    if (REACTION_GAME_POOL.length < 2) return; // phòng hờ pool quá nhỏ
+    truefalseRoundWords = shuffleArray(REACTION_GAME_POOL).slice(0, TRUEFALSE_ROUNDS);
+    truefalseRoundIndex = 0;
+    truefalseScore = 0;
+    truefalseIntroView.classList.add("hidden");
+    truefalseResultView.classList.add("hidden");
+    truefalsePlayView.classList.remove("hidden");
+    showTrueFalseRound();
+  }
+  function showTrueFalseRound() {
+    clearTimeout(truefalseTimerId);
+    truefalseAnswered = false;
+    const word = truefalseRoundWords[truefalseRoundIndex];
+    truefalseProgressText.textContent = `Câu ${truefalseRoundIndex + 1}/${truefalseRoundWords.length}`;
+    truefalseScoreText.textContent = `${t("truefalse_score_prefix")} ${truefalseScore}`;
+    truefalseWordEl.textContent = word;
+    truefalseWordIpaEl.textContent = "";
+    truefalseMeaningEl.textContent = t("loading_text");
+    truefalseTrueBtn.disabled = false;
+    truefalseFalseBtn.disabled = false;
+    truefalseTrueBtn.classList.remove("ring-4", "opacity-50");
+    truefalseFalseBtn.classList.remove("ring-4", "opacity-50");
+    fetchWordIPA(word).then((ipa) => {
+      if (truefalseRoundWords[truefalseRoundIndex] !== word) return;
+      truefalseWordIpaEl.textContent = ipa ? `/${ipa.replace(/\//g, "")}/` : "";
+    });
+    // 50% hiện nghĩa ĐÚNG của chính từ này, 50% hiện nghĩa của 1 từ KHÁC
+    // (gán nhầm có chủ đích) — lấy từ pool khác từ hiện tại để tránh
+    // trùng vô tình thành nghĩa đúng.
+    truefalseCurrentIsTrue = Math.random() < 0.5;
+    const meaningSourceWord = truefalseCurrentIsTrue
+      ? word
+      : shuffleArray(REACTION_GAME_POOL.filter((w) => w !== word))[0];
+    translateWordToVietnamese(meaningSourceWord).then((vi) => {
+      if (truefalseRoundWords[truefalseRoundIndex] !== word) return;
+      truefalseMeaningEl.textContent = vi || meaningSourceWord;
+      runTrueFalseTimer();
+    });
+  }
+  function runTrueFalseTimer() {
+    const start = Date.now();
+    truefalseTimerBar.style.width = "100%";
+    function tick() {
+      const elapsed = Date.now() - start;
+      const pct = Math.max(0, 100 - (elapsed / TRUEFALSE_TIME_MS) * 100);
+      truefalseTimerBar.style.width = pct + "%";
+      if (pct <= 0) {
+        answerTrueFalse(null); // hết giờ = không trả lời = sai
+        return;
+      }
+      truefalseTimerId = setTimeout(tick, 100);
+    }
+    tick();
+  }
+  function answerTrueFalse(userSaysTrue) {
+    if (truefalseAnswered) return;
+    truefalseAnswered = true;
+    clearTimeout(truefalseTimerId);
+    truefalseTrueBtn.disabled = true;
+    truefalseFalseBtn.disabled = true;
+    const correct = userSaysTrue === truefalseCurrentIsTrue;
+    const correctBtn = truefalseCurrentIsTrue ? truefalseTrueBtn : truefalseFalseBtn;
+    correctBtn.classList.add("ring-4");
+    if (!correct && userSaysTrue !== null) {
+      const wrongBtn = userSaysTrue ? truefalseTrueBtn : truefalseFalseBtn;
+      wrongBtn.classList.add("opacity-50");
+    }
+    if (correct) truefalseScore += 10;
+    truefalseRoundIndex++;
+    setTimeout(() => {
+      if (truefalseRoundIndex >= truefalseRoundWords.length) {
+        finishTrueFalseGame();
+      } else {
+        showTrueFalseRound();
+      }
+    }, 600);
+  }
+  function finishTrueFalseGame() {
+    truefalsePlayView.classList.add("hidden");
+    truefalseResultView.classList.remove("hidden");
+    const total = TRUEFALSE_ROUNDS * 10;
+    const pct = Math.round((truefalseScore / total) * 100);
+    truefalseResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "⚡" : pct >= 40 ? "🙂" : "💪";
+    truefalseResultScore.textContent = `${truefalseScore}/${total} ${t("truefalse_points_suffix")}`;
+    const prevHigh = parseInt(localStorage.getItem(TRUEFALSE_HIGH_SCORE_KEY) || "0", 10);
+    if (truefalseScore > prevHigh) {
+      localStorage.setItem(TRUEFALSE_HIGH_SCORE_KEY, String(truefalseScore));
+      truefalseResultNewHigh.classList.remove("hidden");
+    } else {
+      truefalseResultNewHigh.classList.add("hidden");
+    }
+  }
+  truefalseStartBtn.addEventListener("click", startTrueFalseGame);
+  truefalseRetryBtn.addEventListener("click", startTrueFalseGame);
+  truefalseTrueBtn.addEventListener("click", () => answerTrueFalse(true));
+  truefalseFalseBtn.addEventListener("click", () => answerTrueFalse(false));
+
+  // ================================================================
+  // TRÒ CHƠI: TÌM TỪ KHÁC LOẠI (odd one out) — xem comment HTML tại
+  // #oddoneIntroView. 4 từ: 3 từ rút ngẫu nhiên từ CÙNG 1 nhóm chủ đề
+  // (WORD_LEARN_GROUPS), 1 từ rút từ 1 nhóm KHÁC — bấm đúng từ "lạc
+  // nhóm". Dữ liệu có sẵn hoàn toàn từ WORD_LEARN_GROUPS nên KHÔNG cần
+  // tra từ điển/dịch — hiện ngay lập tức, không có độ trễ tải. 10 câu/lượt,
+  // mỗi câu 10s.
+  // ================================================================
+  const ODDONE_ROUNDS = 10;
+  const ODDONE_TIME_MS = 10000;
+  const ODDONE_ELIGIBLE_GROUPS = WORD_LEARN_GROUPS.filter((g) => g.words.length >= 3);
+  const oddoneIntroView = document.getElementById("oddoneIntroView");
+  const oddonePlayView = document.getElementById("oddonePlayView");
+  const oddoneResultView = document.getElementById("oddoneResultView");
+  const oddoneHighScoreIntro = document.getElementById("oddoneHighScoreIntro");
+  const oddoneStartBtn = document.getElementById("oddoneStartBtn");
+  const oddoneRetryBtn = document.getElementById("oddoneRetryBtn");
+  const oddoneProgressText = document.getElementById("oddoneProgressText");
+  const oddoneScoreText = document.getElementById("oddoneScoreText");
+  const oddoneTimerBar = document.getElementById("oddoneTimerBar");
+  const oddoneOptionsEl = document.getElementById("oddoneOptions");
+  const oddoneResultEmoji = document.getElementById("oddoneResultEmoji");
+  const oddoneResultScore = document.getElementById("oddoneResultScore");
+  const oddoneResultNewHigh = document.getElementById("oddoneResultNewHigh");
+  const ODDONE_HIGH_SCORE_KEY = "reading-trainer-oddone-high-score-v1";
+  let oddoneRounds = [];
+  let oddoneRoundIndex = 0;
+  let oddoneScore = 0;
+  let oddoneOddWord = "";
+  let oddoneAnswered = false;
+
+  function buildOddOneRounds() {
+    const rounds = [];
+    for (let i = 0; i < ODDONE_ROUNDS; i++) {
+      const mainGroup = shuffleArray(ODDONE_ELIGIBLE_GROUPS)[0];
+      const otherGroups = ODDONE_ELIGIBLE_GROUPS.filter((g) => g.id !== mainGroup.id);
+      if (!otherGroups.length) continue;
+      const otherGroup = shuffleArray(otherGroups)[0];
+      const mainWords = shuffleArray(mainGroup.words).slice(0, 3);
+      const oddWord = shuffleArray(otherGroup.words)[0];
+      rounds.push({ options: shuffleArray([...mainWords, oddWord]), oddWord });
+    }
+    return rounds;
+  }
+  function openOddOneIntro() {
+    gamesHubView.classList.add("hidden");
+    oddoneIntroView.classList.remove("hidden");
+    oddonePlayView.classList.add("hidden");
+    oddoneResultView.classList.add("hidden");
+    const high = parseInt(localStorage.getItem(ODDONE_HIGH_SCORE_KEY) || "0", 10);
+    if (high > 0) {
+      oddoneHighScoreIntro.textContent = `🏆 ${t("oddone_high_score_prefix")}: ${high}/${ODDONE_ROUNDS * 10}`;
+      oddoneHighScoreIntro.classList.remove("hidden");
+    } else {
+      oddoneHighScoreIntro.classList.add("hidden");
+    }
+  }
+  function startOddOneGame() {
+    if (ODDONE_ELIGIBLE_GROUPS.length < 2) return; // phòng hờ dữ liệu nhóm từ quá ít
+    oddoneRounds = buildOddOneRounds();
+    oddoneRoundIndex = 0;
+    oddoneScore = 0;
+    oddoneIntroView.classList.add("hidden");
+    oddoneResultView.classList.add("hidden");
+    oddonePlayView.classList.remove("hidden");
+    showOddOneRound();
+  }
+  function showOddOneRound() {
+    clearTimeout(oddoneTimerId);
+    oddoneAnswered = false;
+    const round = oddoneRounds[oddoneRoundIndex];
+    oddoneOddWord = round.oddWord;
+    oddoneProgressText.textContent = `Câu ${oddoneRoundIndex + 1}/${oddoneRounds.length}`;
+    oddoneScoreText.textContent = `${t("oddone_score_prefix")} ${oddoneScore}`;
+    oddoneOptionsEl.innerHTML = round.options.map((w) => `
+      <button type="button" class="oddone-option py-3 rounded-xl text-base font-semibold bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>
+    `).join("");
+    runOddOneTimer();
+  }
+  function runOddOneTimer() {
+    const start = Date.now();
+    oddoneTimerBar.style.width = "100%";
+    function tick() {
+      const elapsed = Date.now() - start;
+      const pct = Math.max(0, 100 - (elapsed / ODDONE_TIME_MS) * 100);
+      oddoneTimerBar.style.width = pct + "%";
+      if (pct <= 0) {
+        answerOddOne(null);
+        return;
+      }
+      oddoneTimerId = setTimeout(tick, 100);
+    }
+    tick();
+  }
+  function answerOddOne(chosenWord) {
+    if (oddoneAnswered) return;
+    oddoneAnswered = true;
+    clearTimeout(oddoneTimerId);
+    const buttons = oddoneOptionsEl.querySelectorAll(".oddone-option");
+    buttons.forEach((btn) => {
+      btn.disabled = true;
+      if (btn.dataset.word === oddoneOddWord) {
+        btn.classList.add("bg-green-100", "dark:bg-green-900/40", "text-green-700", "dark:text-green-400", "ring-green-300", "dark:ring-green-700");
+      } else if (btn.dataset.word === chosenWord) {
+        btn.classList.add("bg-rose-100", "dark:bg-rose-900/40", "text-rose-500", "dark:text-rose-400", "ring-rose-300", "dark:ring-rose-700");
+      }
+    });
+    if (chosenWord === oddoneOddWord) oddoneScore += 10;
+    oddoneRoundIndex++;
+    setTimeout(() => {
+      if (oddoneRoundIndex >= oddoneRounds.length) {
+        finishOddOneGame();
+      } else {
+        showOddOneRound();
+      }
+    }, 700);
+  }
+  function finishOddOneGame() {
+    oddonePlayView.classList.add("hidden");
+    oddoneResultView.classList.remove("hidden");
+    const total = ODDONE_ROUNDS * 10;
+    const pct = Math.round((oddoneScore / total) * 100);
+    oddoneResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "🔎" : pct >= 40 ? "🙂" : "💪";
+    oddoneResultScore.textContent = `${oddoneScore}/${total} ${t("oddone_points_suffix")}`;
+    const prevHigh = parseInt(localStorage.getItem(ODDONE_HIGH_SCORE_KEY) || "0", 10);
+    if (oddoneScore > prevHigh) {
+      localStorage.setItem(ODDONE_HIGH_SCORE_KEY, String(oddoneScore));
+      oddoneResultNewHigh.classList.remove("hidden");
+    } else {
+      oddoneResultNewHigh.classList.add("hidden");
+    }
+  }
+  oddoneStartBtn.addEventListener("click", startOddOneGame);
+  oddoneRetryBtn.addEventListener("click", startOddOneGame);
+  oddoneOptionsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".oddone-option");
+    if (btn && !btn.disabled) answerOddOne(btn.dataset.word);
+  });
+
+  // ================================================================
   // NÓI TỰ DO (Free Speaking Prompts) — xem comment HTML đầy đủ tại
   // #freeSpeakingOverlay. Khác hẳn Shadowing: KHÔNG có câu mẫu để đọc
   // lại đúng nguyên văn, chỉ có chủ đề + vài câu hỏi gợi ý bằng tiếng
@@ -17240,6 +17654,14 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     try {
       const sentenceHigh = parseInt(localStorage.getItem("reading-trainer-sentence-high-score-v1") || "0", 10);
       if (sentenceHigh > 0) rows.push({ icon: "🧱", label: t("progress_sentence_label"), text: `${sentenceHigh}/${SENTENCE_ROUNDS * 20}` });
+    } catch (e) { /* ignore */ }
+    try {
+      const truefalseHigh = parseInt(localStorage.getItem("reading-trainer-truefalse-high-score-v1") || "0", 10);
+      if (truefalseHigh > 0) rows.push({ icon: "✅", label: t("progress_truefalse_label"), text: `${truefalseHigh}/${TRUEFALSE_ROUNDS * 10}` });
+    } catch (e) { /* ignore */ }
+    try {
+      const oddoneHigh = parseInt(localStorage.getItem("reading-trainer-oddone-high-score-v1") || "0", 10);
+      if (oddoneHigh > 0) rows.push({ icon: "🔎", label: t("progress_oddone_label"), text: `${oddoneHigh}/${ODDONE_ROUNDS * 10}` });
     } catch (e) { /* ignore */ }
     if (!rows.length) {
       progressListEmpty.classList.remove("hidden");
