@@ -1182,9 +1182,6 @@
     transition: opacity .12s ease .15s, transform .12s ease .15s, visibility .12s ease .15s;
   }
   [data-tip]:hover::after, [data-tip]:hover::before { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
-  /* Bản tương đương cho CHẠM (touchstart) trên di động — xem listener
-     touchstart ở cuối file JS, không có :hover thật trên màn hình cảm ứng. */
-  [data-tip].tip-touch-active::after, [data-tip].tip-touch-active::before { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
   .dark [data-tip]::after { background: #f1f5f9; color: #0f172a; }
   .dark [data-tip]::before { border-top-color: #f1f5f9; }
   /* Icon ở gần mép dưới màn hình (vd thanh đáy chế độ toàn màn hình) cần
@@ -14158,38 +14155,14 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   progressCloseBtn.addEventListener("click", () => progressOverlay.classList.add("hidden"));
   progressOverlay.addEventListener("click", (e) => { if (e.target === progressOverlay) progressOverlay.classList.add("hidden"); });
 
-  // Tooltip data-tip bật khi RÊ CHUỘT (:hover) — trên di động không có
-  // hover, nên icon-only (Nghe/Lặp/Ghi âm/Shadowing...) không ai biết
-  // chạm vào sẽ làm gì cho tới khi lỡ bấm. Thêm CHẠM (touchstart) cũng bật
-  // tạm tooltip ~1.4s rồi tự tắt, không đổi layout/kích thước nút, click
-  // thật (sau chạm) vẫn chạy bình thường vì chỉ thêm/bớt 1 class CSS.
-  //
-  // BỎ QUA nếu nút ĐÃ hiện sẵn đúng chữ đó làm nhãn nhìn thấy được (vd
-  // nút "Bài mẫu"/"Nhập từ link"/"Xoá hết"/"Cài đặt" trên mobile hiện
-  // nhãn chữ ngay dưới icon, data-tip lại ghi ĐÚNG chữ đó) — bật thêm 1
-  // bong bóng tooltip lặp lại y hệt chữ đã thấy là dư thừa, chỉ gây rối
-  // mắt trên màn hình nhỏ mà không thêm thông tin gì mới. Chỉ so khớp
-  // CHÍNH XÁC (không phải "có chứa") để không lỡ bỏ qua tooltip của
-  // những nút có nhãn ngắn nhưng tip giải thích DÀI/THÊM thông tin (vd
-  // nút "Làm quiz" có tip dài hơn "Làm Quiz ngay — bỏ qua các bước...").
-  function visibleLabelTextOf(el) {
-    return [...el.childNodes].map(n => {
-      if (n.nodeType === 3) return n.textContent; // text node trực tiếp
-      if (n.nodeType === 1 && n.tagName !== "I" && n.offsetParent !== null) return n.textContent;
-      return "";
-    }).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
-  }
-  document.addEventListener("touchstart", (e) => {
-    const prev = document.querySelector(".tip-touch-active");
-    if (prev) prev.classList.remove("tip-touch-active");
-    const target = e.target.closest("[data-tip]");
-    if (!target) return;
-    const tipText = (target.getAttribute("data-tip") || "").trim().toLowerCase();
-    if (tipText && visibleLabelTextOf(target) === tipText) return;
-    target.classList.add("tip-touch-active");
-    clearTimeout(target._tipTouchTimer);
-    target._tipTouchTimer = setTimeout(() => target.classList.remove("tip-touch-active"), 1400);
-  }, { passive: true });
+  // Tooltip data-tip CHỈ bật khi RÊ CHUỘT thật (:hover, CSS thuần) — di
+  // động không có hover nên tooltip tự nhiên không hiện, đúng theo yêu
+  // cầu "mobile không cần hover, bỏ hết đi". Bản trước có thêm JS mô
+  // phỏng hiện tooltip tạm khi CHẠM (touchstart) để bù việc icon-only
+  // không ai biết chạm vào làm gì — đã BỎ HẲN cơ chế đó theo phản hồi:
+  // trên mobile không cần hover/tooltip ở bất kỳ đâu nữa, kể cả icon-
+  // only (vẫn còn aria-label cho trình đọc màn hình, chỉ không còn
+  // bong bóng tooltip nổi lên khi chạm).
 
   // ------------------------------------------------------------------
   // ĐĂNG NHẬP / ĐĂNG KÝ + ĐỒNG BỘ TIẾN ĐỘ (Supabase) — hoàn toàn TÁCH
