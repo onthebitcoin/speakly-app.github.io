@@ -504,6 +504,17 @@
     display: none !important;
   }
 
+  /* #focusModeBtn (nhãn "Tập trung"/"Thoát") là nút DUY NHẤT dùng để VÀO
+     Focus Mode từ màn hình thường — nhưng khi đã Ở TRONG Focus Mode, nó bị
+     DOM-relocate xuống #resultsToolbar (giờ nằm ở thanh đáy #focusOverlay)
+     và đổi nhãn thành "Thoát", TRÙNG LẶP với nút #exitFocusModeBtn đã có sẵn
+     NGAY Ở HEADER TRÊN CÙNG của #focusOverlay — 2 nút "Thoát" cùng lúc gây
+     rối, nhất là trên mobile khi thanh đáy vốn đã chật (Đọc/Lặp/Dừng/Thoát
+     dư thừa). Ẩn HẲN bản dưới thanh đáy, chỉ giữ 1 nút Thoát duy nhất ở trên. */
+  body.focus-active #resultsToolbar #focusModeBtn {
+    display: none !important;
+  }
+
   .sentence-play-btn {
     flex: none; width: 26px; height: 26px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -1738,17 +1749,6 @@
       <span id="focusModeLabel" class="toolbar-btn-label"><span id="focusModeLabelMobile" class="sm:hidden">Tập</span><span id="focusModeLabelDesktop" class="hidden sm:inline">Tập trung</span></span>
     </button>
 
-    <!-- CÂU HỎI HIỂU BÀI (listening/reading comprehension quiz) — chỉ hiện
-         khi bài ĐANG XỬ LÝ trùng khớp 1 trong các bài mẫu có sẵn câu hỏi
-         soạn sẵn (xem COMPREHENSION_QUIZZES, maybeShowQuizBtn() gọi cuối
-         processText()). Không tự sinh câu hỏi từ văn bản tự do (chất
-         lượng sẽ kém) — chỉ áp dụng cho bài mẫu đã viết câu hỏi THỦ CÔNG
-         để đảm bảo chất lượng, mở rộng dần theo thời gian. Xem #quizOverlay. -->
-    <button id="quizBtn" class="hidden inline-flex items-center gap-1.5 text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] font-semibold text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Làm câu hỏi kiểm tra hiểu bài">
-      <i data-lucide="list-checks" class="w-4 h-4"></i>
-      <span class="toolbar-btn-label"><span class="sm:hidden" data-i18n="quiz_short">Hỏi</span><span class="hidden sm:inline" data-i18n="quiz_long">Câu hỏi hiểu bài</span></span>
-    </button>
-
     <!-- Popover "Thêm" — DÙNG CHUNG cho mọi kích thước màn hình (trước đây
          chỉ mobile mới gom vào đây, desktop hiện riêng từng icon rời rạc
          gây rối). Gồm: ẩn/hiện Anh-IPA-Nghĩa-Dịch câu, Copy/Tải/In, Luyện
@@ -1793,6 +1793,20 @@
         <!-- LUYỆN SHADOWING — tính năng phụ, ít dùng hơn Đọc/Lặp/Dừng, gom
              vào đây thay vì icon riêng ngoài thanh chính. Dấu chấm xanh nhỏ
              báo đang BẬT, không cần mở modal mới biết. -->
+        <!-- CÂU HỎI HIỂU BÀI (listening/reading comprehension quiz) — chỉ hiện
+             khi bài ĐANG XỬ LÝ trùng khớp 1 trong các bài mẫu có sẵn câu hỏi
+             soạn sẵn (xem COMPREHENSION_QUIZZES, maybeShowQuizBtn() gọi cuối
+             processText()). Không tự sinh câu hỏi từ văn bản tự do (chất
+             lượng sẽ kém) — chỉ áp dụng cho bài mẫu đã viết câu hỏi THỦ CÔNG
+             để đảm bảo chất lượng, mở rộng dần theo thời gian. Xem #quizOverlay.
+             Trước đây là 1 nút riêng NỔI BẬT luôn hiện trên thanh chính —
+             theo phản hồi "k cần show ra vậy" (gây rối/khó đọc trên mobile
+             khi thanh chính đã có 5 nút), gộp vào đây như mọi hành động phụ
+             khác, chỉ khác là tự ẩn/hiện theo bài đang xử lý (giữ nguyên id
+             + logic maybeShowQuizBtn(), chỉ đổi NƠI hiển thị). -->
+        <button id="quizBtn" class="hidden w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition" aria-label="Làm câu hỏi kiểm tra hiểu bài">
+          <i data-lucide="list-checks" class="w-4 h-4"></i> <span data-i18n="quiz_long">Câu hỏi hiểu bài</span>
+        </button>
         <button id="shadowingSettingsBtnMobile" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition relative">
           <i data-lucide="repeat-2" class="w-4 h-4"></i> <span data-i18n="menu_shadowing">Luyện Shadowing</span>
           <span class="shadowing-on-dot hidden absolute right-3 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[var(--accent-500)]"></span>
