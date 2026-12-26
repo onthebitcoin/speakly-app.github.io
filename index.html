@@ -2694,6 +2694,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           </span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
         </button>
+        <button type="button" id="gameCardHangman" class="game-hub-card">
+          <span class="game-hub-card-icon">🎯</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_hangman_title">Đoán chữ</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_hangman_desc">Đoán từng chữ cái của 1 từ trước khi hết lượt đoán sai</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
+        <button type="button" id="gameCardSentence" class="game-hub-card">
+          <span class="game-hub-card-icon">🧱</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_sentence_title">Ghép câu</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_sentence_desc">Sắp xếp các từ bị xáo lộn thành 1 câu đúng, lấy từ bài mẫu</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
       </div>
       <!-- MÀN GIỚI THIỆU trước khi chơi (Phản xạ nhanh) -->
       <div id="reactionGameIntroView" class="hidden text-center space-y-3">
@@ -2814,6 +2830,79 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <p id="memoryResultNewBest" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
         <p id="memoryResultMoves" class="text-sm text-slate-500 dark:text-slate-400"></p>
         <button id="memoryRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
+      </div>
+
+      <!-- ===== TRÒ CHƠI 4: ĐOÁN CHỮ (hangman) — MỚI.
+           Đoán từng chữ cái của 1 từ đã học qua bàn phím A-Z, sai tối đa
+           6 lần (mỗi lần mất 1 tim ❤️) thì thua vòng đó. Nghĩa tiếng Việt
+           luôn hiện sẵn làm gợi ý (khác hangman truyền thống, phù hợp
+           ngữ cảnh học từ vựng hơn là đố mẹo). 10 từ/lượt. Xem
+           startHangmanGame()/HANGMAN_POOL. -->
+      <div id="hangmanIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
+        <div class="text-4xl">🎯</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="hangman_intro_desc">Đoán từng chữ cái của 1 từ đã học qua bàn phím bên dưới — có nghĩa tiếng Việt làm gợi ý. Đoán sai tối đa 6 lần cho mỗi từ, hết 6 lần là thua vòng đó. 10 từ/lượt!</p>
+        <p id="hangmanHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400"></p>
+        <button id="hangmanStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
+      </div>
+      <div id="hangmanPlayView" class="hidden space-y-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="hangmanProgressText">Từ 1/10</span>
+          <span id="hangmanScoreText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">Điểm: 0</span>
+        </div>
+        <p id="hangmanLivesText" class="text-center text-lg"></p>
+        <p id="hangmanHint" class="text-sm text-center text-slate-400 dark:text-slate-500 min-h-[1.25rem]"></p>
+        <p id="hangmanWordDisplay" class="text-2xl sm:text-3xl font-bold text-center tracking-[0.3em] text-slate-800 dark:text-slate-100"></p>
+        <div id="hangmanKeyboard" class="grid grid-cols-7 gap-1.5"></div>
+      </div>
+      <div id="hangmanResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl" id="hangmanResultEmoji"></div>
+        <p id="hangmanResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="hangmanResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
+        <button id="hangmanRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
+      </div>
+
+      <!-- ===== TRÒ CHƠI 5: GHÉP CÂU (sentence builder) — MỚI.
+           Lấy 1 câu THẬT từ kho bài mẫu (SAMPLE_TEXTS, 4-9 từ), xáo thứ
+           tự các từ, người học bấm từng từ để ghép lại đúng câu gốc. Có
+           nút "Gợi ý" (hiện đúng từ tiếp theo, dùng thì vòng đó không
+           tính điểm) giống Sắp xếp chữ. 5 câu/lượt (câu dài hơn 1 từ nên
+           ít vòng hơn 2 trò chơi kia). Xem startSentenceGame()/SENTENCE_POOL. -->
+      <div id="sentenceIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
+        <div class="text-4xl">🧱</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="sentence_intro_desc">Các từ của 1 câu thật trong bài mẫu bị xáo lộn thứ tự — bấm từng từ để ghép lại đúng câu gốc. Có nút Gợi ý nếu bí. 5 câu/lượt, mỗi câu có giới hạn thời gian!</p>
+        <p id="sentenceHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400"></p>
+        <button id="sentenceStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
+      </div>
+      <div id="sentencePlayView" class="hidden space-y-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="sentenceProgressText">Câu 1/5</span>
+          <span id="sentenceScoreText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">Điểm: 0</span>
+        </div>
+        <div class="h-1.5 bg-[var(--bg-subtle)] rounded-full overflow-hidden">
+          <div id="sentenceTimerBar" class="h-full bg-amber-500 rounded-full" style="width:100%"></div>
+        </div>
+        <div id="sentenceSlots" class="flex flex-wrap gap-1.5 min-h-[2.5rem] p-2 rounded-xl bg-[var(--bg-subtle)]"></div>
+        <div id="sentenceBank" class="flex flex-wrap gap-1.5 justify-center pt-1"></div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="sentenceBackspaceBtn" class="flex-1 text-xs font-semibold px-3 py-2.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 transition active:scale-95 flex items-center justify-center gap-1.5">
+            <i data-lucide="delete" class="w-3.5 h-3.5"></i> <span data-i18n="scramble_backspace_btn">Xoá</span>
+          </button>
+          <button type="button" id="sentenceHintBtn" class="flex-1 text-xs font-semibold px-3 py-2.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-amber-600 dark:text-amber-400 transition active:scale-95 flex items-center justify-center gap-1.5">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> <span data-i18n="scramble_hint_btn">Gợi ý</span>
+          </button>
+        </div>
+      </div>
+      <div id="sentenceResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl" id="sentenceResultEmoji"></div>
+        <p id="sentenceResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="sentenceResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
+        <button id="sentenceRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
       </div>
     </div>
   </div>
@@ -6939,6 +7028,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_learningpath_label: "Lộ trình học", progress_wordlearn_label: "Học từ", progress_quiz_label: "Câu hỏi hiểu bài",
       progress_reactiongame_label: "Trò chơi phản xạ",
       progress_scramble_label: "Sắp xếp chữ", progress_memory_label: "Nối từ",
+      progress_hangman_label: "Đoán chữ", progress_sentence_label: "Ghép câu",
       progress_mode_listen: "chế độ Nghe & đoán từ", progress_mode_listenmeaning: "chế độ Nghe & đoán nghĩa", progress_mode_read: "chế độ Đọc",
       progress_storage_usage_prefix: "Đang dùng khoảng", progress_storage_usage_suffix: "trên trình duyệt này (giới hạn thường ~5-10MB mỗi trang).",
       progress_storage_usage_suffix_v2: "bộ nhớ trình duyệt cho phép (ước lượng theo thiết bị này).",
@@ -6961,6 +7051,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_scramble_desc: "Xáo các chữ cái của 1 từ — ghép lại đúng thứ tự",
       games_hub_card_memory_title: "Nối từ",
       games_hub_card_memory_desc: "Lật thẻ, tìm đúng cặp từ tiếng Anh - nghĩa tiếng Việt",
+      games_hub_card_hangman_title: "Đoán chữ",
+      games_hub_card_hangman_desc: "Đoán từng chữ cái của 1 từ trước khi hết lượt đoán sai",
+      games_hub_card_sentence_title: "Ghép câu",
+      games_hub_card_sentence_desc: "Sắp xếp các từ bị xáo lộn thành 1 câu đúng, lấy từ bài mẫu",
       games_back_btn: "Chọn trò khác",
       loading_text: "Đang tải...",
       scramble_intro_desc: "Các chữ cái của 1 từ đã học bị xáo lộn — bấm từng ô chữ để ghép lại đúng thứ tự. Có gợi ý nghĩa tiếng Việt. 10 từ/lượt, mỗi từ có giới hạn thời gian!",
@@ -6970,6 +7064,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       memory_intro_desc: "12 thẻ úp — lật từng cặp để tìm đúng từ tiếng Anh khớp với nghĩa tiếng Việt của nó. Tìm hết 6 cặp càng nhanh càng tốt!",
       memory_moves_prefix: "Lượt lật:", memory_best_time_prefix: "Thời gian tốt nhất",
       memory_result_time_prefix: "Hoàn thành trong", memory_result_moves_prefix: "Số lượt lật:",
+      hangman_intro_desc: "Đoán từng chữ cái của 1 từ đã học qua bàn phím bên dưới — có nghĩa tiếng Việt làm gợi ý. Đoán sai tối đa 6 lần cho mỗi từ, hết 6 lần là thua vòng đó. 10 từ/lượt!",
+      hangman_round_prefix: "Từ", hangman_score_prefix: "Điểm:", hangman_points_suffix: "điểm",
+      hangman_high_score_prefix: "Điểm cao nhất",
+      hangman_msg_win: "Đoán đúng! 🎉", hangman_msg_lose: "Hết lượt đoán! Từ đúng là:",
+      sentence_intro_desc: "Các từ của 1 câu thật trong bài mẫu bị xáo lộn thứ tự — bấm từng từ để ghép lại đúng câu gốc. Có nút Gợi ý nếu bí. 5 câu/lượt, mỗi câu có giới hạn thời gian!",
+      sentence_round_prefix: "Câu", sentence_score_prefix: "Điểm:", sentence_points_suffix: "điểm",
+      sentence_high_score_prefix: "Điểm cao nhất",
       reactiongame_mode_meaning: "📖 Đọc & đoán nghĩa", reactiongame_mode_listen: "🎧 Nghe & đoán từ", reactiongame_mode_listenmeaning: "👂 Nghe & đoán nghĩa",
       reactiongame_mode_read_label: "chế độ Đọc", reactiongame_mode_listen_label: "chế độ Nghe & đoán từ", reactiongame_mode_listenmeaning_label: "chế độ Nghe & đoán nghĩa",
       reactiongame_desc_listen: "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!",
@@ -7200,6 +7301,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_learningpath_label: "Learning Path", progress_wordlearn_label: "Word Learn", progress_quiz_label: "Comprehension Quiz",
       progress_reactiongame_label: "Reaction Game",
       progress_scramble_label: "Word Scramble", progress_memory_label: "Memory Match",
+      progress_hangman_label: "Hangman", progress_sentence_label: "Sentence Builder",
       progress_mode_listen: "Listen & guess word mode", progress_mode_listenmeaning: "Listen & guess meaning mode", progress_mode_read: "Read mode",
       progress_storage_usage_prefix: "Using about", progress_storage_usage_suffix: "on this browser (usually limited to ~5-10MB per page).",
       progress_storage_usage_suffix_v2: "of the storage this browser allows (estimated for this device).",
@@ -7222,6 +7324,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_scramble_desc: "Unscramble a word's letters back into the right order",
       games_hub_card_memory_title: "Memory Match",
       games_hub_card_memory_desc: "Flip cards to find matching English word - Vietnamese meaning pairs",
+      games_hub_card_hangman_title: "Hangman",
+      games_hub_card_hangman_desc: "Guess each letter of a word before you run out of wrong guesses",
+      games_hub_card_sentence_title: "Sentence Builder",
+      games_hub_card_sentence_desc: "Arrange scrambled words into a correct sentence from a sample passage",
       games_back_btn: "Choose another game",
       loading_text: "Loading...",
       scramble_intro_desc: "The letters of a word you've learned are scrambled — tap each letter tile to put them back in order. A Vietnamese meaning hint is shown. 10 words per round, each with a time limit!",
@@ -7231,6 +7337,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       memory_intro_desc: "12 face-down cards — flip pairs to match each English word with its Vietnamese meaning. Find all 6 pairs as fast as you can!",
       memory_moves_prefix: "Moves:", memory_best_time_prefix: "Best time",
       memory_result_time_prefix: "Finished in", memory_result_moves_prefix: "Moves:",
+      hangman_intro_desc: "Guess each letter of a word you've learned using the keyboard below — a Vietnamese meaning hint is shown. Up to 6 wrong guesses per word, lose the round if you run out. 10 words per round!",
+      hangman_round_prefix: "Word", hangman_score_prefix: "Score:", hangman_points_suffix: "pts",
+      hangman_high_score_prefix: "High score",
+      hangman_msg_win: "Correct! 🎉", hangman_msg_lose: "Out of guesses! The word was:",
+      sentence_intro_desc: "The words of a real sentence from a sample passage are scrambled — tap each word to rebuild the original sentence. A Hint button is available if you're stuck. 5 sentences per round, each with a time limit!",
+      sentence_round_prefix: "Sentence", sentence_score_prefix: "Score:", sentence_points_suffix: "pts",
+      sentence_high_score_prefix: "High score",
       reactiongame_mode_meaning: "📖 Read & Guess Meaning", reactiongame_mode_listen: "🎧 Listen & Guess Word", reactiongame_mode_listenmeaning: "👂 Listen & Guess Meaning",
       reactiongame_mode_read_label: "Reading mode", reactiongame_mode_listen_label: "Listen & Guess Word mode", reactiongame_mode_listenmeaning_label: "Listen & Guess Meaning mode",
       reactiongame_desc_listen: "Listen to a learned word's pronunciation (tap 🔊 to replay), pick the CORRECT spelling out of 4 choices — the faster you answer, the higher your score. 10 questions, each with a time limit!",
@@ -7502,6 +7615,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_learningpath_label: "学习路线", progress_wordlearn_label: "学单词", progress_quiz_label: "理解测验",
       progress_reactiongame_label: "反应力小游戏",
       progress_scramble_label: "拼字游戏", progress_memory_label: "配对游戏",
+      progress_hangman_label: "猜单词", progress_sentence_label: "组句游戏",
       progress_mode_listen: "「听音猜拼写」模式", progress_mode_listenmeaning: "「听音猜词义」模式", progress_mode_read: "「阅读」模式",
       progress_storage_usage_prefix: "当前约占用", progress_storage_usage_suffix: "（此浏览器通常每页限制约 5-10MB）。",
       progress_storage_usage_suffix_v2: "浏览器允许的存储空间（根据此设备估算）。",
@@ -7527,6 +7641,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_scramble_desc: "把打乱的字母重新排回正确顺序",
       games_hub_card_memory_title: "配对游戏",
       games_hub_card_memory_desc: "翻牌找出英语单词与越南语词义的正确配对",
+      games_hub_card_hangman_title: "猜单词",
+      games_hub_card_hangman_desc: "在猜错次数用完之前，猜出单词的每个字母",
+      games_hub_card_sentence_title: "组句游戏",
+      games_hub_card_sentence_desc: "把打乱的单词重新排成一句来自阅读课文的正确句子",
       games_back_btn: "选择其他游戏",
       loading_text: "加载中...",
       scramble_intro_desc: "一个已学单词的字母被打乱了——点击每个字母方块，把它们重新排回正确顺序。会显示越南语词义提示。每轮10个单词，每个都有时间限制！",
@@ -7536,6 +7654,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       memory_intro_desc: "12张扣着的卡片——翻开配对，找出每个英语单词对应的越南语词义。尽快找出全部6对！",
       memory_moves_prefix: "翻牌次数：", memory_best_time_prefix: "最佳时间",
       memory_result_time_prefix: "完成用时", memory_result_moves_prefix: "翻牌次数：",
+      hangman_intro_desc: "用下方键盘猜出一个已学单词的每个字母——会显示越南语词义提示。每个单词最多可猜错6次，用完次数则该轮失败。每轮10个单词！",
+      hangman_round_prefix: "单词", hangman_score_prefix: "得分：", hangman_points_suffix: "分",
+      hangman_high_score_prefix: "最高分",
+      hangman_msg_win: "猜对了！🎉", hangman_msg_lose: "猜测次数用完！正确答案是：",
+      sentence_intro_desc: "一个来自阅读课文的真实句子的单词顺序被打乱了——点击每个单词，重新排成原来的句子。卡住时可以用提示按钮。每轮5个句子，每句都有时间限制！",
+      sentence_round_prefix: "句子", sentence_score_prefix: "得分：", sentence_points_suffix: "分",
+      sentence_high_score_prefix: "最高分",
       reactiongame_mode_meaning: "📖 阅读猜词义",
       reactiongame_mode_listen: "🎧 听音猜单词",
       reactiongame_mode_listenmeaning: "👂 听音猜词义",
@@ -15857,6 +15982,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   // tiết của 2 trò chơi mới vẫn đặt ở vị trí riêng bên dưới cho dễ đọc.
   let scrambleTimerId = null;
   let memoryTimerIntervalId = null;
+  let sentenceTimerId = null;
 
   function shuffleArray(arr) {
     const a = arr.slice();
@@ -15883,6 +16009,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     clearTimeout(reactionGameTimerId);
     clearTimeout(scrambleTimerId);
     clearInterval(memoryTimerIntervalId);
+    clearTimeout(sentenceTimerId);
     window.speechSynthesis && window.speechSynthesis.cancel();
   }
 
@@ -16051,11 +16178,14 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     "gamesHubView", "reactionGameIntroView", "reactionGamePlayView", "reactionGameResultView",
     "scrambleIntroView", "scramblePlayView", "scrambleResultView",
     "memoryIntroView", "memoryPlayView", "memoryResultView",
+    "hangmanIntroView", "hangmanPlayView", "hangmanResultView",
+    "sentenceIntroView", "sentencePlayView", "sentenceResultView",
   ];
   function showGamesHub() {
     clearTimeout(reactionGameTimerId);
     clearTimeout(scrambleTimerId);
     clearInterval(memoryTimerIntervalId);
+    clearTimeout(sentenceTimerId);
     window.speechSynthesis && window.speechSynthesis.cancel();
     ALL_GAME_VIEWS.forEach((id) => {
       const el = document.getElementById(id);
@@ -16074,6 +16204,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   document.getElementById("gameCardReaction").addEventListener("click", openReactionGameIntro);
   document.getElementById("gameCardScramble").addEventListener("click", openScrambleIntro);
   document.getElementById("gameCardMemory").addEventListener("click", openMemoryIntro);
+  document.getElementById("gameCardHangman").addEventListener("click", openHangmanIntro);
+  document.getElementById("gameCardSentence").addEventListener("click", openSentenceIntro);
   document.querySelectorAll("#reactionGameOverlay [data-back-to-hub]").forEach((btn) => {
     btn.addEventListener("click", showGamesHub);
   });
@@ -16425,6 +16557,367 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   });
 
   // ================================================================
+  // TRÒ CHƠI: ĐOÁN CHỮ (hangman) — xem comment HTML tại #hangmanIntroView.
+  // Đoán từng chữ cái của 1 từ đã học (tái dùng SCRAMBLE_POOL, >=4 chữ)
+  // qua bàn phím A-Z, sai tối đa 6 lần (mỗi lần mất 1 tim) thì thua vòng
+  // đó — nghĩa tiếng Việt LUÔN hiện sẵn (khác hangman cổ điển: mục tiêu
+  // là ôn từ vựng, không phải đố mẹo thuần tuý). 10 từ/lượt.
+  // ================================================================
+  const HANGMAN_ROUNDS = 10;
+  const HANGMAN_MAX_WRONG = 6;
+  const hangmanIntroView = document.getElementById("hangmanIntroView");
+  const hangmanPlayView = document.getElementById("hangmanPlayView");
+  const hangmanResultView = document.getElementById("hangmanResultView");
+  const hangmanHighScoreIntro = document.getElementById("hangmanHighScoreIntro");
+  const hangmanStartBtn = document.getElementById("hangmanStartBtn");
+  const hangmanRetryBtn = document.getElementById("hangmanRetryBtn");
+  const hangmanProgressText = document.getElementById("hangmanProgressText");
+  const hangmanScoreText = document.getElementById("hangmanScoreText");
+  const hangmanLivesText = document.getElementById("hangmanLivesText");
+  const hangmanHintEl = document.getElementById("hangmanHint");
+  const hangmanWordDisplay = document.getElementById("hangmanWordDisplay");
+  const hangmanKeyboardEl = document.getElementById("hangmanKeyboard");
+  const hangmanResultEmoji = document.getElementById("hangmanResultEmoji");
+  const hangmanResultScore = document.getElementById("hangmanResultScore");
+  const hangmanResultNewHigh = document.getElementById("hangmanResultNewHigh");
+  const HANGMAN_HIGH_SCORE_KEY = "reading-trainer-hangman-high-score-v1";
+  let hangmanWords = [];
+  let hangmanRoundIndex = 0;
+  let hangmanScore = 0;
+  let hangmanCurrentWord = "";
+  let hangmanGuessedLetters = new Set();
+  let hangmanWrongCount = 0;
+  let hangmanRoundOver = false;
+
+  function openHangmanIntro() {
+    gamesHubView.classList.add("hidden");
+    hangmanIntroView.classList.remove("hidden");
+    hangmanPlayView.classList.add("hidden");
+    hangmanResultView.classList.add("hidden");
+    const high = parseInt(localStorage.getItem(HANGMAN_HIGH_SCORE_KEY) || "0", 10);
+    if (high > 0) {
+      hangmanHighScoreIntro.textContent = `🏆 ${t("hangman_high_score_prefix")}: ${high}/${HANGMAN_ROUNDS}`;
+      hangmanHighScoreIntro.classList.remove("hidden");
+    } else {
+      hangmanHighScoreIntro.classList.add("hidden");
+    }
+  }
+  function startHangmanGame() {
+    if (SCRAMBLE_POOL.length < 1) return; // phòng hờ pool quá nhỏ (dùng chung pool với Sắp xếp chữ)
+    hangmanWords = shuffleArray(SCRAMBLE_POOL).slice(0, HANGMAN_ROUNDS);
+    hangmanRoundIndex = 0;
+    hangmanScore = 0;
+    hangmanIntroView.classList.add("hidden");
+    hangmanResultView.classList.add("hidden");
+    hangmanPlayView.classList.remove("hidden");
+    showHangmanRound();
+  }
+  function showHangmanRound() {
+    const word = hangmanWords[hangmanRoundIndex];
+    hangmanCurrentWord = word;
+    hangmanGuessedLetters = new Set();
+    hangmanWrongCount = 0;
+    hangmanRoundOver = false;
+    hangmanProgressText.textContent = `${t("hangman_round_prefix")} ${hangmanRoundIndex + 1}/${hangmanWords.length}`;
+    hangmanScoreText.textContent = `${t("hangman_score_prefix")} ${hangmanScore}`;
+    hangmanHintEl.textContent = t("loading_text");
+    renderHangmanLives();
+    renderHangmanWordDisplay();
+    renderHangmanKeyboard();
+    translateWordToVietnamese(word).then((vi) => {
+      if (hangmanWords[hangmanRoundIndex] !== word) return;
+      hangmanHintEl.textContent = vi || "";
+    });
+  }
+  function renderHangmanLives() {
+    const left = HANGMAN_MAX_WRONG - hangmanWrongCount;
+    hangmanLivesText.textContent = "❤️".repeat(Math.max(0, left)) + "🖤".repeat(hangmanWrongCount);
+  }
+  function renderHangmanWordDisplay() {
+    hangmanWordDisplay.textContent = hangmanCurrentWord.split("").map((ch) =>
+      hangmanGuessedLetters.has(ch) ? ch.toUpperCase() : "_"
+    ).join(" ");
+  }
+  function renderHangmanKeyboard() {
+    const letters = "abcdefghijklmnopqrstuvwxyz".split("");
+    hangmanKeyboardEl.innerHTML = letters.map((ch) => {
+      const guessed = hangmanGuessedLetters.has(ch);
+      const correct = guessed && hangmanCurrentWord.includes(ch);
+      const cls = !guessed
+        ? "bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200"
+        : correct
+        ? "bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 ring-1 ring-green-300 dark:ring-green-700"
+        : "bg-rose-100 dark:bg-rose-900/40 text-rose-500 dark:text-rose-400 ring-1 ring-rose-300 dark:ring-rose-700";
+      return `<button type="button" class="hangman-key py-2 rounded-lg text-sm font-bold uppercase transition active:scale-90 ${cls}" data-letter="${ch}" ${guessed ? "disabled" : ""}>${ch}</button>`;
+    }).join("");
+  }
+  function hangmanGuessLetter(ch) {
+    if (hangmanRoundOver || hangmanGuessedLetters.has(ch)) return;
+    hangmanGuessedLetters.add(ch);
+    if (!hangmanCurrentWord.includes(ch)) {
+      hangmanWrongCount++;
+      renderHangmanLives();
+    }
+    renderHangmanWordDisplay();
+    renderHangmanKeyboard();
+    const solved = hangmanCurrentWord.split("").every((c) => hangmanGuessedLetters.has(c));
+    if (solved) {
+      finishHangmanRound(true);
+    } else if (hangmanWrongCount >= HANGMAN_MAX_WRONG) {
+      finishHangmanRound(false);
+    }
+  }
+  function finishHangmanRound(won) {
+    hangmanRoundOver = true;
+    if (won) hangmanScore += 10;
+    if (!won) {
+      // Hiện đáp án đúng 1 lúc trước khi sang từ kế tiếp, để người học
+      // thấy rõ từ mình chưa đoán ra được là gì.
+      hangmanWordDisplay.textContent = hangmanCurrentWord.toUpperCase();
+    }
+    hangmanRoundIndex++;
+    setTimeout(() => {
+      if (hangmanRoundIndex >= hangmanWords.length) {
+        finishHangmanGame();
+      } else {
+        showHangmanRound();
+      }
+    }, won ? 700 : 1200);
+  }
+  function finishHangmanGame() {
+    hangmanPlayView.classList.add("hidden");
+    hangmanResultView.classList.remove("hidden");
+    const total = HANGMAN_ROUNDS * 10;
+    const pct = Math.round((hangmanScore / total) * 100);
+    hangmanResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "🎯" : pct >= 40 ? "🙂" : "💪";
+    hangmanResultScore.textContent = `${hangmanScore}/${total} ${t("hangman_points_suffix")}`;
+    const prevHigh = parseInt(localStorage.getItem(HANGMAN_HIGH_SCORE_KEY) || "0", 10);
+    if (hangmanScore > prevHigh) {
+      localStorage.setItem(HANGMAN_HIGH_SCORE_KEY, String(hangmanScore));
+      hangmanResultNewHigh.classList.remove("hidden");
+    } else {
+      hangmanResultNewHigh.classList.add("hidden");
+    }
+  }
+  hangmanStartBtn.addEventListener("click", startHangmanGame);
+  hangmanRetryBtn.addEventListener("click", startHangmanGame);
+  hangmanKeyboardEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".hangman-key");
+    if (btn && !btn.disabled) hangmanGuessLetter(btn.dataset.letter);
+  });
+  document.addEventListener("keydown", (e) => {
+    // Cho phép gõ bàn phím VẬT LÝ a-z khi đang chơi Đoán chữ (tiện hơn hẳn
+    // bấm tay từng chữ trên desktop) — chỉ bắt khi màn chơi đang hiện,
+    // tránh nuốt phím gõ ở mọi nơi khác trong app.
+    if (hangmanPlayView.classList.contains("hidden")) return;
+    const ch = e.key.toLowerCase();
+    if (ch.length === 1 && ch >= "a" && ch <= "z") hangmanGuessLetter(ch);
+  });
+
+  // ================================================================
+  // TRÒ CHƠI: GHÉP CÂU (sentence builder) — xem comment HTML tại
+  // #sentenceIntroView. Lấy 1 câu THẬT từ SAMPLE_TEXTS (4-9 từ, bỏ dòng
+  // tiêu đề đầu tiên của mỗi bài), xáo thứ tự từ, người học bấm từng từ
+  // ở "kho" để ghép vào đúng vị trí — giống cơ chế Sắp xếp chữ nhưng ở
+  // CẤP ĐỘ TỪ thay vì chữ cái. 5 câu/lượt (câu dài hơn 1 từ nên ít vòng
+  // hơn). "Gợi ý" hiện đúng từ tiếp theo, dùng thì vòng đó không tính điểm.
+  // ================================================================
+  const SENTENCE_ROUNDS = 5;
+  const SENTENCE_TIME_MS = 45000;
+  const SENTENCE_POOL = (() => {
+    const seen = new Set();
+    const pool = [];
+    SAMPLE_TEXTS.forEach((text) => {
+      const lines = text.split("\n").slice(1); // bỏ dòng tiêu đề đầu
+      lines.forEach((line) => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const words = trimmed.split(/\s+/);
+        if (words.length < 4 || words.length > 9) return;
+        if (seen.has(trimmed)) return;
+        seen.add(trimmed);
+        pool.push({ text: trimmed, words });
+      });
+    });
+    return pool;
+  })();
+  const sentenceIntroView = document.getElementById("sentenceIntroView");
+  const sentencePlayView = document.getElementById("sentencePlayView");
+  const sentenceResultView = document.getElementById("sentenceResultView");
+  const sentenceHighScoreIntro = document.getElementById("sentenceHighScoreIntro");
+  const sentenceStartBtn = document.getElementById("sentenceStartBtn");
+  const sentenceRetryBtn = document.getElementById("sentenceRetryBtn");
+  const sentenceProgressText = document.getElementById("sentenceProgressText");
+  const sentenceScoreText = document.getElementById("sentenceScoreText");
+  const sentenceTimerBar = document.getElementById("sentenceTimerBar");
+  const sentenceSlotsEl = document.getElementById("sentenceSlots");
+  const sentenceBankEl = document.getElementById("sentenceBank");
+  const sentenceBackspaceBtn = document.getElementById("sentenceBackspaceBtn");
+  const sentenceHintBtn = document.getElementById("sentenceHintBtn");
+  const sentenceResultEmoji = document.getElementById("sentenceResultEmoji");
+  const sentenceResultScore = document.getElementById("sentenceResultScore");
+  const sentenceResultNewHigh = document.getElementById("sentenceResultNewHigh");
+  const SENTENCE_HIGH_SCORE_KEY = "reading-trainer-sentence-high-score-v1";
+  let sentenceRounds = [];
+  let sentenceRoundIndex = 0;
+  let sentenceScore = 0;
+  let sentenceCurrentWords = [];
+  let sentenceAnswer = [];
+  let sentenceBankWords = []; // { word, used }
+  let sentenceHintUsedThisRound = false;
+
+  function openSentenceIntro() {
+    gamesHubView.classList.add("hidden");
+    sentenceIntroView.classList.remove("hidden");
+    sentencePlayView.classList.add("hidden");
+    sentenceResultView.classList.add("hidden");
+    const high = parseInt(localStorage.getItem(SENTENCE_HIGH_SCORE_KEY) || "0", 10);
+    if (high > 0) {
+      sentenceHighScoreIntro.textContent = `🏆 ${t("sentence_high_score_prefix")}: ${high}/${SENTENCE_ROUNDS}`;
+      sentenceHighScoreIntro.classList.remove("hidden");
+    } else {
+      sentenceHighScoreIntro.classList.add("hidden");
+    }
+  }
+  function startSentenceGame() {
+    if (SENTENCE_POOL.length < 1) return; // phòng hờ pool quá nhỏ
+    sentenceRounds = shuffleArray(SENTENCE_POOL).slice(0, SENTENCE_ROUNDS);
+    sentenceRoundIndex = 0;
+    sentenceScore = 0;
+    sentenceIntroView.classList.add("hidden");
+    sentenceResultView.classList.add("hidden");
+    sentencePlayView.classList.remove("hidden");
+    showSentenceRound();
+  }
+  function shuffleSentenceWords(words) {
+    let shuffled = shuffleArray(words);
+    let attempts = 0;
+    while (shuffled.join(" ") === words.join(" ") && attempts < 20) {
+      shuffled = shuffleArray(words);
+      attempts++;
+    }
+    return shuffled;
+  }
+  function showSentenceRound() {
+    clearTimeout(sentenceTimerId);
+    sentenceHintUsedThisRound = false;
+    const round = sentenceRounds[sentenceRoundIndex];
+    sentenceCurrentWords = round.words;
+    sentenceAnswer = [];
+    sentenceBankWords = shuffleSentenceWords(round.words).map((w) => ({ word: w, used: false }));
+    sentenceProgressText.textContent = `${t("sentence_round_prefix")} ${sentenceRoundIndex + 1}/${sentenceRounds.length}`;
+    sentenceScoreText.textContent = `${t("sentence_score_prefix")} ${sentenceScore}`;
+    renderSentenceSlotsAndBank();
+    runSentenceTimer();
+  }
+  function renderSentenceSlotsAndBank() {
+    sentenceSlotsEl.innerHTML = sentenceCurrentWords.map((_, i) => {
+      const filled = sentenceAnswer[i];
+      return filled
+        ? `<span class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-[var(--accent-600)]/15 text-[var(--accent-600)] dark:text-[var(--accent-400)]">${escapeHtml(filled)}</span>`
+        : `<span class="px-3 py-1.5 rounded-lg text-sm border-2 border-dashed border-slate-300 dark:border-slate-600 text-transparent min-w-[2.5rem] text-center">_</span>`;
+    }).join("");
+    sentenceBankEl.innerHTML = sentenceBankWords.map((item, i) => `
+      <button type="button" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-90 ${item.used ? "invisible" : ""}" data-bank-idx="${i}" ${item.used ? "disabled" : ""}>
+        ${escapeHtml(item.word)}
+      </button>
+    `).join("");
+  }
+  function runSentenceTimer() {
+    const start = Date.now();
+    sentenceTimerBar.style.width = "100%";
+    function tick() {
+      const elapsed = Date.now() - start;
+      const pct = Math.max(0, 100 - (elapsed / SENTENCE_TIME_MS) * 100);
+      sentenceTimerBar.style.width = pct + "%";
+      if (pct <= 0) {
+        finishSentenceRound(false);
+        return;
+      }
+      sentenceTimerId = setTimeout(tick, 100);
+    }
+    tick();
+  }
+  function sentenceBankWordClick(idx) {
+    const item = sentenceBankWords[idx];
+    if (!item || item.used) return;
+    if (sentenceAnswer.length >= sentenceCurrentWords.length) return;
+    item.used = true;
+    sentenceAnswer.push(item.word);
+    renderSentenceSlotsAndBank();
+    if (sentenceAnswer.length === sentenceCurrentWords.length) checkSentenceAnswer();
+  }
+  function sentenceBackspace() {
+    if (!sentenceAnswer.length) return;
+    const lastWord = sentenceAnswer.pop();
+    for (let i = sentenceBankWords.length - 1; i >= 0; i--) {
+      if (sentenceBankWords[i].used && sentenceBankWords[i].word === lastWord) {
+        sentenceBankWords[i].used = false;
+        break;
+      }
+    }
+    renderSentenceSlotsAndBank();
+  }
+  function checkSentenceAnswer() {
+    if (sentenceAnswer.join(" ") === sentenceCurrentWords.join(" ")) {
+      finishSentenceRound(true);
+    } else {
+      sentenceSlotsEl.classList.add("scramble-slots-wrong");
+      setTimeout(() => {
+        sentenceSlotsEl.classList.remove("scramble-slots-wrong");
+        sentenceAnswer = [];
+        sentenceBankWords.forEach((it) => (it.used = false));
+        renderSentenceSlotsAndBank();
+      }, 500);
+    }
+  }
+  function useSentenceHint() {
+    const nextIdx = sentenceAnswer.length;
+    if (nextIdx >= sentenceCurrentWords.length) return;
+    const correctWord = sentenceCurrentWords[nextIdx];
+    const bankIdx = sentenceBankWords.findIndex((it) => !it.used && it.word === correctWord);
+    if (bankIdx === -1) return;
+    sentenceHintUsedThisRound = true;
+    sentenceBankWords[bankIdx].used = true;
+    sentenceAnswer.push(correctWord);
+    renderSentenceSlotsAndBank();
+    if (sentenceAnswer.length === sentenceCurrentWords.length) checkSentenceAnswer();
+  }
+  function finishSentenceRound(correct) {
+    clearTimeout(sentenceTimerId);
+    if (correct && !sentenceHintUsedThisRound) sentenceScore += 20;
+    sentenceRoundIndex++;
+    if (sentenceRoundIndex >= sentenceRounds.length) {
+      finishSentenceGame();
+    } else {
+      setTimeout(showSentenceRound, 800);
+    }
+  }
+  function finishSentenceGame() {
+    sentencePlayView.classList.add("hidden");
+    sentenceResultView.classList.remove("hidden");
+    const total = SENTENCE_ROUNDS * 20;
+    const pct = Math.round((sentenceScore / total) * 100);
+    sentenceResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "🧱" : pct >= 40 ? "🙂" : "💪";
+    sentenceResultScore.textContent = `${sentenceScore}/${total} ${t("sentence_points_suffix")}`;
+    const prevHigh = parseInt(localStorage.getItem(SENTENCE_HIGH_SCORE_KEY) || "0", 10);
+    if (sentenceScore > prevHigh) {
+      localStorage.setItem(SENTENCE_HIGH_SCORE_KEY, String(sentenceScore));
+      sentenceResultNewHigh.classList.remove("hidden");
+    } else {
+      sentenceResultNewHigh.classList.add("hidden");
+    }
+  }
+  sentenceStartBtn.addEventListener("click", startSentenceGame);
+  sentenceRetryBtn.addEventListener("click", startSentenceGame);
+  sentenceBankEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-bank-idx]");
+    if (btn && !btn.disabled) sentenceBankWordClick(parseInt(btn.dataset.bankIdx, 10));
+  });
+  sentenceBackspaceBtn.addEventListener("click", sentenceBackspace);
+  sentenceHintBtn.addEventListener("click", useSentenceHint);
+
+  // ================================================================
   // NÓI TỰ DO (Free Speaking Prompts) — xem comment HTML đầy đủ tại
   // #freeSpeakingOverlay. Khác hẳn Shadowing: KHÔNG có câu mẫu để đọc
   // lại đúng nguyên văn, chỉ có chủ đề + vài câu hỏi gợi ý bằng tiếng
@@ -16739,6 +17232,14 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     try {
       const memoryBestMs = parseInt(localStorage.getItem("reading-trainer-memory-best-time-v1") || "0", 10);
       if (memoryBestMs > 0) rows.push({ icon: "🧩", label: t("progress_memory_label"), text: formatMemoryTime(memoryBestMs).replace("⏱ ", "") });
+    } catch (e) { /* ignore */ }
+    try {
+      const hangmanHigh = parseInt(localStorage.getItem("reading-trainer-hangman-high-score-v1") || "0", 10);
+      if (hangmanHigh > 0) rows.push({ icon: "🎯", label: t("progress_hangman_label"), text: `${hangmanHigh}/${HANGMAN_ROUNDS * 10}` });
+    } catch (e) { /* ignore */ }
+    try {
+      const sentenceHigh = parseInt(localStorage.getItem("reading-trainer-sentence-high-score-v1") || "0", 10);
+      if (sentenceHigh > 0) rows.push({ icon: "🧱", label: t("progress_sentence_label"), text: `${sentenceHigh}/${SENTENCE_ROUNDS * 20}` });
     } catch (e) { /* ignore */ }
     if (!rows.length) {
       progressListEmpty.classList.remove("hidden");
