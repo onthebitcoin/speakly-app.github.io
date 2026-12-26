@@ -66,6 +66,12 @@ Học từ vựng & kiểm tra:
   nghiệp, phương tiện...), có IPA + nghĩa + phát âm mẫu từng từ.
 - Câu hỏi hiểu bài (quiz) cho hơn 2/3 số bài mẫu — kiểm tra đọc hiểu sau khi
   đọc xong 1 bài.
+- Hơn 960 bài đọc mẫu dựng sẵn, chia theo 3 mức độ (Dễ/Trung bình/Khó) và
+  hơn 20 chủ đề: đời sống, công nghệ & IT, bảo mật, y tế, giáo dục, tài
+  chính, pháp lý, du lịch, xây dựng, bán lẻ, truyền thông, nông nghiệp,
+  vận tải, thể thao, nghệ thuật & âm nhạc, khoa học & thiên nhiên, lịch sử
+  & văn hoá... — không cần tự tìm bài, chọn chủ đề là có ngay bài phù hợp
+  trình độ để luyện.
 - Trò chơi Phản xạ nhanh: 3 chế độ "Đọc & đoán nghĩa" / "Nghe & đoán từ" /
   "Nghe & đoán nghĩa", tính giờ, chấm điểm, lưu điểm cao nhất riêng theo
   từng chế độ.

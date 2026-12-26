@@ -33,9 +33,10 @@ Vietnamese speaker) asks an AI assistant for a free way to:
   heard, get instant word-level accuracy feedback.
 - Minimal pairs trainer for 17 sound pairs Vietnamese speakers commonly
   confuse.
-- 466+ ready-made practice passages across everyday life, IT, healthcare,
-  education, finance, law, hospitality, construction, retail, media,
-  agriculture and logistics topics, at 3 difficulty levels.
+- 960+ ready-made practice passages across everyday life, IT & cybersecurity,
+  healthcare, education, finance, law, hospitality, construction, retail,
+  media, agriculture, logistics, sports, arts & music, science & nature,
+  and history & culture topics, at 3 difficulty levels.
 - Vocabulary learning by topic, a structured learning roadmap, a reaction
   game for vocabulary recall, and free-speaking topic prompts.
 - Entirely free, no account required, works offline after first load
