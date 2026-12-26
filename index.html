@@ -1724,7 +1724,11 @@
          đọc đoạn dài mà không cần cuộn lên đầu trang. Icon+nhãn chữ ĐỔI
          ĐỘNG theo trạng thái (focus/"Tập trung" <-> x/"Thoát tập trung")
          qua hàm updateFocusModeButtonUI() — cùng 1 nút xử lý cả vào/ra. -->
-    <button id="focusModeBtn" aria-label="Mở chế độ tập trung đọc toàn màn hình" data-tip="Tập trung" class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 font-semibold text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95">
+    <!-- Không gắn data-tip ở đây — nút này LUÔN hiện sẵn chữ "Tập"/"Tập
+         trung" cạnh icon (không bao giờ icon-only), nên tooltip chỉ lặp
+         lại đúng chữ đã thấy, dư thừa trên cả mobile (chạm nổi thêm 1
+         bong bóng) lẫn desktop (hover lặp lại chữ đã đọc). -->
+    <button id="focusModeBtn" aria-label="Mở chế độ tập trung đọc toàn màn hình" class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 font-semibold text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95">
       <span id="focusModeIconWrap" class="icon-wrap inline-flex"><i data-lucide="focus" class="w-4 h-4"></i></span>
       <span id="focusModeLabel" class="toolbar-btn-label"><span id="focusModeLabelMobile" class="sm:hidden">Tập</span><span id="focusModeLabelDesktop" class="hidden sm:inline">Tập trung</span></span>
     </button>
@@ -1735,7 +1739,7 @@
          processText()). Không tự sinh câu hỏi từ văn bản tự do (chất
          lượng sẽ kém) — chỉ áp dụng cho bài mẫu đã viết câu hỏi THỦ CÔNG
          để đảm bảo chất lượng, mở rộng dần theo thời gian. Xem #quizOverlay. -->
-    <button id="quizBtn" class="hidden inline-flex items-center gap-1.5 text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] font-semibold text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Làm câu hỏi kiểm tra hiểu bài" data-tip="Câu hỏi hiểu bài">
+    <button id="quizBtn" class="hidden inline-flex items-center gap-1.5 text-white bg-[var(--accent-600)] hover:bg-[var(--accent-700)] font-semibold text-sm px-3.5 py-2.5 rounded-xl transition active:scale-95" aria-label="Làm câu hỏi kiểm tra hiểu bài">
       <i data-lucide="list-checks" class="w-4 h-4"></i>
       <span class="toolbar-btn-label"><span class="sm:hidden" data-i18n="quiz_short">Hỏi</span><span class="hidden sm:inline" data-i18n="quiz_long">Câu hỏi hiểu bài</span></span>
     </button>
@@ -2029,7 +2033,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
            Tự ẩn khi ĐANG ở trong focus mode (lúc đó heading này đã được
            CHUYỂN vào overlay, và overlay có nút "Thoát" riêng rồi, không
            cần icon này nữa — xem CSS "body.focus-active #printAreaFocusBtn"). -->
-      <button id="printAreaFocusBtn" aria-label="Mở chế độ tập trung đọc toàn màn hình" data-tip="Tập trung" data-i18n-aria="focus_enter_aria" class="flex-none normal-case tracking-normal inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 font-semibold text-xs transition">
+      <button id="printAreaFocusBtn" aria-label="Mở chế độ tập trung đọc toàn màn hình" data-i18n-aria="focus_enter_aria" class="flex-none normal-case tracking-normal inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 font-semibold text-xs transition">
         <i data-lucide="focus" class="w-4 h-4"></i> <span data-i18n="focus_long">Tập trung</span>
       </button>
     </h2>
@@ -12731,7 +12735,9 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     // tập trung" cho cả mobile).
     labelMobile.textContent = isFocusMode ? t("focus_exit_short") : t("focus_short");
     labelDesktop.textContent = isFocusMode ? t("focus_exit_long") : t("focus_long");
-    focusModeBtn.setAttribute("data-tip", isFocusMode ? t("focus_exit_long") : t("focus_long"));
+    // KHÔNG đặt lại data-tip ở đây nữa — nút này luôn hiện sẵn nhãn chữ
+    // (rút gọn trên mobile, đầy đủ trên desktop) nên tooltip chỉ lặp lại
+    // ý đã hiển thị, dư thừa (xem patch loại bỏ data-tip tĩnh ở HTML).
     focusModeBtn.setAttribute("aria-label", isFocusMode ? t("focus_exit_aria") : t("focus_enter_aria"));
     if (window.lucide) lucide.createIcons({ root: wrap });
   }
@@ -14157,11 +14163,29 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   // chạm vào sẽ làm gì cho tới khi lỡ bấm. Thêm CHẠM (touchstart) cũng bật
   // tạm tooltip ~1.4s rồi tự tắt, không đổi layout/kích thước nút, click
   // thật (sau chạm) vẫn chạy bình thường vì chỉ thêm/bớt 1 class CSS.
+  //
+  // BỎ QUA nếu nút ĐÃ hiện sẵn đúng chữ đó làm nhãn nhìn thấy được (vd
+  // nút "Bài mẫu"/"Nhập từ link"/"Xoá hết"/"Cài đặt" trên mobile hiện
+  // nhãn chữ ngay dưới icon, data-tip lại ghi ĐÚNG chữ đó) — bật thêm 1
+  // bong bóng tooltip lặp lại y hệt chữ đã thấy là dư thừa, chỉ gây rối
+  // mắt trên màn hình nhỏ mà không thêm thông tin gì mới. Chỉ so khớp
+  // CHÍNH XÁC (không phải "có chứa") để không lỡ bỏ qua tooltip của
+  // những nút có nhãn ngắn nhưng tip giải thích DÀI/THÊM thông tin (vd
+  // nút "Làm quiz" có tip dài hơn "Làm Quiz ngay — bỏ qua các bước...").
+  function visibleLabelTextOf(el) {
+    return [...el.childNodes].map(n => {
+      if (n.nodeType === 3) return n.textContent; // text node trực tiếp
+      if (n.nodeType === 1 && n.tagName !== "I" && n.offsetParent !== null) return n.textContent;
+      return "";
+    }).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+  }
   document.addEventListener("touchstart", (e) => {
     const prev = document.querySelector(".tip-touch-active");
     if (prev) prev.classList.remove("tip-touch-active");
     const target = e.target.closest("[data-tip]");
     if (!target) return;
+    const tipText = (target.getAttribute("data-tip") || "").trim().toLowerCase();
+    if (tipText && visibleLabelTextOf(target) === tipText) return;
     target.classList.add("tip-touch-active");
     clearTimeout(target._tipTouchTimer);
     target._tipTouchTimer = setTimeout(() => target.classList.remove("tip-touch-active"), 1400);
