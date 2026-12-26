@@ -1948,29 +1948,29 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <input type="checkbox" id="listenFirstToggle" class="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-[var(--accent-600)] focus:ring-[var(--accent-500)]">
         <span><span data-i18n="listen_first_label">🎧 Nghe trước khi xem chữ</span> <span class="text-slate-400 dark:text-slate-500" data-i18n="listen_first_sub">(luyện nghe hiểu, không bắt buộc)</span></span>
       </label>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-        <div id="rateSettingGroup">
+      <div class="grid grid-cols-2 gap-2.5 lg:flex lg:flex-nowrap lg:items-center lg:gap-3">
+        <div id="rateSettingGroup" class="lg:flex-1 lg:min-w-0">
           <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
             <span class="flex items-center gap-1 truncate"><i data-lucide="gauge" class="w-3 h-3 flex-none"></i> <span class="truncate" data-i18n="rate_label">Tốc độ đọc</span></span>
             <span id="rateValue" class="flex-none text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.0×</span>
           </div>
           <input type="range" id="rateInput" min="0.3" max="2.5" step="0.1" value="1.0" class="w-full" aria-label="Tốc độ đọc, từ chậm đến nhanh">
         </div>
-        <div>
+        <div class="lg:flex-1 lg:min-w-0">
           <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
             <span class="flex items-center gap-1 truncate"><i data-lucide="pause" class="w-3 h-3 flex-none"></i> <span class="truncate" data-i18n="sentence_pause_label">Nghỉ giữa câu</span></span>
             <span id="sentencePauseValue" class="flex-none text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">0.4s</span>
           </div>
           <input type="range" id="sentencePauseInput" min="0" max="5" step="0.1" value="0.4" class="w-full" aria-label="Nghỉ giữa câu, từ ngắn đến dài">
         </div>
-        <div>
+        <div class="lg:flex-1 lg:min-w-0">
           <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
             <span class="flex items-center gap-1 truncate"><i data-lucide="pause-octagon" class="w-3 h-3 flex-none"></i> <span class="truncate" data-i18n="paragraph_pause_label">Nghỉ giữa đoạn</span></span>
             <span id="paragraphPauseValue" class="flex-none text-[var(--accent-600)] dark:text-[var(--accent-400)] font-mono">1.2s</span>
           </div>
           <input type="range" id="paragraphPauseInput" min="0" max="8" step="0.1" value="1.2" class="w-full" aria-label="Nghỉ giữa đoạn, từ ngắn đến dài">
         </div>
-        <div id="voiceSettingGroup">
+        <div id="voiceSettingGroup" class="lg:flex-1 lg:min-w-0">
           <div class="flex items-center text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
             <span class="flex items-center gap-1"><i data-lucide="mic" class="w-3 h-3 flex-none"></i> <span data-i18n="voice_label">Giọng đọc</span></span>
           </div>
@@ -1987,11 +1987,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
             <div id="voiceSelectMenu" class="hidden absolute left-0 right-0 sm:w-80 top-full mt-1.5 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30 max-h-72 overflow-y-auto"></div>
           </div>
         </div>
-      </div>
-      <!-- "Số câu/khối" + "Cỡ chữ" — tuỳ chọn hiển thị phụ, giữ gọn chỉ
-           icon + segmented control ngắn gọn. -->
-      <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-        <div class="flex items-center gap-1 bg-[var(--bg-card)] rounded-lg px-1.5 py-1" aria-label="Số câu gộp mỗi khối hiển thị">
+        <!-- "Số câu/khối" + "Cỡ chữ" — trước đây là hàng RIÊNG bên dưới,
+             giờ gộp CHUNG 1 hàng với 4 mục trên ở desktop (lg:) theo yêu
+             cầu "cho gọn, 1 hàng thôi" — lg:flex-none để giữ nguyên kích
+             thước nhỏ gọn (không giãn ra chiếm chỗ như 4 mục có thanh
+             trượt). Trên mobile vẫn nằm ở 2 ô cuối của lưới 2 cột, y hệt
+             vị trí "hàng riêng bên dưới" cũ về mặt thị giác. -->
+        <div class="flex items-center gap-1 bg-[var(--bg-card)] rounded-lg px-1.5 py-1 lg:flex-none" aria-label="Số câu gộp mỗi khối hiển thị">
           <i data-lucide="split" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
           <div id="groupSizeToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
             <button type="button" class="group-size-btn" data-size="1" aria-label="1 câu mỗi khối" data-tip="1 câu/khối">1</button>
@@ -2000,7 +2002,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
             <button type="button" class="group-size-btn" data-size="4" aria-label="4 câu mỗi khối" data-tip="4 câu/khối">4</button>
           </div>
         </div>
-        <div class="flex items-center gap-1 bg-[var(--bg-card)] rounded-lg px-1.5 py-1" aria-label="Cỡ chữ hiển thị">
+        <div class="flex items-center gap-1 bg-[var(--bg-card)] rounded-lg px-1.5 py-1 lg:flex-none" aria-label="Cỡ chữ hiển thị">
           <i data-lucide="case-sensitive" class="w-3.5 h-3.5 text-slate-400 flex-none ml-0.5"></i>
           <div id="fontScaleToggle" class="inline-flex rounded-md bg-[var(--bg-subtle)] p-0.5 ring-1 ring-slate-200 dark:ring-slate-700">
             <button type="button" class="font-scale-btn" data-scale="0.9" style="font-size:.68rem" aria-label="Nhỏ" data-tip="Nhỏ">A</button>
