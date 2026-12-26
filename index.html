@@ -786,6 +786,10 @@
   }
   .sentence-record-action-btn:hover { background: var(--bg-subtle-hover); }
   .dark .sentence-record-action-btn { color: #cbd5e1; border-color: rgba(148,163,184,.25); }
+  /* Nút "Luyện lại câu này" đứng RIÊNG (không nằm trong hàng .sentence-
+     record-actions flex) — luôn cần margin-top để tách khỏi nội dung phía
+     trên dù rơi vào nhánh nào (có/không ghi âm được). */
+  .sentence-record-retry-btn { margin-top: 8px; }
 
   /* Nút "Lặp lại" TOÀN BỘ văn bản trên thanh công cụ đọc — cùng kiểu toggle
      ON/OFF và cùng tông tím/indigo với nút lặp lại riêng từng câu, để nhất
@@ -4650,6 +4654,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       recorded_done_note: "Đã ghi âm xong lượt này — bấm nghe lại bên dưới để tự so sánh với giọng mẫu.",
       audio_duration_prefix: "Thời lượng", download_btn: "Tải xuống", re_record_btn: "Ghi âm lại",
       listen_original_btn: "Nghe câu gốc",
+      retry_shadowing_btn: "Luyện lại câu này",
       bookmark_saved_label: "Đã lưu để luyện lại", bookmark_save_label: "Lưu câu khó",
       transcript_recognized_prefix: "Nhận diện được:", transcript_not_recognized: "Không nhận diện được giọng nói (thử nói to/rõ hơn, kiểm tra mic).",
       score_disclaimer_ondemand: "(% ước lượng theo nhận diện giọng nói của trình duyệt, không phải máy chấm ngữ âm chuyên sâu)",
@@ -4886,6 +4891,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       recorded_done_note: "Recording finished for this round — tap play below to compare it with the sample voice yourself.",
       audio_duration_prefix: "Duration", download_btn: "Download", re_record_btn: "Re-record",
       listen_original_btn: "Listen to original",
+      retry_shadowing_btn: "Practice this sentence again",
       bookmark_saved_label: "Saved for practice", bookmark_save_label: "Save difficult sentence",
       transcript_recognized_prefix: "Recognized:", transcript_not_recognized: "Speech not recognized (try speaking louder/clearer, check your mic).",
       score_disclaimer_ondemand: "(% is estimated by the browser's speech recognition, not a professional phonetic scoring engine)",
@@ -5163,6 +5169,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       recorded_done_note: "本轮录音已完成——点下方播放，自行与示范语音对比。",
       audio_duration_prefix: "时长", download_btn: "下载", re_record_btn: "重新录音",
       listen_original_btn: "听原句",
+      retry_shadowing_btn: "重新练习这句",
       bookmark_saved_label: "已保存待练习", bookmark_save_label: "保存难句",
       transcript_recognized_prefix: "识别结果：", transcript_not_recognized: "未识别到语音（试着说大声/清楚一点，检查麦克风）。",
       score_disclaimer_ondemand: "（百分比是浏览器语音识别的估算，不是专业语音评分引擎）",
@@ -8641,6 +8648,19 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       // Không ghi âm được (whole-recorder hoặc mic lỗi) VÀ cũng không có
       // nhận diện — không có gì để hiện thêm ngoài ghi chú ở trên.
     }
+    // "Luyện lại câu này" — lặp lại ĐÚNG lượt Shadowing của câu này ngay
+    // tại chỗ (không cần cuộn lên tìm icon riêng) — tính năng "Loop
+    // Practice: replay until it feels natural" mà các app Shadowing tham
+    // khảo đều có. Luôn hiện (không phụ thuộc có ghi âm được hay không) vì
+    // retry hữu ích ngay cả khi lượt trước không ghi/chấm được gì.
+    if (item.shadowBtnEl) {
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "sentence-record-action-btn sentence-record-retry-btn";
+      retryBtn.innerHTML = `<i data-lucide="repeat-2" class="w-3 h-3"></i> ${t("retry_shadowing_btn")}`;
+      retryBtn.addEventListener("click", () => item.shadowBtnEl.click());
+      panel.appendChild(retryBtn);
+    }
     if (window.lucide) lucide.createIcons({ root: panel });
   }
 
@@ -9428,6 +9448,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
 
       item.sentenceBlockEl = sentenceBlock;
       item.playBtnEl = playBtn;                            // để chuyển đổi icon play/stop khi đang đọc
+      item.shadowBtnEl = shadowBtn;                        // để bấm lại "Luyện lại câu này" từ khung kết quả chấm điểm
       item.repeatBtnEl = repeatBtn;
       item.repeatActive = false;                            // trạng thái lặp liên tục của câu này
       item.recordBtnEl = recordBtn;
