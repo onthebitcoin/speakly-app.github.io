@@ -14083,9 +14083,9 @@ const MINIMAL_PAIR_GROUPS_I18N = {
               "zh-CN": "点这里让应用朗读整篇文章，自动逐句播放——正在朗读的单词会高亮，方便你跟着看。" } },
     { selector: ".sentence-shadow-btn",
       title: { vi: "Bước 2: Luyện NÓI theo từng câu", en: "Step 2: Practice SPEAKING, sentence by sentence", "zh-CN": "第2步：逐句练习说话" },
-      text: { vi: "Bấm icon loa nhỏ cạnh BẤT KỲ câu nào để tự đọc theo đúng câu đó — app ghi âm giọng bạn và chấm điểm luôn, không cần lo sai vì chỉ có mình bạn nghe.",
-              en: "Tap the small speaker icon next to ANY sentence to repeat that exact sentence — the app records your voice and scores it right away; don't worry about mistakes, only you can hear it.",
-              "zh-CN": "点任意句子旁边的小喇叭图标即可跟读那句话——应用会录下你的声音并立即评分；不用担心说错，只有你自己能听到。" } },
+      text: { vi: "Bấm icon vòng lặp nhỏ (Shadowing) cạnh BẤT KỲ câu nào để tự đọc theo đúng câu đó — app ghi âm giọng bạn và chấm điểm luôn, không cần lo sai vì chỉ có mình bạn nghe.",
+              en: "Tap the small loop/Shadowing icon next to ANY sentence to repeat that exact sentence — the app records your voice and scores it right away; don't worry about mistakes, only you can hear it.",
+              "zh-CN": "点任意句子旁边的小循环（跟读 Shadowing）图标即可跟读那句话——应用会录下你的声音并立即评分；不用担心说错，只有你自己能听到。" } },
   ];
   let TOUR_STEPS = TOUR_STEPS_INTRO;
   const tourOverlay = document.getElementById("tourOverlay");
@@ -14102,7 +14102,16 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   function positionTourStep() {
     const step = TOUR_STEPS[tourStepIndex];
     const el = document.querySelector(step.selector);
-    if (!el) { nextTourStep(); return; } // phần tử không tồn tại (vd responsive ẩn) -> bỏ qua bước này
+    // BUG THẬT trên mobile: check cũ chỉ `if (!el)` — tức phần tử phải
+    // HOÀN TOÀN KHÔNG TỒN TẠI trong DOM mới bị bỏ qua. Nhưng nhiều nút
+    // (vd #wordLearnBtn dùng class "hidden sm:flex") vẫn NẰM TRONG DOM ở
+    // mobile, chỉ bị ẨN bằng CSS display:none — querySelector vẫn tìm
+    // thấy, nhưng getBoundingClientRect() trả về rect rỗng (0,0,0,0) vì
+    // không có layout box, khiến khung soi đèn + thẻ giải thích co về
+    // góc (0,0) sai hoàn toàn. Dùng offsetParent === null (cách chuẩn để
+    // phát hiện display:none, kể cả do ancestor nào đó ẩn) để bắt ĐÚNG
+    // cả 2 trường hợp (không tồn tại LẪN tồn tại nhưng đang ẩn) cùng 1 chỗ.
+    if (!el || el.offsetParent === null) { nextTourStep(); return; }
     // Cuộn NGAY LẬP TỨC (không dùng behavior:"smooth") rồi mới đo vị trí —
     // scroll mượt chạy animation vài trăm ms, nếu đo tọa độ giữa chừng lúc
     // đó sẽ sai hẳn (soi đèn + thẻ giải thích lạc chỗ, có khi rơi ra ngoài
@@ -14160,8 +14169,18 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   tourSkipBtn.addEventListener("click", endGuidedTour);
   // Xem lại tour từ nút trong Hướng dẫn sử dụng — đóng modal Hướng dẫn
   // lại trước (tránh 2 lớp overlay chồng nhau che mất tour).
+  // BUG THẬT phát hiện khi test trên mobile sau khi ĐÃ xử lý xong 1 bài:
+  // khung nhập (samplePickerBtn/inputText/processBtn — cả 3 bước ĐẦU của
+  // TOUR_STEPS_INTRO) đã tự THU GỌN (collapseInputCard(), chỉ còn dòng
+  // "Sửa văn bản") nên cả 3 bước đó bị offsetParent===null -> tự bỏ qua
+  // liên tiếp, RỒI bước 4 (#wordLearnBtn) cũng ẩn trên mobile -> bỏ qua
+  // nốt -> tour kết thúc NGAY LẬP TỨC, không hiện gì cả — bấm "Xem lại
+  // hướng dẫn" tưởng như không có phản ứng gì, rất khó hiểu. Luôn MỞ
+  // RỘNG lại khung nhập trước khi replay tour giới thiệu, đảm bảo đủ 4
+  // bước đều có phần tử thật để hiện.
   document.getElementById("replayTourBtn")?.addEventListener("click", () => {
     helpGuideOverlay.classList.add("hidden");
+    if (typeof expandInputCard === "function") expandInputCard();
     startGuidedTour(TOUR_STEPS_INTRO);
   });
 
