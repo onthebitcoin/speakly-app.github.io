@@ -4649,6 +4649,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       no_recognition_shadowing_note: "Trình duyệt này không hỗ trợ tự nhận diện để chấm điểm từng từ, nhưng vẫn ghi âm được (nếu có) — nghe lại hoặc tải xuống để tự so với bản mẫu.",
       recorded_done_note: "Đã ghi âm xong lượt này — bấm nghe lại bên dưới để tự so sánh với giọng mẫu.",
       audio_duration_prefix: "Thời lượng", download_btn: "Tải xuống", re_record_btn: "Ghi âm lại",
+      listen_original_btn: "Nghe câu gốc",
       bookmark_saved_label: "Đã lưu để luyện lại", bookmark_save_label: "Lưu câu khó",
       transcript_recognized_prefix: "Nhận diện được:", transcript_not_recognized: "Không nhận diện được giọng nói (thử nói to/rõ hơn, kiểm tra mic).",
       score_disclaimer_ondemand: "(% ước lượng theo nhận diện giọng nói của trình duyệt, không phải máy chấm ngữ âm chuyên sâu)",
@@ -4884,6 +4885,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       no_recognition_shadowing_note: "This browser doesn't support automatic word-level scoring, but recording still works (if available) — play it back or download it to compare yourself with the sample.",
       recorded_done_note: "Recording finished for this round — tap play below to compare it with the sample voice yourself.",
       audio_duration_prefix: "Duration", download_btn: "Download", re_record_btn: "Re-record",
+      listen_original_btn: "Listen to original",
       bookmark_saved_label: "Saved for practice", bookmark_save_label: "Save difficult sentence",
       transcript_recognized_prefix: "Recognized:", transcript_not_recognized: "Speech not recognized (try speaking louder/clearer, check your mic).",
       score_disclaimer_ondemand: "(% is estimated by the browser's speech recognition, not a professional phonetic scoring engine)",
@@ -5160,6 +5162,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       no_recognition_shadowing_note: "此浏览器不支持逐词自动评分，但仍可录音（如果支持）——可以回放或下载后自行与示范对比。",
       recorded_done_note: "本轮录音已完成——点下方播放，自行与示范语音对比。",
       audio_duration_prefix: "时长", download_btn: "下载", re_record_btn: "重新录音",
+      listen_original_btn: "听原句",
       bookmark_saved_label: "已保存待练习", bookmark_save_label: "保存难句",
       transcript_recognized_prefix: "识别结果：", transcript_not_recognized: "未识别到语音（试着说大声/清楚一点，检查麦克风）。",
       score_disclaimer_ondemand: "（百分比是浏览器语音识别的估算，不是专业语音评分引擎）",
@@ -8602,6 +8605,16 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       const actions = document.createElement("div");
       actions.className = "sentence-record-actions";
 
+      // So sánh trực tiếp: "Nghe câu gốc" đặt TRƯỚC "Nghe lại" (giọng mình)
+      // để người học bấm lần lượt 2 nút cạnh nhau là so sánh được ngay —
+      // tính năng cốt lõi mọi app Shadowing tham khảo đều có (A/B so sánh
+      // bản gốc với giọng tự ghi), trước đây phải cuộn lên bấm nút loa của
+      // cả câu, xa chỗ đang xem kết quả chấm điểm.
+      const origBtn = document.createElement("button");
+      origBtn.className = "sentence-record-action-btn";
+      origBtn.innerHTML = `<i data-lucide="volume-2" class="w-3 h-3"></i> ${t("listen_original_btn")}`;
+      origBtn.addEventListener("click", () => { if (item.playBtnEl) item.playBtnEl.click(); });
+
       const playRecBtn = document.createElement("button");
       playRecBtn.className = "sentence-record-action-btn";
       wireRecordPlayButton(playRecBtn, () => item.recordedUrl, "w-3 h-3");
@@ -8620,6 +8633,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
         document.body.removeChild(a);
       });
 
+      actions.appendChild(origBtn);
       actions.appendChild(playRecBtn);
       actions.appendChild(downloadRecBtn);
       panel.appendChild(actions);
