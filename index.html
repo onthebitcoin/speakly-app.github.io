@@ -1797,14 +1797,14 @@
           <span class="menu-toggle-icon"><i data-lucide="eye" class="w-4 h-4"></i></span> <span class="menu-toggle-label">Ẩn IPA</span>
         </button>
         <button id="toggleViMenuBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
-          <span class="menu-toggle-icon"><i data-lucide="eye" class="w-4 h-4"></i></span> <span class="menu-toggle-label">Ẩn nghĩa Việt</span>
+          <span class="menu-toggle-icon"><i data-lucide="eye-off" class="w-4 h-4"></i></span> <span class="menu-toggle-label">Hiện nghĩa Việt</span>
         </button>
-        <!-- Dịch CẢ CÂU theo ngữ cảnh — mặc định TẮT (khác 3 nút Anh/IPA/Nghĩa
-             ở trên vốn mặc định BẬT), vì nghĩa từng-từ bên dưới mỗi từ đã đủ
-             dùng hầu hết thời gian; chỉ cần bật thêm dòng này khi câu dịch
-             từng-từ bị tối nghĩa/sai do thiếu ngữ cảnh. -->
+        <!-- Dịch CẢ CÂU theo ngữ cảnh — mặc định BẬT (đổi theo phản hồi
+             "default cho show translate câu english luôn"), bù lại việc
+             nghĩa từng-từ (3 nút Anh/IPA/Nghĩa ở trên) giờ mặc định ẨN —
+             người học vẫn có ngay bản dịch nguyên câu để đối chiếu. -->
         <button id="toggleSentenceViMenuBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
-          <span class="menu-toggle-icon"><i data-lucide="message-square" class="w-4 h-4"></i></span> <span class="menu-toggle-label">Hiện dịch cả câu</span>
+          <span class="menu-toggle-icon"><i data-lucide="message-square" class="w-4 h-4"></i></span> <span class="menu-toggle-label">Ẩn dịch cả câu</span>
         </button>
         <div class="h-px bg-slate-200 dark:bg-slate-700 my-1 focus-hide-divider"></div>
         <button id="copyAllBtn" class="w-full flex items-center gap-2 text-left text-sm text-slate-600 dark:text-slate-300 hover:bg-[var(--bg-subtle-hover)] px-3 py-2 transition">
@@ -3522,8 +3522,17 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <i data-lucide="x" class="w-3.5 h-3.5"></i>
   </button>
 </div>
-<!-- Thẻ "Câu X/Y" nổi — xem giải thích CSS phía trên (#floatingProgressBadge). -->
-<div id="floatingProgressBadge" class="hidden fixed bottom-5 right-[6.6rem] z-40 items-center gap-1.5 bg-[var(--bg-card)] text-slate-600 dark:text-slate-300 font-semibold text-xs px-3.5 py-3 rounded-full shadow-lg ring-1 ring-slate-200 dark:ring-slate-700">
+<!-- Thẻ "Câu X/Y" nổi — xem giải thích CSS phía trên (#floatingProgressBadge).
+     BUG THẬT (user báo "Dừng và câu 6/17 đang chồng lên nhau"): trước đây
+     đặt CÙNG HÀNG bottom-5 với #floatingStopBtn, chỉ cách nhau bằng
+     right-[6.6rem] CỐ ĐỊNH — số 6.6rem này tính thủ công dựa trên độ rộng
+     ước lượng của chữ "Dừng" (tiếng Việt), nhưng #floatingStopBtn đổi
+     text theo ngôn ngữ ("Dừng"/"Stop"/"停止", lại còn hover đổi padding) nên
+     độ rộng thật thay đổi, có lúc rộng hơn 6.6rem và ĐÈ LÊN badge này.
+     Fix: chuyển hẳn sang GÓC TRÁI (left-5) thay vì cùng góc phải với
+     #floatingStopBtn/#shadowingBlindPeekBtn — không bao giờ chồng lấn dù
+     text dài ngắn thế nào, không cần tính toán offset thủ công nữa. -->
+<div id="floatingProgressBadge" class="hidden fixed bottom-5 left-5 z-40 items-center gap-1.5 bg-[var(--bg-card)] text-slate-600 dark:text-slate-300 font-semibold text-xs px-3.5 py-3 rounded-full shadow-lg ring-1 ring-slate-200 dark:ring-slate-700">
   <i data-lucide="list-ordered" class="w-3.5 h-3.5 flex-none"></i> <span id="floatingProgressBadgeText"></span>
 </div>
 
@@ -3904,8 +3913,16 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const UI_LANG_VALUES = ["vi", "en", "zh-CN"];
   let showEn = true;                   // có hiện dòng tiếng Anh gốc không
   let showIpa = true;                  // có hiện dòng IPA trong văn bản không
-  let showVi = true;                   // có hiện dòng nghĩa tiếng Việt không
-  let showSentenceVi = false;           // có hiện dòng DỊCH CẢ CÂU (theo ngữ cảnh) không — mặc định ẨN
+  // Theo phản hồi "khi bắt đầu tập luyện thì k cần show tiếng việt, nếu
+  // bật thì mới show": đổi mặc định nghĩa từng-từ từ true -> false — ép
+  // người học thử đọc/đoán nghĩa trước, bật lại bất cứ lúc nào qua nút
+  // "Nghĩa" (toàn cục hoặc riêng từng câu) nếu cần.
+  let showVi = false;                  // có hiện dòng nghĩa tiếng Việt không — mặc định ẨN (đổi từ true)
+  // Đồng thời đổi mặc định DỊCH CẢ CÂU từ false -> true ("default cho show
+  // translate câu english luôn") — bù lại cho việc ẩn nghĩa từng-từ ở
+  // trên, người học vẫn có ngay bản dịch nguyên câu để đối chiếu khi cần,
+  // không bị mất hẳn trợ giúp tiếng Việt.
+  let showSentenceVi = true;            // có hiện dòng DỊCH CẢ CÂU (theo ngữ cảnh) không — mặc định BẬT (đổi từ false)
   let currentItems = [];               // danh sách câu/đoạn đã xử lý
   let allWordCells = [];               // phẳng hoá TẤT CẢ word-cell (để đếm cảnh báo)
   let allNumberCells = [];              // phẳng hoá TẤT CẢ ô số (1, 21st, 2024...)
@@ -6674,7 +6691,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     toggleSentenceViBtn.classList.toggle("is-sentence-on", show);
     toggleSentenceViBtn.title = show ? t("toggle_sentencevi_hide_tip") : t("toggle_sentencevi_show_tip");
     const iconWrap = toggleSentenceViBtn.querySelector(".toggle-view-icon");
-    iconWrap.innerHTML = `<i data-lucide="message-square" class="w-4 h-4"></i>`;
+    // BUG THẬT cùng loại với 3 nút ẩn/hiện riêng từng câu (xem comment ở
+    // enToggleBtn/ipaToggleBtn/viToggleBtn phía trên): icon trước đây LUÔN
+    // là "message-square" bất kể đang bật hay tắt, chỉ đổi màu nền (class
+    // "is-sentence-on") — dễ không nhận ra đang ở trạng thái nào. Lucide
+    // CÓ sẵn "message-square-off" nên dùng đúng icon đó khi tắt.
+    iconWrap.innerHTML = `<i data-lucide="${show ? "message-square" : "message-square-off"}" class="w-4 h-4"></i>`;
     if (window.lucide) lucide.createIcons({ root: iconWrap });
     syncMenuToggleLabels();
     if (show) translateAllSentenceVi();
@@ -6741,13 +6763,19 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         if (window.lucide) lucide.createIcons({ root: iconWrap });
       }
     });
-    // Nút "Dịch cả câu" dùng icon cố định (message-square) thay vì eye/eye-off
-    // như 3 nút trên — vì đây không phải ẨN/HIỆN phần đã sẵn có, mà là
-    // BẬT/TẮT một tính năng phụ (có gọi thêm API khi bật), nên chỉ đổi chữ.
+    // BUG THẬT (cùng fix với setShowSentenceVi ở trên): icon nút menu này
+    // trước đây CỐ ĐỊNH "message-square" dù bật hay tắt, chỉ đổi chữ nhãn
+    // — nay đổi icon theo message-square/message-square-off cho khớp
+    // trạng thái thật, dễ nhận ra ngay cả khi không đọc chữ.
     const sentenceBtn = document.getElementById("toggleSentenceViMenuBtn");
     if (sentenceBtn) {
       const label = sentenceBtn.querySelector(".menu-toggle-label");
       if (label) label.textContent = (showSentenceVi ? t("menu_hide_prefix") : t("menu_show_prefix")) + t("menu_sentencevi_name");
+      const sentenceIconWrap = sentenceBtn.querySelector(".menu-toggle-icon");
+      if (sentenceIconWrap) {
+        sentenceIconWrap.innerHTML = `<i data-lucide="${showSentenceVi ? "message-square" : "message-square-off"}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons({ root: sentenceIconWrap });
+      }
     }
   }
 
@@ -6774,8 +6802,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         setNativeLang("vi");
         setShowEn(true);
         setShowIpa(true);
-        setShowVi(true);
-        setShowSentenceVi(false);
+        setShowVi(false);       // mặc định ẨN nghĩa từng-từ cho người dùng MỚI (xem comment ở khai báo "let showVi")
+        setShowSentenceVi(true); // mặc định BẬT dịch cả câu cho người dùng MỚI (xem comment ở khai báo "let showSentenceVi")
         setShadowingSpeedMultiplier(1);
         setShadowingPrepMs(2200);
         setShadowingVoiceEnabled(false); // mặc định KHÔNG giọng máy
@@ -6794,8 +6822,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       safeRestore(() => setNativeLang(s.nativeLang !== undefined ? s.nativeLang : "vi"));
       safeRestore(() => setShowEn(s.showEn !== undefined ? s.showEn : true));
       safeRestore(() => setShowIpa(s.showIpa !== undefined ? s.showIpa : true));
-      safeRestore(() => setShowVi(s.showVi !== undefined ? s.showVi : true));
-      safeRestore(() => setShowSentenceVi(s.showSentenceVi === true)); // mặc định false (ẩn) nếu chưa từng lưu
+      safeRestore(() => setShowVi(s.showVi !== undefined ? s.showVi : false)); // mặc định ẨN (false) nếu người dùng mới chưa từng lưu cài đặt — xem comment ở khai báo "let showVi" phía trên
+      safeRestore(() => setShowSentenceVi(s.showSentenceVi !== undefined ? s.showSentenceVi : true)); // mặc định BẬT (true) nếu chưa từng lưu — xem comment ở khai báo "let showSentenceVi" phía trên
       safeRestore(() => { if (s.voiceName) { selectedVoiceName = s.voiceName; setVoiceSelectLabel(); } });
       safeRestore(() => { if (s.accentColor) { applyColorTheme(s.accentColor); renderThemeSwatches(); } });
       safeRestore(() => setShadowingSpeedMultiplier(s.shadowingSpeedMultiplier !== undefined ? s.shadowingSpeedMultiplier : 1));
@@ -10358,6 +10386,16 @@ const MINIMAL_PAIR_GROUPS_I18N = {
         sentenceBlock.classList.toggle("en-hidden-local", hide);
         enToggleBtn.classList.toggle("is-off", hide);
         enToggleBtn.setAttribute("aria-label", hide ? "Đang ẩn tiếng Anh câu này — bấm để hiện lại" : "Ẩn tiếng Anh gốc của riêng câu này");
+        // BUG THẬT (user báo "khi đang ẩn thì show icon cho đúng"): trước
+        // đây CHỈ đổi màu nền (class "is-off"), icon vẫn luôn là "type" dù
+        // đang ẩn hay hiện — không có dấu hiệu TRỰC QUAN nào phân biệt 2
+        // trạng thái ngoài màu vàng nhạt (dễ bỏ sót, nhất là lúc liếc
+        // nhanh). Lucide không có icon "type-off" riêng, nên dùng "eye-off"
+        // chung (đã là quy ước toàn app cho "đang ẩn") khi tắt, quay lại
+        // "type" khi bật — label chữ "Anh" bên cạnh đã đủ rõ ĐANG TOGGLE
+        // CÁI GÌ, không cần icon phải giữ đúng hình "type".
+        enToggleBtn.innerHTML = `<i data-lucide="${hide ? "eye-off" : "type"}" class="w-3 h-3"></i><span class="sentence-btn-label">Anh</span>`;
+        if (window.lucide) lucide.createIcons({ root: enToggleBtn });
       });
 
       const ipaToggleBtn = document.createElement("button");
@@ -10370,6 +10408,10 @@ const MINIMAL_PAIR_GROUPS_I18N = {
         sentenceBlock.classList.toggle("ipa-hidden-local", hide);
         ipaToggleBtn.classList.toggle("is-off", hide);
         ipaToggleBtn.setAttribute("aria-label", hide ? "Đang ẩn IPA câu này — bấm để hiện lại" : "Ẩn phiên âm IPA của riêng câu này");
+        // Cùng fix icon như enToggleBtn ở trên — lucide CÓ sẵn "captions-off"
+        // nên dùng đúng icon đó khi ẩn, chính xác hơn eye-off chung.
+        ipaToggleBtn.innerHTML = `<i data-lucide="${hide ? "captions-off" : "captions"}" class="w-3 h-3"></i><span class="sentence-btn-label">IPA</span>`;
+        if (window.lucide) lucide.createIcons({ root: ipaToggleBtn });
       });
 
       const viToggleBtn = document.createElement("button");
@@ -10383,6 +10425,10 @@ const MINIMAL_PAIR_GROUPS_I18N = {
         if (hide) hideWordDetailPopover(); // ẩn nghĩa câu này thì đóng luôn popover chi tiết đang mở (nếu có)
         viToggleBtn.classList.toggle("is-off", hide);
         viToggleBtn.setAttribute("aria-label", hide ? "Đang ẩn nghĩa câu này — bấm để hiện lại" : "Ẩn nghĩa tiếng Việt của riêng câu này");
+        // Cùng fix icon như enToggleBtn — lucide không có "languages-off",
+        // dùng "eye-off" chung khi ẩn (quy ước toàn app).
+        viToggleBtn.innerHTML = `<i data-lucide="${hide ? "eye-off" : "languages"}" class="w-3 h-3"></i><span class="sentence-btn-label">Nghĩa</span>`;
+        if (window.lucide) lucide.createIcons({ root: viToggleBtn });
       });
 
       // Gom 5 nút điều khiển thành 1 cột 2 HÀNG (Nghe/Lặp ở trên, Anh/IPA/
