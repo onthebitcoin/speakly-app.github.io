@@ -2114,11 +2114,9 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     <!-- BUG THẬT trên mobile (đã fix trước đây): tách mỗi mảnh thành 1
          flex-item riêng + whitespace-nowrap để chỉ xuống dòng GIỮA các
          cụm (vd trước "Techcombank"), không vỡ giữa 1 cụm chữ.
-         Thêm câu mời phía trước (data-i18n="footer_coffee_ask") theo
-         yêu cầu "ghi sao cho hay để họ có học thì buy a cup coffee" —
-         gắn trực tiếp với lợi ích đã nhận được (học tiến bộ) rồi mới
-         mời, thay vì mời cà phê trống không không có lý do. -->
-    <p class="text-slate-400 dark:text-slate-500" data-i18n="footer_coffee_ask">Nếu app giúp bạn học tiến bộ,</p>
+         Câu mời "Nếu app giúp bạn học tiến bộ," ĐÃ BỊ BỎ theo yêu cầu
+         mới nhất (cả 3 ngôn ngữ vi/en/zh) — giữ i18n key footer_coffee_ask
+         không dùng tới trong LANGS (vô hại, không hiện ở đâu cả). -->
     <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
       <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
         <i data-lucide="coffee" class="w-3.5 h-3.5 flex-none"></i>
