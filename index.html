@@ -1400,7 +1400,7 @@
 </style>
 </head>
 
-<body class="bg-[var(--bg-page)] text-slate-800 dark:text-slate-100 transition-colors duration-300 antialiased">
+<body class="bg-[var(--bg-page)] text-slate-800 dark:text-slate-100 transition-colors duration-300 antialiased min-h-screen flex flex-col">
 
 <!-- ================================================================
      HEADER / THANH ĐIỀU HƯỚNG — sticky, gọn, có logo + chuyển theme
@@ -1846,7 +1846,7 @@
   </div>
 </header>
 
-<main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5 flex-1 w-full">
 
   <!-- Khung kết quả ghi âm "Luyện Shadowing" cho TOÀN BỘ văn bản — khác với
        khung ghi âm riêng từng câu (nằm ngay dưới mỗi câu): khi bấm "Bắt đầu
@@ -1861,7 +1861,7 @@
   <!-- ============================================================
        KHU VỰC NHẬP VĂN BẢN
        ============================================================ -->
-  <section id="inputCard" class="bg-[var(--bg-card)] rounded-2xl card-elevated ring-1 ring-slate-200 dark:ring-slate-800 p-5 sm:p-7">
+  <section id="inputCard" class="bg-[var(--bg-card)] rounded-2xl card-elevated ring-1 ring-slate-200 dark:ring-slate-800 p-4 sm:p-6">
     <!-- Thanh tóm tắt khi khung nhập đã THU GỌN (sau khi xử lý xong) — giúp
          phần văn bản/IPA/nghĩa bên dưới là trọng tâm màn hình, đỡ phải cuộn
          qua cả khối nhập liệu + thiết lập mỗi lần muốn đọc. Bấm "Sửa văn bản"
@@ -1958,7 +1958,7 @@
          bản như trước, nên cần 1 dòng nhắc nhỏ để không ai hiểu lầm phải
          bấm nút đó trước khi gõ. -->
     <p class="text-xs text-slate-400 dark:text-slate-500 mb-3" data-i18n-html="input_hint_html">Gõ hoặc dán bài vào khung bên dưới trước, rồi bấm <b>"Bắt đầu luyện tập"</b> ở trên để bắt đầu.</p>
-    <textarea id="inputText" rows="7"
+    <textarea id="inputText" rows="11"
       class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--bg-subtle)] text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-4 py-3.5 text-[1.05rem] leading-relaxed focus-ring-fix focus:outline-none focus:border-[var(--accent-400)] transition resize-y"
       data-i18n-placeholder="input_placeholder"
       placeholder="Ví dụ:
@@ -2036,11 +2036,49 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
      miễn phí/dùng được bình thường không cần donate gì cả). In ngay cuối
      trang, không che/ảnh hưởng luồng đọc chính phía trên. Ẩn khi đang ở
      Chế độ Tập trung (focus-active) hoặc khi IN (đã có @media print ẩn
-     #headerBar/toolbar...) — footer không có ích gì lúc đó, chỉ chiếm chỗ. -->
-<footer id="appFooter" class="border-t border-slate-200/80 dark:border-slate-800 py-6 px-4 text-center text-xs text-slate-500 dark:text-slate-400 print:hidden">
-  <div class="max-w-6xl mx-auto space-y-1.5">
-    <p><span data-i18n="footer_made_by">Được làm bởi</span> <span class="font-semibold text-slate-700 dark:text-slate-300">Thanh Nguyen</span> · <span data-i18n="footer_contact">Liên hệ:</span> <a href="tel:0862783998" class="hover:text-[var(--accent-600)] hover:underline">0862 783 998</a></p>
-    <p><span data-i18n="footer_coffee">Thấy app hữu ích? Mời mình 1 ly cà phê ☕ — Techcombank</span> <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">7874687979</span> (Nguyen Ngoc Thanh)</p>
+     #headerBar/toolbar...) — footer không có ích gì lúc đó, chỉ chiếm chỗ.
+     Redesign (trước đây chỉ 2 dòng chữ thuần, không điểm nhấn/link mạng
+     xã hội) theo phản hồi "footer cần làm lại cho đẹp hơn, gắn link fb
+     vô": thêm logo+tên app, 1 hàng link liên hệ có ICON (Facebook/điện
+     thoại/ủng hộ cà phê) tự xuống dòng gọn trên mobile (flex-wrap), viền
+     trên nhẹ phân tách rõ với nội dung chính phía trên. mt-auto (cùng
+     body đã chuyển display:flex flex-col) đẩy footer luôn NẰM SÁT ĐÁY
+     màn hình khi nội dung bài đọc ngắn (trước đây để lại khoảng trắng
+     xám rất lớn phía dưới footer khi bài ngắn, nhìn mất cân đối). -->
+<footer id="appFooter" class="mt-auto border-t border-slate-200/80 dark:border-slate-800 py-7 px-4 text-center text-xs text-slate-500 dark:text-slate-400 print:hidden">
+  <div class="max-w-6xl mx-auto space-y-3">
+    <div class="flex items-center justify-center gap-2">
+      <div class="w-7 h-7 rounded-lg bg-[var(--accent-600)] flex items-center justify-center flex-none">
+        <i data-lucide="book-open-check" class="w-4 h-4 text-white"></i>
+      </div>
+      <span class="font-semibold text-slate-600 dark:text-slate-300">ReadFluent</span>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      <a href="https://www.facebook.com/thanhnguyen0310/" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 hover:text-[var(--accent-600)] transition">
+        <!-- Lucide (bộ icon đang dùng cho cả app) KHÔNG có icon brand
+             "Facebook" (đã kiểm tra trực tiếp window.lucide.icons — không
+             tồn tại bất kỳ key nào khớp /facebook/i), nên data-lucide sẽ
+             không render gì cả nếu dùng như các icon khác. Nhúng thẳng 1
+             SVG logo "f" Facebook cổ điển (fill="currentColor" để tự đổi
+             màu theo text/hover y hệt các icon lucide xung quanh, không
+             bị lệch tông). -->
+        <svg class="w-3.5 h-3.5 flex-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/>
+        </svg>
+        <span data-i18n="footer_facebook">Facebook</span>
+      </a>
+      <a href="tel:0862783998" class="inline-flex items-center gap-1.5 hover:text-[var(--accent-600)] transition">
+        <i data-lucide="phone" class="w-3.5 h-3.5 flex-none"></i>
+        <span>0862 783 998</span>
+      </a>
+      <span class="inline-flex items-center gap-1.5">
+        <i data-lucide="coffee" class="w-3.5 h-3.5 flex-none"></i>
+        <span data-i18n="footer_coffee_short">Techcombank</span>
+        <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">7874687979</span>
+      </span>
+    </div>
+    <p class="text-slate-400 dark:text-slate-500"><span data-i18n="footer_made_by">Được làm bởi</span> <span class="font-semibold text-slate-600 dark:text-slate-300">Thanh Nguyen</span></p>
   </div>
 </footer>
 <style>@media print { #appFooter { display: none !important; } }</style>
@@ -5569,6 +5607,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       voice_label: "Giọng đọc", voice_default: "Mặc định hệ thống",
       footer_made_by: "Được làm bởi", footer_contact: "Liên hệ:",
       footer_coffee: "Thấy app hữu ích? Mời mình 1 ly cà phê ☕ — Techcombank",
+      footer_facebook: "Facebook", footer_coffee_short: "Ủng hộ cà phê ☕",
       mp_choose_other_pair: "Chọn cặp âm khác",
       alphabet_picker_desc: "Chọn chữ cái muốn luyện — có thể chọn vài chữ thôi, không cần học hết 26 chữ cùng lúc.",
       select_all_btn: "Chọn tất cả", clear_selection_btn: "Bỏ chọn hết",
@@ -5809,6 +5848,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       voice_label: "Voice", voice_default: "System Default",
       footer_made_by: "Made by", footer_contact: "Contact:",
       footer_coffee: "Found the app useful? Buy me a coffee ☕ — Techcombank",
+      footer_facebook: "Facebook", footer_coffee_short: "Buy me a coffee ☕",
       mp_choose_other_pair: "Choose a different pair",
       alphabet_picker_desc: "Choose the letters you want to practice — you can pick just a few, no need to learn all 26 at once.",
       select_all_btn: "Select All", clear_selection_btn: "Clear Selection",
@@ -6084,6 +6124,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       footer_made_by: "开发者",
       footer_contact: "联系方式：",
       footer_coffee: "觉得这个应用有用吗？请我喝杯咖啡 ☕ — Techcombank",
+      footer_facebook: "Facebook", footer_coffee_short: "请我喝咖啡 ☕",
       mp_choose_other_pair: "选择其他易混音对",
       alphabet_picker_desc: "选择想练习的字母——可以只选几个，不必一次学完26个。",
       select_all_btn: "全选",
