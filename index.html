@@ -109,6 +109,14 @@
   // Bật dark mode theo class="dark" trên <html> (Tailwind darkMode:'class')
   tailwind.config = {
     darkMode: 'class',
+    // future.hoverOnlyWhenSupported: bọc MỌI class "hover:..." trong
+    // @media (hover: hover) — chỉ áp dụng hiệu ứng hover khi thiết bị
+    // THỰC SỰ có con trỏ hỗ trợ rê (chuột/trackpad), không áp dụng trên
+    // màn hình cảm ứng (điện thoại/máy tính bảng) dù tap có thể kích
+    // hoạt :hover "dính lại" trên 1 số trình duyệt mobile. Theo đúng
+    // yêu cầu "mobile không cần hover, bỏ hết đi" — sửa 1 chỗ ở config
+    // thay vì phải lọc từng class hover: rải rác khắp file.
+    future: { hoverOnlyWhenSupported: true },
     theme: {
       extend: {
         fontFamily: {
@@ -192,7 +200,7 @@
     --accent-600-rgb: 139,116,236; --accent-700-rgb: 120,96,217;
   }
   .theme-swatch { width: 34px; height: 34px; border-radius: 9999px; cursor: pointer; transition: transform .12s; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(100,116,139,.25); }
-  .theme-swatch:hover { transform: scale(1.12); }
+  @media (hover: hover) { .theme-swatch:hover { transform: scale(1.12); } }
   .theme-swatch.active { border-color: #0f172a; }
   .dark .theme-swatch.active { border-color: #fff; }
 
@@ -200,10 +208,10 @@
      tại #headerMoreMenu). Mini swatch tròn nhỏ hơn bản popover Màu chủ đề
      gốc (28px thay vì 34px) để vừa lưới 6 cột trong menu hẹp. */
   .header-more-item { width: 100%; text-align: left; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--text-body, #475569); transition: background .12s; }
-  .header-more-item:hover { background: var(--bg-subtle-hover); }
+  @media (hover: hover) { .header-more-item:hover { background: var(--bg-subtle-hover); } }
   .dark .header-more-item { color: #e2e8f0; }
   .header-menu-theme-swatch { width: 26px; height: 26px; border-radius: 9999px; cursor: pointer; transition: transform .12s; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(100,116,139,.25); }
-  .header-menu-theme-swatch:hover { transform: scale(1.12); }
+  @media (hover: hover) { .header-menu-theme-swatch:hover { transform: scale(1.12); } }
   .header-menu-theme-swatch.active { border-color: #0f172a; }
   .dark .header-menu-theme-swatch.active { border-color: #fff; }
 
@@ -234,7 +242,7 @@
     position: relative; /* làm điểm neo cho icon "i" (xem đầy đủ nghĩa) ở góc */
   }
   .dark .word-cell { background: rgba(148,163,184,.055); }
-  .word-cell:hover { background: rgba(var(--accent-500-rgb),.12); }
+  @media (hover: hover) { .word-cell:hover { background: rgba(var(--accent-500-rgb),.12); } }
   .dark .word-cell:hover { background: rgba(var(--accent-400-rgb),.18); }
   .word-cell:active { transform: scale(.96); }
 
@@ -249,8 +257,8 @@
     transition: opacity .15s, background .15s, color .15s; padding: 2px;
     box-shadow: 0 0 0 1px rgba(100,116,139,.15);
   }
-  .word-cell:hover .word-info-btn { opacity: 1; }
-  .word-info-btn:hover { background: var(--accent-100); opacity: 1 !important; }
+  @media (hover: hover) { .word-cell:hover .word-info-btn { opacity: 1; } }
+  @media (hover: hover) { .word-info-btn:hover { background: var(--accent-100); opacity: 1 !important; } }
   .dark .word-info-btn { color: var(--accent-300); background: var(--bg-subtle); }
   .dark .word-info-btn:hover { background: rgba(var(--accent-500-rgb),.3); }
   /* Icon SVG bên trong là "replaced element" trong flex container — PHẢI
@@ -502,7 +510,7 @@
     color: var(--accent-500); background: var(--accent-50);
     transition: background .15s;
   }
-  .sentence-play-btn:hover { background: var(--accent-100); }
+  @media (hover: hover) { .sentence-play-btn:hover { background: var(--accent-100); } }
   .dark .sentence-play-btn { color: var(--accent-300); background: rgba(var(--accent-500-rgb),.15); }
   .dark .sentence-play-btn:hover { background: rgba(var(--accent-500-rgb),.25); }
 
@@ -512,7 +520,7 @@
      nút vẫn giữ nền sáng (--accent-50) ngay cả khi bật dark mode — phát
      hiện khi tự kiểm tra bằng getComputedStyle(), không phải đoán. */
   .word-learn-review-btn { background: var(--accent-50); border-color: var(--accent-100); }
-  .word-learn-review-btn:hover { filter: brightness(0.97); }
+  @media (hover: hover) { .word-learn-review-btn:hover { filter: brightness(0.97); } }
   .dark .word-learn-review-btn { background: rgba(var(--accent-500-rgb),.1) !important; border-color: rgba(var(--accent-500-rgb),.3) !important; }
   .dark .word-learn-review-btn:hover { background: rgba(var(--accent-500-rgb),.18) !important; }
 
@@ -523,13 +531,13 @@
 
   /* Nút "Sửa văn bản" (expand input) — hover cùng bug Tailwind dark:hover
      với arbitrary-value opacity, xem comment ở trên. */
-  .expand-input-btn:hover { background: var(--accent-50); }
+  @media (hover: hover) { .expand-input-btn:hover { background: var(--accent-50); } }
   .dark .expand-input-btn:hover { background: rgba(var(--accent-500-rgb),.1) !important; }
 
   /* Danh sách giọng đọc (voice-select-row) — cùng bug Tailwind hover +
      arbitrary-value opacity (hover:bg-[var(...)]/60) không được áp dụng,
      xác nhận qua kiểm tra CSSOM (không tìm thấy rule nào được sinh ra). */
-  .voice-select-row:hover { background: color-mix(in srgb, var(--bg-subtle-hover) 60%, transparent); }
+  @media (hover: hover) { .voice-select-row:hover { background: color-mix(in srgb, var(--bg-subtle-hover) 60%, transparent); } }
 
   /* Input/textarea dùng focus:ring-[var(--accent-500)]/60 — CÙNG BUG:
      Tailwind Play CDN không áp dụng đúng ring màu tuỳ biến kèm opacity
@@ -543,7 +551,7 @@
   /* Khi câu này đang được đọc, nút chuyển thành nút DỪNG màu đỏ, dễ thấy,
      để người dùng dừng ngay tại vị trí đang đọc mà không cần cuộn lên trên. */
   .sentence-play-btn-active { color: #e11d48 !important; background: #ffe4e6 !important; }
-  .sentence-play-btn-active:hover { background: #fecdd3 !important; }
+  @media (hover: hover) { .sentence-play-btn-active:hover { background: #fecdd3 !important; } }
   .dark .sentence-play-btn-active { color: #fda4af !important; background: rgba(225,29,72,.2) !important; }
   .dark .sentence-play-btn-active:hover { background: rgba(225,29,72,.32) !important; }
 
@@ -554,14 +562,14 @@
     color: #94a3b8; background: #f1f5f9;
     transition: background .15s, color .15s;
   }
-  .sentence-repeat-btn:hover { background: #e2e8f0; color: #475569; }
+  @media (hover: hover) { .sentence-repeat-btn:hover { background: #e2e8f0; color: #475569; } }
   .dark .sentence-repeat-btn { color: #64748b; background: rgba(148,163,184,.12); }
   .dark .sentence-repeat-btn:hover { background: rgba(148,163,184,.22); color: #cbd5e1; }
 
   /* Khi đang BẬT lặp lại liên tục cho câu này — nổi bật màu tím/indigo để
      phân biệt rõ với trạng thái dừng (đỏ) của nút play bên cạnh. */
   .sentence-repeat-btn-active { color: var(--accent-700) !important; background: var(--accent-100) !important; }
-  .sentence-repeat-btn-active:hover { background: var(--accent-300) !important; }
+  @media (hover: hover) { .sentence-repeat-btn-active:hover { background: var(--accent-300) !important; } }
   .dark .sentence-repeat-btn-active { color: var(--accent-300) !important; background: rgba(var(--accent-700-rgb),.25) !important; }
   .dark .sentence-repeat-btn-active:hover { background: rgba(var(--accent-700-rgb),.38) !important; }
 
@@ -576,14 +584,14 @@
     color: #94a3b8; background: #f1f5f9;
     transition: background .15s, color .15s;
   }
-  .sentence-record-btn:hover { background: #e2e8f0; color: #475569; }
+  @media (hover: hover) { .sentence-record-btn:hover { background: #e2e8f0; color: #475569; } }
   .dark .sentence-record-btn { color: #64748b; background: rgba(148,163,184,.12); }
   .dark .sentence-record-btn:hover { background: rgba(148,163,184,.22); color: #cbd5e1; }
   .sentence-record-btn-active {
     color: #fff !important; background: #e11d48 !important;
     animation: record-pulse 1.1s ease-in-out infinite;
   }
-  .sentence-record-btn-active:hover { background: #be123c !important; }
+  @media (hover: hover) { .sentence-record-btn-active:hover { background: #be123c !important; } }
   @keyframes record-pulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(225,29,72,.5); }
     50% { box-shadow: 0 0 0 5px rgba(225,29,72,0); }
@@ -599,7 +607,7 @@
     color: #94a3b8; background: #f1f5f9;
     transition: background .15s, color .15s;
   }
-  .sentence-shadow-btn:hover { background: #ede9fe; color: #6d28d9; }
+  @media (hover: hover) { .sentence-shadow-btn:hover { background: #ede9fe; color: #6d28d9; } }
   .dark .sentence-shadow-btn { color: #64748b; background: rgba(148,163,184,.12); }
   .dark .sentence-shadow-btn:hover { background: rgba(124,58,237,.25); color: #c4b5fd; }
 
@@ -617,7 +625,7 @@
     color: #94a3b8; background: #f1f5f9;
     transition: background .15s, color .15s;
   }
-  .sentence-dictation-quick-btn:hover { background: #ede9fe; color: #6d28d9; }
+  @media (hover: hover) { .sentence-dictation-quick-btn:hover { background: #ede9fe; color: #6d28d9; } }
   .dark .sentence-dictation-quick-btn { color: #64748b; background: rgba(148,163,184,.12); }
   .dark .sentence-dictation-quick-btn:hover { background: rgba(124,58,237,.25); color: #c4b5fd; }
 
@@ -733,7 +741,7 @@
     font-size: .74rem; padding: 2px 8px; border-radius: 9999px; margin-left: 6px; margin-bottom: 4px;
     background: var(--bg-card); color: #64748b; border: 1px solid #cbd5e1; cursor: pointer; transition: background .15s, color .15s;
   }
-  .sentence-record-bookmark-btn:hover { background: var(--accent-50); color: var(--accent-600); }
+  @media (hover: hover) { .sentence-record-bookmark-btn:hover { background: var(--accent-50); color: var(--accent-600); } }
   .sentence-record-bookmark-btn.is-saved { background: var(--accent-100); color: var(--accent-700); border-color: var(--accent-300); }
   .dark .sentence-record-bookmark-btn { background: rgba(148,163,184,.1); color: #94a3b8; border-color: rgba(148,163,184,.3); }
   .dark .sentence-record-bookmark-btn:hover { background: rgba(124,58,237,.18); color: #c4b5fd; }
@@ -784,7 +792,7 @@
     padding: 4px 9px; border-radius: 9999px; background: var(--bg-card); color: #475569;
     border: 1px solid rgba(100,116,139,.2); transition: background .15s;
   }
-  .sentence-record-action-btn:hover { background: var(--bg-subtle-hover); }
+  @media (hover: hover) { .sentence-record-action-btn:hover { background: var(--bg-subtle-hover); } }
   .dark .sentence-record-action-btn { color: #cbd5e1; border-color: rgba(148,163,184,.25); }
   /* Nút "Luyện lại câu này" đứng RIÊNG (không nằm trong hàng .sentence-
      record-actions flex) — luôn cần margin-top để tách khỏi nội dung phía
@@ -797,7 +805,7 @@
   .repeat-all-btn.is-active {
     background: var(--accent-100) !important; color: var(--accent-700) !important;
   }
-  .repeat-all-btn.is-active:hover { background: var(--accent-300) !important; }
+  @media (hover: hover) { .repeat-all-btn.is-active:hover { background: var(--accent-300) !important; } }
   .dark .repeat-all-btn.is-active { background: rgba(var(--accent-700-rgb),.25) !important; color: var(--accent-300) !important; }
   .dark .repeat-all-btn.is-active:hover { background: rgba(var(--accent-700-rgb),.38) !important; }
 
@@ -810,11 +818,11 @@
     display: flex; align-items: center; justify-content: center;
     color: #94a3b8; background: transparent; transition: background .15s, color .15s;
   }
-  .sentence-toggle-btn:hover { background: #f1f5f9; color: #475569; }
+  @media (hover: hover) { .sentence-toggle-btn:hover { background: #f1f5f9; color: #475569; } }
   .dark .sentence-toggle-btn { color: #64748b; }
   .dark .sentence-toggle-btn:hover { background: rgba(148,163,184,.15); color: #cbd5e1; }
   .sentence-toggle-btn.is-off { background: #fef3c7; color: #b45309; }
-  .sentence-toggle-btn.is-off:hover { background: #fde68a; }
+  @media (hover: hover) { .sentence-toggle-btn.is-off:hover { background: #fde68a; } }
   .dark .sentence-toggle-btn.is-off { background: rgba(251,191,36,.18); color: #fcd34d; }
   .dark .sentence-toggle-btn.is-off:hover { background: rgba(251,191,36,.28); }
 
@@ -841,9 +849,9 @@
     font-size: .74rem; font-weight: 600; color: #64748b;
     transition: background .15s, color .15s;
   }
-  .group-size-btn:hover { background: #f1f5f9; color: #334155; }
+  @media (hover: hover) { .group-size-btn:hover { background: #f1f5f9; color: #334155; } }
   .group-size-btn.active { background: var(--accent-600); color: #fff; }
-  .group-size-btn.active:hover { background: var(--accent-700); }
+  @media (hover: hover) { .group-size-btn.active:hover { background: var(--accent-700); } }
   .dark .group-size-btn { color: #94a3b8; }
   .dark .group-size-btn:hover { background: rgba(148,163,184,.15); color: #e2e8f0; }
   .dark .group-size-btn.active { background: var(--accent-500); color: #fff; }
@@ -856,9 +864,9 @@
     font-weight: 700; color: #64748b; line-height: 1;
     transition: background .15s, color .15s;
   }
-  .font-scale-btn:hover { background: #f1f5f9; color: #334155; }
+  @media (hover: hover) { .font-scale-btn:hover { background: #f1f5f9; color: #334155; } }
   .font-scale-btn.active { background: var(--accent-600); color: #fff; }
-  .font-scale-btn.active:hover { background: var(--accent-700); }
+  @media (hover: hover) { .font-scale-btn.active:hover { background: var(--accent-700); } }
   .dark .font-scale-btn { color: #94a3b8; }
   .dark .font-scale-btn:hover { background: rgba(148,163,184,.15); color: #e2e8f0; }
   .dark .font-scale-btn.active { background: var(--accent-500); color: #fff; }
@@ -886,11 +894,11 @@
      hiển thị (trạng thái mặc định, bình thường), chuyển sang nền vàng nhạt
      khi TẮT hiển thị (đang ẩn dòng đó) để dễ nhận biết đang ở chế độ nào. */
   .toggle-view-btn { color: #64748b; }
-  .toggle-view-btn:hover { background: #f1f5f9; color: #334155; }
+  @media (hover: hover) { .toggle-view-btn:hover { background: #f1f5f9; color: #334155; } }
   .dark .toggle-view-btn { color: #94a3b8; }
   .dark .toggle-view-btn:hover { background: rgba(148,163,184,.15); color: #e2e8f0; }
   .toggle-view-btn.is-off { background: #fef3c7; color: #92400e; }
-  .toggle-view-btn.is-off:hover { background: #fde68a; }
+  @media (hover: hover) { .toggle-view-btn.is-off:hover { background: #fde68a; } }
   .dark .toggle-view-btn.is-off { background: rgba(251,191,36,.18); color: #fcd34d; }
   .dark .toggle-view-btn.is-off:hover { background: rgba(251,191,36,.28); }
 
@@ -901,9 +909,9 @@
     font-size: .72rem; font-weight: 600; color: #64748b;
     transition: background .15s, color .15s;
   }
-  .shadowing-speed-btn:hover { background: #f1f5f9; color: #334155; }
+  @media (hover: hover) { .shadowing-speed-btn:hover { background: #f1f5f9; color: #334155; } }
   .shadowing-speed-btn.active { background: var(--accent-600); color: #fff; }
-  .shadowing-speed-btn.active:hover { background: var(--accent-700); }
+  @media (hover: hover) { .shadowing-speed-btn.active:hover { background: var(--accent-700); } }
   .dark .shadowing-speed-btn { color: #94a3b8; }
   .dark .shadowing-speed-btn:hover { background: rgba(148,163,184,.15); color: #e2e8f0; }
   .dark .shadowing-speed-btn.active { background: var(--accent-500); color: #fff; }
@@ -918,7 +926,7 @@
     color: #64748b; border-bottom: 2px solid transparent; transition: background .15s, color .15s;
     white-space: nowrap; flex: none;
   }
-  .help-guide-tab-btn:hover { background: var(--bg-subtle); }
+  @media (hover: hover) { .help-guide-tab-btn:hover { background: var(--bg-subtle); } }
   .help-guide-tab-btn.active { color: var(--accent-600); border-bottom-color: var(--accent-600); }
   .dark .help-guide-tab-btn { color: #94a3b8; }
   .dark .help-guide-tab-btn.active { color: var(--accent-400); border-bottom-color: var(--accent-400); }
@@ -979,7 +987,7 @@
     background: var(--bg-card); color: var(--accent-600); border: 1px solid var(--accent-500);
     transition: background .12s ease;
   }
-  .roadmap-sample-link-btn:hover { background: var(--bg-subtle); }
+  @media (hover: hover) { .roadmap-sample-link-btn:hover { background: var(--bg-subtle); } }
   .dark .roadmap-sample-link-btn { color: var(--accent-400); }
 
   /* Ẩn hẳn dòng IPA/nghĩa trong toàn bộ văn bản khi người dùng bấm tắt —
@@ -1014,7 +1022,7 @@
      của .is-off) khi đang BẬT, vì đây là tính năng phụ chủ động bật thêm,
      không phải trạng thái "thiếu/ẩn bất thường" như 3 nút Anh/IPA/Nghĩa. */
   .toggle-view-btn.is-sentence-on { background: var(--accent-50); color: var(--accent-700); }
-  .toggle-view-btn.is-sentence-on:hover { background: var(--accent-100); }
+  @media (hover: hover) { .toggle-view-btn.is-sentence-on:hover { background: var(--accent-100); } }
   .dark .toggle-view-btn.is-sentence-on { background: rgba(255,255,255,.08); color: var(--accent-300); }
   .dark .toggle-view-btn.is-sentence-on:hover { background: rgba(255,255,255,.14); }
 
@@ -1181,7 +1189,7 @@
     opacity: 0; visibility: hidden; pointer-events: none; z-index: 50;
     transition: opacity .12s ease .15s, transform .12s ease .15s, visibility .12s ease .15s;
   }
-  [data-tip]:hover::after, [data-tip]:hover::before { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  @media (hover: hover) { [data-tip]:hover::after, [data-tip]:hover::before { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); } }
   .dark [data-tip]::after { background: #f1f5f9; color: #0f172a; }
   .dark [data-tip]::before { border-top-color: #f1f5f9; }
   /* Icon ở gần mép dưới màn hình (vd thanh đáy chế độ toàn màn hình) cần
@@ -1225,7 +1233,7 @@
      61 bài) — mỗi hàng 1 bài, active = border/nền/màu chữ (ĐÚNG quy ước
      đã chốt, không dùng icon riêng), hover nhẹ cho hàng chưa chọn. */
   .sample-picker-row { border: 1px solid transparent; background: var(--bg-subtle); color: inherit; }
-  .sample-picker-row:hover { background: var(--bg-subtle-hover); }
+  @media (hover: hover) { .sample-picker-row:hover { background: var(--bg-subtle-hover); } }
   .sample-picker-row.active { border-color: var(--accent-600); background: var(--accent-50); }
   .dark .sample-picker-row.active { background: color-mix(in srgb, var(--accent-600) 15%, transparent); }
   .sample-picker-row.active .truncate { color: var(--accent-700); font-weight: 700; }
@@ -1261,9 +1269,9 @@
     border: 1px solid var(--accent-500);
   }
   .dark .sample-genre-badge { color: var(--accent-400); }
-  [data-tip-below]:hover::after { transform: translateX(-50%) translateY(0); }
+  @media (hover: hover) { [data-tip-below]:hover::after { transform: translateX(-50%) translateY(0); } }
   [data-tip-below]::before { bottom: auto; top: calc(100% + 3px); transform: translateX(-50%) translateY(-3px); border-top-color: transparent; border-bottom-color: #1e293b; }
-  [data-tip-below]:hover::before { transform: translateX(-50%) translateY(0); }
+  @media (hover: hover) { [data-tip-below]:hover::before { transform: translateX(-50%) translateY(0); } }
   .dark [data-tip-below]::before { border-bottom-color: #f1f5f9; }
 
   /* Các nút trong #resultsToolbar (ẩn/hiện Anh-IPA-Nghĩa, Toàn màn hình,
