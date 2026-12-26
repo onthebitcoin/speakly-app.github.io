@@ -1282,6 +1282,56 @@
   .dark .reaction-mode-btn { color: #94a3b8; }
   .dark .reaction-mode-btn.active { color: var(--accent-400); }
 
+  /* MÀN CHỌN TRÒ CHƠI (games hub) — xem #gamesHubView. */
+  .game-hub-card {
+    width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+    padding: 14px 16px; border-radius: 14px; background: var(--bg-subtle);
+    border: 1px solid var(--bg-subtle-hover, #e2e8f0); transition: background .15s;
+  }
+  @media (hover: hover) { .game-hub-card:hover { background: var(--bg-subtle-hover); } }
+  .game-hub-card:active { transform: scale(0.98); }
+  .game-hub-card-icon { font-size: 28px; line-height: 1; flex: none; }
+  .game-hub-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .game-hub-card-title { font-weight: 700; font-size: 14px; color: #1e293b; }
+  .dark .game-hub-card-title { color: #f1f5f9; }
+  .game-hub-card-desc { font-size: 12px; color: #64748b; line-height: 1.35; }
+  .dark .game-hub-card-desc { color: #94a3b8; }
+  .game-back-btn {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600;
+    color: var(--accent-600); margin-bottom: 2px;
+  }
+  .dark .game-back-btn { color: var(--accent-400); }
+
+  /* SẮP XẾP CHỮ (word scramble) — ô chữ đã đặt vào (#scrambleSlots) và ô
+     chữ trong kho (#scrambleBank). Dùng chung .scramble-tile, khác nhau
+     bằng class .filled/.empty. */
+  .scramble-tile {
+    width: 40px; height: 44px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; border-radius: 10px; text-transform: uppercase;
+    transition: transform .1s, background .15s;
+  }
+  .scramble-tile.slot-empty { border: 2px dashed var(--bg-subtle-hover, #cbd5e1); color: transparent; }
+  .scramble-tile.slot-filled { background: color-mix(in srgb, var(--accent-600) 14%, transparent); color: var(--accent-600); }
+  .dark .scramble-tile.slot-filled { color: var(--accent-400); }
+  .scramble-tile.bank-tile { background: var(--bg-subtle); color: #334155; border: 1px solid var(--bg-subtle-hover, #e2e8f0); cursor: pointer; }
+  .dark .scramble-tile.bank-tile { color: #e2e8f0; }
+  .scramble-tile.bank-tile:active { transform: scale(0.92); }
+  .scramble-tile.bank-tile.used { visibility: hidden; }
+  .scramble-slots-wrong .scramble-tile.slot-filled { animation: scrambleShake .35s; background: color-mix(in srgb, #ef4444 16%, transparent); color: #ef4444; }
+  @keyframes scrambleShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+  /* NỐI TỪ (memory match) — thẻ lật #memoryGrid .memory-card. */
+  .memory-card {
+    aspect-ratio: 1; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; text-align: center; padding: 4px; line-height: 1.2;
+    background: var(--accent-600); color: #fff; transition: background .15s, transform .15s; cursor: pointer;
+  }
+  .memory-card.flipped { background: var(--bg-subtle); color: #1e293b; border: 1px solid var(--bg-subtle-hover, #e2e8f0); }
+  .dark .memory-card.flipped { color: #f1f5f9; }
+  .memory-card.matched { background: color-mix(in srgb, #22c55e 18%, transparent); color: #16a34a; cursor: default; }
+  .dark .memory-card.matched { color: #4ade80; }
+  .memory-card.wrong-flash { animation: scrambleShake .3s; }
+
   /* FIX LỖI "cuộn ngang ma" trên mobile (phản hồi thực tế: "bị lỗi scroll
      ngang") — nguyên nhân gốc: các hàng dùng mẫu flex + "truncate" (chấm
      tròn + tiêu đề co giãn + nhãn phụ, vd .sample-picker-row) khiến trình
@@ -1534,12 +1584,13 @@
         class="hidden w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
         <i data-lucide="headphones" class="w-[18px] h-[18px]"></i>
       </button>
-      <!-- TRÒ CHƠI PHẢN XẠ NHANH (reaction game) — gom vào headerMoreMenu.
-           Xem #reactionGameOverlay. -->
-      <button id="reactionGameBtn" aria-label="Trò chơi phản xạ nhanh — đoán nghĩa từ" data-tip="Trò chơi" data-tip-below
+      <!-- TRÒ CHƠI (games hub: Phản xạ nhanh/Sắp xếp chữ/Nối từ) — gom vào
+           headerMoreMenu. Xem #reactionGameOverlay (id giữ nguyên tên cũ
+           để không phá event wiring, nhưng nay là 1 hub 3 trò chơi). -->
+      <button id="reactionGameBtn" aria-label="Trò chơi — phản xạ nhanh, sắp xếp chữ, nối từ" data-tip="Trò chơi" data-tip-below
         data-i18n-aria="aria_reactiongame" data-i18n-tip="tip_reactiongame"
         class="hidden w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
-        <i data-lucide="zap" class="w-[18px] h-[18px]"></i>
+        <i data-lucide="gamepad-2" class="w-[18px] h-[18px]"></i>
       </button>
       <!-- NÓI TỰ DO — gom vào headerMoreMenu. Xem #freeSpeakingOverlay. -->
       <button id="freeSpeakingBtn" aria-label="Nói tự do — luyện nói theo chủ đề gợi ý" data-tip="Nói tự do" data-tip-below
@@ -1715,7 +1766,7 @@
             <i data-lucide="headphones" class="w-4 h-4"></i> <span data-i18n="tip_dictation">Luyện nghe</span>
           </button>
           <button type="button" class="header-more-item" data-target="reactionGameBtn">
-            <i data-lucide="zap" class="w-4 h-4"></i> <span data-i18n="tip_reactiongame">Trò chơi</span>
+            <i data-lucide="gamepad-2" class="w-4 h-4"></i> <span data-i18n="tip_reactiongame">Trò chơi</span>
           </button>
           <button type="button" class="header-more-item" data-target="freeSpeakingBtn">
             <i data-lucide="mic-2" class="w-4 h-4"></i> <span data-i18n="tip_freespeaking">Nói tự do</span>
@@ -2593,23 +2644,62 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
 </div>
 
 <!-- ================================================================
-     TRÒ CHƠI PHẢN XẠ NHANH — xem comment HTML tại #reactionGameBtn.
-     Nhìn 1 từ tiếng Anh, chọn ĐÚNG nghĩa tiếng Việt trong số 4 lựa chọn,
-     TRƯỚC KHI hết giờ (thanh đếm ngược co lại dần). Dùng lại kho từ
-     WORD_LEARN_GROUPS sẵn có — xem startReactionGame()/REACTION_GAME_POOL. -->
+     TRÒ CHƠI (Games hub) — 1 nút duy nhất trên header (#reactionGameBtn,
+     GIỮ NGUYÊN id cũ để không phá event wiring đã có), mở ra MÀN CHỌN TRÒ
+     CHƠI (#gamesHubView) với 3 lựa chọn: Phản xạ nhanh (có sẵn từ trước),
+     Sắp xếp chữ (word scramble, MỚI), Nối từ (memory match, MỚI). Mỗi trò
+     chơi có view riêng (intro/play/result) nằm CHUNG 1 overlay, điều
+     hướng qua lại bằng showGamesHub()/mở lại view riêng — không thêm
+     overlay mới, không thêm nút nào trên header. Dữ liệu dùng chung
+     REACTION_GAME_POOL (rút từ WORD_LEARN_GROUPS) + translateWordToVietnamese()/
+     fetchWordIPA() đã có sẵn, không cần dữ liệu riêng. Xem showGamesHub(),
+     startReactionGame(), startScrambleGame(), startMemoryGame(). -->
 <div id="reactionGameOverlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
   <div class="bg-[var(--bg-card)] rounded-2xl ring-1 ring-slate-200 dark:ring-slate-800 shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex-none">
       <h3 class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-        <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> <span data-i18n="reactiongame_title">Trò chơi phản xạ nhanh</span>
+        <i data-lucide="gamepad-2" class="w-4 h-4 text-amber-500"></i> <span data-i18n="games_hub_title">Trò chơi</span>
       </h3>
       <button id="reactionGameCloseBtn" aria-label="Đóng" data-i18n-aria="close_btn_aria" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-[var(--bg-subtle)] hover:text-slate-600 dark:hover:text-slate-200 transition">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
     <div class="px-5 py-5 overflow-y-auto flex-1 min-h-0">
-      <!-- MÀN GIỚI THIỆU trước khi chơi -->
-      <div id="reactionGameIntroView" class="text-center space-y-3">
+      <!-- MÀN CHỌN TRÒ CHƠI — 3 thẻ, bấm vào 1 thẻ mới hiện màn giới
+           thiệu riêng của trò đó (ẩn hub đi). Đóng modal rồi mở lại LUÔN
+           quay về hub (xem openGamesHub()). -->
+      <div id="gamesHubView" class="space-y-2.5">
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-1" data-i18n="games_hub_desc">Chọn 1 trò chơi để ôn từ vựng theo cách thú vị hơn — đều dùng chung kho từ bạn đã học.</p>
+        <button type="button" id="gameCardReaction" class="game-hub-card">
+          <span class="game-hub-card-icon">⚡</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_reaction_title">Phản xạ nhanh</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_reaction_desc">Đoán đúng nghĩa/từ thật nhanh trước khi hết giờ</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
+        <button type="button" id="gameCardScramble" class="game-hub-card">
+          <span class="game-hub-card-icon">🔤</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_scramble_title">Sắp xếp chữ</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_scramble_desc">Xáo các chữ cái của 1 từ — ghép lại đúng thứ tự</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
+        <button type="button" id="gameCardMemory" class="game-hub-card">
+          <span class="game-hub-card-icon">🧩</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_memory_title">Nối từ</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_memory_desc">Lật thẻ, tìm đúng cặp từ tiếng Anh - nghĩa tiếng Việt</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
+      </div>
+      <!-- MÀN GIỚI THIỆU trước khi chơi (Phản xạ nhanh) -->
+      <div id="reactionGameIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
         <div class="text-4xl">⚡</div>
         <p id="reactionGameIntroDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Nhìn 1 từ tiếng Anh đã học, chọn ĐÚNG nghĩa tiếng Việt trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!</p>
         <!-- CHỌN CHẾ ĐỘ CHƠI: mặc định "Đọc & đoán nghĩa" (như trước giờ) —
@@ -2653,6 +2743,77 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <p id="reactionGameResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
         <p id="reactionGameResultMsg" class="text-sm text-slate-500 dark:text-slate-400"></p>
         <button id="reactionGameRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
+      </div>
+
+      <!-- ===== TRÒ CHƠI 2: SẮP XẾP CHỮ (word scramble) — MỚI.
+           Xáo chữ cái của 1 từ đã học, hiện nghĩa tiếng Việt làm gợi ý,
+           người học bấm từng ô chữ (bank) để ghép vào đúng thứ tự. Đúng
+           trước khi hết giờ -> +10 điểm, dùng "Gợi ý" (hiện 1 chữ) thì
+           vòng đó không tính điểm. 10 từ/lượt, giống cấu trúc Phản xạ
+           nhanh để nhất quán. Xem startScrambleGame()/SCRAMBLE_POOL. -->
+      <div id="scrambleIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
+        <div class="text-4xl">🔤</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="scramble_intro_desc">Các chữ cái của 1 từ đã học bị xáo lộn — bấm từng ô chữ để ghép lại đúng thứ tự. Có gợi ý nghĩa tiếng Việt. 10 từ/lượt, mỗi từ có giới hạn thời gian!</p>
+        <p id="scrambleHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400"></p>
+        <button id="scrambleStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
+      </div>
+      <div id="scramblePlayView" class="hidden space-y-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="scrambleProgressText">Từ 1/10</span>
+          <span id="scrambleScoreText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">Điểm: 0</span>
+        </div>
+        <div class="h-1.5 bg-[var(--bg-subtle)] rounded-full overflow-hidden">
+          <div id="scrambleTimerBar" class="h-full bg-amber-500 rounded-full" style="width:100%"></div>
+        </div>
+        <p id="scrambleHint" class="text-sm text-center text-slate-400 dark:text-slate-500 min-h-[1.25rem]"></p>
+        <div id="scrambleSlots" class="flex flex-wrap justify-center gap-1.5"></div>
+        <div id="scrambleBank" class="flex flex-wrap justify-center gap-1.5 pt-1"></div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="scrambleBackspaceBtn" class="flex-1 text-xs font-semibold px-3 py-2.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 transition active:scale-95 flex items-center justify-center gap-1.5">
+            <i data-lucide="delete" class="w-3.5 h-3.5"></i> <span data-i18n="scramble_backspace_btn">Xoá</span>
+          </button>
+          <button type="button" id="scrambleHintBtn" class="flex-1 text-xs font-semibold px-3 py-2.5 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-amber-600 dark:text-amber-400 transition active:scale-95 flex items-center justify-center gap-1.5">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> <span data-i18n="scramble_hint_btn">Gợi ý</span>
+          </button>
+        </div>
+      </div>
+      <div id="scrambleResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl" id="scrambleResultEmoji"></div>
+        <p id="scrambleResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="scrambleResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
+        <button id="scrambleRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
+      </div>
+
+      <!-- ===== TRÒ CHƠI 3: NỐI TỪ (memory match) — MỚI.
+           12 thẻ úp (6 cặp Anh-Việt từ các từ đã học), lật 2 thẻ/lượt,
+           đúng cặp thì giữ mở, sai thì úp lại sau ~0.9s. Tính giờ (đếm
+           LÊN) + số lượt lật — xong hết 6 cặp thì so với thời gian tốt
+           nhất đã lưu. Xem startMemoryGame()/MEMORY_PAIRS. -->
+      <div id="memoryIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
+        <div class="text-4xl">🧩</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="memory_intro_desc">12 thẻ úp — lật từng cặp để tìm đúng từ tiếng Anh khớp với nghĩa tiếng Việt của nó. Tìm hết 6 cặp càng nhanh càng tốt!</p>
+        <p id="memoryBestTimeIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400"></p>
+        <button id="memoryStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
+      </div>
+      <div id="memoryPlayView" class="hidden space-y-3">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="memoryTimeText">⏱ 0:00</span>
+          <span id="memoryMovesText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]"></span>
+        </div>
+        <div id="memoryGrid" class="grid grid-cols-3 gap-2"></div>
+      </div>
+      <div id="memoryResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl">🎉</div>
+        <p id="memoryResultTime" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="memoryResultNewBest" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
+        <p id="memoryResultMoves" class="text-sm text-slate-500 dark:text-slate-400"></p>
+        <button id="memoryRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
       </div>
     </div>
   </div>
@@ -6589,7 +6750,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       tip_minimalpairs: "Luyện âm khó", aria_minimalpairs: "Luyện âm khó (minimal pairs)",
       tip_wordlearn: "Học từ & mẹo", aria_wordlearn: "Học từ & mẹo tiếng Anh",
       tip_dictation: "Luyện nghe", aria_dictation: "Luyện nghe chép chính tả",
-      tip_reactiongame: "Trò chơi", aria_reactiongame: "Trò chơi phản xạ nhanh — đoán nghĩa từ",
+      tip_reactiongame: "Trò chơi", aria_reactiongame: "Trò chơi — phản xạ nhanh, sắp xếp chữ, nối từ",
       tip_freespeaking: "Nói tự do", aria_freespeaking: "Nói tự do — luyện nói theo chủ đề gợi ý",
       tip_progress: "Tiến độ", aria_progress: "Xem tiến độ học tập của bạn",
       tip_savedsentences: "Câu cần luyện",
@@ -6777,6 +6938,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_streak_label: "Chuỗi ngày học", progress_streak_days_suffix: "ngày liên tục",
       progress_learningpath_label: "Lộ trình học", progress_wordlearn_label: "Học từ", progress_quiz_label: "Câu hỏi hiểu bài",
       progress_reactiongame_label: "Trò chơi phản xạ",
+      progress_scramble_label: "Sắp xếp chữ", progress_memory_label: "Nối từ",
       progress_mode_listen: "chế độ Nghe & đoán từ", progress_mode_listenmeaning: "chế độ Nghe & đoán nghĩa", progress_mode_read: "chế độ Đọc",
       progress_storage_usage_prefix: "Đang dùng khoảng", progress_storage_usage_suffix: "trên trình duyệt này (giới hạn thường ~5-10MB mỗi trang).",
       progress_storage_usage_suffix_v2: "bộ nhớ trình duyệt cho phép (ước lượng theo thiết bị này).",
@@ -6791,6 +6953,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       lp_day_label: "Ngày", lp_today_badge: "Hôm nay nên học", lp_start_day_btn: "Bắt đầu →", lp_days_suffix: "ngày",
       close_btn_aria: "Đóng",
       reactiongame_title: "Trò chơi phản xạ nhanh",
+      games_hub_title: "Trò chơi",
+      games_hub_desc: "Chọn 1 trò chơi để ôn từ vựng theo cách thú vị hơn — đều dùng chung kho từ bạn đã học.",
+      games_hub_card_reaction_title: "Phản xạ nhanh",
+      games_hub_card_reaction_desc: "Đoán đúng nghĩa/từ thật nhanh trước khi hết giờ",
+      games_hub_card_scramble_title: "Sắp xếp chữ",
+      games_hub_card_scramble_desc: "Xáo các chữ cái của 1 từ — ghép lại đúng thứ tự",
+      games_hub_card_memory_title: "Nối từ",
+      games_hub_card_memory_desc: "Lật thẻ, tìm đúng cặp từ tiếng Anh - nghĩa tiếng Việt",
+      games_back_btn: "Chọn trò khác",
+      loading_text: "Đang tải...",
+      scramble_intro_desc: "Các chữ cái của 1 từ đã học bị xáo lộn — bấm từng ô chữ để ghép lại đúng thứ tự. Có gợi ý nghĩa tiếng Việt. 10 từ/lượt, mỗi từ có giới hạn thời gian!",
+      scramble_backspace_btn: "Xoá", scramble_hint_btn: "Gợi ý",
+      scramble_round_prefix: "Từ", scramble_score_prefix: "Điểm:", scramble_points_suffix: "điểm",
+      scramble_high_score_prefix: "Điểm cao nhất",
+      memory_intro_desc: "12 thẻ úp — lật từng cặp để tìm đúng từ tiếng Anh khớp với nghĩa tiếng Việt của nó. Tìm hết 6 cặp càng nhanh càng tốt!",
+      memory_moves_prefix: "Lượt lật:", memory_best_time_prefix: "Thời gian tốt nhất",
+      memory_result_time_prefix: "Hoàn thành trong", memory_result_moves_prefix: "Số lượt lật:",
       reactiongame_mode_meaning: "📖 Đọc & đoán nghĩa", reactiongame_mode_listen: "🎧 Nghe & đoán từ", reactiongame_mode_listenmeaning: "👂 Nghe & đoán nghĩa",
       reactiongame_mode_read_label: "chế độ Đọc", reactiongame_mode_listen_label: "chế độ Nghe & đoán từ", reactiongame_mode_listenmeaning_label: "chế độ Nghe & đoán nghĩa",
       reactiongame_desc_listen: "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!",
@@ -6832,7 +7011,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       tip_minimalpairs: "Hard Sounds", aria_minimalpairs: "Practice hard sounds (minimal pairs)",
       tip_wordlearn: "Vocabulary & Tips", aria_wordlearn: "English vocabulary & tips",
       tip_dictation: "Listening", aria_dictation: "Dictation practice",
-      tip_reactiongame: "Game", aria_reactiongame: "Quick reaction game — guess word meaning",
+      tip_reactiongame: "Game", aria_reactiongame: "Games — reaction, word scramble, memory match",
       tip_freespeaking: "Free Speaking", aria_freespeaking: "Free speaking — practice with suggested topics",
       tip_progress: "Progress", aria_progress: "View your learning progress",
       tip_savedsentences: "To Practice", aria_savedsentences: "Sentences to practice more",
@@ -7020,6 +7199,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_streak_label: "Daily Streak", progress_streak_days_suffix: "consecutive days",
       progress_learningpath_label: "Learning Path", progress_wordlearn_label: "Word Learn", progress_quiz_label: "Comprehension Quiz",
       progress_reactiongame_label: "Reaction Game",
+      progress_scramble_label: "Word Scramble", progress_memory_label: "Memory Match",
       progress_mode_listen: "Listen & guess word mode", progress_mode_listenmeaning: "Listen & guess meaning mode", progress_mode_read: "Read mode",
       progress_storage_usage_prefix: "Using about", progress_storage_usage_suffix: "on this browser (usually limited to ~5-10MB per page).",
       progress_storage_usage_suffix_v2: "of the storage this browser allows (estimated for this device).",
@@ -7034,6 +7214,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       lp_day_label: "Day", lp_today_badge: "Recommended for today", lp_start_day_btn: "Start →", lp_days_suffix: "days",
       close_btn_aria: "Close",
       reactiongame_title: "Reaction Game",
+      games_hub_title: "Games",
+      games_hub_desc: "Pick a game to review vocabulary in a more fun way — all use the words you've already learned.",
+      games_hub_card_reaction_title: "Reaction Game",
+      games_hub_card_reaction_desc: "Guess the meaning/word fast before time runs out",
+      games_hub_card_scramble_title: "Word Scramble",
+      games_hub_card_scramble_desc: "Unscramble a word's letters back into the right order",
+      games_hub_card_memory_title: "Memory Match",
+      games_hub_card_memory_desc: "Flip cards to find matching English word - Vietnamese meaning pairs",
+      games_back_btn: "Choose another game",
+      loading_text: "Loading...",
+      scramble_intro_desc: "The letters of a word you've learned are scrambled — tap each letter tile to put them back in order. A Vietnamese meaning hint is shown. 10 words per round, each with a time limit!",
+      scramble_backspace_btn: "Backspace", scramble_hint_btn: "Hint",
+      scramble_round_prefix: "Word", scramble_score_prefix: "Score:", scramble_points_suffix: "pts",
+      scramble_high_score_prefix: "High score",
+      memory_intro_desc: "12 face-down cards — flip pairs to match each English word with its Vietnamese meaning. Find all 6 pairs as fast as you can!",
+      memory_moves_prefix: "Moves:", memory_best_time_prefix: "Best time",
+      memory_result_time_prefix: "Finished in", memory_result_moves_prefix: "Moves:",
       reactiongame_mode_meaning: "📖 Read & Guess Meaning", reactiongame_mode_listen: "🎧 Listen & Guess Word", reactiongame_mode_listenmeaning: "👂 Listen & Guess Meaning",
       reactiongame_mode_read_label: "Reading mode", reactiongame_mode_listen_label: "Listen & Guess Word mode", reactiongame_mode_listenmeaning_label: "Listen & Guess Meaning mode",
       reactiongame_desc_listen: "Listen to a learned word's pronunciation (tap 🔊 to replay), pick the CORRECT spelling out of 4 choices — the faster you answer, the higher your score. 10 questions, each with a time limit!",
@@ -7079,8 +7276,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       aria_wordlearn: "英语单词与学习技巧",
       tip_dictation: "听写练习",
       aria_dictation: "听力听写练习",
-      tip_reactiongame: "反应游戏",
-      aria_reactiongame: "快速反应游戏——猜词义",
+      tip_reactiongame: "游戏",
+      aria_reactiongame: "游戏——反应、拼字、配对",
       tip_freespeaking: "自由口语",
       aria_freespeaking: "自由口语——按主题练习说话",
       tip_progress: "学习进度",
@@ -7304,6 +7501,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_streak_label: "连续学习天数", progress_streak_days_suffix: "天连续",
       progress_learningpath_label: "学习路线", progress_wordlearn_label: "学单词", progress_quiz_label: "理解测验",
       progress_reactiongame_label: "反应力小游戏",
+      progress_scramble_label: "拼字游戏", progress_memory_label: "配对游戏",
       progress_mode_listen: "「听音猜拼写」模式", progress_mode_listenmeaning: "「听音猜词义」模式", progress_mode_read: "「阅读」模式",
       progress_storage_usage_prefix: "当前约占用", progress_storage_usage_suffix: "（此浏览器通常每页限制约 5-10MB）。",
       progress_storage_usage_suffix_v2: "浏览器允许的存储空间（根据此设备估算）。",
@@ -7321,6 +7519,23 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       lp_days_suffix: "天",
       close_btn_aria: "关闭",
       reactiongame_title: "快速反应游戏",
+      games_hub_title: "游戏",
+      games_hub_desc: "选择一个游戏，用更有趣的方式复习单词——都使用你已经学过的词汇。",
+      games_hub_card_reaction_title: "快速反应",
+      games_hub_card_reaction_desc: "在时间用完前快速猜出词义/单词",
+      games_hub_card_scramble_title: "拼字游戏",
+      games_hub_card_scramble_desc: "把打乱的字母重新排回正确顺序",
+      games_hub_card_memory_title: "配对游戏",
+      games_hub_card_memory_desc: "翻牌找出英语单词与越南语词义的正确配对",
+      games_back_btn: "选择其他游戏",
+      loading_text: "加载中...",
+      scramble_intro_desc: "一个已学单词的字母被打乱了——点击每个字母方块，把它们重新排回正确顺序。会显示越南语词义提示。每轮10个单词，每个都有时间限制！",
+      scramble_backspace_btn: "删除", scramble_hint_btn: "提示",
+      scramble_round_prefix: "单词", scramble_score_prefix: "得分：", scramble_points_suffix: "分",
+      scramble_high_score_prefix: "最高分",
+      memory_intro_desc: "12张扣着的卡片——翻开配对，找出每个英语单词对应的越南语词义。尽快找出全部6对！",
+      memory_moves_prefix: "翻牌次数：", memory_best_time_prefix: "最佳时间",
+      memory_result_time_prefix: "完成用时", memory_result_moves_prefix: "翻牌次数：",
       reactiongame_mode_meaning: "📖 阅读猜词义",
       reactiongame_mode_listen: "🎧 听音猜单词",
       reactiongame_mode_listenmeaning: "👂 听音猜词义",
@@ -15633,6 +15848,16 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   let reactionGameTimerId = null;
   let reactionGameTimerStart = 0;
 
+  // ---- Trạng thái dùng chung cho hub (showGamesHub()) + 2 trò chơi mới
+  // (Sắp xếp chữ/Nối từ) — khai báo SỚM ở đây (trước openReactionGame/
+  // closeReactionGame phía dưới có nhắc tới showGamesHub/scrambleTimerId/
+  // memoryTimerIntervalId) để tránh lỗi TDZ (ReferenceError khi 1 hàm được
+  // GỌI trước khi dòng "let" tương ứng kịp chạy — đã gặp bug này 1 lần ở
+  // loadState(), xem ghi chú references/pitfalls.md). Các DOM ref/hàm chi
+  // tiết của 2 trò chơi mới vẫn đặt ở vị trí riêng bên dưới cho dễ đọc.
+  let scrambleTimerId = null;
+  let memoryTimerIntervalId = null;
+
   function shuffleArray(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -15649,15 +15874,15 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (typeof endGuidedTour === "function") endGuidedTour();
     closeOtherHeaderOverlays("reactionGameOverlay");
     reactionGameOverlay.classList.remove("hidden");
-    reactionGameIntroView.classList.remove("hidden");
-    reactionGamePlayView.classList.add("hidden");
-    reactionGameResultView.classList.add("hidden");
-    updateReactionGameModeUI();
-    refreshReactionGameHighScoreDisplay();
+    // Mở LUÔN về màn hub (chọn trò chơi) — mỗi lần bấm icon header đều
+    // quay lại đây, kể cả nếu lần trước đang chơi dở 1 trò khác.
+    showGamesHub();
   }
   function closeReactionGame() {
     reactionGameOverlay.classList.add("hidden");
     clearTimeout(reactionGameTimerId);
+    clearTimeout(scrambleTimerId);
+    clearInterval(memoryTimerIntervalId);
     window.speechSynthesis && window.speechSynthesis.cancel();
   }
 
@@ -15813,6 +16038,390 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   reactionGameOptionsEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".reaction-option-btn");
     if (btn) handleReactionAnswer(btn.dataset.word);
+  });
+
+  // ================================================================
+  // GAMES HUB — màn chọn trò chơi (#gamesHubView) + điều hướng qua lại
+  // giữa 3 trò chơi trong CÙNG 1 overlay (#reactionGameOverlay). Mỗi
+  // "card" trong hub mở ra đúng intro view của trò đó; nút "Chọn trò
+  // khác" trong mỗi intro view (class .game-back-btn) quay lại hub.
+  // ================================================================
+  const gamesHubView = document.getElementById("gamesHubView");
+  const ALL_GAME_VIEWS = [
+    "gamesHubView", "reactionGameIntroView", "reactionGamePlayView", "reactionGameResultView",
+    "scrambleIntroView", "scramblePlayView", "scrambleResultView",
+    "memoryIntroView", "memoryPlayView", "memoryResultView",
+  ];
+  function showGamesHub() {
+    clearTimeout(reactionGameTimerId);
+    clearTimeout(scrambleTimerId);
+    clearInterval(memoryTimerIntervalId);
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    ALL_GAME_VIEWS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    });
+    gamesHubView.classList.remove("hidden");
+  }
+  function openReactionGameIntro() {
+    gamesHubView.classList.add("hidden");
+    reactionGameIntroView.classList.remove("hidden");
+    reactionGamePlayView.classList.add("hidden");
+    reactionGameResultView.classList.add("hidden");
+    updateReactionGameModeUI();
+    refreshReactionGameHighScoreDisplay();
+  }
+  document.getElementById("gameCardReaction").addEventListener("click", openReactionGameIntro);
+  document.getElementById("gameCardScramble").addEventListener("click", openScrambleIntro);
+  document.getElementById("gameCardMemory").addEventListener("click", openMemoryIntro);
+  document.querySelectorAll("#reactionGameOverlay [data-back-to-hub]").forEach((btn) => {
+    btn.addEventListener("click", showGamesHub);
+  });
+
+  // ================================================================
+  // TRÒ CHƠI: SẮP XẾP CHỮ (word scramble) — xem comment HTML tại
+  // #scrambleIntroView. Xáo chữ cái của 1 từ đã học (WORD_LEARN_GROUPS,
+  // tái dùng REACTION_GAME_POOL), người học bấm từng ô chữ ở "kho"
+  // (#scrambleBank) để ghép vào đúng vị trí (#scrambleSlots). Nghĩa
+  // tiếng Việt hiện sẵn làm gợi ý (tái dùng translateWordToVietnamese()).
+  // 10 từ/lượt, mỗi từ có giới hạn thời gian giống Trò chơi phản xạ,
+  // dùng "Gợi ý" (hiện 1 chữ đúng) thì vòng đó không tính điểm.
+  // ================================================================
+  const SCRAMBLE_ROUNDS = 10;
+  const SCRAMBLE_TIME_MS = 20000;
+  // Lọc từ >= 4 chữ cái — từ quá ngắn (2-3 chữ) xáo xong gần như không
+  // đổi thứ tự khả dĩ nào khác, mất hẳn tính thử thách.
+  const SCRAMBLE_POOL = REACTION_GAME_POOL.filter((w) => w.length >= 4);
+  const scrambleIntroView = document.getElementById("scrambleIntroView");
+  const scramblePlayView = document.getElementById("scramblePlayView");
+  const scrambleResultView = document.getElementById("scrambleResultView");
+  const scrambleHighScoreIntro = document.getElementById("scrambleHighScoreIntro");
+  const scrambleStartBtn = document.getElementById("scrambleStartBtn");
+  const scrambleRetryBtn = document.getElementById("scrambleRetryBtn");
+  const scrambleProgressText = document.getElementById("scrambleProgressText");
+  const scrambleScoreText = document.getElementById("scrambleScoreText");
+  const scrambleTimerBar = document.getElementById("scrambleTimerBar");
+  const scrambleHintEl = document.getElementById("scrambleHint");
+  const scrambleSlotsEl = document.getElementById("scrambleSlots");
+  const scrambleBankEl = document.getElementById("scrambleBank");
+  const scrambleBackspaceBtn = document.getElementById("scrambleBackspaceBtn");
+  const scrambleHintBtn = document.getElementById("scrambleHintBtn");
+  const scrambleResultEmoji = document.getElementById("scrambleResultEmoji");
+  const scrambleResultScore = document.getElementById("scrambleResultScore");
+  const scrambleResultNewHigh = document.getElementById("scrambleResultNewHigh");
+  const SCRAMBLE_HIGH_SCORE_KEY = "reading-trainer-scramble-high-score-v1";
+  let scrambleWords = [];
+  let scrambleRoundIndex = 0;
+  let scrambleScore = 0;
+  let scrambleCurrentWord = "";
+  let scrambleAnswer = []; // mảng chữ đã đặt vào slot, đúng thứ tự người chọn
+  let scrambleBankLetters = []; // {ch, used} — chữ trong kho, "used" khi đã đưa vào slot
+  let scrambleHintUsedThisRound = false;
+
+  function openScrambleIntro() {
+    gamesHubView.classList.add("hidden");
+    scrambleIntroView.classList.remove("hidden");
+    scramblePlayView.classList.add("hidden");
+    scrambleResultView.classList.add("hidden");
+    const high = parseInt(localStorage.getItem(SCRAMBLE_HIGH_SCORE_KEY) || "0", 10);
+    if (high > 0) {
+      scrambleHighScoreIntro.textContent = `🏆 ${t("scramble_high_score_prefix")}: ${high}/${SCRAMBLE_ROUNDS}`;
+      scrambleHighScoreIntro.classList.remove("hidden");
+    } else {
+      scrambleHighScoreIntro.classList.add("hidden");
+    }
+  }
+  // Xáo 1 từ, đảm bảo kết quả KHÁC từ gốc (trừ khi từ quá ngắn/toàn chữ
+  // giống nhau khiến không còn hoán vị nào khác — thử tối đa 20 lần rồi
+  // chấp nhận, tránh vòng lặp vô hạn với trường hợp hiếm này).
+  function scrambleWordLetters(word) {
+    let letters = shuffleArray(word.split(""));
+    let attempts = 0;
+    while (letters.join("") === word && attempts < 20) {
+      letters = shuffleArray(word.split(""));
+      attempts++;
+    }
+    return letters;
+  }
+  function startScrambleGame() {
+    if (SCRAMBLE_POOL.length < 1) return; // phòng hờ pool quá nhỏ
+    scrambleWords = shuffleArray(SCRAMBLE_POOL).slice(0, SCRAMBLE_ROUNDS);
+    scrambleRoundIndex = 0;
+    scrambleScore = 0;
+    scrambleIntroView.classList.add("hidden");
+    scrambleResultView.classList.add("hidden");
+    scramblePlayView.classList.remove("hidden");
+    showScrambleRound();
+  }
+  async function showScrambleRound() {
+    clearTimeout(scrambleTimerId);
+    scrambleHintUsedThisRound = false;
+    const word = scrambleWords[scrambleRoundIndex];
+    scrambleCurrentWord = word;
+    scrambleAnswer = [];
+    scrambleBankLetters = scrambleWordLetters(word).map((ch) => ({ ch, used: false }));
+    scrambleProgressText.textContent = `${t("scramble_round_prefix")} ${scrambleRoundIndex + 1}/${scrambleWords.length}`;
+    scrambleScoreText.textContent = `${t("scramble_score_prefix")} ${scrambleScore}`;
+    scrambleHintEl.textContent = t("loading_text") || "...";
+    renderScrambleSlotsAndBank();
+    translateWordToVietnamese(word).then((vi) => {
+      // Phòng hờ người dùng đã bấm sang vòng khác trong lúc đang chờ dịch.
+      if (scrambleWords[scrambleRoundIndex] !== word) return;
+      scrambleHintEl.textContent = vi || "";
+    });
+    runScrambleTimer();
+  }
+  function renderScrambleSlotsAndBank() {
+    const word = scrambleCurrentWord;
+    scrambleSlotsEl.innerHTML = word.split("").map((_, i) => {
+      const filled = scrambleAnswer[i];
+      return `<div class="scramble-tile ${filled ? "slot-filled" : "slot-empty"}">${filled ? escapeHtml(filled) : "_"}</div>`;
+    }).join("");
+    scrambleBankEl.innerHTML = scrambleBankLetters.map((item, i) => `
+      <button type="button" class="scramble-tile bank-tile ${item.used ? "used" : ""}" data-bank-idx="${i}" ${item.used ? "disabled" : ""}>
+        ${escapeHtml(item.ch)}
+      </button>
+    `).join("");
+  }
+  function runScrambleTimer() {
+    const start = Date.now();
+    scrambleTimerBar.style.width = "100%";
+    function tick() {
+      const elapsed = Date.now() - start;
+      const pct = Math.max(0, 100 - (elapsed / SCRAMBLE_TIME_MS) * 100);
+      scrambleTimerBar.style.width = pct + "%";
+      if (pct <= 0) {
+        finishScrambleRound(false);
+        return;
+      }
+      scrambleTimerId = setTimeout(tick, 100);
+    }
+    tick();
+  }
+  function scrambleBankTileClick(idx) {
+    const item = scrambleBankLetters[idx];
+    if (!item || item.used) return;
+    if (scrambleAnswer.length >= scrambleCurrentWord.length) return;
+    item.used = true;
+    scrambleAnswer.push(item.ch);
+    renderScrambleSlotsAndBank();
+    if (scrambleAnswer.length === scrambleCurrentWord.length) {
+      checkScrambleAnswer();
+    }
+  }
+  function scrambleBackspace() {
+    if (!scrambleAnswer.length) return;
+    const lastCh = scrambleAnswer.pop();
+    // Trả CHỮ VỪA XOÁ lại kho — tìm đúng 1 ô "used" có cùng ký tự để gỡ
+    // (không phải ô đầu tiên trùng chữ, tránh gỡ nhầm 1 ô used khác nếu
+    // từ có chữ lặp, dù với UX bấm-tuần-tự-only thì luôn là ô cuối cùng
+    // từng dùng — duyệt ngược để ưu tiên ô used gần nhất).
+    for (let i = scrambleBankLetters.length - 1; i >= 0; i--) {
+      if (scrambleBankLetters[i].used && scrambleBankLetters[i].ch === lastCh) {
+        scrambleBankLetters[i].used = false;
+        break;
+      }
+    }
+    renderScrambleSlotsAndBank();
+  }
+  function checkScrambleAnswer() {
+    const guess = scrambleAnswer.join("");
+    if (guess === scrambleCurrentWord) {
+      finishScrambleRound(true);
+    } else {
+      // Sai: nháy đỏ rồi tự xoá hết để người học thử lại ngay (vòng
+      // vẫn đang chạy, chưa hết giờ thì vẫn có cơ hội).
+      scrambleSlotsEl.parentElement && scrambleSlotsEl.classList.add("scramble-slots-wrong");
+      setTimeout(() => {
+        scrambleSlotsEl.classList.remove("scramble-slots-wrong");
+        scrambleAnswer = [];
+        scrambleBankLetters.forEach((it) => (it.used = false));
+        renderScrambleSlotsAndBank();
+      }, 450);
+    }
+  }
+  function useScrambleHint() {
+    // Hiện chữ ĐÚNG tiếp theo (vị trí scrambleAnswer.length) vào slot —
+    // tìm 1 ô CHƯA DÙNG trong kho có đúng ký tự đó để đánh dấu used.
+    const nextIdx = scrambleAnswer.length;
+    if (nextIdx >= scrambleCurrentWord.length) return;
+    const correctCh = scrambleCurrentWord[nextIdx];
+    const bankIdx = scrambleBankLetters.findIndex((it) => !it.used && it.ch === correctCh);
+    if (bankIdx === -1) return;
+    scrambleHintUsedThisRound = true;
+    scrambleBankLetters[bankIdx].used = true;
+    scrambleAnswer.push(correctCh);
+    renderScrambleSlotsAndBank();
+    if (scrambleAnswer.length === scrambleCurrentWord.length) checkScrambleAnswer();
+  }
+  function finishScrambleRound(correct) {
+    clearTimeout(scrambleTimerId);
+    if (correct && !scrambleHintUsedThisRound) scrambleScore += 10;
+    scrambleRoundIndex++;
+    if (scrambleRoundIndex >= scrambleWords.length) {
+      finishScrambleGame();
+    } else {
+      setTimeout(showScrambleRound, 700);
+    }
+  }
+  function finishScrambleGame() {
+    scramblePlayView.classList.add("hidden");
+    scrambleResultView.classList.remove("hidden");
+    const total = SCRAMBLE_ROUNDS * 10;
+    const pct = Math.round((scrambleScore / total) * 100);
+    scrambleResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "🔤" : pct >= 40 ? "🙂" : "💪";
+    scrambleResultScore.textContent = `${scrambleScore}/${total} ${t("scramble_points_suffix")}`;
+    const prevHigh = parseInt(localStorage.getItem(SCRAMBLE_HIGH_SCORE_KEY) || "0", 10);
+    if (scrambleScore > prevHigh) {
+      localStorage.setItem(SCRAMBLE_HIGH_SCORE_KEY, String(scrambleScore));
+      scrambleResultNewHigh.classList.remove("hidden");
+    } else {
+      scrambleResultNewHigh.classList.add("hidden");
+    }
+  }
+  scrambleStartBtn.addEventListener("click", startScrambleGame);
+  scrambleRetryBtn.addEventListener("click", startScrambleGame);
+  scrambleBankEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".bank-tile");
+    if (btn && !btn.disabled) scrambleBankTileClick(parseInt(btn.dataset.bankIdx, 10));
+  });
+  scrambleBackspaceBtn.addEventListener("click", scrambleBackspace);
+  scrambleHintBtn.addEventListener("click", useScrambleHint);
+
+  // ================================================================
+  // TRÒ CHƠI: NỐI TỪ (memory match) — xem comment HTML tại
+  // #memoryIntroView. 12 thẻ úp (6 cặp Anh-Việt từ WORD_LEARN_GROUPS,
+  // tái dùng REACTION_GAME_POOL + translateWordToVietnamese()), lật 2
+  // thẻ/lượt, đúng cặp thì giữ mở, sai thì úp lại sau ~0.9s. Tính giờ
+  // (đếm LÊN) + số lượt lật — xong hết 6 cặp thì so với thời gian tốt
+  // nhất đã lưu (thời gian CÀNG THẤP càng tốt).
+  // ================================================================
+  const MEMORY_PAIRS = 6;
+  const memoryIntroView = document.getElementById("memoryIntroView");
+  const memoryPlayView = document.getElementById("memoryPlayView");
+  const memoryResultView = document.getElementById("memoryResultView");
+  const memoryBestTimeIntro = document.getElementById("memoryBestTimeIntro");
+  const memoryStartBtn = document.getElementById("memoryStartBtn");
+  const memoryRetryBtn = document.getElementById("memoryRetryBtn");
+  const memoryTimeText = document.getElementById("memoryTimeText");
+  const memoryMovesText = document.getElementById("memoryMovesText");
+  const memoryGridEl = document.getElementById("memoryGrid");
+  const memoryResultTime = document.getElementById("memoryResultTime");
+  const memoryResultNewBest = document.getElementById("memoryResultNewBest");
+  const memoryResultMoves = document.getElementById("memoryResultMoves");
+  const MEMORY_BEST_TIME_KEY = "reading-trainer-memory-best-time-v1";
+  let memoryCards = []; // { pairId, type: 'en'|'vi', text, flipped, matched }
+  let memoryFlippedIdx = [];
+  let memoryMoves = 0;
+  let memoryMatchedPairs = 0;
+  let memoryStartTime = 0;
+  let memoryLocked = false; // khoá input trong lúc 2 thẻ sai đang chờ úp lại
+
+  function formatMemoryTime(ms) {
+    const totalSec = Math.floor(ms / 1000);
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `⏱ ${m}:${String(s).padStart(2, "0")}`;
+  }
+  function openMemoryIntro() {
+    gamesHubView.classList.add("hidden");
+    memoryIntroView.classList.remove("hidden");
+    memoryPlayView.classList.add("hidden");
+    memoryResultView.classList.add("hidden");
+    const bestMs = parseInt(localStorage.getItem(MEMORY_BEST_TIME_KEY) || "0", 10);
+    if (bestMs > 0) {
+      memoryBestTimeIntro.textContent = `🏆 ${t("memory_best_time_prefix")}: ${formatMemoryTime(bestMs)}`;
+      memoryBestTimeIntro.classList.remove("hidden");
+    } else {
+      memoryBestTimeIntro.classList.add("hidden");
+    }
+  }
+  async function startMemoryGame() {
+    if (REACTION_GAME_POOL.length < MEMORY_PAIRS) return; // phòng hờ pool quá nhỏ
+    memoryIntroView.classList.add("hidden");
+    memoryResultView.classList.add("hidden");
+    memoryPlayView.classList.remove("hidden");
+    memoryGridEl.innerHTML = `<p class="col-span-3 text-center text-xs text-slate-400 py-6">${t("loading_text") || "Đang tải..."}</p>`;
+    const words = shuffleArray(REACTION_GAME_POOL).slice(0, MEMORY_PAIRS);
+    const meanings = await Promise.all(words.map((w) => translateWordToVietnamese(w)));
+    memoryCards = [];
+    words.forEach((w, i) => {
+      memoryCards.push({ pairId: i, type: "en", text: w, flipped: false, matched: false });
+      memoryCards.push({ pairId: i, type: "vi", text: meanings[i] || w, flipped: false, matched: false });
+    });
+    memoryCards = shuffleArray(memoryCards);
+    memoryFlippedIdx = [];
+    memoryMoves = 0;
+    memoryMatchedPairs = 0;
+    memoryLocked = false;
+    memoryStartTime = Date.now();
+    memoryMovesText.textContent = `${t("memory_moves_prefix")} 0`;
+    memoryTimeText.textContent = formatMemoryTime(0);
+    clearInterval(memoryTimerIntervalId);
+    memoryTimerIntervalId = setInterval(() => {
+      memoryTimeText.textContent = formatMemoryTime(Date.now() - memoryStartTime);
+    }, 1000);
+    renderMemoryGrid();
+  }
+  function renderMemoryGrid() {
+    memoryGridEl.innerHTML = memoryCards.map((c, i) => {
+      const cls = c.matched ? "matched" : c.flipped ? "flipped" : "";
+      const label = c.matched || c.flipped ? escapeHtml(c.text) : "❓";
+      return `<div class="memory-card ${cls}" data-idx="${i}">${label}</div>`;
+    }).join("");
+  }
+  function memoryCardClick(idx) {
+    if (memoryLocked) return;
+    const card = memoryCards[idx];
+    if (!card || card.matched || card.flipped) return;
+    if (memoryFlippedIdx.includes(idx)) return;
+    card.flipped = true;
+    memoryFlippedIdx.push(idx);
+    renderMemoryGrid();
+    if (memoryFlippedIdx.length === 2) {
+      memoryMoves++;
+      memoryMovesText.textContent = `${t("memory_moves_prefix")} ${memoryMoves}`;
+      const [i1, i2] = memoryFlippedIdx;
+      const c1 = memoryCards[i1], c2 = memoryCards[i2];
+      if (c1.pairId === c2.pairId) {
+        c1.matched = true;
+        c2.matched = true;
+        memoryMatchedPairs++;
+        memoryFlippedIdx = [];
+        renderMemoryGrid();
+        if (memoryMatchedPairs >= MEMORY_PAIRS) finishMemoryGame();
+      } else {
+        memoryLocked = true;
+        setTimeout(() => {
+          c1.flipped = false;
+          c2.flipped = false;
+          memoryFlippedIdx = [];
+          memoryLocked = false;
+          renderMemoryGrid();
+        }, 900);
+      }
+    }
+  }
+  function finishMemoryGame() {
+    clearInterval(memoryTimerIntervalId);
+    const elapsed = Date.now() - memoryStartTime;
+    memoryPlayView.classList.add("hidden");
+    memoryResultView.classList.remove("hidden");
+    memoryResultTime.textContent = `${t("memory_result_time_prefix")} ${formatMemoryTime(elapsed)}`;
+    memoryResultMoves.textContent = `${t("memory_result_moves_prefix")} ${memoryMoves}`;
+    const prevBest = parseInt(localStorage.getItem(MEMORY_BEST_TIME_KEY) || "0", 10);
+    if (prevBest === 0 || elapsed < prevBest) {
+      localStorage.setItem(MEMORY_BEST_TIME_KEY, String(elapsed));
+      memoryResultNewBest.classList.remove("hidden");
+    } else {
+      memoryResultNewBest.classList.add("hidden");
+    }
+  }
+  memoryStartBtn.addEventListener("click", startMemoryGame);
+  memoryRetryBtn.addEventListener("click", startMemoryGame);
+  memoryGridEl.addEventListener("click", (e) => {
+    const card = e.target.closest(".memory-card");
+    if (card) memoryCardClick(parseInt(card.dataset.idx, 10));
   });
 
   // ================================================================
@@ -16122,6 +16731,14 @@ const MINIMAL_PAIR_GROUPS_I18N = {
         const bestLabel = bestMode === "listen" ? t("progress_mode_listen") : bestMode === "listen-meaning" ? t("progress_mode_listenmeaning") : t("progress_mode_read");
         rows.push({ icon: "🎮", label: t("progress_reactiongame_label"), text: `${bestScore}/${REACTION_GAME_ROUNDS} (${bestLabel})` });
       }
+    } catch (e) { /* ignore */ }
+    try {
+      const scrambleHigh = parseInt(localStorage.getItem("reading-trainer-scramble-high-score-v1") || "0", 10);
+      if (scrambleHigh > 0) rows.push({ icon: "🔤", label: t("progress_scramble_label"), text: `${scrambleHigh}/${SCRAMBLE_ROUNDS * 10}` });
+    } catch (e) { /* ignore */ }
+    try {
+      const memoryBestMs = parseInt(localStorage.getItem("reading-trainer-memory-best-time-v1") || "0", 10);
+      if (memoryBestMs > 0) rows.push({ icon: "🧩", label: t("progress_memory_label"), text: formatMemoryTime(memoryBestMs).replace("⏱ ", "") });
     } catch (e) { /* ignore */ }
     if (!rows.length) {
       progressListEmpty.classList.remove("hidden");
