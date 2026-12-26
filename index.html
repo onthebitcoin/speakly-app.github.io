@@ -2055,7 +2055,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
     </div>
     <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
       <a href="https://www.facebook.com/thanhnguyen0310/" target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center gap-1.5 hover:text-[var(--accent-600)] transition">
+         class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[var(--accent-600)] transition">
         <!-- Lucide (bộ icon đang dùng cho cả app) KHÔNG có icon brand
              "Facebook" (đã kiểm tra trực tiếp window.lucide.icons — không
              tồn tại bất kỳ key nào khớp /facebook/i), nên data-lucide sẽ
@@ -2068,17 +2068,30 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         </svg>
         <span data-i18n="footer_facebook">Facebook</span>
       </a>
-      <a href="tel:0862783998" class="inline-flex items-center gap-1.5 hover:text-[var(--accent-600)] transition">
+      <a href="tel:0862783998" class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[var(--accent-600)] transition">
         <i data-lucide="phone" class="w-3.5 h-3.5 flex-none"></i>
         <span>0862 783 998</span>
       </a>
-      <span class="inline-flex items-center gap-1.5">
+    </div>
+    <!-- BUG THẬT trên mobile (phát hiện qua browser_exec + screenshot thật):
+         trước đây CẢ 5 mảnh (icon, "Buy me a coffee ☕", "Techcombank",
+         số TK, "(Nguyen Ngoc Thanh)") nhét chung 1 <span inline-flex>
+         DUY NHẤT không có flex-wrap riêng — ở màn hẹp 375px, trình duyệt
+         không đủ chỗ nên tự NGẮT DÒNG ngay TRONG CHỮ "Buy me a / coffee"
+         (giữa 1 cụm từ), rất xấu và khó đọc, dù hàng Facebook/điện thoại
+         phía trên vẫn gọn bình thường. Fix: tách thành 1 HÀNG RIÊNG, mỗi
+         mảnh là 1 flex-item riêng + whitespace-nowrap — giờ chỉ xuống
+         dòng GIỮA các cụm (vd xuống dòng trước "Techcombank"), không bao
+         giờ vỡ giữa 1 cụm chữ nữa. -->
+    <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+      <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
         <i data-lucide="coffee" class="w-3.5 h-3.5 flex-none"></i>
         <span data-i18n="footer_coffee_short">Buy me a coffee ☕</span>
-        <span class="font-semibold">Techcombank</span>
-        <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">7874687979</span>
-        <span>(Nguyen Ngoc Thanh)</span>
       </span>
+      <span class="whitespace-nowrap">·</span>
+      <span class="font-semibold whitespace-nowrap">Techcombank</span>
+      <span class="font-mono font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">7874687979</span>
+      <span class="whitespace-nowrap">(Nguyen Ngoc Thanh)</span>
     </div>
     <p class="text-slate-400 dark:text-slate-500"><span data-i18n="footer_made_by">Được làm bởi</span> <span class="font-semibold text-slate-600 dark:text-slate-300">Thanh Nguyen</span></p>
   </div>
