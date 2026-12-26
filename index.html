@@ -3111,13 +3111,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <button type="button" id="samplePickerQuickQuizBtn" data-tip="Làm Quiz ngay — bỏ qua các bước chọn câu, đi thẳng vào bài kiểm tra hiểu bài" data-tip-below class="hidden inline-flex items-center gap-1 bg-transparent ring-1 ring-[var(--accent-600)] dark:ring-[var(--accent-400)] text-[var(--accent-600)] dark:text-[var(--accent-400)] hover:bg-[var(--accent-50)] dark:hover:bg-white/5 font-semibold text-[11px] px-2 py-1 rounded-full transition active:scale-95">
         <i data-lucide="zap" class="w-3 h-3"></i> Làm quiz
       </button>
-      <!-- "Chọn cả bài mẫu này" — tick 1 lần chọn HẾT câu của bài đang xem.
-           Giữ nổi bật (nền riêng + chữ đậm) theo đúng góp ý trước "nhỏ khó
-           xem", vẫn là thao tác quan trọng nhất của màn chi tiết. -->
-      <label class="flex-none flex items-center gap-3 px-5 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 border-b border-slate-100 dark:border-slate-800 cursor-pointer bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
-        <input type="checkbox" id="samplePickerSelectAllCb" class="w-5 h-5 flex-none accent-[var(--accent-600)]">
-        <span id="samplePickerSelectAllLabel">Chọn cả bài mẫu này</span>
-      </label>
+      <!-- Đã BỎ checkbox "Chọn cả bài mẫu này" riêng — bấm vào tên bài ở
+           màn danh sách giờ TỰ ĐỘNG chọn hết câu của bài đó luôn (xem click
+           handler ở renderSamplePickerTabs()), đỡ phải tick thêm 1 bước
+           thừa. Danh sách câu dưới đây CHỈ còn để BỎ BỚT câu nếu muốn chọn
+           lẻ, không còn vai trò "bước bắt buộc phải tick trước". -->
       <div id="samplePickerList" class="flex-1 min-h-0 overflow-y-auto px-5 py-3 space-y-1.5 text-[0.95rem]"></div>
     </div>
 
@@ -3511,8 +3509,6 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerClearInputBtn = document.getElementById("samplePickerClearInputBtn");
   const samplePickerRandomBtn = document.getElementById("samplePickerRandomBtn");
   const samplePickerReplaceBtn = document.getElementById("samplePickerReplaceBtn");
-  const samplePickerSelectAllCb    = document.getElementById("samplePickerSelectAllCb");
-  const samplePickerSelectAllLabel = document.getElementById("samplePickerSelectAllLabel");
   const clearBtn            = document.getElementById("clearBtn");
   const urlImportBtn          = document.getElementById("urlImportBtn");
   const urlImportOverlay      = document.getElementById("urlImportOverlay");
@@ -10165,6 +10161,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     samplePickerDetailView.classList.add("flex");
     renderSamplePickerDesc();
     renderSamplePickerList();
+    updateSamplePickerCount(); // cập nhật dòng đếm + bật nút "Dùng bài này" ngay (vd sau khi tự động chọn hết câu khi vừa bấm vào tên bài)
   }
   samplePickerBackBtn.addEventListener("click", showSamplePickerListView);
 
@@ -10306,6 +10303,13 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       }
       btn.addEventListener("click", () => {
         samplePickerActiveTab = i;
+        // Bấm vào tên bài -> TỰ ĐỘNG chọn HẾT câu của bài đó luôn, không
+        // cần thêm bước tick "Chọn cả bài mẫu này" riêng nữa — theo phản
+        // hồi "chọn bài thì chọn all bài đó luôn, bước ni tốn và loạn".
+        // Vẫn GIỮ checkbox từng câu trong màn chi tiết để ai muốn bỏ bớt
+        // vài câu (chọn lẻ) thì tự bỏ tick, không mất tính năng đó.
+        const sentences = getSampleSentences(i);
+        sentences.forEach((_, sIdx) => samplePickerSelections.add(i + "|" + sIdx));
         showSamplePickerDetailView(); // chuyển hẳn sang màn chi tiết, rõ ràng hơn kiểu "thu gọn tại chỗ" trước đây
       });
       samplePickerTabs.appendChild(btn);
@@ -10368,7 +10372,6 @@ const MINIMAL_PAIR_GROUPS_I18N = {
         if (checkbox.checked) samplePickerSelections.add(key);
         else samplePickerSelections.delete(key);
         updateSamplePickerCount();
-        syncSamplePickerSelectAllCb(); // 1 câu bỏ tick thì "Chọn cả bài" cũng phải tự bỏ tick theo
       });
       const span = document.createElement("span");
       span.textContent = sentence;
@@ -10376,30 +10379,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       label.appendChild(span);
       samplePickerList.appendChild(label);
     });
-    syncSamplePickerSelectAllCb();
   }
-
-  // Đồng bộ trạng thái checkbox "Chọn cả bài mẫu này" theo bài ĐANG XEM.
-  function syncSamplePickerSelectAllCb() {
-    const sentences = getSampleSentences(samplePickerActiveTab);
-    const allSelected = sentences.length > 0 && sentences.every((_, sIdx) => samplePickerSelections.has(samplePickerActiveTab + "|" + sIdx));
-    samplePickerSelectAllCb.checked = allSelected;
-    samplePickerSelectAllLabel.textContent = "Chọn cả bài mẫu này (" + sentences.length + " câu)";
-  }
-
-  // Tick "Chọn cả bài mẫu này" = thêm HẾT câu của bài đang xem vào lựa
-  // chọn trong 1 lần. Quay lại danh sách, chọn bài khác, tick tiếp -> chọn
-  // được NHIỀU bài mẫu nguyên vẹn CÙNG LÚC trước khi bấm "Chèn vào ô nhập".
-  samplePickerSelectAllCb.addEventListener("change", () => {
-    const sentences = getSampleSentences(samplePickerActiveTab);
-    sentences.forEach((_, sIdx) => {
-      const key = samplePickerActiveTab + "|" + sIdx;
-      if (samplePickerSelectAllCb.checked) samplePickerSelections.add(key);
-      else samplePickerSelections.delete(key);
-    });
-    renderSamplePickerList();
-    updateSamplePickerCount();
-  });
 
   function updateSamplePickerCount() {
     const n = samplePickerSelections.size;
