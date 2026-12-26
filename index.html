@@ -2726,6 +2726,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           </span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
         </button>
+        <button type="button" id="gameCardTyping" class="game-hub-card">
+          <span class="game-hub-card-icon">⌨️</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_typing_title">Gõ từ nhanh</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_typing_desc">Xem nghĩa tiếng Việt, gõ đúng từ tiếng Anh trước khi hết giờ</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
+        <button type="button" id="gameCardIpa" class="game-hub-card">
+          <span class="game-hub-card-icon">🔊</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_ipa_title">Đoán âm IPA</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_ipa_desc">Nhìn ký hiệu phiên âm IPA, chọn đúng từ tiếng Anh trong 4 lựa chọn</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
       </div>
       <!-- MÀN GIỚI THIỆU trước khi chơi (Phản xạ nhanh) -->
       <div id="reactionGameIntroView" class="hidden text-center space-y-3">
@@ -2990,6 +3006,84 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <p id="oddoneResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
         <p id="oddoneResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
         <button id="oddoneRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
+      </div>
+
+      <!-- ===== TRÒ CHƠI 8: GÕ TỪ NHANH (speed typing) — MỚI.
+           Hiện nghĩa tiếng Việt của 1 từ đã học — người học GÕ (không
+           phải bấm chọn) đúng từ tiếng Anh vào ô nhập trước khi hết giờ.
+           Khác hẳn mọi trò chơi khác (toàn bộ dùng thao tác bấm chọn) —
+           đây là trò DUY NHẤT luyện GỢI NHỚ + ĐÁNH VẦN chủ động. Gõ sai
+           được sửa lại ngay (không mất lượt), chỉ thua khi hết giờ. Có
+           nút "Xem đáp án" (dùng thì không tính điểm vòng đó). 10 từ/lượt,
+           15s/từ (dài hơn các trò bấm chọn vì gõ chậm hơn click).
+           Xem startTypingGame()/TYPING_POOL. -->
+      <div id="typingIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
+        <div class="text-4xl">⌨️</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="typing_intro_desc">Xem nghĩa tiếng Việt của 1 từ đã học, gõ đúng từ tiếng Anh vào ô nhập trước khi hết giờ. Gõ sai có thể sửa lại ngay — chỉ thua khi hết giờ! Có nút "Xem đáp án" nếu bí. 10 từ/lượt.</p>
+        <p id="typingHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400"></p>
+        <button id="typingStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
+      </div>
+      <div id="typingPlayView" class="hidden space-y-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="typingProgressText">Từ 1/10</span>
+          <span id="typingScoreText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">Điểm: 0</span>
+        </div>
+        <div class="h-1.5 bg-[var(--bg-subtle)] rounded-full overflow-hidden">
+          <div id="typingTimerBar" class="h-full bg-amber-500 rounded-full" style="width:100%"></div>
+        </div>
+        <p id="typingMeaning" class="text-xl font-semibold text-center text-[var(--accent-600)] dark:text-[var(--accent-400)] pt-3"></p>
+        <input id="typingInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+          class="w-full text-center text-lg font-bold px-4 py-3 rounded-xl bg-[var(--bg-subtle)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]"
+          placeholder="…" />
+        <p id="typingFeedback" class="text-xs text-center min-h-[1rem] text-rose-500 dark:text-rose-400"></p>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="typingSubmitBtn" class="py-3 rounded-xl text-sm font-bold bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white transition active:scale-95" data-i18n="typing_submit_btn">Kiểm tra</button>
+          <button type="button" id="typingRevealBtn" class="py-3 rounded-xl text-sm font-semibold bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 transition active:scale-95" data-i18n="typing_reveal_btn">Xem đáp án</button>
+        </div>
+      </div>
+      <div id="typingResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl" id="typingResultEmoji"></div>
+        <p id="typingResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="typingResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
+        <button id="typingRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
+      </div>
+
+      <!-- ===== TRÒ CHƠI 9: ĐOÁN ÂM IPA (ipa challenge) — MỚI.
+           Hiện CHỈ ký hiệu phiên âm IPA của 1 từ đã học (không hiện chữ,
+           không phát âm thanh) — người học đọc hiểu IPA để chọn đúng
+           cách viết trong 4 lựa chọn. Khác "Nghe & đoán từ" (dùng audio)
+           — đây luyện kỹ năng ĐỌC HIỂU KÝ HIỆU IPA trực tiếp, hữu ích để
+           tự tra từ điển sau này. Tái dùng kiểu chọn 4 lựa chọn của Phản
+           xạ nhanh + fetchWordIPA() có sẵn. 10 câu/lượt.
+           Xem startIpaGame()/IPA_POOL. -->
+      <div id="ipaIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
+        <div class="text-4xl">🔊</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="ipa_intro_desc">Chỉ hiện ký hiệu phiên âm IPA của 1 từ đã học (không hiện chữ, không có âm thanh) — đọc hiểu IPA để chọn đúng cách viết trong 4 lựa chọn. 10 câu liên tiếp, mỗi câu có giới hạn thời gian!</p>
+        <p id="ipaHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400"></p>
+        <button id="ipaStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
+      </div>
+      <div id="ipaPlayView" class="hidden space-y-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="ipaProgressText">Câu 1/10</span>
+          <span id="ipaScoreText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">Điểm: 0</span>
+        </div>
+        <div class="h-1.5 bg-[var(--bg-subtle)] rounded-full overflow-hidden">
+          <div id="ipaTimerBar" class="h-full bg-amber-500 rounded-full" style="width:100%"></div>
+        </div>
+        <p id="ipaSymbol" class="text-3xl font-bold text-center text-slate-800 dark:text-slate-100 pt-4"></p>
+        <div id="ipaOptions" class="grid grid-cols-2 gap-2 pt-2"></div>
+      </div>
+      <div id="ipaResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl" id="ipaResultEmoji"></div>
+        <p id="ipaResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="ipaResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
+        <button id="ipaRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
       </div>
     </div>
   </div>
@@ -7117,6 +7211,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_scramble_label: "Sắp xếp chữ", progress_memory_label: "Nối từ",
       progress_hangman_label: "Đoán chữ", progress_sentence_label: "Ghép câu",
       progress_truefalse_label: "Đúng hay Sai", progress_oddone_label: "Tìm từ khác loại",
+      progress_typing_label: "Gõ từ nhanh", progress_ipa_label: "Đoán âm IPA",
       progress_mode_listen: "chế độ Nghe & đoán từ", progress_mode_listenmeaning: "chế độ Nghe & đoán nghĩa", progress_mode_read: "chế độ Đọc",
       progress_storage_usage_prefix: "Đang dùng khoảng", progress_storage_usage_suffix: "trên trình duyệt này (giới hạn thường ~5-10MB mỗi trang).",
       progress_storage_usage_suffix_v2: "bộ nhớ trình duyệt cho phép (ước lượng theo thiết bị này).",
@@ -7147,6 +7242,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_truefalse_desc: "Từ + nghĩa đưa ra có khớp không? Trả lời thật nhanh, 15 câu liên tiếp",
       games_hub_card_oddone_title: "Tìm từ khác loại",
       games_hub_card_oddone_desc: "4 từ, 3 từ cùng nhóm chủ đề — tìm ra từ không cùng nhóm",
+      games_hub_card_typing_title: "Gõ từ nhanh",
+      games_hub_card_typing_desc: "Xem nghĩa tiếng Việt, gõ đúng từ tiếng Anh trước khi hết giờ",
+      games_hub_card_ipa_title: "Đoán âm IPA",
+      games_hub_card_ipa_desc: "Nhìn ký hiệu phiên âm IPA, chọn đúng từ tiếng Anh trong 4 lựa chọn",
       games_back_btn: "Chọn trò khác",
       loading_text: "Đang tải...",
       scramble_intro_desc: "Các chữ cái của 1 từ đã học bị xáo lộn — bấm từng ô chữ để ghép lại đúng thứ tự. Có gợi ý nghĩa tiếng Việt. 10 từ/lượt, mỗi từ có giới hạn thời gian!",
@@ -7169,6 +7268,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       oddone_intro_desc: "4 từ hiện ra, 3 từ cùng 1 nhóm chủ đề đã học (vd \"Màu sắc\") — bấm đúng từ KHÔNG cùng nhóm với 3 từ còn lại. 10 câu liên tiếp, mỗi câu có giới hạn thời gian!",
       oddone_find_prompt: "Từ nào KHÔNG cùng nhóm với 3 từ còn lại?",
       oddone_score_prefix: "Điểm:", oddone_points_suffix: "điểm", oddone_high_score_prefix: "Điểm cao nhất",
+      typing_intro_desc: "Xem nghĩa tiếng Việt của 1 từ đã học, gõ đúng từ tiếng Anh vào ô nhập trước khi hết giờ. Gõ sai có thể sửa lại ngay — chỉ thua khi hết giờ! Có nút \"Xem đáp án\" nếu bí. 10 từ/lượt.",
+      typing_submit_btn: "Kiểm tra", typing_reveal_btn: "Xem đáp án",
+      typing_round_prefix: "Từ",
+      typing_score_prefix: "Điểm:", typing_points_suffix: "điểm", typing_high_score_prefix: "Điểm cao nhất",
+      typing_wrong_feedback: "Chưa đúng, thử lại!", typing_answer_was: "Đáp án đúng là:",
+      ipa_intro_desc: "Chỉ hiện ký hiệu phiên âm IPA của 1 từ đã học (không hiện chữ, không có âm thanh) — đọc hiểu IPA để chọn đúng cách viết trong 4 lựa chọn. 10 câu liên tiếp, mỗi câu có giới hạn thời gian!",
+      ipa_score_prefix: "Điểm:", ipa_points_suffix: "điểm", ipa_high_score_prefix: "Điểm cao nhất",
       reactiongame_mode_meaning: "📖 Đọc & đoán nghĩa", reactiongame_mode_listen: "🎧 Nghe & đoán từ", reactiongame_mode_listenmeaning: "👂 Nghe & đoán nghĩa",
       reactiongame_mode_read_label: "chế độ Đọc", reactiongame_mode_listen_label: "chế độ Nghe & đoán từ", reactiongame_mode_listenmeaning_label: "chế độ Nghe & đoán nghĩa",
       reactiongame_desc_listen: "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!",
@@ -7401,6 +7507,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_scramble_label: "Word Scramble", progress_memory_label: "Memory Match",
       progress_hangman_label: "Hangman", progress_sentence_label: "Sentence Builder",
       progress_truefalse_label: "True or False", progress_oddone_label: "Odd One Out",
+      progress_typing_label: "Speed Typing", progress_ipa_label: "IPA Challenge",
       progress_mode_listen: "Listen & guess word mode", progress_mode_listenmeaning: "Listen & guess meaning mode", progress_mode_read: "Read mode",
       progress_storage_usage_prefix: "Using about", progress_storage_usage_suffix: "on this browser (usually limited to ~5-10MB per page).",
       progress_storage_usage_suffix_v2: "of the storage this browser allows (estimated for this device).",
@@ -7431,6 +7538,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_truefalse_desc: "Does this meaning match the word? Answer fast, 15 questions in a row",
       games_hub_card_oddone_title: "Odd One Out",
       games_hub_card_oddone_desc: "4 words, 3 share a topic group — find the one that doesn't belong",
+      games_hub_card_typing_title: "Speed Typing",
+      games_hub_card_typing_desc: "See the Vietnamese meaning, type the correct English word before time runs out",
+      games_hub_card_ipa_title: "IPA Challenge",
+      games_hub_card_ipa_desc: "Read the IPA phonetic symbols and pick the matching English word out of 4 choices",
       games_back_btn: "Choose another game",
       loading_text: "Loading...",
       scramble_intro_desc: "The letters of a word you've learned are scrambled — tap each letter tile to put them back in order. A Vietnamese meaning hint is shown. 10 words per round, each with a time limit!",
@@ -7453,6 +7564,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       oddone_intro_desc: "4 words appear, 3 share a learned topic group (e.g. \"Colors\") — tap the one word that does NOT belong. 10 questions in a row, each with a time limit!",
       oddone_find_prompt: "Which word does NOT belong with the other 3?",
       oddone_score_prefix: "Score:", oddone_points_suffix: "pts", oddone_high_score_prefix: "High score",
+      typing_intro_desc: "See the Vietnamese meaning of a learned word, type the correct English word before time runs out. Typos can be fixed right away — you only lose on timeout! A \"Reveal answer\" button is there if you're stuck. 10 words per round.",
+      typing_submit_btn: "Check", typing_reveal_btn: "Reveal answer",
+      typing_round_prefix: "Word",
+      typing_score_prefix: "Score:", typing_points_suffix: "pts", typing_high_score_prefix: "High score",
+      typing_wrong_feedback: "Not quite, try again!", typing_answer_was: "The correct answer was:",
+      ipa_intro_desc: "Only the IPA phonetic symbols of a learned word are shown (no spelling, no audio) — read the IPA to pick the correct spelling out of 4 choices. 10 questions in a row, each with a time limit!",
+      ipa_score_prefix: "Score:", ipa_points_suffix: "pts", ipa_high_score_prefix: "High score",
       reactiongame_mode_meaning: "📖 Read & Guess Meaning", reactiongame_mode_listen: "🎧 Listen & Guess Word", reactiongame_mode_listenmeaning: "👂 Listen & Guess Meaning",
       reactiongame_mode_read_label: "Reading mode", reactiongame_mode_listen_label: "Listen & Guess Word mode", reactiongame_mode_listenmeaning_label: "Listen & Guess Meaning mode",
       reactiongame_desc_listen: "Listen to a learned word's pronunciation (tap 🔊 to replay), pick the CORRECT spelling out of 4 choices — the faster you answer, the higher your score. 10 questions, each with a time limit!",
@@ -7726,6 +7844,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_scramble_label: "拼字游戏", progress_memory_label: "配对游戏",
       progress_hangman_label: "猜单词", progress_sentence_label: "组句游戏",
       progress_truefalse_label: "判断对错", progress_oddone_label: "找不同类",
+      progress_typing_label: "快速拼写", progress_ipa_label: "IPA猜词",
       progress_mode_listen: "「听音猜拼写」模式", progress_mode_listenmeaning: "「听音猜词义」模式", progress_mode_read: "「阅读」模式",
       progress_storage_usage_prefix: "当前约占用", progress_storage_usage_suffix: "（此浏览器通常每页限制约 5-10MB）。",
       progress_storage_usage_suffix_v2: "浏览器允许的存储空间（根据此设备估算）。",
@@ -7759,6 +7878,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_truefalse_desc: "这个释义和单词匹配吗？快速作答，连续15题",
       games_hub_card_oddone_title: "找不同类",
       games_hub_card_oddone_desc: "4个单词，3个属于同一主题组——找出不属于该组的那个",
+      games_hub_card_typing_title: "快速拼写",
+      games_hub_card_typing_desc: "看越南语释义，在时间用完前输入正确的英语单词",
+      games_hub_card_ipa_title: "IPA猜词",
+      games_hub_card_ipa_desc: "看国际音标（IPA）符号，从4个选项中选出对应的英语单词",
       games_back_btn: "选择其他游戏",
       loading_text: "加载中...",
       scramble_intro_desc: "一个已学单词的字母被打乱了——点击每个字母方块，把它们重新排回正确顺序。会显示越南语词义提示。每轮10个单词，每个都有时间限制！",
@@ -7781,6 +7904,13 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       oddone_intro_desc: "出现4个单词，其中3个属于同一个已学主题组（例如「颜色」）——点击不属于该组的那个单词。连续10题，每题都有时间限制！",
       oddone_find_prompt: "哪个单词和其他3个不是同一类？",
       oddone_score_prefix: "得分：", oddone_points_suffix: "分", oddone_high_score_prefix: "最高分",
+      typing_intro_desc: "看一个已学单词的越南语释义，在时间用完前输入正确的英语单词。打错了可以马上改——只有超时才算输！卡住时可以用「显示答案」按钮。每轮10个单词。",
+      typing_submit_btn: "检查", typing_reveal_btn: "显示答案",
+      typing_round_prefix: "单词",
+      typing_score_prefix: "得分：", typing_points_suffix: "分", typing_high_score_prefix: "最高分",
+      typing_wrong_feedback: "还不对，再试一次！", typing_answer_was: "正确答案是：",
+      ipa_intro_desc: "只显示一个已学单词的国际音标（IPA）符号（不显示拼写，也没有声音）——读懂IPA后从4个选项中选出正确的拼写。连续10题，每题都有时间限制！",
+      ipa_score_prefix: "得分：", ipa_points_suffix: "分", ipa_high_score_prefix: "最高分",
       reactiongame_mode_meaning: "📖 阅读猜词义",
       reactiongame_mode_listen: "🎧 听音猜单词",
       reactiongame_mode_listenmeaning: "👂 听音猜词义",
@@ -16105,6 +16235,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   let sentenceTimerId = null;
   let truefalseTimerId = null;
   let oddoneTimerId = null;
+  let typingTimerId = null;
+  let ipaTimerId = null;
 
   function shuffleArray(arr) {
     const a = arr.slice();
@@ -16134,6 +16266,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     clearTimeout(sentenceTimerId);
     clearTimeout(truefalseTimerId);
     clearTimeout(oddoneTimerId);
+    clearTimeout(typingTimerId);
+    clearTimeout(ipaTimerId);
     window.speechSynthesis && window.speechSynthesis.cancel();
   }
 
@@ -16306,6 +16440,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     "sentenceIntroView", "sentencePlayView", "sentenceResultView",
     "truefalseIntroView", "truefalsePlayView", "truefalseResultView",
     "oddoneIntroView", "oddonePlayView", "oddoneResultView",
+    "typingIntroView", "typingPlayView", "typingResultView",
+    "ipaIntroView", "ipaPlayView", "ipaResultView",
   ];
   function showGamesHub() {
     clearTimeout(reactionGameTimerId);
@@ -16314,6 +16450,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     clearTimeout(sentenceTimerId);
     clearTimeout(truefalseTimerId);
     clearTimeout(oddoneTimerId);
+    clearTimeout(typingTimerId);
+    clearTimeout(ipaTimerId);
     window.speechSynthesis && window.speechSynthesis.cancel();
     ALL_GAME_VIEWS.forEach((id) => {
       const el = document.getElementById(id);
@@ -16336,6 +16474,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   document.getElementById("gameCardSentence").addEventListener("click", openSentenceIntro);
   document.getElementById("gameCardTrueFalse").addEventListener("click", openTrueFalseIntro);
   document.getElementById("gameCardOddOne").addEventListener("click", openOddOneIntro);
+  document.getElementById("gameCardTyping").addEventListener("click", openTypingIntro);
+  document.getElementById("gameCardIpa").addEventListener("click", openIpaIntro);
   document.querySelectorAll("#reactionGameOverlay [data-back-to-hub]").forEach((btn) => {
     btn.addEventListener("click", showGamesHub);
   });
@@ -17332,6 +17472,294 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   });
 
   // ================================================================
+  // TRÒ CHƠI: GÕ TỪ NHANH (speed typing) — xem comment HTML tại
+  // #typingIntroView. Hiện nghĩa tiếng Việt (qua translateWordToVietnamese),
+  // người học GÕ đúng từ tiếng Anh vào ô nhập — khác hẳn các trò còn lại
+  // (toàn bộ dùng bấm chọn), đây là trò DUY NHẤT luyện gợi nhớ + đánh vần
+  // chủ động. Gõ sai KHÔNG mất lượt (sửa lại được ngay), chỉ thua khi hết
+  // giờ. Nút "Xem đáp án" hiện đáp án đúng nhưng KHÔNG tính điểm vòng đó
+  // (đồng bộ quy tắc "dùng gợi ý/đáp án thì không tính điểm" của các trò
+  // Sắp xếp chữ/Ghép câu). 10 từ/lượt, 15s/từ.
+  // ================================================================
+  const TYPING_ROUNDS = 10;
+  const TYPING_TIME_MS = 15000;
+  const TYPING_POOL = REACTION_GAME_POOL;
+  const typingIntroView = document.getElementById("typingIntroView");
+  const typingPlayView = document.getElementById("typingPlayView");
+  const typingResultView = document.getElementById("typingResultView");
+  const typingHighScoreIntro = document.getElementById("typingHighScoreIntro");
+  const typingStartBtn = document.getElementById("typingStartBtn");
+  const typingRetryBtn = document.getElementById("typingRetryBtn");
+  const typingProgressText = document.getElementById("typingProgressText");
+  const typingScoreText = document.getElementById("typingScoreText");
+  const typingTimerBar = document.getElementById("typingTimerBar");
+  const typingMeaningEl = document.getElementById("typingMeaning");
+  const typingInputEl = document.getElementById("typingInput");
+  const typingFeedbackEl = document.getElementById("typingFeedback");
+  const typingSubmitBtn = document.getElementById("typingSubmitBtn");
+  const typingRevealBtn = document.getElementById("typingRevealBtn");
+  const typingResultEmoji = document.getElementById("typingResultEmoji");
+  const typingResultScore = document.getElementById("typingResultScore");
+  const typingResultNewHigh = document.getElementById("typingResultNewHigh");
+  const TYPING_HIGH_SCORE_KEY = "reading-trainer-typing-high-score-v1";
+  let typingRoundWords = [];
+  let typingRoundIndex = 0;
+  let typingScore = 0;
+  let typingCurrentWord = "";
+  let typingRoundOver = false;
+
+  function openTypingIntro() {
+    gamesHubView.classList.add("hidden");
+    typingIntroView.classList.remove("hidden");
+    typingPlayView.classList.add("hidden");
+    typingResultView.classList.add("hidden");
+    const high = parseInt(localStorage.getItem(TYPING_HIGH_SCORE_KEY) || "0", 10);
+    if (high > 0) {
+      typingHighScoreIntro.textContent = `🏆 ${t("typing_high_score_prefix")}: ${high}/${TYPING_ROUNDS * 10}`;
+      typingHighScoreIntro.classList.remove("hidden");
+    } else {
+      typingHighScoreIntro.classList.add("hidden");
+    }
+  }
+  function startTypingGame() {
+    if (TYPING_POOL.length < 1) return; // phòng hờ pool quá nhỏ
+    typingRoundWords = shuffleArray(TYPING_POOL).slice(0, TYPING_ROUNDS);
+    typingRoundIndex = 0;
+    typingScore = 0;
+    typingIntroView.classList.add("hidden");
+    typingResultView.classList.add("hidden");
+    typingPlayView.classList.remove("hidden");
+    showTypingRound();
+  }
+  function showTypingRound() {
+    clearTimeout(typingTimerId);
+    typingRoundOver = false;
+    const word = typingRoundWords[typingRoundIndex];
+    typingCurrentWord = word;
+    typingProgressText.textContent = `${t("typing_round_prefix")} ${typingRoundIndex + 1}/${typingRoundWords.length}`;
+    typingScoreText.textContent = `${t("typing_score_prefix")} ${typingScore}`;
+    typingMeaningEl.textContent = t("loading_text");
+    typingInputEl.value = "";
+    typingInputEl.disabled = false;
+    typingFeedbackEl.textContent = "";
+    typingSubmitBtn.disabled = false;
+    typingRevealBtn.disabled = false;
+    typingInputEl.focus();
+    translateWordToVietnamese(word).then((vi) => {
+      if (typingRoundWords[typingRoundIndex] !== word) return;
+      typingMeaningEl.textContent = vi || word;
+    });
+    runTypingTimer();
+  }
+  function runTypingTimer() {
+    const start = Date.now();
+    typingTimerBar.style.width = "100%";
+    function tick() {
+      const elapsed = Date.now() - start;
+      const pct = Math.max(0, 100 - (elapsed / TYPING_TIME_MS) * 100);
+      typingTimerBar.style.width = pct + "%";
+      if (pct <= 0) {
+        finishTypingRound(false);
+        return;
+      }
+      typingTimerId = setTimeout(tick, 100);
+    }
+    tick();
+  }
+  function checkTypingAnswer() {
+    if (typingRoundOver) return;
+    const guess = typingInputEl.value.trim().toLowerCase();
+    if (!guess) return;
+    if (guess === typingCurrentWord.toLowerCase()) {
+      finishTypingRound(true);
+    } else {
+      typingFeedbackEl.textContent = t("typing_wrong_feedback");
+      typingInputEl.classList.add("scramble-slots-wrong");
+      setTimeout(() => typingInputEl.classList.remove("scramble-slots-wrong"), 400);
+    }
+  }
+  function revealTypingAnswer() {
+    if (typingRoundOver) return;
+    typingFeedbackEl.textContent = `${t("typing_answer_was")} ${typingCurrentWord}`;
+    finishTypingRound(false);
+  }
+  function finishTypingRound(won) {
+    typingRoundOver = true;
+    clearTimeout(typingTimerId);
+    typingInputEl.disabled = true;
+    typingSubmitBtn.disabled = true;
+    typingRevealBtn.disabled = true;
+    if (won) {
+      typingScore += 10;
+      typingInputEl.value = typingCurrentWord;
+    }
+    typingRoundIndex++;
+    setTimeout(() => {
+      if (typingRoundIndex >= typingRoundWords.length) {
+        finishTypingGame();
+      } else {
+        showTypingRound();
+      }
+    }, won ? 500 : 1100);
+  }
+  function finishTypingGame() {
+    typingPlayView.classList.add("hidden");
+    typingResultView.classList.remove("hidden");
+    const total = TYPING_ROUNDS * 10;
+    const pct = Math.round((typingScore / total) * 100);
+    typingResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "⌨️" : pct >= 40 ? "🙂" : "💪";
+    typingResultScore.textContent = `${typingScore}/${total} ${t("typing_points_suffix")}`;
+    const prevHigh = parseInt(localStorage.getItem(TYPING_HIGH_SCORE_KEY) || "0", 10);
+    if (typingScore > prevHigh) {
+      localStorage.setItem(TYPING_HIGH_SCORE_KEY, String(typingScore));
+      typingResultNewHigh.classList.remove("hidden");
+    } else {
+      typingResultNewHigh.classList.add("hidden");
+    }
+  }
+  typingStartBtn.addEventListener("click", startTypingGame);
+  typingRetryBtn.addEventListener("click", startTypingGame);
+  typingSubmitBtn.addEventListener("click", checkTypingAnswer);
+  typingRevealBtn.addEventListener("click", revealTypingAnswer);
+  typingInputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") checkTypingAnswer();
+  });
+
+  // ================================================================
+  // TRÒ CHƠI: ĐOÁN ÂM IPA (ipa challenge) — xem comment HTML tại
+  // #ipaIntroView. Chỉ hiện ký hiệu IPA (qua fetchWordIPA(), KHÔNG hiện
+  // chữ, KHÔNG phát âm thanh) — người học đọc hiểu IPA để chọn đúng cách
+  // viết trong 4 lựa chọn. Tái dùng đúng cách tạo 3 từ nhiễu ngẫu nhiên
+  // của Phản xạ nhanh (REACTION_GAME_POOL + shuffleArray). 10 câu/lượt,
+  // 10s/câu.
+  // ================================================================
+  const IPA_ROUNDS = 10;
+  const IPA_TIME_MS = 10000;
+  const ipaIntroView = document.getElementById("ipaIntroView");
+  const ipaPlayView = document.getElementById("ipaPlayView");
+  const ipaResultView = document.getElementById("ipaResultView");
+  const ipaHighScoreIntro = document.getElementById("ipaHighScoreIntro");
+  const ipaStartBtn = document.getElementById("ipaStartBtn");
+  const ipaRetryBtn = document.getElementById("ipaRetryBtn");
+  const ipaProgressText = document.getElementById("ipaProgressText");
+  const ipaScoreText = document.getElementById("ipaScoreText");
+  const ipaTimerBar = document.getElementById("ipaTimerBar");
+  const ipaSymbolEl = document.getElementById("ipaSymbol");
+  const ipaOptionsEl = document.getElementById("ipaOptions");
+  const ipaResultEmoji = document.getElementById("ipaResultEmoji");
+  const ipaResultScore = document.getElementById("ipaResultScore");
+  const ipaResultNewHigh = document.getElementById("ipaResultNewHigh");
+  const IPA_HIGH_SCORE_KEY = "reading-trainer-ipa-high-score-v1";
+  let ipaRoundWords = [];
+  let ipaRoundIndex = 0;
+  let ipaScore = 0;
+  let ipaCurrentWord = "";
+  let ipaAnswered = false;
+
+  function openIpaIntro() {
+    gamesHubView.classList.add("hidden");
+    ipaIntroView.classList.remove("hidden");
+    ipaPlayView.classList.add("hidden");
+    ipaResultView.classList.add("hidden");
+    const high = parseInt(localStorage.getItem(IPA_HIGH_SCORE_KEY) || "0", 10);
+    if (high > 0) {
+      ipaHighScoreIntro.textContent = `🏆 ${t("ipa_high_score_prefix")}: ${high}/${IPA_ROUNDS * 10}`;
+      ipaHighScoreIntro.classList.remove("hidden");
+    } else {
+      ipaHighScoreIntro.classList.add("hidden");
+    }
+  }
+  function startIpaGame() {
+    if (REACTION_GAME_POOL.length < 4) return; // phòng hờ pool quá nhỏ
+    ipaRoundWords = shuffleArray(REACTION_GAME_POOL).slice(0, IPA_ROUNDS);
+    ipaRoundIndex = 0;
+    ipaScore = 0;
+    ipaIntroView.classList.add("hidden");
+    ipaResultView.classList.add("hidden");
+    ipaPlayView.classList.remove("hidden");
+    showIpaRound();
+  }
+  function showIpaRound() {
+    clearTimeout(ipaTimerId);
+    ipaAnswered = false;
+    const word = ipaRoundWords[ipaRoundIndex];
+    ipaCurrentWord = word;
+    ipaProgressText.textContent = `Câu ${ipaRoundIndex + 1}/${ipaRoundWords.length}`;
+    ipaScoreText.textContent = `${t("ipa_score_prefix")} ${ipaScore}`;
+    ipaSymbolEl.textContent = t("loading_text");
+    const distractorPool = shuffleArray(REACTION_GAME_POOL.filter((w) => w !== word));
+    const distractors = distractorPool.slice(0, 3);
+    const allWords = shuffleArray([word, ...distractors]);
+    ipaOptionsEl.innerHTML = allWords.map((w) => `
+      <button type="button" class="ipa-option py-3 rounded-xl text-base font-semibold bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>
+    `).join("");
+    fetchWordIPA(word).then((ipa) => {
+      if (ipaRoundWords[ipaRoundIndex] !== word) return;
+      ipaSymbolEl.textContent = ipa ? `/${ipa.replace(/\//g, "")}/` : word;
+      runIpaTimer();
+    });
+  }
+  function runIpaTimer() {
+    const start = Date.now();
+    ipaTimerBar.style.width = "100%";
+    function tick() {
+      const elapsed = Date.now() - start;
+      const pct = Math.max(0, 100 - (elapsed / IPA_TIME_MS) * 100);
+      ipaTimerBar.style.width = pct + "%";
+      if (pct <= 0) {
+        answerIpa(null);
+        return;
+      }
+      ipaTimerId = setTimeout(tick, 100);
+    }
+    tick();
+  }
+  function answerIpa(chosenWord) {
+    if (ipaAnswered) return;
+    ipaAnswered = true;
+    clearTimeout(ipaTimerId);
+    const buttons = ipaOptionsEl.querySelectorAll(".ipa-option");
+    buttons.forEach((btn) => {
+      btn.disabled = true;
+      if (btn.dataset.word === ipaCurrentWord) {
+        btn.classList.add("bg-green-100", "dark:bg-green-900/40", "text-green-700", "dark:text-green-400", "ring-green-300", "dark:ring-green-700");
+      } else if (btn.dataset.word === chosenWord) {
+        btn.classList.add("bg-rose-100", "dark:bg-rose-900/40", "text-rose-500", "dark:text-rose-400", "ring-rose-300", "dark:ring-rose-700");
+      }
+    });
+    if (chosenWord === ipaCurrentWord) ipaScore += 10;
+    ipaRoundIndex++;
+    setTimeout(() => {
+      if (ipaRoundIndex >= ipaRoundWords.length) {
+        finishIpaGame();
+      } else {
+        showIpaRound();
+      }
+    }, 700);
+  }
+  function finishIpaGame() {
+    ipaPlayView.classList.add("hidden");
+    ipaResultView.classList.remove("hidden");
+    const total = IPA_ROUNDS * 10;
+    const pct = Math.round((ipaScore / total) * 100);
+    ipaResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "🔊" : pct >= 40 ? "🙂" : "💪";
+    ipaResultScore.textContent = `${ipaScore}/${total} ${t("ipa_points_suffix")}`;
+    const prevHigh = parseInt(localStorage.getItem(IPA_HIGH_SCORE_KEY) || "0", 10);
+    if (ipaScore > prevHigh) {
+      localStorage.setItem(IPA_HIGH_SCORE_KEY, String(ipaScore));
+      ipaResultNewHigh.classList.remove("hidden");
+    } else {
+      ipaResultNewHigh.classList.add("hidden");
+    }
+  }
+  ipaStartBtn.addEventListener("click", startIpaGame);
+  ipaRetryBtn.addEventListener("click", startIpaGame);
+  ipaOptionsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".ipa-option");
+    if (btn && !btn.disabled) answerIpa(btn.dataset.word);
+  });
+
+  // ================================================================
   // NÓI TỰ DO (Free Speaking Prompts) — xem comment HTML đầy đủ tại
   // #freeSpeakingOverlay. Khác hẳn Shadowing: KHÔNG có câu mẫu để đọc
   // lại đúng nguyên văn, chỉ có chủ đề + vài câu hỏi gợi ý bằng tiếng
@@ -17662,6 +18090,14 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     try {
       const oddoneHigh = parseInt(localStorage.getItem("reading-trainer-oddone-high-score-v1") || "0", 10);
       if (oddoneHigh > 0) rows.push({ icon: "🔎", label: t("progress_oddone_label"), text: `${oddoneHigh}/${ODDONE_ROUNDS * 10}` });
+    } catch (e) { /* ignore */ }
+    try {
+      const typingHigh = parseInt(localStorage.getItem("reading-trainer-typing-high-score-v1") || "0", 10);
+      if (typingHigh > 0) rows.push({ icon: "⌨️", label: t("progress_typing_label"), text: `${typingHigh}/${TYPING_ROUNDS * 10}` });
+    } catch (e) { /* ignore */ }
+    try {
+      const ipaHigh = parseInt(localStorage.getItem("reading-trainer-ipa-high-score-v1") || "0", 10);
+      if (ipaHigh > 0) rows.push({ icon: "🔊", label: t("progress_ipa_label"), text: `${ipaHigh}/${IPA_ROUNDS * 10}` });
     } catch (e) { /* ignore */ }
     if (!rows.length) {
       progressListEmpty.classList.remove("hidden");
