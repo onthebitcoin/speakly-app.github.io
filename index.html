@@ -3121,15 +3121,18 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       <div id="samplePickerList" class="flex-1 min-h-0 overflow-y-auto px-5 py-3 space-y-1.5 text-[0.95rem]"></div>
     </div>
 
-    <!-- Footer — GỌN LẠI: chỉ còn ĐÚNG 1 CTA chính nổi bật ("Chèn vào ô
-         nhập") + 1 nút "⋯" duy nhất gom 3 hành động phụ ít dùng hơn (Xoá ô
-         nhập/Ngẫu nhiên/Bỏ chọn hết) — thay vì 4 nút chen chúc ngang hàng
-         như bản trước, đỡ rối + đỡ phải cân nhắc "bấm cái nào trước". -->
-    <div class="flex items-center justify-between gap-2.5 px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex-none">
+    <!-- Footer — 2 nút RÕ RÀNG thay vì 1 nút + hộp thoại confirm() hỏi
+         thêm (đọc rối, chữ dài dòng): "Chèn thêm" (giữ nguyên nội dung cũ,
+         nối thêm vào cuối — AN TOÀN, không mất gì) và "Thay thế" (xoá hẳn
+         nội dung cũ, thay bằng lựa chọn mới) — người dùng tự bấm ĐÚNG ý
+         muốn ngay từ đầu, không cần đọc thêm hộp thoại nào nữa. Khi ô nhập
+         đang TRỐNG, bấm nút nào cũng cho kết quả giống hệt nhau (không có
+         gì để mất) nên không cần ẩn/hiện nút tuỳ trạng thái — đơn giản hơn. -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex-none">
       <span id="samplePickerCount" class="text-sm font-semibold text-slate-500 dark:text-slate-400 flex-none truncate">Đã chọn: 0 câu</span>
-      <div class="flex items-center gap-2 flex-none">
+      <div class="flex items-center gap-2">
         <div class="relative">
-          <button id="samplePickerMoreBtn" type="button" aria-label="Thêm tuỳ chọn" data-tip="Thêm" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 dark:text-slate-400 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
+          <button id="samplePickerMoreBtn" type="button" aria-label="Thêm tuỳ chọn" data-tip="Thêm" class="flex-none w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 dark:text-slate-400 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
             <i data-lucide="more-horizontal" class="w-[18px] h-[18px]"></i>
           </button>
           <div id="samplePickerMoreMenu" class="hidden absolute right-0 bottom-full mb-1.5 w-56 bg-[var(--bg-popover)] rounded-xl shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 py-1.5 z-30">
@@ -3148,8 +3151,11 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
             </button>
           </div>
         </div>
-        <button id="samplePickerInsertBtn" class="justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition active:scale-95">
-          <i data-lucide="plus" class="w-4 h-4"></i> Chèn vào ô nhập
+        <button id="samplePickerAppendBtn" class="flex-1 sm:flex-none justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm px-4 py-2.5 rounded-xl transition active:scale-95" aria-label="Chèn thêm vào cuối nội dung đang có trong ô nhập, không xoá gì">
+          <i data-lucide="plus" class="w-4 h-4"></i> Chèn thêm
+        </button>
+        <button id="samplePickerReplaceBtn" class="flex-1 sm:flex-none justify-center whitespace-nowrap inline-flex items-center gap-1.5 bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm px-4 py-2.5 rounded-xl transition active:scale-95" aria-label="Thay thế hẳn nội dung đang có trong ô nhập bằng lựa chọn này">
+          <i data-lucide="replace" class="w-4 h-4"></i> Thay thế
         </button>
       </div>
     </div>
@@ -3507,7 +3513,8 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
   const samplePickerClearBtn   = document.getElementById("samplePickerClearBtn");
   const samplePickerClearInputBtn = document.getElementById("samplePickerClearInputBtn");
   const samplePickerRandomBtn = document.getElementById("samplePickerRandomBtn");
-  const samplePickerInsertBtn  = document.getElementById("samplePickerInsertBtn");
+  const samplePickerAppendBtn  = document.getElementById("samplePickerAppendBtn");
+  const samplePickerReplaceBtn = document.getElementById("samplePickerReplaceBtn");
   const samplePickerSelectAllCb    = document.getElementById("samplePickerSelectAllCb");
   const samplePickerSelectAllLabel = document.getElementById("samplePickerSelectAllLabel");
   const clearBtn            = document.getElementById("clearBtn");
@@ -10411,9 +10418,11 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   function updateSamplePickerCount() {
     const n = samplePickerSelections.size;
     samplePickerCount.textContent = "Đã chọn: " + n + " câu";
-    samplePickerInsertBtn.disabled = n === 0;
-    samplePickerInsertBtn.classList.toggle("opacity-50", n === 0);
-    samplePickerInsertBtn.classList.toggle("cursor-not-allowed", n === 0);
+    [samplePickerAppendBtn, samplePickerReplaceBtn].forEach(btn => {
+      btn.disabled = n === 0;
+      btn.classList.toggle("opacity-50", n === 0);
+      btn.classList.toggle("cursor-not-allowed", n === 0);
+    });
   }
 
   function openSamplePicker(levelFilter, genreFilter) {
@@ -10457,10 +10466,14 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     updateSamplePickerCount();
     samplePickerMoreMenu.classList.add("hidden");
   });
-  samplePickerInsertBtn.addEventListener("click", () => {
+  // Gộp lại logic "ghép các câu/bài đã tick thành 1 khối văn bản" — dùng
+  // CHUNG cho cả 2 nút Chèn thêm/Thay thế, tránh lặp code. Trả về null nếu
+  // chưa tick gì (đồng thời tự nhắc + nháy đỏ dòng đếm) để nơi gọi return
+  // sớm, không chèn chữ rỗng.
+  function buildSelectedSampleBlock() {
     if (samplePickerSelections.size === 0) {
-      // Bấm "Chèn vào ô nhập" lúc CHƯA tick câu/bài nào -> nhắc rõ + nháy
-      // đỏ dòng đếm thay vì im lặng không phản ứng gì (dễ tưởng nút hỏng).
+      // Bấm lúc CHƯA tick câu/bài nào -> nhắc rõ + nháy đỏ dòng đếm thay vì
+      // im lặng không phản ứng gì (dễ tưởng nút hỏng).
       if (samplePickerCount) {
         samplePickerCount.classList.add("text-rose-600", "dark:text-rose-400", "font-extrabold");
         samplePickerCount.textContent = "Hãy tick ít nhất 1 câu (hoặc \"Chọn cả bài mẫu này\") trước đã nhé";
@@ -10469,7 +10482,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
           updateSamplePickerCount();
         }, 2200);
       }
-      return;
+      return null;
     }
     // Nhóm các câu đã chọn theo ĐÚNG bài mẫu (sampleIdx) rồi ghép lại:
     //  1) Chọn TRỌN VẸN cả bài -> dùng nguyên văn SAMPLE_TEXTS[sampleIdx].
@@ -10489,26 +10502,25 @@ const MINIMAL_PAIR_GROUPS_I18N = {
       const chosenIdxsSorted = Array.from(chosenSet).sort((a, b) => a - b);
       return chosenIdxsSorted.map(i => allSentences[i]).join("\n\n");
     });
-    const insertedBlock = blocks.join("\n\n");
-    // Nếu ô nhập ĐANG CÓ nội dung khác, hỏi rõ THAY THẾ hay CHÈN THÊM vào
-    // cuối — trước đây LUÔN tự động cộng dồn (append) mà không hỏi, dễ gây
-    // hiểu lầm (tưởng chọn bài mới sẽ thay hẳn, té ra bị nối thêm vào cuối
-    // nội dung cũ không liên quan). Dùng confirm() 2 lựa chọn giống hệt quy
-    // ước đã có ở "Làm Quiz ngay"/"Ngẫu nhiên" (xem các chỗ confirm() khác
-    // trong file) — OK = Thay thế, Cancel = Chèn thêm, không cần UI mới.
-    const current = inputText.value.trim();
-    if (current && current !== insertedBlock.trim()) {
-      const replaceInstead = confirm(
-        "Ô nhập đang có nội dung khác.\n\nBấm OK để THAY THẾ bằng lựa chọn mới này, hoặc Cancel để CHÈN THÊM vào cuối nội dung đang có (giữ cả 2)."
-      );
-      if (replaceInstead) {
-        inputText.value = insertedBlock;
-      } else {
-        appendToInputText(insertedBlock);
-      }
-    } else {
-      appendToInputText(insertedBlock);
-    }
+    return blocks.join("\n\n");
+  }
+  // "Chèn thêm" — AN TOÀN, giữ nguyên nội dung cũ, nối thêm vào cuối. "Thay
+  // thế" — xoá hẳn nội dung cũ, thay bằng lựa chọn mới. 2 nút tách riêng,
+  // rõ ràng ngay từ đầu, thay cho 1 nút + hộp thoại confirm() hỏi thêm lúc
+  // trước (đọc dài dòng, dễ rối) — theo phản hồi "làm đơn giản hơn, đọc
+  // nghe loạn". Khi ô nhập đang trống, cả 2 nút cho kết quả giống hệt nhau.
+  samplePickerAppendBtn.addEventListener("click", () => {
+    const block = buildSelectedSampleBlock();
+    if (block === null) return;
+    appendToInputText(block);
+    saveState();
+    samplePickerSelections.clear();
+    closeSamplePicker();
+  });
+  samplePickerReplaceBtn.addEventListener("click", () => {
+    const block = buildSelectedSampleBlock();
+    if (block === null) return;
+    inputText.value = block;
     saveState();
     samplePickerSelections.clear();
     closeSamplePicker();
