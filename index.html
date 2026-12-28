@@ -17024,7 +17024,13 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   }
   function showHangmanRound() {
     const word = hangmanWords[hangmanRoundIndex];
-    hangmanCurrentWord = word;
+    // Chuẩn hoá về chữ thường ngay từ đầu — vài từ trong kho (vd "August",
+    // "January" viết hoa chữ cái đầu vì là danh từ riêng) từng khiến chữ
+    // cái đầu KHÔNG BAO GIỜ đoán được (so sánh phân biệt hoa/thường với
+    // bàn phím chỉ có chữ thường), làm người chơi mất mạng oan và ô chữ
+    // đó bị kẹt mãi ở dấu "_". Hiển thị vẫn dùng toUpperCase() nên không
+    // ảnh hưởng giao diện.
+    hangmanCurrentWord = word.toLowerCase();
     hangmanGuessedLetters = new Set();
     hangmanWrongCount = 0;
     hangmanRoundOver = false;
