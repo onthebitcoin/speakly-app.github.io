@@ -1584,12 +1584,15 @@
         class="hidden w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
         <i data-lucide="headphones" class="w-[18px] h-[18px]"></i>
       </button>
-      <!-- TRÒ CHƠI (games hub: Phản xạ nhanh/Sắp xếp chữ/Nối từ) — gom vào
-           headerMoreMenu. Xem #reactionGameOverlay (id giữ nguyên tên cũ
-           để không phá event wiring, nhưng nay là 1 hub 3 trò chơi). -->
+      <!-- TRÒ CHƠI (games hub: Phản xạ nhanh/Sắp xếp chữ/Nối từ/Đoán chữ/
+           Ghép câu/Đúng hay Sai/Tìm từ khác loại/Gõ từ nhanh/Đoán âm IPA/
+           Nghe & gõ chính tả/Tìm từ ẩn) — hiện trực tiếp trong header
+           (desktop/tablet), gấp vào headerMoreMenu trên mobile. Xem
+           #reactionGameOverlay (id giữ nguyên tên cũ để không phá event
+           wiring, nhưng nay là 1 hub 11 trò chơi). -->
       <button id="reactionGameBtn" aria-label="Trò chơi — phản xạ nhanh, sắp xếp chữ, nối từ" data-tip="Trò chơi" data-tip-below
         data-i18n-aria="aria_reactiongame" data-i18n-tip="tip_reactiongame"
-        class="hidden w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
+        class="hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-slate-600 dark:text-slate-300 bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 transition">
         <i data-lucide="gamepad-2" class="w-[18px] h-[18px]"></i>
       </button>
       <!-- NÓI TỰ DO — gom vào headerMoreMenu. Xem #freeSpeakingOverlay. -->
