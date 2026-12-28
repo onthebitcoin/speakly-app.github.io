@@ -2742,6 +2742,22 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           </span>
           <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
         </button>
+        <button type="button" id="gameCardDictation" class="game-hub-card">
+          <span class="game-hub-card-icon">🎧</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_dictation_title">Nghe & gõ chính tả</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_dictation_desc">Chỉ nghe phát âm (không hiện chữ, không hiện nghĩa) — gõ đúng từ đã nghe</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
+        <button type="button" id="gameCardWordsearch" class="game-hub-card">
+          <span class="game-hub-card-icon">🧭</span>
+          <span class="game-hub-card-text">
+            <span class="game-hub-card-title" data-i18n="games_hub_card_wordsearch_title">Tìm từ ẩn</span>
+            <span class="game-hub-card-desc" data-i18n="games_hub_card_wordsearch_desc">Tìm các từ đã học giấu trong lưới chữ — bấm ô đầu rồi ô cuối của từ</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 dark:text-slate-600 flex-none"></i>
+        </button>
       </div>
       <!-- MÀN GIỚI THIỆU trước khi chơi (Phản xạ nhanh) -->
       <div id="reactionGameIntroView" class="hidden text-center space-y-3">
@@ -3084,6 +3100,84 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
         <p id="ipaResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
         <p id="ipaResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
         <button id="ipaRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
+      </div>
+
+      <!-- ===== TRÒ CHƠI 10: NGHE & GÕ CHÍNH TẢ (listening dictation) —
+           MỚI. Chỉ phát âm thanh (qua speakReactionWord() có sẵn) — KHÔNG
+           hiện chữ, KHÔNG hiện nghĩa tiếng Việt (khác hẳn Gõ từ nhanh +
+           khác "Nghe & đoán từ" của Phản xạ nhanh vì đây gõ CHỦ ĐỘNG,
+           không bấm chọn). Đây là bài kiểm tra NGHE THUẦN TUÝ khó nhất
+           trong tất cả các trò chơi. Gõ sai sửa lại ngay, chỉ thua khi
+           hết giờ. Nút 🔊 để nghe lại không giới hạn số lần. 10 từ/lượt,
+           18s/từ (dài hơn Gõ từ nhanh vì phải nghe kỹ trước khi gõ).
+           Xem startDictationGame()/DICTGAME_POOL. -->
+      <div id="dictGameIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
+        <div class="text-4xl">🎧</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="dictation_intro_desc">Chỉ nghe phát âm của 1 từ đã học (không hiện chữ, không hiện nghĩa) — gõ đúng từ đã nghe vào ô nhập trước khi hết giờ. Bấm 🔊 để nghe lại bao nhiêu lần tuỳ ý. Gõ sai có thể sửa lại ngay. Có nút "Xem đáp án" nếu bí. 10 từ/lượt.</p>
+        <p id="dictGameHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400"></p>
+        <button id="dictGameStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
+      </div>
+      <div id="dictGamePlayView" class="hidden space-y-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="dictGameProgressText">Từ 1/10</span>
+          <span id="dictGameScoreText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">Điểm: 0</span>
+        </div>
+        <div class="h-1.5 bg-[var(--bg-subtle)] rounded-full overflow-hidden">
+          <div id="dictGameTimerBar" class="h-full bg-amber-500 rounded-full" style="width:100%"></div>
+        </div>
+        <button type="button" id="dictGameListenBtn" class="mx-auto w-20 h-20 rounded-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white flex items-center justify-center transition active:scale-95 mt-2">
+          <i data-lucide="volume-2" class="w-8 h-8"></i>
+        </button>
+        <input id="dictGameInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+          class="w-full text-center text-lg font-bold px-4 py-3 rounded-xl bg-[var(--bg-subtle)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[var(--accent-500)]"
+          placeholder="…" />
+        <p id="dictGameFeedback" class="text-xs text-center min-h-[1rem] text-rose-500 dark:text-rose-400"></p>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="dictGameSubmitBtn" class="py-3 rounded-xl text-sm font-bold bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white transition active:scale-95" data-i18n="typing_submit_btn">Kiểm tra</button>
+          <button type="button" id="dictGameRevealBtn" class="py-3 rounded-xl text-sm font-semibold bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] ring-1 ring-slate-200 dark:ring-slate-700 text-slate-600 dark:text-slate-300 transition active:scale-95" data-i18n="typing_reveal_btn">Xem đáp án</button>
+        </div>
+      </div>
+      <div id="dictGameResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl" id="dictGameResultEmoji"></div>
+        <p id="dictGameResultScore" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="dictGameResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
+        <button id="dictGameRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
+      </div>
+
+      <!-- ===== TRÒ CHƠI 11: TÌM TỪ ẨN (word search) — MỚI. Trò chơi ô
+           chữ cổ điển: 6-8 từ đã học được giấu trong lưới 10x10 (chỉ
+           ngang/dọc, cả xuôi lẫn ngược chiều — KHÔNG có chéo để đơn giản
+           hoá UI chạm trên mobile), các ô trống còn lại lấp chữ cái ngẫu
+           nhiên. Bấm Ô ĐẦU rồi Ô CUỐI của 1 từ (phải thẳng hàng ngang
+           hoặc dọc) để chọn — đúng thì từ chuyển xanh lá + gạch ngang
+           trong danh sách. Không giới hạn thời gian/vòng — chỉ có 1 lượt
+           chơi full lưới, đồng hồ CHẠY LÊN (càng nhanh tìm hết càng tốt,
+           giống Nối từ). Xem startWordsearchGame()/buildWordsearchGrid(). -->
+      <div id="wordsearchIntroView" class="hidden text-center space-y-3">
+        <button type="button" class="game-back-btn" data-back-to-hub>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span data-i18n="games_back_btn">Chọn trò khác</span>
+        </button>
+        <div class="text-4xl">🧭</div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="wordsearch_intro_desc">6-8 từ đã học được giấu trong lưới 10x10 (ngang/dọc, xuôi hoặc ngược) — bấm ô ĐẦU rồi ô CUỐI của 1 từ để chọn. Tìm hết càng nhanh càng tốt — đồng hồ chạy liên tục!</p>
+        <p id="wordsearchHighScoreIntro" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400"></p>
+        <button id="wordsearchStartBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95" data-i18n="start_playing_btn">Bắt đầu chơi</button>
+      </div>
+      <div id="wordsearchPlayView" class="hidden space-y-3">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="wordsearchFoundText">Đã tìm: 0/6</span>
+          <span id="wordsearchTimeText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">⏱ 0:00</span>
+        </div>
+        <div id="wordsearchGrid" class="grid gap-0.5 select-none" style="grid-template-columns: repeat(10, minmax(0, 1fr));"></div>
+        <div id="wordsearchWordList" class="flex flex-wrap gap-1.5 justify-center pt-1"></div>
+      </div>
+      <div id="wordsearchResultView" class="hidden text-center space-y-2 py-4">
+        <div class="text-4xl">🏆</div>
+        <p id="wordsearchResultTime" class="text-lg font-bold text-slate-800 dark:text-slate-100"></p>
+        <p id="wordsearchResultNewHigh" class="hidden text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="new_high_score">🎉 Kỷ lục mới!</p>
+        <button id="wordsearchRetryBtn" class="w-full bg-[var(--accent-600)] hover:bg-[var(--accent-700)] text-white font-bold text-sm py-3 rounded-xl transition active:scale-95 mt-2" data-i18n="play_again_btn">Chơi lại</button>
       </div>
     </div>
   </div>
@@ -7212,6 +7306,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_hangman_label: "Đoán chữ", progress_sentence_label: "Ghép câu",
       progress_truefalse_label: "Đúng hay Sai", progress_oddone_label: "Tìm từ khác loại",
       progress_typing_label: "Gõ từ nhanh", progress_ipa_label: "Đoán âm IPA",
+      progress_dictgame_label: "Nghe & gõ chính tả", progress_wordsearch_label: "Tìm từ ẩn",
       progress_mode_listen: "chế độ Nghe & đoán từ", progress_mode_listenmeaning: "chế độ Nghe & đoán nghĩa", progress_mode_read: "chế độ Đọc",
       progress_storage_usage_prefix: "Đang dùng khoảng", progress_storage_usage_suffix: "trên trình duyệt này (giới hạn thường ~5-10MB mỗi trang).",
       progress_storage_usage_suffix_v2: "bộ nhớ trình duyệt cho phép (ước lượng theo thiết bị này).",
@@ -7246,6 +7341,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_typing_desc: "Xem nghĩa tiếng Việt, gõ đúng từ tiếng Anh trước khi hết giờ",
       games_hub_card_ipa_title: "Đoán âm IPA",
       games_hub_card_ipa_desc: "Nhìn ký hiệu phiên âm IPA, chọn đúng từ tiếng Anh trong 4 lựa chọn",
+      games_hub_card_dictation_title: "Nghe & gõ chính tả",
+      games_hub_card_dictation_desc: "Chỉ nghe phát âm (không hiện chữ, không hiện nghĩa) — gõ đúng từ đã nghe",
+      games_hub_card_wordsearch_title: "Tìm từ ẩn",
+      games_hub_card_wordsearch_desc: "Tìm các từ đã học giấu trong lưới chữ — bấm ô đầu rồi ô cuối của từ",
       games_back_btn: "Chọn trò khác",
       loading_text: "Đang tải...",
       scramble_intro_desc: "Các chữ cái của 1 từ đã học bị xáo lộn — bấm từng ô chữ để ghép lại đúng thứ tự. Có gợi ý nghĩa tiếng Việt. 10 từ/lượt, mỗi từ có giới hạn thời gian!",
@@ -7275,6 +7374,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       typing_wrong_feedback: "Chưa đúng, thử lại!", typing_answer_was: "Đáp án đúng là:",
       ipa_intro_desc: "Chỉ hiện ký hiệu phiên âm IPA của 1 từ đã học (không hiện chữ, không có âm thanh) — đọc hiểu IPA để chọn đúng cách viết trong 4 lựa chọn. 10 câu liên tiếp, mỗi câu có giới hạn thời gian!",
       ipa_score_prefix: "Điểm:", ipa_points_suffix: "điểm", ipa_high_score_prefix: "Điểm cao nhất",
+      dictation_intro_desc: "Chỉ nghe phát âm của 1 từ đã học (không hiện chữ, không hiện nghĩa) — gõ đúng từ đã nghe vào ô nhập trước khi hết giờ. Bấm 🔊 để nghe lại bao nhiêu lần tuỳ ý. Gõ sai có thể sửa lại ngay. Có nút \"Xem đáp án\" nếu bí. 10 từ/lượt.",
+      dictation_round_prefix: "Từ",
+      dictation_score_prefix: "Điểm:", dictation_points_suffix: "điểm", dictation_high_score_prefix: "Điểm cao nhất",
+      wordsearch_intro_desc: "6-8 từ đã học được giấu trong lưới 10x10 (ngang/dọc, xuôi hoặc ngược) — bấm ô ĐẦU rồi ô CUỐI của 1 từ để chọn. Tìm hết càng nhanh càng tốt — đồng hồ chạy liên tục!",
+      wordsearch_found_prefix: "Đã tìm:", wordsearch_time_prefix: "Hoàn thành trong",
+      wordsearch_high_score_prefix: "Thời gian tốt nhất",
       reactiongame_mode_meaning: "📖 Đọc & đoán nghĩa", reactiongame_mode_listen: "🎧 Nghe & đoán từ", reactiongame_mode_listenmeaning: "👂 Nghe & đoán nghĩa",
       reactiongame_mode_read_label: "chế độ Đọc", reactiongame_mode_listen_label: "chế độ Nghe & đoán từ", reactiongame_mode_listenmeaning_label: "chế độ Nghe & đoán nghĩa",
       reactiongame_desc_listen: "Nghe phát âm 1 từ đã học (bấm 🔊 để nghe lại), chọn ĐÚNG cách viết trong 4 lựa chọn — càng nhanh càng được điểm cao. 10 câu, mỗi câu có giới hạn thời gian!",
@@ -7508,6 +7613,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_hangman_label: "Hangman", progress_sentence_label: "Sentence Builder",
       progress_truefalse_label: "True or False", progress_oddone_label: "Odd One Out",
       progress_typing_label: "Speed Typing", progress_ipa_label: "IPA Challenge",
+      progress_dictgame_label: "Listening Dictation", progress_wordsearch_label: "Word Search",
       progress_mode_listen: "Listen & guess word mode", progress_mode_listenmeaning: "Listen & guess meaning mode", progress_mode_read: "Read mode",
       progress_storage_usage_prefix: "Using about", progress_storage_usage_suffix: "on this browser (usually limited to ~5-10MB per page).",
       progress_storage_usage_suffix_v2: "of the storage this browser allows (estimated for this device).",
@@ -7542,6 +7648,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_typing_desc: "See the Vietnamese meaning, type the correct English word before time runs out",
       games_hub_card_ipa_title: "IPA Challenge",
       games_hub_card_ipa_desc: "Read the IPA phonetic symbols and pick the matching English word out of 4 choices",
+      games_hub_card_dictation_title: "Listening Dictation",
+      games_hub_card_dictation_desc: "Listen only (no spelling, no meaning shown) — type the word you heard",
+      games_hub_card_wordsearch_title: "Word Search",
+      games_hub_card_wordsearch_desc: "Find learned words hidden in a letter grid — tap the first then the last letter",
       games_back_btn: "Choose another game",
       loading_text: "Loading...",
       scramble_intro_desc: "The letters of a word you've learned are scrambled — tap each letter tile to put them back in order. A Vietnamese meaning hint is shown. 10 words per round, each with a time limit!",
@@ -7571,6 +7681,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       typing_wrong_feedback: "Not quite, try again!", typing_answer_was: "The correct answer was:",
       ipa_intro_desc: "Only the IPA phonetic symbols of a learned word are shown (no spelling, no audio) — read the IPA to pick the correct spelling out of 4 choices. 10 questions in a row, each with a time limit!",
       ipa_score_prefix: "Score:", ipa_points_suffix: "pts", ipa_high_score_prefix: "High score",
+      dictation_intro_desc: "Listen only to the pronunciation of a learned word (no spelling, no meaning shown) — type the word you heard before time runs out. Tap 🔊 to replay as many times as you like. Typos can be fixed right away. A \"Reveal answer\" button is there if you're stuck. 10 words per round.",
+      dictation_round_prefix: "Word",
+      dictation_score_prefix: "Score:", dictation_points_suffix: "pts", dictation_high_score_prefix: "High score",
+      wordsearch_intro_desc: "6-8 learned words are hidden in a 10x10 grid (horizontal/vertical, forward or reversed) — tap the FIRST then the LAST letter of a word to select it. Find them all as fast as you can — the clock keeps running!",
+      wordsearch_found_prefix: "Found:", wordsearch_time_prefix: "Finished in",
+      wordsearch_high_score_prefix: "Best time",
       reactiongame_mode_meaning: "📖 Read & Guess Meaning", reactiongame_mode_listen: "🎧 Listen & Guess Word", reactiongame_mode_listenmeaning: "👂 Listen & Guess Meaning",
       reactiongame_mode_read_label: "Reading mode", reactiongame_mode_listen_label: "Listen & Guess Word mode", reactiongame_mode_listenmeaning_label: "Listen & Guess Meaning mode",
       reactiongame_desc_listen: "Listen to a learned word's pronunciation (tap 🔊 to replay), pick the CORRECT spelling out of 4 choices — the faster you answer, the higher your score. 10 questions, each with a time limit!",
@@ -7845,6 +7961,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       progress_hangman_label: "猜单词", progress_sentence_label: "组句游戏",
       progress_truefalse_label: "判断对错", progress_oddone_label: "找不同类",
       progress_typing_label: "快速拼写", progress_ipa_label: "IPA猜词",
+      progress_dictgame_label: "听写游戏", progress_wordsearch_label: "找单词",
       progress_mode_listen: "「听音猜拼写」模式", progress_mode_listenmeaning: "「听音猜词义」模式", progress_mode_read: "「阅读」模式",
       progress_storage_usage_prefix: "当前约占用", progress_storage_usage_suffix: "（此浏览器通常每页限制约 5-10MB）。",
       progress_storage_usage_suffix_v2: "浏览器允许的存储空间（根据此设备估算）。",
@@ -7882,6 +7999,10 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       games_hub_card_typing_desc: "看越南语释义，在时间用完前输入正确的英语单词",
       games_hub_card_ipa_title: "IPA猜词",
       games_hub_card_ipa_desc: "看国际音标（IPA）符号，从4个选项中选出对应的英语单词",
+      games_hub_card_dictation_title: "听写游戏",
+      games_hub_card_dictation_desc: "只听发音（不显示拼写，不显示释义）——输入你听到的单词",
+      games_hub_card_wordsearch_title: "找单词",
+      games_hub_card_wordsearch_desc: "在字母格子中找出已学的单词——点击第一个字母再点击最后一个字母",
       games_back_btn: "选择其他游戏",
       loading_text: "加载中...",
       scramble_intro_desc: "一个已学单词的字母被打乱了——点击每个字母方块，把它们重新排回正确顺序。会显示越南语词义提示。每轮10个单词，每个都有时间限制！",
@@ -7911,6 +8032,12 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       typing_wrong_feedback: "还不对，再试一次！", typing_answer_was: "正确答案是：",
       ipa_intro_desc: "只显示一个已学单词的国际音标（IPA）符号（不显示拼写，也没有声音）——读懂IPA后从4个选项中选出正确的拼写。连续10题，每题都有时间限制！",
       ipa_score_prefix: "得分：", ipa_points_suffix: "分", ipa_high_score_prefix: "最高分",
+      dictation_intro_desc: "只听一个已学单词的发音（不显示拼写，不显示释义）——在时间用完前输入你听到的单词。点击🔊可反复重听。打错了可以马上改。卡住时可以用「显示答案」按钮。每轮10个单词。",
+      dictation_round_prefix: "单词",
+      dictation_score_prefix: "得分：", dictation_points_suffix: "分", dictation_high_score_prefix: "最高分",
+      wordsearch_intro_desc: "6-8个已学单词藏在10x10的字母格子里（横向/竖向，正序或反序）——点击一个单词的第一个字母，再点击最后一个字母来选择。越快找完越好——时钟会一直在走！",
+      wordsearch_found_prefix: "已找到：", wordsearch_time_prefix: "完成用时",
+      wordsearch_high_score_prefix: "最佳用时",
       reactiongame_mode_meaning: "📖 阅读猜词义",
       reactiongame_mode_listen: "🎧 听音猜单词",
       reactiongame_mode_listenmeaning: "👂 听音猜词义",
@@ -16237,6 +16364,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   let oddoneTimerId = null;
   let typingTimerId = null;
   let ipaTimerId = null;
+  let dictGameTimerId = null;
+  let wordsearchTimerIntervalId = null;
 
   function shuffleArray(arr) {
     const a = arr.slice();
@@ -16268,6 +16397,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     clearTimeout(oddoneTimerId);
     clearTimeout(typingTimerId);
     clearTimeout(ipaTimerId);
+    clearTimeout(dictGameTimerId);
+    clearInterval(wordsearchTimerIntervalId);
     window.speechSynthesis && window.speechSynthesis.cancel();
   }
 
@@ -16442,6 +16573,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     "oddoneIntroView", "oddonePlayView", "oddoneResultView",
     "typingIntroView", "typingPlayView", "typingResultView",
     "ipaIntroView", "ipaPlayView", "ipaResultView",
+    "dictGameIntroView", "dictGamePlayView", "dictGameResultView",
+    "wordsearchIntroView", "wordsearchPlayView", "wordsearchResultView",
   ];
   function showGamesHub() {
     clearTimeout(reactionGameTimerId);
@@ -16452,6 +16585,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     clearTimeout(oddoneTimerId);
     clearTimeout(typingTimerId);
     clearTimeout(ipaTimerId);
+    clearTimeout(dictGameTimerId);
+    clearInterval(wordsearchTimerIntervalId);
     window.speechSynthesis && window.speechSynthesis.cancel();
     ALL_GAME_VIEWS.forEach((id) => {
       const el = document.getElementById(id);
@@ -16476,6 +16611,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   document.getElementById("gameCardOddOne").addEventListener("click", openOddOneIntro);
   document.getElementById("gameCardTyping").addEventListener("click", openTypingIntro);
   document.getElementById("gameCardIpa").addEventListener("click", openIpaIntro);
+  document.getElementById("gameCardDictation").addEventListener("click", openDictGameIntro);
+  document.getElementById("gameCardWordsearch").addEventListener("click", openWordsearchIntro);
   document.querySelectorAll("#reactionGameOverlay [data-back-to-hub]").forEach((btn) => {
     btn.addEventListener("click", showGamesHub);
   });
@@ -17760,6 +17897,353 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   });
 
   // ================================================================
+  // TRÒ CHƠI: NGHE & GÕ CHÍNH TẢ (listening dictation) — xem comment
+  // HTML tại #dictGameIntroView. Tái dùng speakReactionWord() (TTS có
+  // sẵn) để phát âm — KHÔNG hiện chữ, KHÔNG hiện nghĩa (khác hẳn Gõ từ
+  // nhanh dùng nghĩa tiếng Việt làm gợi ý). Cấu trúc JS gần như giống hệt
+  // Gõ từ nhanh (gõ sai sửa lại được, chỉ thua khi hết giờ, nút Xem đáp
+  // án không tính điểm) — chỉ khác phần hiển thị câu hỏi (âm thanh thay
+  // vì nghĩa). 10 từ/lượt, 18s/từ (dài hơn Gõ từ nhanh vì phải nghe kỹ).
+  // ================================================================
+  const DICTGAME_ROUNDS = 10;
+  const DICTGAME_TIME_MS = 18000;
+  const dictGameIntroView = document.getElementById("dictGameIntroView");
+  const dictGamePlayView = document.getElementById("dictGamePlayView");
+  const dictGameResultView = document.getElementById("dictGameResultView");
+  const dictGameHighScoreIntro = document.getElementById("dictGameHighScoreIntro");
+  const dictGameStartBtn = document.getElementById("dictGameStartBtn");
+  const dictGameRetryBtn = document.getElementById("dictGameRetryBtn");
+  const dictGameProgressText = document.getElementById("dictGameProgressText");
+  const dictGameScoreText = document.getElementById("dictGameScoreText");
+  const dictGameTimerBar = document.getElementById("dictGameTimerBar");
+  const dictGameListenBtn = document.getElementById("dictGameListenBtn");
+  const dictGameInputEl = document.getElementById("dictGameInput");
+  const dictGameFeedbackEl = document.getElementById("dictGameFeedback");
+  const dictGameSubmitBtn = document.getElementById("dictGameSubmitBtn");
+  const dictGameRevealBtn = document.getElementById("dictGameRevealBtn");
+  const dictGameResultEmoji = document.getElementById("dictGameResultEmoji");
+  const dictGameResultScore = document.getElementById("dictGameResultScore");
+  const dictGameResultNewHigh = document.getElementById("dictGameResultNewHigh");
+  const DICTGAME_HIGH_SCORE_KEY = "reading-trainer-dictgame-high-score-v1";
+  let dictGameRoundWords = [];
+  let dictGameRoundIndex = 0;
+  let dictGameScore = 0;
+  let dictGameCurrentWord = "";
+  let dictGameRoundOver = false;
+
+  function openDictGameIntro() {
+    gamesHubView.classList.add("hidden");
+    dictGameIntroView.classList.remove("hidden");
+    dictGamePlayView.classList.add("hidden");
+    dictGameResultView.classList.add("hidden");
+    const high = parseInt(localStorage.getItem(DICTGAME_HIGH_SCORE_KEY) || "0", 10);
+    if (high > 0) {
+      dictGameHighScoreIntro.textContent = `🏆 ${t("dictation_high_score_prefix")}: ${high}/${DICTGAME_ROUNDS * 10}`;
+      dictGameHighScoreIntro.classList.remove("hidden");
+    } else {
+      dictGameHighScoreIntro.classList.add("hidden");
+    }
+  }
+  function startDictGameGame() {
+    if (REACTION_GAME_POOL.length < 1) return; // phòng hờ pool quá nhỏ
+    dictGameRoundWords = shuffleArray(REACTION_GAME_POOL).slice(0, DICTGAME_ROUNDS);
+    dictGameRoundIndex = 0;
+    dictGameScore = 0;
+    dictGameIntroView.classList.add("hidden");
+    dictGameResultView.classList.add("hidden");
+    dictGamePlayView.classList.remove("hidden");
+    showDictGameRound();
+  }
+  function showDictGameRound() {
+    clearTimeout(dictGameTimerId);
+    dictGameRoundOver = false;
+    const word = dictGameRoundWords[dictGameRoundIndex];
+    dictGameCurrentWord = word;
+    dictGameProgressText.textContent = `${t("dictation_round_prefix")} ${dictGameRoundIndex + 1}/${dictGameRoundWords.length}`;
+    dictGameScoreText.textContent = `${t("dictation_score_prefix")} ${dictGameScore}`;
+    dictGameInputEl.value = "";
+    dictGameInputEl.disabled = false;
+    dictGameFeedbackEl.textContent = "";
+    dictGameSubmitBtn.disabled = false;
+    dictGameRevealBtn.disabled = false;
+    dictGameInputEl.focus();
+    speakReactionWord(word);
+    runDictGameTimer();
+  }
+  function runDictGameTimer() {
+    const start = Date.now();
+    dictGameTimerBar.style.width = "100%";
+    function tick() {
+      const elapsed = Date.now() - start;
+      const pct = Math.max(0, 100 - (elapsed / DICTGAME_TIME_MS) * 100);
+      dictGameTimerBar.style.width = pct + "%";
+      if (pct <= 0) {
+        finishDictGameRound(false);
+        return;
+      }
+      dictGameTimerId = setTimeout(tick, 100);
+    }
+    tick();
+  }
+  function checkDictGameAnswer() {
+    if (dictGameRoundOver) return;
+    const guess = dictGameInputEl.value.trim().toLowerCase();
+    if (!guess) return;
+    if (guess === dictGameCurrentWord.toLowerCase()) {
+      finishDictGameRound(true);
+    } else {
+      dictGameFeedbackEl.textContent = t("typing_wrong_feedback");
+      dictGameInputEl.classList.add("scramble-slots-wrong");
+      setTimeout(() => dictGameInputEl.classList.remove("scramble-slots-wrong"), 400);
+    }
+  }
+  function revealDictGameAnswer() {
+    if (dictGameRoundOver) return;
+    dictGameFeedbackEl.textContent = `${t("typing_answer_was")} ${dictGameCurrentWord}`;
+    finishDictGameRound(false);
+  }
+  function finishDictGameRound(won) {
+    dictGameRoundOver = true;
+    clearTimeout(dictGameTimerId);
+    dictGameInputEl.disabled = true;
+    dictGameSubmitBtn.disabled = true;
+    dictGameRevealBtn.disabled = true;
+    if (won) {
+      dictGameScore += 10;
+      dictGameInputEl.value = dictGameCurrentWord;
+    }
+    dictGameRoundIndex++;
+    setTimeout(() => {
+      if (dictGameRoundIndex >= dictGameRoundWords.length) {
+        finishDictGameGame();
+      } else {
+        showDictGameRound();
+      }
+    }, won ? 500 : 1100);
+  }
+  function finishDictGameGame() {
+    dictGamePlayView.classList.add("hidden");
+    dictGameResultView.classList.remove("hidden");
+    const total = DICTGAME_ROUNDS * 10;
+    const pct = Math.round((dictGameScore / total) * 100);
+    dictGameResultEmoji.textContent = pct === 100 ? "🏆" : pct >= 70 ? "🎧" : pct >= 40 ? "🙂" : "💪";
+    dictGameResultScore.textContent = `${dictGameScore}/${total} ${t("dictation_points_suffix")}`;
+    const prevHigh = parseInt(localStorage.getItem(DICTGAME_HIGH_SCORE_KEY) || "0", 10);
+    if (dictGameScore > prevHigh) {
+      localStorage.setItem(DICTGAME_HIGH_SCORE_KEY, String(dictGameScore));
+      dictGameResultNewHigh.classList.remove("hidden");
+    } else {
+      dictGameResultNewHigh.classList.add("hidden");
+    }
+  }
+  dictGameStartBtn.addEventListener("click", startDictGameGame);
+  dictGameRetryBtn.addEventListener("click", startDictGameGame);
+  dictGameSubmitBtn.addEventListener("click", checkDictGameAnswer);
+  dictGameRevealBtn.addEventListener("click", revealDictGameAnswer);
+  dictGameListenBtn.addEventListener("click", () => speakReactionWord(dictGameCurrentWord));
+  dictGameInputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") checkDictGameAnswer();
+  });
+
+  // ================================================================
+  // TRÒ CHƠI: TÌM TỪ ẨN (word search) — xem comment HTML tại
+  // #wordsearchIntroView. Trò chơi ô chữ cổ điển: 6-8 từ đã học được đặt
+  // vào lưới 10x10 CHỈ theo hàng ngang hoặc cột dọc (không chéo, để UI
+  // chạm trên mobile đơn giản) — mỗi từ có thể bị đặt NGƯỢC (chữ cái viết
+  // từ cuối lên đầu) nên khi chọn, so khớp CẢ 2 CHIỀU đọc (thuận/nghịch)
+  // với danh sách từ cần tìm. Chọn bằng cách bấm Ô ĐẦU rồi Ô CUỐI (phải
+  // cùng hàng hoặc cùng cột) — không cần kéo chuột/vuốt tay liên tục,
+  // thân thiện cả bàn phím lẫn cảm ứng. Chỉ 1 lượt/ván (không chia vòng
+  // như các trò khác) — đồng hồ CHẠY LÊN, lưu THỜI GIAN THẤP NHẤT (giống
+  // Nối từ). Xem buildWordsearchGrid()/startWordsearchGame().
+  // ================================================================
+  const WORDSEARCH_GRID_SIZE = 10;
+  const WORDSEARCH_WORD_COUNT = 7;
+  const wordsearchIntroView = document.getElementById("wordsearchIntroView");
+  const wordsearchPlayView = document.getElementById("wordsearchPlayView");
+  const wordsearchResultView = document.getElementById("wordsearchResultView");
+  const wordsearchHighScoreIntro = document.getElementById("wordsearchHighScoreIntro");
+  const wordsearchStartBtn = document.getElementById("wordsearchStartBtn");
+  const wordsearchRetryBtn = document.getElementById("wordsearchRetryBtn");
+  const wordsearchFoundText = document.getElementById("wordsearchFoundText");
+  const wordsearchTimeText = document.getElementById("wordsearchTimeText");
+  const wordsearchGridEl = document.getElementById("wordsearchGrid");
+  const wordsearchWordListEl = document.getElementById("wordsearchWordList");
+  const wordsearchResultTime = document.getElementById("wordsearchResultTime");
+  const wordsearchResultNewHigh = document.getElementById("wordsearchResultNewHigh");
+  const WORDSEARCH_HIGH_SCORE_KEY = "reading-trainer-wordsearch-best-time-v1";
+  let wordsearchGridLetters = [];
+  let wordsearchPlacements = []; // [{word, cells: [[r,c], ...]}]
+  let wordsearchFoundWords = new Set();
+  let wordsearchSelStart = null;
+  let wordsearchStartTime = 0;
+  function formatWordsearchTime(ms) {
+    const totalSec = Math.floor(ms / 1000);
+    const mm = Math.floor(totalSec / 60);
+    const ss = totalSec % 60;
+    return `${mm}:${String(ss).padStart(2, "0")}`;
+  }
+  function buildWordsearchGrid() {
+    const size = WORDSEARCH_GRID_SIZE;
+    const grid = Array.from({ length: size }, () => Array(size).fill(null));
+    const candidateWords = shuffleArray(
+      REACTION_GAME_POOL.filter((w) => w.length >= 3 && w.length <= 7 && /^[a-zA-Z]+$/.test(w))
+    );
+    const placements = [];
+    const usedWords = new Set();
+    for (const rawWord of candidateWords) {
+      if (placements.length >= WORDSEARCH_WORD_COUNT) break;
+      const word = rawWord.toUpperCase();
+      if (usedWords.has(word)) continue;
+      let placed = false;
+      for (let attempt = 0; attempt < 200 && !placed; attempt++) {
+        const horizontal = Math.random() < 0.5;
+        const reversed = Math.random() < 0.5;
+        const letters = reversed ? word.split("").reverse().join("") : word;
+        let row, col;
+        if (horizontal) {
+          row = Math.floor(Math.random() * size);
+          col = Math.floor(Math.random() * (size - letters.length + 1));
+        } else {
+          row = Math.floor(Math.random() * (size - letters.length + 1));
+          col = Math.floor(Math.random() * size);
+        }
+        const cells = [];
+        let fits = true;
+        for (let i = 0; i < letters.length; i++) {
+          const r = horizontal ? row : row + i;
+          const c = horizontal ? col + i : col;
+          const existing = grid[r][c];
+          if (existing !== null && existing !== letters[i]) { fits = false; break; }
+          cells.push([r, c]);
+        }
+        if (!fits) continue;
+        cells.forEach(([r, c], i) => { grid[r][c] = letters[i]; });
+        placements.push({ word, cells });
+        usedWords.add(word);
+        placed = true;
+      }
+    }
+    const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (grid[r][c] === null) grid[r][c] = ALPHA[Math.floor(Math.random() * ALPHA.length)];
+      }
+    }
+    return { grid, placements };
+  }
+  function openWordsearchIntro() {
+    gamesHubView.classList.add("hidden");
+    wordsearchIntroView.classList.remove("hidden");
+    wordsearchPlayView.classList.add("hidden");
+    wordsearchResultView.classList.add("hidden");
+    const high = parseInt(localStorage.getItem(WORDSEARCH_HIGH_SCORE_KEY) || "0", 10);
+    if (high > 0) {
+      wordsearchHighScoreIntro.textContent = `🏆 ${t("wordsearch_high_score_prefix")}: ${formatWordsearchTime(high)}`;
+      wordsearchHighScoreIntro.classList.remove("hidden");
+    } else {
+      wordsearchHighScoreIntro.classList.add("hidden");
+    }
+  }
+  function startWordsearchGame() {
+    const { grid, placements } = buildWordsearchGrid();
+    if (placements.length < 3) { startWordsearchGame(); return; } // phòng hờ pool quá ít từ hợp lệ
+    wordsearchGridLetters = grid;
+    wordsearchPlacements = placements;
+    wordsearchFoundWords = new Set();
+    wordsearchSelStart = null;
+    wordsearchStartTime = Date.now();
+    wordsearchIntroView.classList.add("hidden");
+    wordsearchResultView.classList.add("hidden");
+    wordsearchPlayView.classList.remove("hidden");
+    renderWordsearchGrid();
+    renderWordsearchWordList();
+    clearInterval(wordsearchTimerIntervalId);
+    wordsearchTimerIntervalId = setInterval(() => {
+      wordsearchTimeText.textContent = `⏱ ${formatWordsearchTime(Date.now() - wordsearchStartTime)}`;
+    }, 1000);
+    wordsearchTimeText.textContent = "⏱ 0:00";
+  }
+  function renderWordsearchGrid() {
+    const size = WORDSEARCH_GRID_SIZE;
+    let html = "";
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        html += `<button type="button" class="wordsearch-cell aspect-square flex items-center justify-center text-[10px] xs:text-xs font-bold rounded bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle-hover)] text-slate-700 dark:text-slate-200 transition" data-r="${r}" data-c="${c}">${wordsearchGridLetters[r][c]}</button>`;
+      }
+    }
+    wordsearchGridEl.innerHTML = html;
+  }
+  function renderWordsearchWordList() {
+    wordsearchFoundText.textContent = `${t("wordsearch_found_prefix")} ${wordsearchFoundWords.size}/${wordsearchPlacements.length}`;
+    wordsearchWordListEl.innerHTML = wordsearchPlacements.map((p) => {
+      const found = wordsearchFoundWords.has(p.word);
+      return `<span class="px-2 py-1 rounded-lg text-xs font-semibold ${found ? "bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 line-through" : "bg-[var(--bg-subtle)] text-slate-600 dark:text-slate-300"}">${escapeHtml(p.word)}</span>`;
+    }).join("");
+  }
+  function wordsearchCellEl(r, c) {
+    return wordsearchGridEl.querySelector(`[data-r="${r}"][data-c="${c}"]`);
+  }
+  function wordsearchCellClick(r, c) {
+    if (!wordsearchSelStart) {
+      wordsearchSelStart = [r, c];
+      wordsearchCellEl(r, c)?.classList.add("ring-2", "ring-[var(--accent-500)]");
+      return;
+    }
+    const [r0, c0] = wordsearchSelStart;
+    wordsearchCellEl(r0, c0)?.classList.remove("ring-2", "ring-[var(--accent-500)]");
+    wordsearchSelStart = null;
+    if (r0 !== r && c0 !== c) return; // không thẳng hàng ngang/dọc — bỏ qua
+    const cells = [];
+    if (r0 === r) {
+      const lo = Math.min(c0, c), hi = Math.max(c0, c);
+      for (let cc = lo; cc <= hi; cc++) cells.push([r, cc]);
+    } else {
+      const lo = Math.min(r0, r), hi = Math.max(r0, r);
+      for (let rr = lo; rr <= hi; rr++) cells.push([rr, c]);
+    }
+    const letters = cells.map(([rr, cc]) => wordsearchGridLetters[rr][cc]).join("");
+    const lettersRev = letters.split("").reverse().join("");
+    const match = wordsearchPlacements.find(
+      (p) => !wordsearchFoundWords.has(p.word) && (p.word === letters || p.word === lettersRev)
+    );
+    if (match) {
+      wordsearchFoundWords.add(match.word);
+      cells.forEach(([rr, cc]) => {
+        wordsearchCellEl(rr, cc)?.classList.add("bg-green-100", "dark:bg-green-900/40", "text-green-700", "dark:text-green-400");
+      });
+      renderWordsearchWordList();
+      if (wordsearchFoundWords.size >= wordsearchPlacements.length) finishWordsearchGame();
+    } else {
+      cells.forEach(([rr, cc]) => {
+        const el = wordsearchCellEl(rr, cc);
+        el?.classList.add("bg-rose-100", "dark:bg-rose-900/40");
+        setTimeout(() => el?.classList.remove("bg-rose-100", "dark:bg-rose-900/40"), 350);
+      });
+    }
+  }
+  function finishWordsearchGame() {
+    clearInterval(wordsearchTimerIntervalId);
+    const elapsedMs = Date.now() - wordsearchStartTime;
+    wordsearchPlayView.classList.add("hidden");
+    wordsearchResultView.classList.remove("hidden");
+    wordsearchResultTime.textContent = `${t("wordsearch_time_prefix")} ${formatWordsearchTime(elapsedMs)}`;
+    const prevBest = parseInt(localStorage.getItem(WORDSEARCH_HIGH_SCORE_KEY) || "0", 10);
+    if (!prevBest || elapsedMs < prevBest) {
+      localStorage.setItem(WORDSEARCH_HIGH_SCORE_KEY, String(elapsedMs));
+      wordsearchResultNewHigh.classList.remove("hidden");
+    } else {
+      wordsearchResultNewHigh.classList.add("hidden");
+    }
+  }
+  wordsearchStartBtn.addEventListener("click", startWordsearchGame);
+  wordsearchRetryBtn.addEventListener("click", startWordsearchGame);
+  wordsearchGridEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".wordsearch-cell");
+    if (btn) wordsearchCellClick(parseInt(btn.dataset.r, 10), parseInt(btn.dataset.c, 10));
+  });
+
+  // ================================================================
   // NÓI TỰ DO (Free Speaking Prompts) — xem comment HTML đầy đủ tại
   // #freeSpeakingOverlay. Khác hẳn Shadowing: KHÔNG có câu mẫu để đọc
   // lại đúng nguyên văn, chỉ có chủ đề + vài câu hỏi gợi ý bằng tiếng
@@ -18098,6 +18582,14 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     try {
       const ipaHigh = parseInt(localStorage.getItem("reading-trainer-ipa-high-score-v1") || "0", 10);
       if (ipaHigh > 0) rows.push({ icon: "🔊", label: t("progress_ipa_label"), text: `${ipaHigh}/${IPA_ROUNDS * 10}` });
+    } catch (e) { /* ignore */ }
+    try {
+      const dictGameHigh = parseInt(localStorage.getItem("reading-trainer-dictgame-high-score-v1") || "0", 10);
+      if (dictGameHigh > 0) rows.push({ icon: "🎧", label: t("progress_dictgame_label"), text: `${dictGameHigh}/${DICTGAME_ROUNDS * 10}` });
+    } catch (e) { /* ignore */ }
+    try {
+      const wordsearchBestMs = parseInt(localStorage.getItem("reading-trainer-wordsearch-best-time-v1") || "0", 10);
+      if (wordsearchBestMs > 0) rows.push({ icon: "🧭", label: t("progress_wordsearch_label"), text: formatWordsearchTime(wordsearchBestMs) });
     } catch (e) { /* ignore */ }
     if (!rows.length) {
       progressListEmpty.classList.remove("hidden");
