@@ -1320,12 +1320,35 @@
   .scramble-slots-wrong .scramble-tile.slot-filled { animation: scrambleShake .35s; background: color-mix(in srgb, #ef4444 16%, transparent); color: #ef4444; }
   @keyframes scrambleShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
-  /* NỐI TỪ (memory match) — thẻ lật #memoryGrid .memory-card. */
+  /* ĐOÁN CHỮ (hangman) — hình người treo cổ vẽ dần từng bộ phận khi đoán
+     sai (đầu, thân, 2 tay, 2 chân = 6 phần, khớp HANGMAN_MAX_WRONG = 6).
+     Mặc định ẩn (opacity 0), lộ dần qua class .shown do renderHangmanLives()
+     gắn — xem #hangmanFigureSvg. */
+  .hangman-part { opacity: 0; transition: opacity .25s ease; }
+  .hangman-part.shown { opacity: 1; stroke: #ef4444; }
+  .dark .hangman-part.shown { stroke: #f87171; }
+
+  /* Hiệu ứng confetti ăn mừng khi phá kỷ lục mới trong bất kỳ trò chơi nào
+     (xem fireGameConfetti() trong JS) — trước đây "🎉 Kỷ lục mới!" chỉ là
+     chữ tĩnh, không có hiệu ứng ăn mừng thật nào, nhìn khá nhạt. Mảnh giấy
+     rơi bằng DOM thường + animation CSS, không cần thư viện ngoài. */
+  @keyframes gameConfettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(115vh) rotate(540deg); opacity: 0; }
+  }
+
+  /* NỐI TỪ (memory match) — thẻ lật #memoryGrid .memory-card. Trước đây
+     TẤT CẢ thẻ úp đều cùng 1 màu xanh dương trơn + dấu "?" cỡ chữ 11px
+     (nhìn rất đơn điệu, dấu hỏi gần như không thấy) — nay xoay vòng qua
+     bảng màu MEMORY_CARD_PALETTE (gắn qua style data-color-idx trong JS)
+     và phóng to icon ❓ để mỗi thẻ có cá tính riêng, dễ nhìn hơn. */
   .memory-card {
     aspect-ratio: 1; border-radius: 12px; display: flex; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 700; text-align: center; padding: 4px; line-height: 1.2;
     background: var(--accent-600); color: #fff; transition: background .15s, transform .15s; cursor: pointer;
   }
+  .memory-card:not(.flipped):not(.matched) { font-size: 22px; }
+  .memory-card:not(.flipped):not(.matched):active { transform: scale(0.93); }
   .memory-card.flipped { background: var(--bg-subtle); color: #1e293b; border: 1px solid var(--bg-subtle-hover, #e2e8f0); }
   .dark .memory-card.flipped { color: #f1f5f9; }
   .memory-card.matched { background: color-mix(in srgb, #22c55e 18%, transparent); color: #16a34a; cursor: default; }
@@ -2903,7 +2926,21 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
           <span id="hangmanProgressText">Từ 1/10</span>
           <span id="hangmanScoreText" class="text-[var(--accent-600)] dark:text-[var(--accent-400)]">Điểm: 0</span>
         </div>
-        <p id="hangmanLivesText" class="text-center text-lg"></p>
+        <div class="flex flex-col items-center gap-1">
+          <svg id="hangmanFigureSvg" viewBox="0 0 120 140" class="w-20 h-24 text-slate-300 dark:text-slate-600" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+            <line x1="10" y1="130" x2="90" y2="130" />
+            <line x1="30" y1="130" x2="30" y2="10" />
+            <line x1="30" y1="10" x2="80" y2="10" />
+            <line x1="80" y1="10" x2="80" y2="25" />
+            <circle id="hangmanPart0" cx="80" cy="40" r="15" class="hangman-part" />
+            <line id="hangmanPart1" x1="80" y1="55" x2="80" y2="90" class="hangman-part" />
+            <line id="hangmanPart2" x1="80" y1="65" x2="65" y2="80" class="hangman-part" />
+            <line id="hangmanPart3" x1="80" y1="65" x2="95" y2="80" class="hangman-part" />
+            <line id="hangmanPart4" x1="80" y1="90" x2="65" y2="110" class="hangman-part" />
+            <line id="hangmanPart5" x1="80" y1="90" x2="95" y2="110" class="hangman-part" />
+          </svg>
+          <p id="hangmanLivesText" class="text-center text-xs font-semibold text-slate-500 dark:text-slate-400"></p>
+        </div>
         <p id="hangmanHint" class="text-sm text-center text-slate-400 dark:text-slate-500 min-h-[1.25rem]"></p>
         <p id="hangmanWordDisplay" class="text-2xl sm:text-3xl font-bold text-center tracking-[0.3em] text-slate-800 dark:text-slate-100"></p>
         <div id="hangmanKeyboard" class="grid grid-cols-7 gap-1.5"></div>
@@ -7358,7 +7395,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       memory_moves_prefix: "Lượt lật:", memory_best_time_prefix: "Thời gian tốt nhất",
       memory_result_time_prefix: "Hoàn thành trong", memory_result_moves_prefix: "Số lượt lật:",
       hangman_intro_desc: "Đoán từng chữ cái của 1 từ đã học qua bàn phím bên dưới — có nghĩa tiếng Việt làm gợi ý. Đoán sai tối đa 6 lần cho mỗi từ, hết 6 lần là thua vòng đó. 10 từ/lượt!",
-      hangman_round_prefix: "Từ", hangman_score_prefix: "Điểm:", hangman_points_suffix: "điểm",
+      hangman_round_prefix: "Từ", hangman_score_prefix: "Điểm:", hangman_points_suffix: "điểm", hangman_wrong_prefix: "Đoán sai:",
       hangman_high_score_prefix: "Điểm cao nhất",
       hangman_msg_win: "Đoán đúng! 🎉", hangman_msg_lose: "Hết lượt đoán! Từ đúng là:",
       sentence_intro_desc: "Các từ của 1 câu thật trong bài mẫu bị xáo lộn thứ tự — bấm từng từ để ghép lại đúng câu gốc. Có nút Gợi ý nếu bí. 5 câu/lượt, mỗi câu có giới hạn thời gian!",
@@ -7665,7 +7702,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       memory_moves_prefix: "Moves:", memory_best_time_prefix: "Best time",
       memory_result_time_prefix: "Finished in", memory_result_moves_prefix: "Moves:",
       hangman_intro_desc: "Guess each letter of a word you've learned using the keyboard below — a Vietnamese meaning hint is shown. Up to 6 wrong guesses per word, lose the round if you run out. 10 words per round!",
-      hangman_round_prefix: "Word", hangman_score_prefix: "Score:", hangman_points_suffix: "pts",
+      hangman_round_prefix: "Word", hangman_score_prefix: "Score:", hangman_points_suffix: "pts", hangman_wrong_prefix: "Wrong:",
       hangman_high_score_prefix: "High score",
       hangman_msg_win: "Correct! 🎉", hangman_msg_lose: "Out of guesses! The word was:",
       sentence_intro_desc: "The words of a real sentence from a sample passage are scrambled — tap each word to rebuild the original sentence. A Hint button is available if you're stuck. 5 sentences per round, each with a time limit!",
@@ -8016,7 +8053,7 @@ Many people enjoy reading in their free time. It helps them relax and learn new 
       memory_moves_prefix: "翻牌次数：", memory_best_time_prefix: "最佳时间",
       memory_result_time_prefix: "完成用时", memory_result_moves_prefix: "翻牌次数：",
       hangman_intro_desc: "用下方键盘猜出一个已学单词的每个字母——会显示越南语词义提示。每个单词最多可猜错6次，用完次数则该轮失败。每轮10个单词！",
-      hangman_round_prefix: "单词", hangman_score_prefix: "得分：", hangman_points_suffix: "分",
+      hangman_round_prefix: "单词", hangman_score_prefix: "得分：", hangman_points_suffix: "分", hangman_wrong_prefix: "答错：",
       hangman_high_score_prefix: "最高分",
       hangman_msg_win: "猜对了！🎉", hangman_msg_lose: "猜测次数用完！正确答案是：",
       sentence_intro_desc: "一个来自阅读课文的真实句子的单词顺序被打乱了——点击每个单词，重新排成原来的句子。卡住时可以用提示按钮。每轮5个句子，每句都有时间限制！",
@@ -16528,6 +16565,31 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     }, 700);
   }
 
+  // Hiệu ứng ăn mừng dùng chung cho MỌI trò chơi khi phá kỷ lục mới — tạo
+  // ~50 mảnh giấy màu rơi từ trên xuống bằng DOM + CSS animation (xem
+  // @keyframes gameConfettiFall), tự dọn dẹp sau khi animation xong. Không
+  // cần thư viện ngoài, gọi fireGameConfetti() ngay tại chỗ set class
+  // "...ResultNewHigh" hết "hidden" của từng game.
+  function fireGameConfetti() {
+    const colors = ["#f87171", "#fbbf24", "#34d399", "#60a5fa", "#a78bfa", "#f472b6", "#fb923c"];
+    const container = document.createElement("div");
+    container.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;";
+    document.body.appendChild(container);
+    const pieces = 50;
+    for (let i = 0; i < pieces; i++) {
+      const el = document.createElement("div");
+      const size = 6 + Math.random() * 6;
+      const startX = Math.random() * 100;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const duration = 1300 + Math.random() * 900;
+      const delay = Math.random() * 300;
+      const rotate = Math.random() * 360;
+      el.style.cssText = `position:absolute;top:-12px;left:${startX}%;width:${size}px;height:${size * 0.4}px;background:${color};opacity:0.9;border-radius:2px;transform:rotate(${rotate}deg);animation:gameConfettiFall ${duration}ms ease-in ${delay}ms forwards;`;
+      container.appendChild(el);
+    }
+    setTimeout(() => container.remove(), 2700);
+  }
+
   function showReactionResult() {
     reactionGamePlayView.classList.add("hidden");
     reactionGameResultView.classList.remove("hidden");
@@ -16539,6 +16601,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (reactionGameScore > prevHigh) {
       localStorage.setItem(reactionGameHighScoreKeyForMode(reactionGameMode), String(reactionGameScore));
       reactionGameResultNewHigh.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       reactionGameResultNewHigh.classList.add("hidden");
     }
@@ -16817,6 +16880,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (scrambleScore > prevHigh) {
       localStorage.setItem(SCRAMBLE_HIGH_SCORE_KEY, String(scrambleScore));
       scrambleResultNewHigh.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       scrambleResultNewHigh.classList.add("hidden");
     }
@@ -16853,6 +16917,10 @@ const MINIMAL_PAIR_GROUPS_I18N = {
   const memoryResultMoves = document.getElementById("memoryResultMoves");
   const MEMORY_BEST_TIME_KEY = "reading-trainer-memory-best-time-v1";
   let memoryCards = []; // { pairId, type: 'en'|'vi', text, flipped, matched }
+  // Bảng màu xoay vòng cho mặt úp thẻ (chỉ trang trí, không mang thông tin
+  // ghép cặp — mỗi lần renderMemoryGrid() gán lại theo CHỈ SỐ Ô trên lưới,
+  // không theo pairId, nên không lộ gợi ý cặp nào khớp cặp nào).
+  const MEMORY_CARD_PALETTE = ["#6366f1", "#ec4899", "#14b8a6", "#f59e0b", "#8b5cf6", "#06b6d4", "#f43f5e", "#22c55e"];
   let memoryFlippedIdx = [];
   let memoryMoves = 0;
   let memoryMatchedPairs = 0;
@@ -16909,7 +16977,8 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     memoryGridEl.innerHTML = memoryCards.map((c, i) => {
       const cls = c.matched ? "matched" : c.flipped ? "flipped" : "";
       const label = c.matched || c.flipped ? escapeHtml(c.text) : "❓";
-      return `<div class="memory-card ${cls}" data-idx="${i}">${label}</div>`;
+      const style = c.matched || c.flipped ? "" : ` style="background:${MEMORY_CARD_PALETTE[i % MEMORY_CARD_PALETTE.length]}"`;
+      return `<div class="memory-card ${cls}" data-idx="${i}"${style}>${label}</div>`;
     }).join("");
   }
   function memoryCardClick(idx) {
@@ -16955,6 +17024,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (prevBest === 0 || elapsed < prevBest) {
       localStorage.setItem(MEMORY_BEST_TIME_KEY, String(elapsed));
       memoryResultNewBest.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       memoryResultNewBest.classList.add("hidden");
     }
@@ -17046,8 +17116,11 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     });
   }
   function renderHangmanLives() {
-    const left = HANGMAN_MAX_WRONG - hangmanWrongCount;
-    hangmanLivesText.textContent = "❤️".repeat(Math.max(0, left)) + "🖤".repeat(hangmanWrongCount);
+    hangmanLivesText.textContent = `${t("hangman_wrong_prefix")} ${hangmanWrongCount}/${HANGMAN_MAX_WRONG}`;
+    for (let i = 0; i < HANGMAN_MAX_WRONG; i++) {
+      const partEl = document.getElementById(`hangmanPart${i}`);
+      if (partEl) partEl.classList.toggle("shown", i < hangmanWrongCount);
+    }
   }
   function renderHangmanWordDisplay() {
     hangmanWordDisplay.textContent = hangmanCurrentWord.split("").map((ch) =>
@@ -17111,6 +17184,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (hangmanScore > prevHigh) {
       localStorage.setItem(HANGMAN_HIGH_SCORE_KEY, String(hangmanScore));
       hangmanResultNewHigh.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       hangmanResultNewHigh.classList.add("hidden");
     }
@@ -17320,6 +17394,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (sentenceScore > prevHigh) {
       localStorage.setItem(SENTENCE_HIGH_SCORE_KEY, String(sentenceScore));
       sentenceResultNewHigh.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       sentenceResultNewHigh.classList.add("hidden");
     }
@@ -17469,6 +17544,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (truefalseScore > prevHigh) {
       localStorage.setItem(TRUEFALSE_HIGH_SCORE_KEY, String(truefalseScore));
       truefalseResultNewHigh.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       truefalseResultNewHigh.classList.add("hidden");
     }
@@ -17606,6 +17682,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (oddoneScore > prevHigh) {
       localStorage.setItem(ODDONE_HIGH_SCORE_KEY, String(oddoneScore));
       oddoneResultNewHigh.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       oddoneResultNewHigh.classList.add("hidden");
     }
@@ -17759,6 +17836,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (typingScore > prevHigh) {
       localStorage.setItem(TYPING_HIGH_SCORE_KEY, String(typingScore));
       typingResultNewHigh.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       typingResultNewHigh.classList.add("hidden");
     }
@@ -17894,6 +17972,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (ipaScore > prevHigh) {
       localStorage.setItem(IPA_HIGH_SCORE_KEY, String(ipaScore));
       ipaResultNewHigh.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       ipaResultNewHigh.classList.add("hidden");
     }
@@ -18041,6 +18120,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (dictGameScore > prevHigh) {
       localStorage.setItem(DICTGAME_HIGH_SCORE_KEY, String(dictGameScore));
       dictGameResultNewHigh.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       dictGameResultNewHigh.classList.add("hidden");
     }
@@ -18241,6 +18321,7 @@ const MINIMAL_PAIR_GROUPS_I18N = {
     if (!prevBest || elapsedMs < prevBest) {
       localStorage.setItem(WORDSEARCH_HIGH_SCORE_KEY, String(elapsedMs));
       wordsearchResultNewHigh.classList.remove("hidden");
+      fireGameConfetti();
     } else {
       wordsearchResultNewHigh.classList.add("hidden");
     }
